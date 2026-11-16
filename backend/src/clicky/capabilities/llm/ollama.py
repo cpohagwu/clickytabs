@@ -131,7 +131,7 @@ class OllamaChat:
                 continue
             entry: dict[str, Any] = {
                 "role": msg.role,
-                "content": "\n".join(p.text for p in msg.parts if isinstance(p, TextPart)),
+                "content": "".join(p.text for p in msg.parts if isinstance(p, TextPart)),
             }
             images = [base64.b64encode(p.data).decode("ascii") for p in msg.parts if isinstance(p, ImagePart)]
             if images:
@@ -200,6 +200,14 @@ class OllamaChat:
             "keep_alive": self.options.keep_alive,
             "options": {**self.runner_options(), "num_predict": 1},
         })
+
+    async def prefill(self, req: ChatRequest) -> None:
+        """Evaluate `req` into the KV cache with one generated token: Ollama reuses the longest common prompt
+        prefix, so the real request, which extends `req`, only evaluates what comes after it. The body is the real
+        one (same runner options, `think`, `keep_alive`), so the model is never reloaded."""
+        body = self.build_body(req)
+        body["options"]["num_predict"] = 1
+        await self._ctx.ollama.post("/api/chat", body)      # post() sends stream=false
 
     async def aclose(self) -> None:
         """Nothing to release: the shared HTTP client belongs to the registry."""

@@ -190,6 +190,9 @@ options = { base_url = "http://127.0.0.1:8000/v1", vision = true, prompt = "full
 - `vision = false` sends no screenshot; `prompt = "compact"` gives small models the shorter prompt with examples;
   `coord_space` says how the model writes coordinates (`image_px`, `norm1000` for Qwen-style 0-1000, or `norm1`).
 - `token_param = "max_tokens"` for servers that don't know `max_completion_tokens`.
+- `prefill = true` lets ClickyTabs send the page context while you are still speaking, so a server with a prompt
+  cache (llama.cpp, vLLM) has read it by the time you finish. Leave it off for hosted APIs, which would bill the
+  prompt twice.
 - For browser tasks on big hardware, browser-use's own open model (`browser-use/bu-30b-a3b-preview`) can be served
   this way as the `agent_llm`.
 
@@ -305,7 +308,8 @@ The `anthropic` adapter uses the official SDK (2.x):
   Claude's own native turns, and long conversations are trimmed by starting a new epoch from a summary, never by
   editing old turns. This keeps the prompt cache and Claude's preserved thinking valid.
 - **Prompt caching.** The system prompt is cached and pre-warmed at startup; each turn caches the conversation so
-  far, which the next turn reads back. A turn costs about a cent with Opus.
+  far, which the next turn reads back. In a voice turn the page context is written to the cache while you are
+  still speaking, so only the question is new when the request goes out. A turn costs about a cent with Opus.
 - **Server-side fallback** (`fallbacks: "default"`) is requested so a declined request can be answered by a fallback
   model; accounts that don't support it are detected once.
 - **Refusals** end the turn cleanly (`turn.done {reason: "refusal"}`) and are not recorded in the history.

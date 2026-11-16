@@ -77,17 +77,26 @@ def render_page(page: PageContext) -> str:
     return "\n".join(lines)
 
 
-def page_message(utterance: str, page: PageContext | None, model: ModelInfo | None) -> ChatMessage:
-    if page is None:
-        return ChatMessage("user", (TextPart(utterance),))
+def page_parts(page: PageContext, model: ModelInfo | None) -> tuple[TextPart | ImagePart, ...]:
+    """The newest user turn up to the question: the screenshot (vision models only) and the fenced page block.
+
+    It is known when push-to-talk starts, so it can be pre-filled while the user is still speaking; the question
+    follows as its own text part (`page_message`). Adapters join adjacent text parts with no separator.
+    """
     parts: list[TextPart | ImagePart] = []
     if page.screenshot and model is not None and model.vision:
         try:
             parts.append(ImagePart(base64.b64decode(page.screenshot.data_b64, validate=True), page.screenshot.mime))
         except (binascii.Error, ValueError):
             log.warning("dropping an undecodable screenshot")
-    parts.append(TextPart(f"{render_page(page)}\n{PAGE_NOTE}\n\nUser: {utterance}"))
-    return ChatMessage("user", tuple(parts))
+    parts.append(TextPart(f"{render_page(page)}\n{PAGE_NOTE}"))
+    return tuple(parts)
+
+
+def page_message(utterance: str, page: PageContext | None, model: ModelInfo | None) -> ChatMessage:
+    if page is None:
+        return ChatMessage("user", (TextPart(utterance),))
+    return ChatMessage("user", (*page_parts(page, model), TextPart(f"\n\nUser: {utterance}")))
 
 
 def page_note(page: PageContext | None) -> str:

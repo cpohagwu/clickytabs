@@ -88,6 +88,9 @@ class OpenAICompatChatOptions(AdapterOptions):
     top_p: float | None = Field(default=None, ge=0, le=1)
     max_tokens: int | None = Field(default=None, ge=1)
     token_param: Literal["max_completion_tokens", "max_tokens"] = "max_completion_tokens"   # older servers: max_tokens
+    # Pre-fill the page context while the user is still speaking. For servers with a prompt-prefix cache you run
+    # yourself (llama.cpp, vLLM); off by default because a hosted API bills the whole prompt again for it.
+    prefill: bool = False
     # What the model can do (the API can't tell): screenshots, and how it writes pixel coordinates.
     vision: bool = True
     coord_space: Literal["image_px", "norm1000", "norm1"] | None = "image_px"
@@ -99,6 +102,8 @@ class FakeChatOptions(AdapterOptions):
     delay_s: float = Field(default=0.03, ge=0)
     fail_at: int | None = Field(default=None, ge=0)   # raise before emitting delta #n (0 = before the first)
     stop_reason: Literal["end", "max_tokens", "refusal", "error"] = "end"
+    prefill_delay_s: float = Field(default=0.0, ge=0)   # how long prefill() takes
+    prefill_fails: bool = False
 
 
 # ------------------------------------------------------------------------------------------------- agent LLM

@@ -28,7 +28,6 @@ from starlette.websockets import WebSocketDisconnect, WebSocketState
 from clicky.automation.tasks import TaskManager
 from clicky.brain.directives import SceneRequest, TaskRequest
 from clicky.brain.history import Conversation, ConversationStore
-from clicky.brain.prompts import system_prompt
 from clicky.brain.scenes import SceneManager
 from clicky.capabilities.registry import Capabilities
 from clicky.protocol.events import (
@@ -242,9 +241,8 @@ class Session:
             def on_task(request: TaskRequest, page: PageContext | None) -> str:
                 return self.tasks.start(event.turn_id, request, page.url if page is not None else None)
         if event.mode == "voice":
-            # Speech models load and the brain's prompt cache warms while the user is still speaking.
+            # Speech models load while the user is still speaking (the turn itself prefills the brain).
             self._capabilities.prewarm_speech()
-            self._capabilities.prewarm_brain(system_prompt)
             inbox = asyncio.Queue()
             work = run_voice_turn(event, ctx, self._capabilities, inbox, self.conversation, on_scene=on_scene,
                                   on_task=on_task)

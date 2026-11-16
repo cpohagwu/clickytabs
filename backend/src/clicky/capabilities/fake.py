@@ -231,6 +231,8 @@ class FakeChat(_FakeBase):
         self.warmed_up = False
         self.warm_system: str | None = None
         self.prewarms: list[str] = []
+        self.prefills: list[ChatRequest] = []
+        self.prefills_cancelled = 0
 
     def info(self) -> ModelInfo:
         return ModelInfo(name=self.model, vision=True, coord_space="image_px", context_window=32_768)
@@ -241,6 +243,16 @@ class FakeChat(_FakeBase):
 
     async def prewarm(self, system: str) -> None:
         self.prewarms.append(system)
+
+    async def prefill(self, req: ChatRequest) -> None:
+        self.prefills.append(req)
+        try:
+            await asyncio.sleep(self.options.prefill_delay_s)
+        except asyncio.CancelledError:
+            self.prefills_cancelled += 1
+            raise
+        if self.options.prefill_fails:
+            raise RuntimeError("fake prefill failure")
 
     def script_for(self, req: ChatRequest) -> _Script:
         opts = self.options

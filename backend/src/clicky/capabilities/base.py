@@ -142,6 +142,12 @@ class ChatModel(Provider, Protocol):
         """Load the model / open the connection; with `system`, also pre-fill (cache) that system prompt."""
         ...
 
+    async def prefill(self, req: ChatRequest) -> None:
+        """Evaluate this prompt prefix now (and cache it, where the provider can), so a request that extends it
+        starts sooner. Voice turns send the newest user turn up to the question while the user is still speaking.
+        Providers without a usable prompt cache do nothing."""
+        ...
+
 
 # --------------------------------------------------------------------------------------------------------- speech
 

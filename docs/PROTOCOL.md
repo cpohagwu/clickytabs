@@ -116,7 +116,7 @@ Base URLs, hosts and keys can't be set over the socket (`clicky.toml` / `.env` o
 | `error` | `code: str`, `message: str`, `turn_id: str?`, `retryable: bool = false` | Codes include `bad_request`, `unsupported`, `provider_error`, `provider_unavailable`, `internal_error` |
 | `turn.state` | `turn_id: str`, `state: "listening" \| "transcribing" \| "thinking" \| "speaking" \| "acting" \| "idle"` | Drives the Orb |
 | `assistant.text.delta` | `turn_id: str`, `delta: str` | Streaming assistant text |
-| `turn.done` | `turn_id: str`, `reason: "end" \| "cancelled" \| "error" \| "refusal" \| "max_tokens"`, `detail: str?`, `metrics: {str: float}?` | Exactly one per accepted turn. Voice turns report `stt_ms`, `brain_first_token_ms`, `first_audio_ms`, `total_ms` (from key release) |
+| `turn.done` | `turn_id: str`, `reason: "end" \| "cancelled" \| "error" \| "refusal" \| "max_tokens"`, `detail: str?`, `metrics: {str: float}?` | Exactly one per accepted turn. Voice turns report `stt_ms`, `brain_first_token_ms`, `first_audio_ms`, `total_ms` (from key release), and, when the brain was prefilled while the user spoke, `prefill_ms` and `prefill_wait_ms` |
 | `capability.status` | `status: CapabilityStatus` | Health change of one capability |
 | `transcript.partial` | `turn_id: str`, `text: str` | Live STT text |
 | `transcript.final` | `turn_id: str`, `text: str` | Final transcript |

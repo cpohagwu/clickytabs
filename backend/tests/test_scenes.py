@@ -114,9 +114,8 @@ def test_code_is_extracted_from_fences_prose_and_svg_answers() -> None:
 
 def test_the_page_tells_the_brain_which_scene_is_showing() -> None:
     page = PAGE.model_copy(update={"scene": OpenScene(scene_id="scene-abc-0001", title="Solar system")})
-    text = page_message("make it bigger", page, FULL).parts[-1]
-    assert isinstance(text, TextPart)
-    assert 'Scene you built, showing in front of the page: "Solar system"' in text.text
+    text = "".join(p.text for p in page_message("make it bigger", page, FULL).parts if isinstance(p, TextPart))
+    assert 'Scene you built, showing in front of the page: "Solar system"' in text
 
 
 # --------------------------------------------------------------------------------------------- the manager

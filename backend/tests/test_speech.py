@@ -349,7 +349,8 @@ async def test_a_silent_client_cannot_pin_a_voice_turn() -> None:
 
     emitted: list[Any] = []
     ctx = TurnContext(turn_id="t", emit=emitted.append)
-    caps = type("Caps", (), {"get": lambda self, cap: type("Chain", (), {"candidates": lambda s: []})()})()
+    caps = type("Caps", (), {"get": lambda self, cap: type("Chain", (), {"candidates": lambda s: []})(),
+                             "prewarm_brain": lambda self, system_for: None})()
     await run_voice_turn(TurnStart(turn_id="t", mode="voice"), ctx, caps, asyncio.Queue(),
                          Conversation("conversation-1"), audio_timeout_s=0.05)
     assert [getattr(e, "code", None) for e in emitted if e.type == "error"] == ["audio_timeout"]

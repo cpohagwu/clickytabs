@@ -180,6 +180,7 @@ sequenceDiagram
   SW->>TAB: listening, capture the page context
   Note over BE: speech models re-warm in the background
   SW->>BE: turn.start {mode: voice, page}
+  Note over BE: the brain prefills its request up to the question<br/>(history, page context, screenshot)
   OD-->>SW: 100 ms webm slices
   SW->>BE: audio.chunk (buffered until turn.start is out)
   U->>SW: release the key
@@ -206,8 +207,15 @@ sequenceDiagram
   character times when the TTS reports alignment). A turn ends when playback is idle and `turn.done` has arrived.
 - **Fallbacks.** STT replays the buffered recording to the next healthy member; TTS falls back only before a
   sentence's first audio; if TTS fails mid-answer the captions carry on silently (`tts_unavailable`).
+- **Prefill while listening.** Everything in the brain request before the question - system prompt, history, page
+  context, screenshot - is known when `turn.start` arrives, so the turn sends it to the brain at once (`prefill`).
+  Ollama evaluates it into its KV cache and Claude writes it to the prompt cache, so after the transcript the brain
+  only reads the question. The real request waits for a prefill still running (at most 8 s), since a second request
+  would take another model slot and could not read the cache yet. Skipped without a page, or while an epoch summary
+  is being written; a failed prefill only costs the speed-up.
 - **Latency.** `turn.done.metrics` carries `stt_ms`, `brain_first_token_ms`, `first_audio_ms` and `total_ms` from key
-  release; the SW records release → audible (`debug.voice`). Measured numbers are in [MODELS.md](MODELS.md#measured-results).
+  release, plus `prefill_ms` (how long the prefill took) and `prefill_wait_ms` (how long the request waited for it);
+  the SW records release → audible (`debug.voice`). Measured numbers are in [MODELS.md](MODELS.md#measured-results).
 
 **Text turns** skip STT and TTS: the popup's debug text box and the HUD's text box send `turn.start {mode: "text"}`
 and render `assistant.text.delta` events as captions; their directives arrive as `visual.directive` events and apply
@@ -250,9 +258,10 @@ flowchart LR
 - **Missing words.** When a model writes a tag *instead of* the thing's name ("Click <point label="Close"/>."), the
   reply parser speaks the label (it holds ~24 characters after a labelled tag to decide).
 - **Pre-warm.** At startup the brain's system prompt is pre-filled (Ollama: evaluated into the KV cache; Claude:
-  written to the prompt cache with a `max_tokens: 0` request); push-to-talk re-warms Claude's cache when no request
-  touched it for 4.5 minutes. Ollama is never re-warmed on push-to-talk (that would replace the conversation's cached
-  prefix).
+  written to the prompt cache with a `max_tokens: 0` request). A voice turn with page context then prefills the whole
+  request up to the question (see [Voice turn](#voice-turn)); without page context, push-to-talk re-warms Claude's
+  system-prompt cache when no request touched it for 4.5 minutes. Ollama is never re-warmed with the system prompt
+  alone on push-to-talk (that would replace the conversation's cached prefix).
 
 ## Directive grammar
 

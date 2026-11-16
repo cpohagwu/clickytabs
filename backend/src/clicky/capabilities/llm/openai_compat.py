@@ -137,6 +137,18 @@ class OpenAICompatChat:
         yield Finish(stop, refusal_category="content_filter" if stop == "refusal" else None, usage=usage,
                      native_turn=native)
 
+    async def prefill(self, req: ChatRequest) -> None:
+        """Only with the `prefill` option (a local server with a prefix cache): evaluate `req` with one output
+        token. Off by default: a hosted API would bill the whole prompt for nothing it keeps."""
+        if not self.options.prefill:
+            return
+        body = self.build_body(req)
+        body.pop("stream_options")
+        body.update({"stream": False, self.options.token_param: 1})
+        response = await self._ctx.http.post(f"{self.base_url}/chat/completions", json=body, headers=self._headers(),
+                                             timeout=REQUEST_TIMEOUT_S)
+        raise_for_status(response, f"{self.base_url} prefill")
+
     async def warm_up(self, system: str | None = None) -> None:
         """Nothing to load remotely; a cheap model list opens the connection."""
         await self._ctx.http.get(f"{self.base_url}/models", headers=self._headers(), timeout=HEALTH_TIMEOUT_S)

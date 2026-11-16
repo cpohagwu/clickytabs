@@ -58,6 +58,25 @@ def _request() -> ChatRequest:
                                                                      TextPart("hi"))),), max_tokens=77)
 
 
+async def test_prefill_evaluates_the_real_body_with_one_token() -> None:
+    """Same runner options, think and keep_alive as the real request (no model reload), one token, not streamed."""
+    seen: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json={"message": {"role": "assistant", "content": "Th"}, "done": True})
+
+    async with _client(handler) as http:
+        chat = _chat(_settings(), http, {"think": False, "keep_alive": "30m", "temperature": 0.2})
+        await chat.prefill(_request())
+        real = chat.build_body(_request())
+
+    body = seen[0]
+    assert body["stream"] is False and body["options"] == {**real["options"], "num_predict": 1}
+    assert {k: v for k, v in body.items() if k not in ("stream", "options")} == {
+        k: v for k, v in real.items() if k not in ("stream", "options")}
+
+
 async def test_request_body_puts_think_and_keep_alive_top_level() -> None:
     seen: dict = {}
 

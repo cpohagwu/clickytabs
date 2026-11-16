@@ -3,6 +3,7 @@
     BrainTurn.request_for(member)   system prompt (variant + coordinate rule of that model), the conversation's
                                     history replayed per its policy, the newest user turn (page context, screenshot
                                     for vision models)
+    prefill_request(...)            the same request cut before the question, pre-filled while the user speaks
     BrainTurn.feed(delta)           reply -> speech text + validated directives (+ <task>/<scene> requests)
     BrainTurn.record(...)           the exchange goes into the conversation; a cancelled reply is kept as plain text
 
@@ -14,8 +15,9 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Callable
+from dataclasses import dataclass
 
-from clicky.brain.context import brief_message, page_message
+from clicky.brain.context import brief_message, page_message, page_parts
 from clicky.brain.directives import ReplyEvent, ReplyParser, SceneRequest, TaskRequest
 from clicky.brain.history import SUMMARIZER_SYSTEM, Conversation, make_exchange
 from clicky.brain.prompts import system_prompt
@@ -47,6 +49,32 @@ def single_request(utterance: str, page: PageContext | None, info: ModelInfo | N
                        max_tokens=REPLY_MAX_TOKENS, purpose="brain")
 
 
+@dataclass(frozen=True)
+class BrainRequest:
+    request: ChatRequest
+    info: ModelInfo | None
+    user_message: ChatMessage        # the newest user turn, as history will record it
+
+
+def build_brain_request(conversation: Conversation, member: ChainMember, utterance: str,
+                        page: PageContext | None) -> BrainRequest:
+    """The brain request for `member`: its system prompt, the history as it replays it, then the newest user turn.
+    Changes nothing, so the prefill can build the same request before the utterance is known."""
+    info = member_info(member)
+    user = page_message(utterance, page, info)
+    messages = conversation.messages_for(info, member.label, user)
+    return BrainRequest(ChatRequest(system=system_prompt(info), messages=messages, max_tokens=REPLY_MAX_TOKENS,
+                                    purpose="brain"), info, user)
+
+
+def prefill_request(conversation: Conversation, member: ChainMember, page: PageContext) -> ChatRequest:
+    """The brain request `member` will get, cut before the question: everything known when push-to-talk starts.
+    Every message equals the real request's, except the last, which is a prefix of it."""
+    info = member_info(member)
+    messages = conversation.messages_for(info, member.label, ChatMessage("user", page_parts(page, info)))
+    return ChatRequest(system=system_prompt(info), messages=messages, max_tokens=REPLY_MAX_TOKENS, purpose="brain")
+
+
 class BrainTurn:
     def __init__(self, conversation: Conversation, capabilities: Capabilities, utterance: str,
                  page: PageContext | None, on_scene: SceneStarter | None = None,
@@ -66,12 +94,9 @@ class BrainTurn:
         self._recorded = False
 
     def request_for(self, member: ChainMember) -> ChatRequest:
-        info = member_info(member)
-        self.info, self.label = info, member.label
-        self.user_message = page_message(self.utterance, self.page, info)
-        messages = self.conversation.messages_for(info, member.label, self.user_message)
-        return ChatRequest(system=system_prompt(info), messages=messages, max_tokens=REPLY_MAX_TOKENS,
-                           purpose="brain")
+        built = build_brain_request(self.conversation, member, self.utterance, self.page)
+        self.info, self.label, self.user_message = built.info, member.label, built.user_message
+        return built.request
 
     # ------------------------------------------------------------------------------------------------ reply
 

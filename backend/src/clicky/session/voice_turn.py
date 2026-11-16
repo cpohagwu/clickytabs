@@ -1,12 +1,14 @@
 """Voice turns: push-to-talk audio in, spoken answer out.
 
-    turn.start{mode: voice, page?}           -> turn.state(listening)
+    turn.start{mode: voice, page?}           -> turn.state(listening); the brain prefills the request up to the
+                                                question (history, page context, screenshot) while the user speaks
     audio.chunk* (webm/opus, 100 ms slices)  -> STT stream (fed live; Deepgram transcribes while you speak)
     audio.end (key released)                 -> turn.state(transcribing) -> transcript.final
                                              -> turn.state(thinking) -> brain stream (+ page context)
     assistant.text.delta* (captions)         -> SentenceSegmenter (eager first chunk) -> Speaker -> TTS
     speech.segment / speech.audio* / speech.segment.end per sentence, streamed while the brain still writes
-    turn.done {metrics: stt_ms, brain_first_token_ms, first_audio_ms, total_ms - all from key release}
+    turn.done {metrics: stt_ms, brain_first_token_ms, first_audio_ms, total_ms - all from key release; with a
+               prefill also prefill_ms (its duration) and prefill_wait_ms (how long the brain request waited for it)}
 
 STT falls back by replaying the buffered recording to the next healthy member; TTS falls back only before a
 sentence's first audio, like the brain before its first token. Cancelling the turn (barge-in) cancels everything.
@@ -29,6 +31,7 @@ from typing import cast
 
 from clicky.brain.directives import DirectiveAt, ReplyEvent, SpeechText
 from clicky.brain.history import Conversation
+from clicky.brain.prompts import system_prompt
 from clicky.capabilities.base import Partial, STTEngine, STTStream, Transcript
 from clicky.capabilities.fallback import NoUsableProvider, describe_error, stream_chat, synthesize_speech
 from clicky.capabilities.kinds import Capability
@@ -47,7 +50,7 @@ from clicky.protocol.events import (
     TurnState,
     VisualDirectiveEvent,
 )
-from clicky.session.brain_turn import BrainTurn, SceneStarter, TaskStarter
+from clicky.session.brain_turn import BrainTurn, SceneStarter, TaskStarter, prefill_request
 from clicky.session.text_turn import DONE_REASONS
 from clicky.session.turn import TurnContext
 from clicky.speech.audio import pcm_duration_ms
@@ -57,6 +60,36 @@ log = logging.getLogger(__name__)
 
 AUDIO_TIMEOUT_S = 75.0           # push-to-talk holds at most 60 s; a silent client must not pin the turn forever
 NO_SPEECH_MESSAGE = "I didn't catch that. Hold the key while you speak."
+PREFILL_WAIT_S = 8.0             # the brain request waits at most this long for a prefill still running
+
+
+def start_prefill(event: TurnStart, ctx: TurnContext, capabilities: Capabilities,
+                  conversation: Conversation) -> asyncio.Task[None] | None:
+    """Evaluate the brain request up to the question - history, page context, screenshot - while the user is still
+    speaking, so after the transcript the brain only reads the question. Skipped without a page (nothing large to
+    read), while an epoch summary is being written (the history is about to change), or without a usable brain.
+    A failed prefill only costs the speed-up."""
+    if event.page is None or conversation.summarizing:
+        return None
+    member = capabilities.get(Capability.BRAIN).active
+    prefill = getattr(member.provider, "prefill", None)
+    if not member.usable or prefill is None:
+        return None
+    request = prefill_request(conversation, member, event.page)
+    loop = asyncio.get_running_loop()
+    started = loop.time()
+
+    async def run() -> None:
+        try:
+            await prefill(request)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            log.warning("brain prefill on %s failed: %s", member.label, describe_error(exc))
+            return
+        ctx.metrics["prefill_ms"] = round((loop.time() - started) * 1000, 1)
+
+    return asyncio.create_task(run(), name=f"prefill-{ctx.turn_id}")
 
 AudioItem = tuple[bytes, str] | None     # (webm bytes, mime) or None at audio.end
 
@@ -292,12 +325,17 @@ async def run_voice_turn(event: TurnStart, ctx: TurnContext, capabilities: Capab
                        lambda text: ctx.emit(TranscriptPartial(turn_id=ctx.turn_id, text=text)))
     speaker: Speaker | None = None
     brain: BrainTurn | None = None
+    prefill: asyncio.Task[None] | None = None
 
     async def stop_speaking() -> None:
         if speaker is not None:
             await speaker.cancel()
 
     try:
+        conversation.touch()                  # an idle conversation starts afresh before anything is built from it
+        prefill = start_prefill(event, ctx, capabilities, conversation)
+        if prefill is None:
+            capabilities.prewarm_brain(system_prompt)     # at least the system prompt (Claude's prompt cache)
         ctx.emit(TurnState(turn_id=ctx.turn_id, state="listening"))
         while (item := await _next_audio(inbox, audio_timeout_s)) is not None:
             await stt.feed(*item)
@@ -312,7 +350,6 @@ async def run_voice_turn(event: TurnStart, ctx: TurnContext, capabilities: Capab
         ctx.emit(TranscriptFinal(turn_id=ctx.turn_id, text=heard))
         ctx.emit(TurnState(turn_id=ctx.turn_id, state="thinking"))
         await conversation.ready()
-        conversation.touch()
 
         def first_audio() -> None:
             ctx.metrics["first_audio_ms"] = since_release()
@@ -336,6 +373,13 @@ async def run_voice_turn(event: TurnStart, ctx: TurnContext, capabilities: Capab
             for reply_event in turn.feed(delta):
                 handle(reply_event)
 
+        if prefill is not None:
+            # A cache entry is readable only once its request has run, and a second request now would take a
+            # second model slot: wait for the prefill (it normally finished while the user was speaking).
+            waiting = loop.time()
+            await asyncio.wait({prefill}, timeout=PREFILL_WAIT_S)
+            ctx.metrics["prefill_wait_ms"] = round((loop.time() - waiting) * 1000, 1)
+            prefill.cancel()
         outcome = await stream_chat(capabilities.get(Capability.BRAIN), turn.request_for, on_delta)
         for reply_event in turn.close():
             handle(reply_event)
@@ -367,6 +411,8 @@ async def run_voice_turn(event: TurnStart, ctx: TurnContext, capabilities: Capab
         ctx.fail("provider_error", describe_error(exc), retryable=True)
         return
     finally:
+        if prefill is not None:
+            prefill.cancel()                  # no speech, cancelled, failed: the prefill must not outlive the turn
         await stt.aclose()
     brain.record(outcome.finish, outcome.provider)
     finish = outcome.finish
