@@ -210,9 +210,11 @@ sequenceDiagram
 - **Prefill while listening.** Everything in the brain request before the question - system prompt, history, page
   context, screenshot - is known when `turn.start` arrives, so the turn sends it to the brain at once (`prefill`).
   Ollama evaluates it into its KV cache and Claude writes it to the prompt cache, so after the transcript the brain
-  only reads the question. The real request waits for a prefill still running (at most 8 s), since a second request
-  would take another model slot and could not read the cache yet. Skipped without a page, or while an epoch summary
-  is being written; a failed prefill only costs the speed-up.
+  only reads the question. The real request waits for a prefill still running: the prefill is reading what the
+  request needs anyway, a second request would take another model slot and could not read the cache yet, and models
+  that resume only from checkpoints (qwen3.5 and other hybrid models on Ollama) would have to re-read everything. The
+  wait is capped at 60 s against a hung prefill. Skipped without a page, or while an epoch summary is being written; a
+  failed prefill only costs the speed-up.
 - **Latency.** `turn.done.metrics` carries `stt_ms`, `brain_first_token_ms`, `first_audio_ms` and `total_ms` from key
   release, plus `prefill_ms` (how long the prefill took) and `prefill_wait_ms` (how long the request waited for it);
   the SW records release → audible (`debug.voice`). Measured numbers are in [MODELS.md](MODELS.md#measured-results).

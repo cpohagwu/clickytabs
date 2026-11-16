@@ -60,7 +60,10 @@ log = logging.getLogger(__name__)
 
 AUDIO_TIMEOUT_S = 75.0           # push-to-talk holds at most 60 s; a silent client must not pin the turn forever
 NO_SPEECH_MESSAGE = "I didn't catch that. Hold the key while you speak."
-PREFILL_WAIT_S = 8.0             # the brain request waits at most this long for a prefill still running
+# The brain request waits for a prefill still running: it is reading the prefix the request needs anyway, so waiting
+# is never slower than starting over (and a model that resumes only from checkpoints would have to re-read it all).
+# The limit only guards against a prefill that hangs.
+PREFILL_WAIT_S = 60.0
 
 
 def start_prefill(event: TurnStart, ctx: TurnContext, capabilities: Capabilities,
