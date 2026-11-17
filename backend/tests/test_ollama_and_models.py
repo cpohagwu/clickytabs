@@ -77,6 +77,29 @@ async def test_prefill_evaluates_the_real_body_with_one_token() -> None:
         k: v for k, v in real.items() if k not in ("stream", "options")}
 
 
+@pytest.mark.parametrize(("model", "options", "posts"), [
+    ("qwen3.5:4b", {}, 1),
+    ("qwen3.5:4b", {"prefill": False}, 0),
+    ("lfm3-omni:2b", {}, 0),                  # can't resume a stored prompt: the answer would wait, then re-read
+    ("hf.co/LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M", {}, 0),
+    ("lfm3-omni:2b", {"prefill": True}, 1),
+])
+async def test_prefill_is_skipped_for_models_that_cannot_resume(model: str, options: dict, posts: int) -> None:
+    seen: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json={"message": {"role": "assistant", "content": "Th"}, "done": True})
+
+    async with _client(handler) as http:
+        member = resolve_member(Capability.BRAIN, ProviderChoice(provider="ollama", model=model, options=options),
+                                "test")
+        chat = OllamaChat(member.spec, model=model, options=member.options,
+                          context=ProviderContext.create(_settings(), http))
+        await chat.prefill(_request())
+    assert len(seen) == posts
+
+
 async def test_request_body_puts_think_and_keep_alive_top_level() -> None:
     seen: dict = {}
 

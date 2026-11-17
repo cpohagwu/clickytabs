@@ -45,6 +45,9 @@ _COORD_SPACES: tuple[tuple[str, CoordSpace], ...] = (
     ("gemma3", "norm1000"), ("gemma4", "norm1000"),
     ("moondream", "norm1"),
 )
+# Families whose stored prompt Ollama can't resume (a sliding attention window on top of hybrid memory: llama-server
+# keeps no restore point far enough back), so a prefill is never reused (measured with lfm3-omni, Ollama 0.40.16).
+_NO_PREFILL: tuple[str, ...] = ("lfm",)
 
 
 def coord_space_for(model: str) -> CoordSpace:
@@ -201,10 +204,20 @@ class OllamaChat:
             "options": {**self.runner_options(), "num_predict": 1},
         })
 
+    @property
+    def prefills(self) -> bool:
+        if self.options.prefill is not None:
+            return self.options.prefill
+        name = self.model.lower().removeprefix("hf.co/").rsplit("/", 1)[-1]
+        return not name.startswith(_NO_PREFILL)
+
     async def prefill(self, req: ChatRequest) -> None:
         """Evaluate `req` into the KV cache with one generated token: Ollama reuses the longest common prompt
         prefix, so the real request, which extends `req`, only evaluates what comes after it. The body is the real
-        one (same runner options, `think`, `keep_alive`), so the model is never reloaded."""
+        one (same runner options, `think`, `keep_alive`), so the model is never reloaded. Skipped for models that
+        can't resume a stored prompt (the `prefill` option overrides)."""
+        if not self.prefills:
+            return
         body = self.build_body(req)
         body["options"]["num_predict"] = 1
         await self._ctx.ollama.post("/api/chat", body)      # post() sends stream=false

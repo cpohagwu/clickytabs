@@ -51,6 +51,9 @@ class OllamaChatOptions(AdapterOptions):
     # Overrides for what clicky infers from the model family / size (llm/ollama.py).
     coord_space: Literal["image_px", "norm1000", "norm1"] | None = None
     prompt: Literal["full", "compact"] | None = None
+    # Read the page context while the user is still speaking. None: on, except for model families Ollama can't resume
+    # from a stored prompt (llm/ollama.py), where the answer would wait for the reading and then read it all again.
+    prefill: bool | None = None
 
     @model_validator(mode="before")
     @classmethod

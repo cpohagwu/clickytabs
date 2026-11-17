@@ -13,7 +13,7 @@ host = "http://127.0.0.1:11434"
 # Runner options are per MODEL and shared by every role that uses it (different values would force a reload).
 [ollama.runner."qwen3.5:4b"]
 num_ctx = 24576
-num_batch = 256
+num_batch = 128
 
 # Optional per-profile overrides. Each capability is replaced as a whole (provider, model, options, fallbacks);
 # ignored when profile = "fake". `uv run clicky config show` prints the effective chains.

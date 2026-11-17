@@ -54,11 +54,14 @@ DERIVED_MODELS: dict[str, DerivedModel] = {m.name: m for m in (LFM3_AUDIO_CPU, E
 
 DEFAULT_RUNNER: dict[str, RunnerOptions] = {
     # gpu-4gb brain: weights + vision projector are ~3 GiB of ~3.5 GiB usable; `clicky doctor --bench` tunes it.
-    "qwen3.5:4b": RunnerOptions(num_ctx=24576, num_batch=256),
+    # Hybrid models (qwen3.5, lfm) resume a cached prompt only at a batch boundary, so after a prefill the last
+    # num_batch tokens are read again once the question arrives; 128 halves that wait at no throughput cost.
+    "qwen3.5:4b": RunnerOptions(num_ctx=24576, num_batch=128),
     "qwen3-vl:4b-instruct": RunnerOptions(num_ctx=16384, num_batch=256),
     "ministral-3:3b": RunnerOptions(num_ctx=16384, num_batch=256),
     "qwen2.5vl:3b": RunnerOptions(num_ctx=8192, num_batch=256),
-    "qwen3.5:2b": RunnerOptions(num_ctx=16384, num_batch=256),
+    "qwen3.5:2b": RunnerOptions(num_ctx=16384, num_batch=128),
+    "lfm3-omni:2b": RunnerOptions(num_ctx=16384, num_batch=128),
     "qwen3.5:9b": RunnerOptions(num_ctx=32768, num_batch=512),
     "gemma4:12b-it-qat": RunnerOptions(num_ctx=32768, num_batch=512),
     "ministral-3:8b": RunnerOptions(num_ctx=32768, num_batch=512),

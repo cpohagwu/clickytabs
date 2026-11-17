@@ -148,6 +148,13 @@ model** and shared by every capability that uses it, because different values wo
 
 - More VRAM: raise `num_ctx` (longer conversations and bigger pages stay in context).
 - Partial offload (`ollama ps` shows a CPU/GPU split): lower `num_ctx` (12k-16k) or pick a smaller model.
+- `num_batch` on the small hybrid models (`qwen3.5:2b`, `qwen3.5:4b`) defaults to 128. ClickyTabs reads the page
+  into the model while you're still talking, and these models can resume a stored prompt only at a batch boundary,
+  so the last `num_batch` tokens are read again once your question arrives. 128 halves that wait compared with 256
+  without slowing the rest of the reading; 64 shortens it a little more but reads pages ~5 % slower
+  ([measured](#reading-the-page-while-you-talk)).
+- LFM models (`lfm3-omni:2b`) can't resume a stored prompt at all on Ollama, so ClickyTabs doesn't read the page
+  ahead for them. The brain option `prefill = true` or `false` overrides that choice for any Ollama model.
 
 ### Mix local and cloud
 
@@ -341,8 +348,30 @@ Key release → first audible answer, p50:
 | `cloud`: Deepgram, `claude-opus-5-5` (effort low), ElevenLabs | 5.2 s |
 | `cloud` with `claude-haiku-5-5` | 2.4 s |
 
-On the 4 GB GPU most of the local time is the brain's first token (~3.5 s after the transcript), because each turn
-prefills a new screenshot and page context on a mostly-CPU model.
+These were measured before the brain started reading the page while you talk (next section). Then, on the 4 GB GPU,
+most of the local time was the brain's first token (~3.5 s after the transcript), spent reading the new screenshot
+and page context.
+
+### Reading the page while you talk
+
+During push-to-talk the brain reads everything up to your question (history, page context, screenshot), so after
+the transcript it reads only the question and a short tail. Measured with Ollama 0.40.16 on the reference laptop
+with its GPU unavailable, so on the **CPU only**: three new pages per model, the same question, and the time from
+sending a request to its first token.
+
+| Brain (CPU only) | Whole page after the question | Page read during speech | Then, after the question |
+|---|---|---|---|
+| `qwen3.5:4b`, `num_batch` 256 | 32.6 s | 31.5 s | 3.95 s |
+| `qwen3.5:4b`, `num_batch` 128 (default) | 32.8 s | 31.6 s | 2.52 s |
+| `qwen3.5:4b`, `num_batch` 64 | 34.2 s | 33.5 s | 1.62 s |
+| `qwen3.5:2b`, `num_batch` 128 (default) | 29.0 s | 28.7 s | 1.96 s |
+| `lfm3-omni:2b` | 10.5 s | not reused | 10.1 s |
+
+The answer can't start before the reading is done, so on a CPU a question about a new page still takes about as long
+as reading it (~30 s with a screenshot). The speed-up is for a GPU, where `qwen3.5:4b` reads a page in ~3.4 s, often
+before you finish talking; that end-to-end time hasn't been re-measured yet. `lfm3-omni:2b` reads pages three times
+faster on the CPU but can't resume a stored prompt, so it doesn't read ahead (see
+[runner options](#context-length-and-other-runner-options)).
 
 ### Pointing (brain eval)
 
@@ -355,6 +384,13 @@ that needs coordinates). *Hits*: the pointer lands on an acceptable target.
 | `claude-sonnet-5-5`, effort low | 20/20 | 20/20 | 1.83 s |
 | `claude-haiku-5-5`, effort low | 20/20 | 20/20 | 0.98 s |
 | `qwen3.5:4b` (4 GB GPU) | 15-16/20 | 20/20 | 4.7 s |
+| `qwen3.5:4b`, `num_batch` 128 (CPU only) | 17/20 | 19/20 | 24.1 s |
+| `qwen3.5:2b` (CPU only) | 13/20 | 19/20 | 24.2 s |
+| `lfm3-omni:2b` (CPU only) | 14/20 | 16/20 | 13.3 s |
+
+The CPU-only rows were run with Ollama 0.40.16 while the GPU was unavailable: their hits are comparable, their times
+are not (each case is a new page read from scratch). `lfm3-omni:2b`'s invalid tags were `<point>` tags without a
+target.
 
 Setup and how to run it: [backend/evals/brain](../backend/evals/brain/README.md).
 

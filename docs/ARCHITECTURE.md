@@ -214,7 +214,9 @@ sequenceDiagram
   request needs anyway, a second request would take another model slot and could not read the cache yet, and models
   that resume only from checkpoints (qwen3.5 and other hybrid models on Ollama) would have to re-read everything. The
   wait is capped at 60 s against a hung prefill. Skipped without a page, or while an epoch summary is being written; a
-  failed prefill only costs the speed-up.
+  failed prefill only costs the speed-up. Ollama models that can't resume a stored prompt at all (lfm: a sliding
+  window on top of hybrid memory) don't prefill, since the answer would wait for the reading and then re-read
+  everything; the `prefill` brain option overrides that.
 - **Latency.** `turn.done.metrics` carries `stt_ms`, `brain_first_token_ms`, `first_audio_ms` and `total_ms` from key
   release, plus `prefill_ms` (how long the prefill took) and `prefill_wait_ms` (how long the request waited for it);
   the SW records release → audible (`debug.voice`). Measured numbers are in [MODELS.md](MODELS.md#measured-results).
@@ -456,10 +458,12 @@ sequenceDiagram
   one under the same id).
 - On a 4 GB GPU the brain runs mostly on the CPU, so spoken answers start ~7 s after the key is released (measured
   p50 with Kokoro TTS; 11.5 s with lfm3 TTS, whose speech is slower than real time while the brain decodes). Most
-  of it is the brain's first token (~3.5 s after the transcript): every turn prefills the new screenshot and page.
+  of it was the brain's first token (~3.5 s after the transcript), measured before the brain read the page while
+  the user speaks; that end-to-end number hasn't been re-measured on the GPU yet. Without a working GPU, reading a
+  new page with a screenshot takes ~30 s, and the answer waits for it.
 - In the cloud profile the default brain (`claude-opus-5-5`) answers in 5.2 s p50 from key release, with a long
   tail; `claude-haiku-5-5` gets 2.4 s (MODELS.md).
-- Small local models point less reliably (15-16 of 20 eval pages) and sometimes say less than they point at.
+- Small local models point less reliably (15-17 of 20 eval pages) and sometimes say less than they point at.
 - Browser tasks need a website tab: not on `chrome://` pages, IP addresses or `localhost` (no registrable domain).
   One task per session at a time. Cookies the agent's browser gets are not copied back into yours (the tracker says
   so); what it changes on the site's server is visible in your tab.
