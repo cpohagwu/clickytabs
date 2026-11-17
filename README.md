@@ -111,7 +111,7 @@ The `local` profile picks its models by **hardware tier**:
 
 | Tier | For | Brain |
 |---|---|---|
-| `cpu` (default in Docker) | no GPU | `qwen3.5:2b` (slow: consider `hybrid`) |
+| `cpu` (default in Docker) | no GPU | `qwen3.5:4b` (slow: consider `hybrid`) |
 | `gpu-4gb` | 3-6 GB VRAM | `qwen3.5:4b` |
 | `gpu-8gb` | 6-16 GB VRAM | `qwen3.5:9b` |
 | `gpu-24gb` | 16 GB+ VRAM | `qwen3.6:27b` |

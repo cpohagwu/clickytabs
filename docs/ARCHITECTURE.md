@@ -475,12 +475,13 @@ sequenceDiagram
   one under the same id).
 - On a 4 GB GPU the brain runs mostly on the CPU, so spoken answers start ~7 s after the key is released (measured
   p50 with Kokoro TTS; 11.5 s with lfm3 TTS, whose speech is slower than real time while the brain decodes). Most
-  of it was the brain's first token (~3.5 s after the transcript), measured before the brain read the page while
-  the user speaks; that end-to-end number hasn't been re-measured on the GPU yet. Without a working GPU, reading a
-  new page with a screenshot takes ~30 s, and the answer waits for it.
+  of it was the brain's first token (~3.5 s after the transcript). Reading the page while the user speaks brings
+  that to 1.0-1.7 s, but the brain runs mostly on the CPU there, so that reading competes with speech-to-text (7.7 s
+  p50, 4.3 s on the turns where it finished first). Without a working GPU, reading a new page with a screenshot takes
+  ~30 s, and the answer waits for it.
 - In the cloud profile the default brain (`claude-opus-5-5`) answers in 5.2 s p50 from key release, with a long
   tail; `claude-haiku-5-5` gets 2.4 s (MODELS.md).
-- Small local models point less reliably (15-17 of 20 eval pages) and sometimes say less than they point at.
+- Small local models point less reliably (15-18 of 20 eval pages) and sometimes say less than they point at.
 - Browser tasks need a website tab: not on `chrome://` pages, IP addresses or `localhost` (no registrable domain).
   One task per session at a time. Cookies the agent's browser gets are not copied back into yours (the tracker says
   so); what it changes on the site's server is visible in your tab.

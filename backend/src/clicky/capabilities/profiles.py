@@ -54,14 +54,15 @@ DERIVED_MODELS: dict[str, DerivedModel] = {m.name: m for m in (LFM3_AUDIO_CPU, E
 
 DEFAULT_RUNNER: dict[str, RunnerOptions] = {
     # gpu-4gb brain: weights + vision projector are ~3 GiB of ~3.5 GiB usable; `clicky doctor --bench` tunes it.
-    # Hybrid models (qwen3.5, lfm) resume a cached prompt only at a batch boundary, so after a prefill the last
-    # num_batch tokens are read again once the question arrives; 128 halves that wait at no throughput cost.
-    "qwen3.5:4b": RunnerOptions(num_ctx=24576, num_batch=128),
+    # Hybrid models (qwen3.5) resume a cached prompt only at a batch boundary, so after a prefill the last num_batch
+    # tokens are read again once the question arrives. Smaller batches shorten that a little on a CPU but read the
+    # whole page much slower on a GPU (docs/MODELS.md, "Reading the page while you talk"), so 256 stays.
+    "qwen3.5:4b": RunnerOptions(num_ctx=24576, num_batch=256),
     "qwen3-vl:4b-instruct": RunnerOptions(num_ctx=16384, num_batch=256),
     "ministral-3:3b": RunnerOptions(num_ctx=16384, num_batch=256),
     "qwen2.5vl:3b": RunnerOptions(num_ctx=8192, num_batch=256),
-    "qwen3.5:2b": RunnerOptions(num_ctx=16384, num_batch=128),
-    "lfm3-omni:2b": RunnerOptions(num_ctx=16384, num_batch=128),
+    "qwen3.5:2b": RunnerOptions(num_ctx=16384, num_batch=256),
+    "lfm3-omni:2b": RunnerOptions(num_ctx=16384, num_batch=256),
     "qwen3.5:9b": RunnerOptions(num_ctx=32768, num_batch=512),
     "gemma4:12b-it-qat": RunnerOptions(num_ctx=32768, num_batch=512),
     "ministral-3:8b": RunnerOptions(num_ctx=32768, num_batch=512),
@@ -85,7 +86,7 @@ def runner_options_for(model: str, settings: Settings | None = None) -> RunnerOp
 _OLLAMA_CHAT_OPTIONS: dict[str, Any] = {"think": False, "keep_alive": "30m"}
 
 LOCAL_LLM: dict[T, tuple[str, ...]] = {
-    T.CPU: ("qwen3.5:2b", "ministral-3:3b", "qwen2.5vl:3b"),
+    T.CPU: ("qwen3.5:4b", "qwen3.5:2b", "ministral-3:3b", "qwen2.5vl:3b"),
     T.GPU_4GB: ("qwen3.5:4b", "qwen3-vl:4b-instruct", "ministral-3:3b", "qwen2.5vl:3b"),
     T.GPU_8GB: ("qwen3.5:9b", "gemma4:12b-it-qat", "qwen3.5:4b", "qwen2.5vl:3b"),
     T.GPU_24GB: ("qwen3.6:27b", "gemma4:31b", "qwen3.5:9b", "qwen2.5vl:3b"),
