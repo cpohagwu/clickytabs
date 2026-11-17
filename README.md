@@ -29,6 +29,8 @@ self-hosted Python backend.
   site's login it would use. A [browser-use](https://github.com/browser-use/browser-use) agent then works in a fresh
   browser profile, never leaves the sites you allowed, shows each step, and asks before ordering, paying or sending.
 - **Keep the conversation.** Follow-up questions continue where you left off, across tabs.
+- **Be there from the first tab.** New tabs open ClickyTabs' own page: a search box (your usual search engine) and
+  the companion, so you can ask before you've opened a site. The options page switches back to Chrome's.
 - **Fit your hardware.** From a 4 GB laptop GPU to a 24 GB card or a GPU server, with presets per hardware tier and
   per-capability overrides. See [docs/MODELS.md](docs/MODELS.md).
 
@@ -165,7 +167,7 @@ flowchart LR
   subgraph chrome["Chrome"]
     hk["Hotkeys, all frames<br/>push-to-talk"]
     cs["Content script<br/>orb, captions, overlay,<br/>scene stage"]
-    pages["Welcome, popup, options,<br/>consent window"]
+    pages["Welcome, popup, options,<br/>consent window, new tab page"]
     off["Offscreen document<br/>microphone + playback"]
     sw["Service worker<br/>the only link to the backend"]
     hk --> sw
@@ -268,7 +270,7 @@ describes its setup in its header.
 | Slow answers on a small GPU | See [Tips for small GPUs](docs/MODELS.md#tips-for-small-gpus): Chrome on the integrated GPU, flash attention, a smaller context, or the `hybrid` profile. |
 | The local model forgets the page | Ollama's default 4k context is too small; ClickyTabs sets `num_ctx` per model. Check `ollama ps` and `[ollama.runner."<model>"]` in `clicky.toml`. |
 | The mic stops working after closing the welcome page | The permission was "Allow this time". Click **Pairing & mic** in the popup and choose **Allow on every visit**. |
-| No orb on a page | Extensions can't run on `chrome://` pages, the Web Store, the PDF viewer or the New Tab page. |
+| No orb on a page | Extensions can't run on `chrome://` pages, the Web Store or the PDF viewer. New tabs open ClickyTabs' own page with the companion (unless **Open new tabs with ClickyTabs** is off in the options). |
 | Cloud answers have captions but no voice (ElevenLabs **402**) | Free ElevenLabs accounts can only use default voices through the API. Pick one on the options page. |
 | "Browser tasks need the automation worker" | `uv sync --directory automation-worker` in `backend/`, once. |
 | The agent starts signed out | Some sites tie a login to the browser or device (Google, for one) and reject copied cookies. Do that step yourself. |

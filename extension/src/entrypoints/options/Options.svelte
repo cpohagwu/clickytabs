@@ -18,6 +18,7 @@
   let mode: CompanionMode = $state('dock');
   let sites = $state('');
   let devTimeline = $state(false);
+  let newTabPage = $state(true);
   let message: { ok: boolean; text: string } | null = $state(null);
   let grants: [string, { session: boolean; at: number; used?: number }][] = $state([]);
 
@@ -47,13 +48,14 @@
       mode = prefs.companionMode;
       sites = prefs.disabledSites.join('\n');
       devTimeline = prefs.devTimeline;
+      newTabPage = prefs.newTabPage;
     });
   });
 
   async function save(event: SubmitEvent): Promise<void> {
     event.preventDefault();
     const disabledSites = sites.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean);
-    const result = await request({ type: 'settings.set', patch: { pttChord: chord, companionMode: mode, disabledSites, devTimeline } });
+    const result = await request({ type: 'settings.set', patch: { pttChord: chord, companionMode: mode, disabledSites, devTimeline, newTabPage } });
     message = result.ok ? { ok: true, text: 'Saved.' } : { ok: false, text: result.error };
     if (result.ok) sites = result.prefs.disabledSites.join('\n');
   }
@@ -90,6 +92,10 @@
     <label>
       Disabled sites <span class="cc-muted">(one per line, e.g. <code>bank.example.com</code>)</span>
       <textarea rows="5" bind:value={sites} spellcheck="false"></textarea>
+    </label>
+    <label class="cc-check">
+      <input type="checkbox" data-testid="new-tab-page" bind:checked={newTabPage} />
+      Open new tabs with {APP_NAME} (a search box and the companion). Off: Chrome's own new tab page.
     </label>
     <label class="cc-check">
       <input type="checkbox" data-testid="dev-timeline" bind:checked={devTimeline} />

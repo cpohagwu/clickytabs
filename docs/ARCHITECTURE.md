@@ -23,7 +23,7 @@ flowchart TB
     end
     sw["Service worker (hub)<br/>socket, keepalive, alarm reconnect · PTT state machine<br/>captureVisibleTab · cookie bundle · offscreen lifecycle"]
     off["Offscreen document<br/>MediaRecorder (webm/opus) + gapless player"]
-    ext["Extension pages<br/>onboarding · popup · options · consent window"]
+    ext["Extension pages<br/>onboarding · popup · options · consent window · new tab page"]
     cs <-->|"chrome.runtime<br/>(sender rules)"| sw
     hk --> sw
     off <--> sw
@@ -90,7 +90,10 @@ flowchart TB
 
 ## Companion UI and overlay
 
-Everything lives in one closed shadow root (`<clickytabs-ui>`, WXT `createShadowRootUi`):
+The companion has two homes: the content script on websites, and ClickyTabs' own new tab page (content scripts
+can't run on new tab pages). Both mount `components/Companion.svelte` through `lib/companion-mount.ts` (the
+controller, the scene stage, the task tracker and the handler for the worker's messages), in one closed shadow
+root (`<clickytabs-ui>`; WXT's `createShadowRootUi` on websites, the same element made by hand on the new tab page):
 
 ```
 <clickytabs-ui>  :host { all: initial !important }  (beats the page's !important rules on the host)
@@ -98,10 +101,24 @@ Everything lives in one closed shadow root (`<clickytabs-ui>`, WXT `createShadow
     ├ canvas.cc-overlay   OverlayRenderer: flights, marks, arrows, paths, spots, labels
     ├ div.cc-bubble       caption while the HUD is closed
     ├ div.cc-hud-anchor   Hud.svelte (beside the orb when docked, bottom-right when following)
-    ├ div.cc-orb-anchor   translate3d from a Svelte Spring; button > Orb.svelte
+    ├ div.cc-orb-anchor   translate3d from a Svelte Spring; button > Orb.svelte (the bubble)
     └ div.cc-scene-slot   scene sandbox iframe (the stage)
 ```
 
+- **The bubble.** `Orb.svelte` draws a soap bubble with CSS only: a nearly clear film that blurs the page behind it, an
+  iridescent rim (a turning conic gradient masked to the outer ring) that carries the colour on any page, two
+  highlights and a slow wobble. States change the rim's speed, the glow and the halo; acting adds an orbiting dot.
+  `scripts/gen-icons.mjs` draws the same bubble for the toolbar icons.
+- **The new tab page** (`entrypoints/newtab/`) is a search box (`chrome.search`, the user's own search engine) plus
+  the companion. It is an extension page, so `tabs.sendMessage` doesn't reach it and it must not listen to
+  `runtime.onMessage` (it would also receive requests other pages send to the worker): it keeps a
+  `companion-page` port open instead, and the worker's `toTab` sends that tab's messages through it
+  (`lib/page-port.ts`). The port is accepted only from `newtab.html` in a tab, and reopened while the page is on
+  screen when Chrome stops the worker. Push-to-talk keys are watched by the page itself (`lib/hotkeys.ts`, shared
+  with the hotkeys content script); since Chrome keeps the keyboard in the address bar until the page is clicked,
+  pressing and holding the bubble also talks there. Turns asked there carry the page's DOM but no screenshot (Chrome
+  doesn't let an extension capture `chrome://newtab/`, and the DOM already says everything on it). The `newTabPage`
+  setting hands new tabs back to Chrome's own page (`chrome://new-tab-page/`).
 - **Top layer.** The layer is a manual popover, re-shown after every page `toggle` event (dialogs, popovers) and
   `fullscreenchange`, so it stays above things the page opens later. Re-showing restores focus to the HUD input.
   Ancestor transforms and filters can't touch it.
@@ -479,7 +496,8 @@ sequenceDiagram
 - Typed HUD questions are answered in text only; only push-to-talk answers are spoken.
 - The microphone indicator shows while the key is held; Chrome may close the offscreen document after ~30 s of
   silence, which costs the next turn ~100 ms to reopen it.
-- Content scripts don't run on `chrome://` pages, the Chrome Web Store, the PDF viewer or the New Tab page; the
+- Content scripts don't run on `chrome://` pages, the Chrome Web Store or the PDF viewer (new tabs have ClickyTabs'
+  own page with the companion, unless turned off in the options); the
   `toggle-listen` command still works there.
 - MV3 can stop the service worker and the offscreen document at any time. A turn, recording or task in flight then
   ends with a message (it can't be resumed: the backend session closed with the worker's socket); the next one works. Without an offscreen document to wake it, a stopped worker comes back on the next message or within 30 s.

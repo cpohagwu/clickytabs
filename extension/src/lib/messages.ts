@@ -60,6 +60,7 @@ export interface PagePrefs {
   companionMode: CompanionMode;
   disabledSites: string[];
   devTimeline: boolean;
+  newTabPage: boolean;
 }
 
 export interface SettingsPatch {
@@ -69,6 +70,7 @@ export interface SettingsPatch {
   companionMode?: CompanionMode;
   disabledSites?: string[];
   devTimeline?: boolean;
+  newTabPage?: boolean;
 }
 
 export type Ack = { ok: true } | { ok: false; error: string };
@@ -356,6 +358,9 @@ export const DEBUG_TURN_PORT = 'debug-turn';
  */
 export const OFFSCREEN_LIFELINE_PORT = 'offscreen-lifeline';
 
+/** ClickyTabs' new tab page receives its tab messages over this port (lib/page-port.ts). */
+export const COMPANION_PAGE_PORT = 'companion-page';
+
 // ------------------------------------------------------------------------------------------- runtime config
 
 export const CONFIG_CAPABILITIES = ['brain', 'codegen', 'agent_llm', 'stt', 'tts', 'summarizer', 'embeddings'] as const;
@@ -552,8 +557,9 @@ export function parseSettingsPatch(value: unknown): SettingsPatch | null {
         patch.disabledSites = [...item];
         break;
       case 'devTimeline':
+      case 'newTabPage':
         if (typeof item !== 'boolean') return null;
-        patch.devTimeline = item;
+        patch[key] = item;
         break;
       default:
         return null;

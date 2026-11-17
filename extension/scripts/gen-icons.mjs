@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Draws the ClickyTabs orb (neon conic gradient + glow on transparent) and writes public/icons/{16,32,48,128}.png.
+// Draws the ClickyTabs bubble (a faintly tinted film, an iridescent rim, two highlights and a soft glow, on
+// transparent: the same look as components/Orb.svelte) and writes public/icons/{16,32,48,128}.png.
 // Dependency-free: raw RGBA -> PNG with node:zlib.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -9,10 +10,13 @@ import { deflateSync } from 'node:zlib';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const STOPS = [
   [0, [0, 240, 255]],
-  [0.33, [124, 92, 255]],
-  [0.66, [255, 43, 214]],
+  [0.2, [124, 92, 255]],
+  [0.4, [255, 43, 214]],
+  [0.6, [255, 154, 216]],
+  [0.8, [124, 92, 255]],
   [1, [0, 240, 255]],
 ];
+const FILM = [[150, 140, 255], 0.2];        // the film's faint tint (opacity), so the icon reads on any toolbar
 
 function conic(t) {
   for (let i = 1; i < STOPS.length; i++) {
@@ -26,13 +30,29 @@ function conic(t) {
   return STOPS[0][1];
 }
 
+const smoothstep = (a, b, x) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** `top` (rgb, alpha 0..1) painted over `bottom`. */
+function over([rgbTop, aTop], [rgbBottom, aBottom]) {
+  const a = aTop + aBottom * (1 - aTop);
+  if (a === 0) return [[0, 0, 0], 0];
+  return [rgbTop.map((v, i) => (v * aTop + rgbBottom[i] * aBottom * (1 - aTop)) / a), a];
+}
+
 function sample(dx, dy, r, size) {
   const d = Math.hypot(dx, dy);
   if (d <= r) {
     const t = (Math.atan2(dy, dx) / (2 * Math.PI) + 1) % 1;
-    const highlight = Math.max(0, 1 - Math.hypot(dx + r * 0.3, dy + r * 0.4) / (r * 0.75));
-    const shade = 1 - 0.35 * Math.max(0, dy / r);
-    return [conic(t).map((v) => Math.min(255, v * shade + 255 * highlight * 0.6)), 255];
+    let px = FILM;
+    px = over([conic(t), smoothstep(0.5, 0.64, d / r)], px);                                 // the rim
+    const shine = 1 - Math.hypot((dx + r * 0.36) / (r * 0.44), (dy + r * 0.48) / (r * 0.28));
+    px = over([[255, 255, 255], 0.95 * smoothstep(0, 0.45, shine)], px);                      // top-left highlight
+    const spot = 1 - Math.hypot(dx - r * 0.44, dy - r * 0.52) / (r * 0.18);
+    px = over([[255, 255, 255], 0.55 * smoothstep(0, 0.5, spot)], px);                        // bottom-right one
+    return [px[0], 255 * px[1]];                                    // supersampling (draw) anti-aliases the edge
   }
   const glow = Math.max(0, 1 - (d - r) / (size * 0.14));
   return [[0, 240, 255], 170 * glow * glow];

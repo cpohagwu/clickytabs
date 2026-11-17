@@ -31,7 +31,7 @@ export default defineConfig({
     // pins one extension ID for dev, prod and e2e (not in the store build: the store assigns the ID)
     ...(mode === STORE_MODE ? {} : { key: readFileSync('keys/dev-public-key.b64', 'utf8').trim() }),
     minimum_chrome_version: '120',
-    permissions: ['activeTab', 'scripting', 'cookies', 'storage', 'offscreen', 'alarms'],
+    permissions: ['activeTab', 'scripting', 'cookies', 'storage', 'offscreen', 'alarms', 'search'],
     host_permissions: ['<all_urls>'],
     action: { default_title: APP_NAME },
     commands: {

@@ -65,3 +65,12 @@ describe('content-script guard', () => {
     });
   }
 });
+
+describe('new tab page guard', () => {
+  it('never listens to runtime.onMessage (it would answer requests meant for the worker)', () => {
+    const listeners = [...reachable('entrypoints/newtab/main.ts')]
+      .filter(([, text]) => /runtime\.onMessage\.addListener/.test(text.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')))
+      .map(([file]) => file.slice(SRC.length + 1));
+    expect(listeners).toEqual([]);
+  });
+});

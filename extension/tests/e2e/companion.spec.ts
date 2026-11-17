@@ -91,6 +91,12 @@ function grow(box: Box, by: number): Box {
   return { x: Math.max(0, box.x - by), y: Math.max(0, box.y - by), width: box.width + 2 * by, height: box.height + 2 * by };
 }
 
+/**
+ * The bubble is painted when this share of its box is neon. It is mostly clear film; the iridescent rim alone covers
+ * ~15-25 % of the square (a page without the bubble measures ~0).
+ */
+const BUBBLE_PAINTED = 0.08;
+
 /** Share of pixels in the shot that are companion neon (saturated cyan/violet/magenta: strong blue channel). */
 async function neonFraction(ui: Page, png: Buffer): Promise<number> {
   return ui.evaluate(async (b64) => {
@@ -153,7 +159,7 @@ test('renders untouched on a hostile strict-CSP page, and the demo draws on the 
   expect(layout!.hitAtOrb).toBe('orb');
   expect(layout!.canvas.cssWidth).toBe(layout!.viewport.width);
   expect(layout!.canvas.cssHeight).toBe(layout!.viewport.height);
-  expect(await neonFraction(ui, await page.screenshot({ clip: layout!.orb }))).toBeGreaterThan(0.3);
+  expect(await neonFraction(ui, await page.screenshot({ clip: layout!.orb }))).toBeGreaterThan(BUBBLE_PAINTED);
 
   await runDemo(ui, tabId);
   await expect.poll(async () => (await debugState(ui, tabId)).annotations, { timeout: 15_000 }).toBeGreaterThanOrEqual(2);
@@ -181,7 +187,7 @@ test('stays above a page modal dialog, page popovers and fullscreen', async ({ c
   await expect(page.locator('#modal')).toBeVisible();
   await expect.poll(async () => (await debugState(ui, tabId)).layout?.popoverOpen).toBe(true);
   let layout = (await debugState(ui, tabId)).layout!;
-  expect(await neonFraction(ui, await page.screenshot({ clip: layout.orb }))).toBeGreaterThan(0.3);
+  expect(await neonFraction(ui, await page.screenshot({ clip: layout.orb }))).toBeGreaterThan(BUBBLE_PAINTED);
   testInfo.annotations.push({ type: 'hit-test with a modal open', description: layout.hitAtOrb });
   await runDemo(ui, tabId);
   await expect.poll(async () => (await debugState(ui, tabId)).annotations, { timeout: 15_000 }).toBeGreaterThanOrEqual(2);
@@ -198,7 +204,7 @@ test('stays above a page modal dialog, page popovers and fullscreen', async ({ c
   await expect.poll(async () => (await debugState(ui, tabId)).layout?.hitAtOrb).toBe('orb');
   layout = (await debugState(ui, tabId)).layout!;
   expect(layout.popoverOpen).toBe(true);
-  expect(await neonFraction(ui, await page.screenshot({ clip: layout.orb }))).toBeGreaterThan(0.3);
+  expect(await neonFraction(ui, await page.screenshot({ clip: layout.orb }))).toBeGreaterThan(BUBBLE_PAINTED);
 
   // Element fullscreen: fullscreenchange re-promotes the companion above the fullscreen element, so it keeps
   // painting. Like a modal, fullscreen makes everything outside the element inert: clicks pass through (documented).
@@ -208,7 +214,7 @@ test('stays above a page modal dialog, page popovers and fullscreen', async ({ c
   layout = (await debugState(ui, tabId)).layout!;
   testInfo.annotations.push({ type: 'hit-test in fullscreen', description: layout.hitAtOrb });
   await snap(page, testInfo, 'fullscreen');
-  expect(await neonFraction(ui, await page.screenshot({ clip: layout.orb }))).toBeGreaterThan(0.3);
+  expect(await neonFraction(ui, await page.screenshot({ clip: layout.orb }))).toBeGreaterThan(BUBBLE_PAINTED);
   await page.evaluate(() => document.exitFullscreen());
 });
 

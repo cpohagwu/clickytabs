@@ -363,6 +363,7 @@ validated by the service worker's sender rules:
 | `debug.taskAnswer` | page -> SW -> content | extension pages | Tests: answer the tracker's question (its buttons are in the closed shadow root) |
 | `debug.offscreenPing` / `debug.micProbe` | page -> SW -> offscreen | extension pages | Offscreen liveness; 1 s background `getUserMedia` probe (records `mic` in `storage.session`) |
 | `debug-turn` (Port) | popup <-> SW | popup | Long-lived port for the popup's debug text turn: start, streaming deltas, cancel, done |
+| `companion-page` (Port) | new tab page <-> SW | `newtab.html` in a tab | The new tab page's tab messages: the worker sends `{id, message}` (any tab message above) and the page answers every frame with `{id, reply}` (`undefined` when there is nothing to answer). The page never listens to `runtime.onMessage`. Reopened while the page is on screen after the worker stops |
 | `offscreen-lifeline` (Port) | offscreen <-> SW | offscreen document | Held open by the offscreen document. Worker gone: the document cancels the recording and playback, then reconnects (starting a new worker). Document gone: the worker ends the voice turn it was recording or speaking. `rec.chunk` for a turn the worker doesn't know is answered `{ok:false}`, and the recorder stops |
 
 Connection state lives in `chrome.storage.session` under `conn` (`unpaired`, `connecting`, `connected`,

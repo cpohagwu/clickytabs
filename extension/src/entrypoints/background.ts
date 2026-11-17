@@ -26,6 +26,7 @@ import {
   type CaptureReport,
   classifySender,
   type ConfigChange,
+  COMPANION_PAGE_PORT,
   DEBUG_TURN_PORT,
   type DebugStateReply,
   type DebugTurnEvent,
@@ -52,6 +53,7 @@ import {
   type TabTurnEvent,
 } from '@/lib/messages';
 import { ensureOffscreen } from '@/lib/offscreen';
+import { PagePortHub } from '@/lib/page-port';
 import { TaskHub } from '@/lib/task/hub';
 import {
   boxToImage,
@@ -121,9 +123,13 @@ export default defineBackground(() => {
 
   // ------------------------------------------------------------------------------------------- broadcasting
 
+  /** ClickyTabs' new tab pages: they get their tab messages over a port (lib/page-port.ts). */
+  const pagePorts = new PagePortHub();
+
   /** Top frame only, unless `allFrames` (the push-to-talk script runs in every frame). */
   async function toTab<T>(tabId: number, message: TabMessage, allFrames = false,
     timeoutMs = TAB_REPLY_TIMEOUT_MS): Promise<T | undefined> {
+    if (pagePorts.has(tabId)) return (await pagePorts.send(tabId, message, timeoutMs)) as T | undefined;
     try {
       const sent = allFrames ? browser.tabs.sendMessage(tabId, message) : browser.tabs.sendMessage(tabId, message, { frameId: 0 });
       return (await withTimeout(sent, timeoutMs)) as T;
@@ -372,7 +378,9 @@ export default defineBackground(() => {
     const budget = budgetOverride ?? manager.conn.pageBudget ?? DEFAULT_PAGE_BUDGET;
     const tab = await browser.tabs.get(tabId).catch(() => null);
     if (!tab) return null;
-    const wantScreenshot = budget.vision && tab.active;
+    // Never on the new tab page: its URL is chrome://newtab/, which Chrome lets no extension capture without an
+    // activeTab grant, and there is nothing on it the DOM doesn't already say.
+    const wantScreenshot = budget.vision && tab.active && !pagePorts.has(tabId);
     const snapshot = await toTab<PageSnapshot>(tabId, {
       type: 'context.snapshot',
       budget: snapshotBudget(budget),
@@ -886,6 +894,21 @@ export default defineBackground(() => {
       if (recordingTurn !== null || speakingTab !== null) log.warn('the offscreen document went away mid-turn');
       offscreenLost();
     });
+  });
+
+  // ------------------------------------------------------------------------------------------- new tab pages
+
+  browser.runtime.onConnect.addListener((port) => {
+    if (port.name !== COMPANION_PAGE_PORT) return;
+    const sender = (port.sender ?? {}) as SenderLike;
+    const tabId = port.sender?.tab?.id;
+    // Only the new tab page, in a tab: other extension pages have no companion to talk to.
+    if (classifySender(sender, extensionId) !== 'extension-page' || tabId === undefined
+      || !sender.url?.startsWith(browser.runtime.getURL('/newtab.html'))) {
+      port.disconnect();
+      return;
+    }
+    pagePorts.add(tabId, port);
   });
 
   // ------------------------------------------------------------------------------------------- debug turns

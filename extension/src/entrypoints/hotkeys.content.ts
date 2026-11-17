@@ -6,8 +6,8 @@
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 
-import { ChordDetector, isInCodeEditor } from '@/lib/chord';
-import type { FrameReleaseReason, SwResponseMap } from '@/lib/messages';
+import { listenForPushToTalk, type PttMessage, pushToTalkDetector } from '@/lib/hotkeys';
+import type { SwResponseMap } from '@/lib/messages';
 import { parseTabMessage } from '@/lib/messages';
 
 export default defineContentScript({
@@ -18,12 +18,8 @@ export default defineContentScript({
   runAt: 'document_start',
 
   async main(ctx) {
-    const send = (message: { type: 'ptt.down' } | { type: 'ptt.up'; reason: FrameReleaseReason }): void => {
+    const detector = pushToTalkDetector((message: PttMessage) => {
       browser.runtime.sendMessage(message).catch(() => undefined);
-    };
-    const detector = new ChordDetector('hold-right-ctrl', {
-      down: () => send({ type: 'ptt.down' }),
-      up: (reason) => send({ type: 'ptt.up', reason }),
     });
     let enabled = false;
 
@@ -43,20 +39,7 @@ export default defineContentScript({
     await loadPrefs();
     if (ctx.isInvalid) return; // a newer copy started meanwhile (see content/index.ts): it owns the frame now
 
-    ctx.addEventListener(window, 'keydown', (event: KeyboardEvent) => {
-      if (!enabled) return;
-      if (detector.keydown(event, isInCodeEditor(document.activeElement)) === 'prevent') event.preventDefault();
-    }, { capture: true });
-    ctx.addEventListener(window, 'keyup', (event: KeyboardEvent) => {
-      if (!enabled) return;
-      if (detector.keyup(event) === 'prevent') event.preventDefault();
-    }, { capture: true });
-    ctx.addEventListener(window, 'mousedown', () => detector.mousedown(), { capture: true });
-    ctx.addEventListener(window, 'blur', () => detector.release('blur'));
-    ctx.addEventListener(window, 'pagehide', () => detector.release('pagehide'));
-    ctx.addEventListener(document, 'visibilitychange', () => {
-      if (document.visibilityState === 'hidden') detector.release('hidden');
-    });
+    const stopListening = listenForPushToTalk(window, document, detector, () => enabled);
 
     const onMessage = (raw: unknown): undefined => {
       if (parseTabMessage(raw)?.type === 'prefs.changed') void loadPrefs();
@@ -64,6 +47,7 @@ export default defineContentScript({
     };
     browser.runtime.onMessage.addListener(onMessage);
     ctx.onInvalidated(() => {
+      stopListening();
       detector.release('cancel');
       browser.runtime.onMessage.removeListener(onMessage);
     });

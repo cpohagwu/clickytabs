@@ -39,8 +39,10 @@
   <div class="cc-orb-body">
     <div class="cc-orb-halo"></div>
     <div class="cc-orb-ring"></div>
-    <div class="cc-orb-core"></div>
-    <div class="cc-orb-gloss"></div>
+    <div class="cc-orb-film"></div>
+    <div class="cc-orb-rim"></div>
+    <div class="cc-orb-shine"></div>
+    <div class="cc-orb-orbit"><span></span></div>
   </div>
   <span class="cc-orb-dot" data-tone={tone}></span>
   {#if showTip}
@@ -52,6 +54,10 @@
 </div>
 
 <style>
+  /*
+   * A soap bubble: a clear film that softens the page behind it, an iridescent rim (the brand's cyan, violet and
+   * magenta) that carries the colour, and two highlights. The rim stays wide enough to read on any page.
+   */
   .cc-orb {
     --cc-level: 0;
     position: relative;
@@ -59,7 +65,7 @@
     height: var(--cc-orb-size);
     border-radius: 50%;
     isolation: isolate;
-    animation: cc-breathe 4.8s var(--cc-ease) infinite;
+    animation: cc-wobble 5.6s ease-in-out infinite;
   }
 
   /* audio-reactive scale lives on its own element so it composes with the breathing animation */
@@ -93,24 +99,62 @@
     transition: opacity 0.3s var(--cc-ease);
   }
 
-  .cc-orb-core {
+  /* the film: nearly clear, a faint tint, the page softly blurred through it */
+  .cc-orb-film {
     position: absolute;
     inset: 0;
     border-radius: 50%;
     background:
-      radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), transparent 32%),
-      conic-gradient(from 0deg, var(--cc-cyan), var(--cc-violet), var(--cc-magenta), var(--cc-cyan));
-    box-shadow: var(--cc-glow-cyan), inset 0 0 18px rgb(0 0 0 / 0.45);
+      radial-gradient(circle at 50% 58%, rgb(124 92 255 / 0.1), rgb(0 240 255 / 0.08) 55%, transparent 70%),
+      rgb(255 255 255 / 0.06);
+    backdrop-filter: blur(2px) saturate(1.2);
+    box-shadow:
+      0 6px 16px rgb(10 12 24 / 0.22),
+      var(--cc-glow-cyan);
+    transition: box-shadow 0.3s var(--cc-ease), filter 0.3s var(--cc-ease);
+  }
+
+  /* the iridescent rim: a turning conic gradient masked to the outer ring */
+  .cc-orb-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--cc-cyan), var(--cc-violet), var(--cc-magenta), #ff9ad8,
+        var(--cc-violet), var(--cc-cyan));
+    -webkit-mask: radial-gradient(circle, transparent 50%, #000 64%);
+    mask: radial-gradient(circle, transparent 50%, #000 64%);
     animation: cc-spin 9s linear infinite;
     transition: filter 0.3s var(--cc-ease);
   }
 
-  .cc-orb-gloss {
+  /* highlights: a crisp one at the top left, a small one at the bottom right */
+  .cc-orb-shine {
     position: absolute;
-    inset: 3px;
+    inset: 0;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 120%, rgb(10 12 24 / 0.65), transparent 60%);
-    border: 1px solid rgb(255 255 255 / 0.25);
+    background:
+      radial-gradient(ellipse 22% 14% at 32% 26%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.4) 60%, transparent 100%),
+      radial-gradient(circle at 72% 76%, rgb(255 255 255 / 0.55), transparent 9%);
+    pointer-events: none;
+  }
+
+  /* acting: a small dot orbits the bubble */
+  .cc-orb-orbit {
+    position: absolute;
+    inset: -6px;
+    opacity: 0;
+    transition: opacity 0.3s var(--cc-ease);
+  }
+  .cc-orb-orbit span {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+    background: var(--cc-green);
+    box-shadow: 0 0 8px var(--cc-green);
   }
 
   .cc-orb-dot {
@@ -137,16 +181,18 @@
   .cc-orb[data-state='listening'] {
     animation: cc-pulse 0.9s var(--cc-ease) infinite;
   }
-  .cc-orb[data-state='listening'] .cc-orb-core {
-    box-shadow: var(--cc-glow-magenta), inset 0 0 18px rgb(0 0 0 / 0.4);
+  .cc-orb[data-state='listening'] .cc-orb-film {
+    box-shadow: 0 6px 16px rgb(10 12 24 / 0.22), var(--cc-glow-magenta);
+  }
+  .cc-orb[data-state='listening'] .cc-orb-rim {
     animation-duration: 2.4s;
   }
   .cc-orb[data-state='listening'] .cc-orb-halo {
     background: radial-gradient(circle, rgb(255 43 214 / 0.5), rgb(124 92 255 / 0.18) 55%, transparent 72%);
   }
 
-  .cc-orb[data-state='thinking'] .cc-orb-core {
-    animation-duration: 1.4s;
+  .cc-orb[data-state='thinking'] .cc-orb-rim {
+    animation-duration: 1.2s;
   }
   .cc-orb[data-state='thinking'] .cc-orb-ring {
     opacity: 1;
@@ -155,41 +201,43 @@
     animation: cc-spin 0.9s linear infinite;
   }
 
-  .cc-orb[data-state='speaking'] .cc-orb-core {
+  .cc-orb[data-state='speaking'] .cc-orb-rim {
     animation-duration: 3.2s;
+  }
+  .cc-orb[data-state='speaking'] .cc-orb-film {
     box-shadow:
+      0 6px 16px rgb(10 12 24 / 0.22),
       0 0 calc(14px + var(--cc-level) * 26px) rgb(0 240 255 / 0.6),
-      0 0 calc(30px + var(--cc-level) * 40px) rgb(124 92 255 / 0.4),
-      inset 0 0 18px rgb(0 0 0 / 0.4);
+      0 0 calc(30px + var(--cc-level) * 40px) rgb(124 92 255 / 0.4);
   }
   .cc-orb[data-state='speaking'] .cc-orb-halo {
     background: radial-gradient(circle, rgb(0 240 255 / 0.5), rgb(124 92 255 / 0.22) 55%, transparent 72%);
   }
 
-  .cc-orb[data-state='acting'] .cc-orb-ring {
+  .cc-orb[data-state='acting'] .cc-orb-orbit {
     opacity: 1;
-    border-color: rgb(57 245 160 / 0.25);
-    border-top-color: var(--cc-green);
-    animation: cc-spin 1.3s linear infinite;
+    animation: cc-spin 1.6s linear infinite;
   }
-  .cc-orb[data-state='acting'] .cc-orb-core {
+  .cc-orb[data-state='acting'] .cc-orb-rim {
     animation-duration: 4s;
   }
 
   .cc-orb[data-state='error'] {
     animation: cc-shake 0.42s ease-in-out 1;
   }
-  .cc-orb[data-state='error'] .cc-orb-core {
+  .cc-orb[data-state='error'] .cc-orb-rim {
     filter: hue-rotate(-60deg) saturate(1.3);
-    box-shadow: 0 0 18px rgb(255 77 109 / 0.65), inset 0 0 18px rgb(0 0 0 / 0.45);
+  }
+  .cc-orb[data-state='error'] .cc-orb-film {
+    box-shadow: 0 6px 16px rgb(10 12 24 / 0.22), 0 0 18px rgb(255 77 109 / 0.65);
   }
   .cc-orb[data-state='error'] .cc-orb-halo {
     background: radial-gradient(circle, rgb(255 77 109 / 0.45), transparent 70%);
   }
 
-  .cc-orb[data-conn='unauthorized'] .cc-orb-core,
-  .cc-orb[data-conn='unpaired'] .cc-orb-core,
-  .cc-orb[data-conn='disconnected'] .cc-orb-core {
+  .cc-orb[data-conn='unauthorized'] .cc-orb-rim,
+  .cc-orb[data-conn='unpaired'] .cc-orb-rim,
+  .cc-orb[data-conn='disconnected'] .cc-orb-rim {
     filter: saturate(0.35) brightness(0.8);
   }
 
@@ -235,13 +283,17 @@
       transform: rotate(360deg);
     }
   }
-  @keyframes cc-breathe {
+  /* a bubble breathes unevenly: a slight squash one way, then the other */
+  @keyframes cc-wobble {
     0%,
     100% {
-      transform: scale(1);
+      transform: scale(1, 1);
     }
-    50% {
-      transform: scale(1.045);
+    33% {
+      transform: scale(1.02, 0.985);
+    }
+    66% {
+      transform: scale(0.985, 1.02);
     }
   }
   @keyframes cc-pulse {
@@ -268,8 +320,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .cc-orb,
-    .cc-orb-core,
-    .cc-orb-ring {
+    .cc-orb-rim,
+    .cc-orb-ring,
+    .cc-orb-orbit {
       animation: none !important;
     }
     .cc-orb-body,

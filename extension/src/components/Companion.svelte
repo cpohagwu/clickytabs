@@ -25,9 +25,14 @@
     tracker: TrackerController;
     /** Receives the hidden element the sandbox probe frame (debug.scenePing) is mounted in. */
     onSceneSlot: (slot: HTMLElement) => void;
+    /**
+     * Press and hold the orb to talk (the new tab page, where the address bar keeps the keyboard until the page is
+     * clicked). A short click still opens the panel and a drag still moves the orb.
+     */
+    holdToTalk?: { start(): void; end(): void };
   }
 
-  let { controller, stage, tracker, onSceneSlot }: Props = $props();
+  let { controller, stage, tracker, onSceneSlot, holdToTalk }: Props = $props();
 
   type Side = 'left' | 'right';
   interface Dock {
@@ -41,6 +46,7 @@
   const FOLLOW_OFFSET = 22;
   const GAP = 14;
   const DRAG_THRESHOLD = 5;
+  const HOLD_TO_TALK_MS = 350;
   const BUBBLE_LINGER_MS = 6_000;
   const BUBBLE_CHARS = 180;
 
@@ -59,6 +65,8 @@
   let lingering = $state(false);
   let drag: { pointerId: number; dx: number; dy: number; startX: number; startY: number } | null = null;
   let suppressClick = false;
+  let holdTimer: ReturnType<typeof setTimeout> | null = null;
+  let talking = false;
 
   function dockPoint(at: Dock, size: Size): Point {
     const x = at.side === 'right' ? size.width - MARGIN - ORB_SIZE : MARGIN;
@@ -192,11 +200,26 @@
       startX: event.clientX,
       startY: event.clientY,
     };
+    if (holdToTalk) {
+      holdTimer = setTimeout(() => {
+        holdTimer = null;
+        if (!drag || dragging) return;
+        talking = true;
+        suppressClick = true;
+        holdToTalk?.start();
+      }, HOLD_TO_TALK_MS);
+    }
+  }
+
+  function stopHoldTimer(): void {
+    if (holdTimer !== null) clearTimeout(holdTimer);
+    holdTimer = null;
   }
 
   function onPointerMove(event: PointerEvent): void {
-    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (!drag || event.pointerId !== drag.pointerId || talking) return;
     if (!dragging && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < DRAG_THRESHOLD) return;
+    stopHoldTimer();
     dragging = true;
     void pos.set(
       {
@@ -210,6 +233,12 @@
   function onPointerUp(event: PointerEvent): void {
     if (!drag || event.pointerId !== drag.pointerId) return;
     drag = null;
+    stopHoldTimer();
+    if (talking) {
+      talking = false;
+      holdToTalk?.end();
+      return;
+    }
     if (!dragging) return;
     suppressClick = true;
     const at = pos.current;

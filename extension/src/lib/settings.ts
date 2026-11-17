@@ -27,6 +27,8 @@ export interface Settings {
   disabledSites: string[];
   /** Developers: show where the time of the last answer went, under it in the panel. */
   devTimeline: boolean;
+  /** New tabs open ClickyTabs' own page (with the companion) instead of Chrome's. */
+  newTabPage: boolean;
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
@@ -36,9 +38,11 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   companionMode: DEFAULT_COMPANION_MODE,
   disabledSites: [],
   devTimeline: false,
+  newTabPage: true,
 });
 
-export const SETTINGS_KEYS = ['backendUrl', 'token', 'pttChord', 'companionMode', 'disabledSites', 'devTimeline'] as const satisfies readonly (keyof Settings)[];
+export const SETTINGS_KEYS = ['backendUrl', 'token', 'pttChord', 'companionMode', 'disabledSites', 'devTimeline',
+  'newTabPage'] as const satisfies readonly (keyof Settings)[];
 /** A change to any of these needs a fresh connection (and clears the terminal `unauthorized` state). */
 export const CONNECTION_KEYS = ['backendUrl', 'token'] as const satisfies readonly (keyof Settings)[];
 /** A change to any of these is pushed to content scripts as `prefs.changed`. */
@@ -67,6 +71,7 @@ export function normalizeSettings(raw: Record<string, unknown>): Settings {
     companionMode: isCompanionMode(raw.companionMode) ? raw.companionMode : DEFAULT_COMPANION_MODE,
     disabledSites: Array.isArray(raw.disabledSites) ? uniqueSites(raw.disabledSites) : [],
     devTimeline: raw.devTimeline === true,
+    newTabPage: raw.newTabPage !== false,
   };
 }
 
@@ -90,6 +95,7 @@ export function validateSettingsPatch(patch: SettingsPatch): PatchCheck {
   if (patch.pttChord !== undefined) values.pttChord = patch.pttChord;
   if (patch.companionMode !== undefined) values.companionMode = patch.companionMode;
   if (patch.devTimeline !== undefined) values.devTimeline = patch.devTimeline;
+  if (patch.newTabPage !== undefined) values.newTabPage = patch.newTabPage;
   if (patch.disabledSites !== undefined) {
     if (patch.disabledSites.length > MAX_DISABLED_SITES) {
       return { ok: false, error: `At most ${MAX_DISABLED_SITES} sites can be disabled.` };
@@ -109,6 +115,7 @@ export function toPagePrefs(settings: Settings): PagePrefs {
     companionMode: settings.companionMode,
     disabledSites: [...settings.disabledSites],
     devTimeline: settings.devTimeline,
+    newTabPage: settings.newTabPage,
   };
 }
 

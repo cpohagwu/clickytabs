@@ -14,7 +14,7 @@ const check = (ok, message) => {
 
 check(manifest.manifest_version === 3, 'manifest_version must be 3');
 check(manifest.key === expectedKey, 'key must be the pinned dev public key');
-for (const permission of ['activeTab', 'scripting', 'cookies', 'storage', 'offscreen', 'alarms']) {
+for (const permission of ['activeTab', 'scripting', 'cookies', 'storage', 'offscreen', 'alarms', 'search']) {
   check(manifest.permissions?.includes(permission), `permissions must include ${permission}`);
 }
 check(!manifest.permissions?.includes('tabs'), 'the production build must not request "tabs"');
@@ -40,6 +40,7 @@ check(hotkeys?.run_at === 'document_start', 'the hotkeys content script must run
 const companion = scripts.find((s) => s.js?.includes('content-scripts/content.js'));
 check(companion && !companion.all_frames, 'the companion content script must be top-frame only');
 check(manifest.options_ui?.open_in_tab === true, 'options must open in a tab');
+check(manifest.chrome_url_overrides?.newtab === 'newtab.html', 'the new tab page must be newtab.html');
 check(manifest.commands?.['toggle-listen'] && manifest.commands?.['toggle-companion'], 'commands are missing');
 check(manifest.minimum_chrome_version === '120', 'minimum_chrome_version must be 120');
 

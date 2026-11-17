@@ -51,7 +51,8 @@ for anything crossing the socket, run both.
 | The agent and its click gate | `backend/automation-worker/src/clicky_worker/` (`runner.py`, `guard.py`, `hitl.py`) |
 | The service worker (socket, routing, push-to-talk, capture) | `extension/src/entrypoints/background.ts`, `src/lib/socket.ts`, `src/lib/ptt.ts` |
 | What a page may ask the service worker | `extension/src/lib/messages.ts` (message types and sender rules) |
-| The orb, captions and HUD | `extension/src/components/`, `src/lib/companion-controller.ts` |
+| The bubble, captions and HUD | `extension/src/components/` (`Companion.svelte`, `Orb.svelte`), `src/lib/companion-controller.ts` |
+| Mounting the companion (websites and the new tab page) | `extension/src/lib/companion-mount.ts`, `src/entrypoints/content/index.ts`, `src/entrypoints/newtab/`, `src/lib/page-port.ts` |
 | Pointer and annotations | `extension/src/lib/overlay/` |
 | Screenshot + element map | `extension/src/lib/page-context/` |
 | Scenes (sandbox runtime) | `extension/public/scene.html`, `src/entrypoints/scene-harness.ts`, `src/lib/scene/` |
@@ -86,6 +87,8 @@ in an issue first.
 - Only the **service worker** talks to the backend. Content scripts never open sockets or fetch the backend (a unit
   test enforces it).
 - `chrome.storage.local` is restricted to trusted contexts; the token, backend URL and grants live there.
+- The new tab page never listens to `runtime.onMessage` (it would answer requests meant for the worker); its tab
+  messages use the `companion-page` port (a unit test enforces it).
 - Every runtime message passes the **sender rules** in `messages.ts`: page data and consent only from the top frame
   of the turn's tab; settings only from extension pages.
 - The **cookie scope comes from the tab's URL**, never from the model. The model writes only a goal and at most a
