@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from functools import cache
 from typing import get_args
 
 from clicky.protocol.kit import Material, Shape
@@ -224,6 +225,40 @@ def find_part(prefab: PrefabInfo, name: str | None) -> PartInfo | None:
             if wanted & {_key(alias) for alias in part.aliases}:
                 return part
     return None
+
+
+# Words too vague to light a part up when they are merely spoken ("the cell", "its body", "the core").
+_SPOT_SKIP = frozenset({
+    "a", "t", "g", "c", "er", "body", "cell", "base", "bases", "loop", "letters", "input", "output", "inputs",
+    "outputs",
+    "node", "nodes", "unit", "units", "surface", "center", "centre", "core", "contacts", "hidden", "genetic code",
+    "outer layer", "poles", "plug", "chamber",
+})
+
+
+@cache
+def spot_terms(prefab_id: str) -> tuple[re.Pattern[str], dict[str, str], frozenset[str]] | None:
+    """What lights a part up when the speech says it: its label, its name and its synonyms (plurals too), longest
+    first. Returns the pattern, term -> part name, and the leading words of multi-word terms ("split" of "split
+    ring"), so speech that ends in them can wait for the rest."""
+    prefab = PREFABS.get(prefab_id)
+    if prefab is None:
+        return None
+    terms: dict[str, str] = {}
+    for part in prefab.parts:
+        for word in (part.label, part.name.replace("-", " "), *part.aliases):
+            term = " ".join(word.lower().replace("-", " ").split())
+            if len(term) >= 3 and term not in _SPOT_SKIP:
+                terms.setdefault(term, part.name)
+    alternatives = [re.escape(t).replace(r"\ ", r"[\s-]+") for t in sorted(terms, key=len, reverse=True)]
+    pattern = re.compile(r"(?<![A-Za-z0-9])(" + "|".join(alternatives) + r")(?:e?s)?(?![A-Za-z0-9])", re.IGNORECASE)
+    words = [term.split() for term in terms]
+    prefixes = frozenset(" ".join(w[:k]) for w in words for k in range(1, len(w)))
+    return pattern, terms, prefixes
+
+
+def spoken_term(text: str) -> str:
+    return " ".join(text.lower().replace("-", " ").split())
 
 
 def find_step(prefab: PrefabInfo, name: str | None) -> str | None:

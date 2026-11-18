@@ -202,7 +202,7 @@ def _point_reply(req: ChatRequest) -> str:
 
 
 def _scene_reply(match: re.Match[str], text: str) -> str:
-    kind = match.group(1) or "three"
+    kind = match.group(1) or "canvas"          # 3D scenes become builds (directives.py)
     title = (match.group(2) or f"Fake {kind} scene").replace('"', "'").strip()
     brief = " ".join(SCENE_MARKER.sub(" ", _utterance(text)).split()) or f"A fake {kind} scene"
     return f'Here you go. <scene kind="{kind}" title="{title}">{brief}</scene> It should appear in a moment.'

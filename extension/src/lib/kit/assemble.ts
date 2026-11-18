@@ -73,6 +73,8 @@ export class BuildAssembly {
   private readonly motions: ((dt: number, t: number) => void)[] = [];
   readonly model: KitModel;
   readonly names: string[] = [];
+  /** Part name -> its label, for the parts the codegen model labelled. */
+  readonly labels = new Map<string, string>();
 
   constructor() {
     const motions = this.motions;
@@ -95,6 +97,7 @@ export class BuildAssembly {
     this.builder.tag(spec.name, mesh);
     this.objects.set(spec.name, mesh);
     this.names.push(spec.name);
+    if (spec.label) this.labels.set(spec.name, spec.label);
     if (spec.motion) this.motions.push(motionUpdater(mesh, spec.motion, spec));
     return true;
   }
@@ -165,6 +168,13 @@ export class Spotlight {
     this.focused = name;
     this.focusedAt = t;
     if (!this.labels.some((l) => l.name === name)) this.labels.push({ name, n: this.labels.length + 1, text: label });
+    return true;
+  }
+
+  /** A numbered label without lighting the part up (a finished build labels all its parts). */
+  label(name: string, text: string): boolean {
+    if (!this.members.has(name) || this.labels.some((l) => l.name === name)) return false;
+    this.labels.push({ name, n: this.labels.length + 1, text });
     return true;
   }
 

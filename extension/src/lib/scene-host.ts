@@ -55,7 +55,7 @@ export class SceneHost {
       const iframe = document.createElement('iframe');
       iframe.setAttribute('sandbox', 'allow-scripts');
       if (!this.options.visible) iframe.setAttribute('aria-hidden', 'true');
-      iframe.setAttribute('title', this.options.title ?? (this.options.visible ? 'AI-generated scene' : `${APP_NAME} scene`));
+      iframe.setAttribute('title', this.options.title ?? `${APP_NAME} scene`);
       iframe.className = 'cc-scene-frame';
       const timer = setTimeout(() => reject(new Error('the scene sandbox did not load')), SCENE_LOAD_TIMEOUT_MS);
       iframe.addEventListener(

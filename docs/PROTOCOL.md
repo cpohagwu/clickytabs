@@ -190,8 +190,9 @@ start of the words that name its target), `directive: Directive`. The content sc
 The backend validates every directive before sending it: element ids must exist in the turn's page, coordinates are
 converted from the model's convention to screenshot pixels and must lie on the screenshot. Per reply: at most 8
 pointer directives, 30 note directives and 12 model directives. Note and model ids are made by the backend from the
-turn id (`{turn}-n1`, `{turn}-m1`); `<show>` of a model the catalog lacks, and `<build>`, start a build
-(`model.building` → `model.part`… → `model.done`).
+turn id (`{turn}-n1`, `{turn}-m1`); `<show>` of a model the catalog lacks, `<build>`, and `<scene kind="three">`
+start a build (`model.building` → `model.part`… → `model.done`). While a catalog model shows, the backend also sends a
+`part` directive for every part the speech names without a tag (timed at the word).
 A `<scene kind title>brief</scene>` block becomes a scene job (`scene.building` → `scene.render` → `scene.result`,
 see [ARCHITECTURE.md](ARCHITECTURE.md#scenes)) when the turn came from a tab; its brief is never spoken. `<task>`
 tags start the consent flow (`consent.request`, see Browser tasks below).

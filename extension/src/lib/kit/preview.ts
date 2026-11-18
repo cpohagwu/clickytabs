@@ -46,6 +46,7 @@ const build = (window as unknown as { kitBuild?: PartSpec[] }).kitBuild;
 if (build) {
   runtime.handle({ op: 'build', modelId: 'preview' });
   build.forEach((part, i) => setTimeout(() => runtime.handle({ op: 'add', modelId: 'preview', part }), 60 * i));
+  setTimeout(() => runtime.handle({ op: 'labels', modelId: 'preview' }), 60 * build.length + 100);   // model.done
 } else {
   runtime.handle({ op: 'show', modelId: 'preview', prefab: id });
 }

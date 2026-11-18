@@ -164,7 +164,7 @@ Only scenes in the cloud, with voice and brain local:
 [profiles.local.capabilities.codegen]
 provider = "anthropic"
 model = "claude-opus-5-5"
-options = { effort = "medium" }
+options = { effort = "low" }
 ```
 
 The `hybrid` profile is the opposite split: Claude for the thinking, open models for speech.
@@ -309,8 +309,9 @@ API key, not an SDK. Example: `uv sync --extra local --extra kokoro --extra anth
 
 The `anthropic` adapter uses the official SDK (2.x):
 
-- **Effort, not thinking.** `claude-opus-5-5` always thinks, so `output_config.effort` is the latency knob: `low` for
-  voice and summaries, `medium` for scene code. Sampling parameters (`temperature`, ...) are not sent.
+- **Effort, not thinking.** `claude-opus-5-5` always thinks, so `output_config.effort` is the latency knob: every preset
+  uses `low` (voice, summaries, scenes and models: faster and cheaper; a medium-effort build took 20 s before its
+  first part). Sampling parameters (`temperature`, ...) are not sent.
 - **History is append-only.** Earlier turns are replayed exactly as sent (page context included) together with
   Claude's own native turns, and long conversations are trimmed by starting a new epoch from a summary, never by
   editing old turns. This keeps the prompt cache and Claude's preserved thinking valid.
@@ -418,6 +419,19 @@ difference. Setup: [backend/evals/scenes](../backend/evals/scenes/README.md).
 Notes and the eleven catalog models don't depend on the codegen model at all: they are drawn by the extension from
 the brain's tags, the same on every machine, which is why the prompts prefer them to scenes. Only models outside the
 catalog (`<build>`) use the codegen model, and they ask it for a short list of parts rather than a program.
+
+Builds measured (November 2026, reference laptop):
+
+| Codegen model | Model asked for | Parts | First part | All parts |
+|---|---|---|---|---|
+| `claude-opus-5-5`, effort low | Tungsten light bulb | 13 (7 labelled) | 2.8 s | 11 s |
+| `claude-opus-5-5`, effort medium | Suspension bridge | 24 | 20 s | 44 s |
+| `qwen3.5:4b` (4 GB GPU) | Tungsten light bulb | 4 | 6.1 s | 27 s |
+| `qwen3.5:4b` (4 GB GPU) | Suspension bridge | 10 | - | 92 s |
+
+Claude's builds are recognizable, labelled models; the small local model's are rough sketches (a bulb as a glass
+sphere on a block). For good models of things outside the catalog on a local setup, send codegen to Claude
+([Mix local and cloud](#mix-local-and-cloud)).
 
 ### Browser tasks
 

@@ -321,6 +321,13 @@ Small local models get a compact prompt with few-shot examples. The wire form of
 - **Line tags** (`w`, `row`, `flow`) are forgiving: a line ends at its closing tag, a newline, the next known tag,
   300 characters or the end of the reply, so a forgotten `</w>` never swallows the rest of the answer. Their content
   is never spoken.
+- **Parts light up by themselves.** While a catalog model shows, a part the speech names (its label, its name, a
+  synonym from the catalog, or a plural) gets a `part` directive right before the word, tag or no tag: small models
+  rarely write `<part>` tags. The parser holds back the last unfinished word (and the first words of a multi-word part
+  name) until the next text, so a name split across streamed chunks is still found. Vague words ("cell", "body",
+  "core") never count.
+- **3D is never code.** `<scene kind="three">` becomes a build, and the prompts send physical things to models or
+  builds, so model-written code only draws 2D scenes.
 - **Limits per family**: 8 pointer tags, 30 note directives, 12 model directives per reply. Note and model tags work
   without page context (only `near` needs a page).
 - **No server-side visual state.** One conversation spans every tab, but notes and models belong to one tab, so each
@@ -352,6 +359,7 @@ appear the moment the voice reaches their tag and look the same every time.
   part each (a shape, a size, a position, a material, an optional label and motion; `prompts/build_*.md`). Each line
   is validated and clamped as a `PartSpec` and sent at once as `model.part`, so the model assembles while the voice
   talks; `model.done` / `model.failed` close it. Invalid lines are skipped and counted; no valid part is a failure.
+  When it is done, the parts the codegen model labelled get numbered labels (at most 10), like a labelled diagram.
 - **Not in screenshots.** Notes and the model hide with the rest of the companion during capture; the next turn's
   page context lists them instead, so "add the product rule" writes on the same note.
 
@@ -376,7 +384,7 @@ flowchart TD
 
 - **Why a separate codegen model.** The brain writes a brief, never code: its prompt stays short and cacheable, its
   effort stays low for the voice, and the speech isn't held up behind a long code block. The codegen capability has
-  its own chain (cloud: `claude-opus-5-5` at effort medium; local: the brain's own `qwen3.5:4b`, so no reload) and
+  its own chain (cloud: `claude-opus-5-5` at effort low; local: the brain's own `qwen3.5:4b`, so no reload) and
   prompt variant (full for API and big models, compact with three short examples for small ones).
 - **Runtime API.** three: `THREE`, `scene` (transparent background, hemisphere + key light), `camera` (fov 50 at
   6,4,8), `renderer`, `controls` (OrbitControls with damping, driven through an element proxy), `onFrame(dt, t)`,
@@ -399,8 +407,8 @@ flowchart TD
   (an endless loop) is terminated. Runtime messages carry a random token the scene code never sees, so it can't
   report its own success. svg/html markup is allowlisted: no scripts, handlers, links, forms, frames, meta/base,
   foreignObject or outside references (fragment `#id` references and `data:` images stay).
-- **Stage.** `ScenePanel.svelte`: a glass panel in front of the page, labelled "AI-generated", with the title and a
-  status line; drag the header to move it, the corner to resize, pin it to the side, close it (Esc). Closing it while
+- **Stage.** `ScenePanel.svelte`: a paper card in front of the page (scenes are drawn in dark ink on it, as the
+  codegen prompts say), with the title and a status line; drag the header to move it, the corner to resize, pin it to the side, close it (Esc). Closing it while
   a scene is still being written turns that scene down (no repair). It hides with the rest of the companion during
   screenshot capture; the next turn's page context names the open scene instead.
 - **One job per session.** A new scene replaces the one being built; "New conversation" cancels it. The code of the

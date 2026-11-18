@@ -64,6 +64,13 @@ describe('kit builds', () => {
     expect(build.add({ name: 'lamp', shape: 'sphere', size: [0.5], at: [0, 1, 0], parent: 'base',
       motion: { type: 'pulse', axis: 'y', speed: 1, amount: 0.5 } })).toBe(true);
     expect(build.names).toEqual(['base', 'lamp']);
+    expect([...build.labels]).toEqual([]);                    // neither part was labelled
+    expect(build.add({ name: 'shade', shape: 'cone', size: [1, 1], label: 'Shade' })).toBe(true);
+    const spot = new Spotlight(build.model);
+    expect(spot.label('shade', 'Shade')).toBe(true);           // a finished build labels its parts, unlit
+    expect(spot.label('shade', 'Shade')).toBe(false);
+    expect(spot.focusedPart).toBeNull();
+    expect(spot.labels).toEqual([{ name: 'shade', n: 1, text: 'Shade' }]);
     expect(build.model.parts.get('lamp')![0]!.parent).toBe(build.model.parts.get('base')![0]);
     for (let i = 0; i < 10; i += 1) build.model.update(0.1, i * 0.1);
   });
@@ -89,6 +96,7 @@ describe('kit messages and labels', () => {
     expect(parseKitOp({ op: 'show', modelId: 'abc-m1', prefab: 'atom' })).toEqual({ op: 'show', modelId: 'abc-m1', prefab: 'atom' });
     expect(parseKitOp({ op: 'show', modelId: 'bad id!', prefab: 'atom' })).toBeNull();
     expect(parseKitOp({ op: 'eval', code: 'x' })).toBeNull();
+    expect(parseKitOp({ op: 'labels', modelId: 'abc-m1' })).toEqual({ op: 'labels', modelId: 'abc-m1' });
     expect(parseKitReply({ type: 'kit.ready', modelId: 'abc-m1', parts: ['sun'] })).not.toBeNull();
     expect(parseKitReply({ type: 'kit.ready', modelId: 'abc-m1', parts: [42] })).toBeNull();
   });

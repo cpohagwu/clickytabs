@@ -18,6 +18,7 @@ import { prefabDef } from './prefabs';
 import type { KitLabel, KitOp, KitWorkerReply } from './types';
 
 const POP_S = 0.45;                 // a new model grows into place
+const MAX_BUILD_LABELS = 10;
 const SWAY_RAD = 0.14;              // the camera's slow side-to-side sway, about 8 degrees each way
 const SWAY_RATE = 0.21;             // radians of phase per second (a ~30 s cycle)
 const LABEL_EVERY_FRAMES = 2;
@@ -252,6 +253,15 @@ export function startKit(init: { canvas: OffscreenCanvas | HTMLCanvasElement; wi
         case 'step':
           if (showing && showing.modelId === op.modelId) showing.model.setStep(op.name);
           return;
+        case 'labels': {
+          if (!showing?.assembly || showing.modelId !== op.modelId) return;
+          let count = 0;
+          for (const [name, text] of showing.assembly.labels) {
+            if (count >= MAX_BUILD_LABELS) break;
+            if (showing.spotlight.label(name, text)) count += 1;
+          }
+          return;
+        }
         case 'dispose':
           dispose();
           run(false);

@@ -28,9 +28,9 @@ self-hosted Python backend.
   lights up with a numbered label as the voice names it. Eleven hand-built models (engines, motors, gears, the solar
   system, the Earth, atoms, DNA, cells, neurons, neural networks); anything else is assembled from simple parts while
   it talks.
-- **Draw scenes.** "Draw the TCP handshake", "simulate a bouncing ball", "compare these plans in a table": a separate
-  code model writes a three.js, canvas, SVG or HTML scene that runs in a sandbox on a stage labelled *AI-generated*.
-  Follow-ups edit it ("make it spin slower").
+- **Draw diagrams.** "Draw the TCP handshake", "simulate a bouncing ball", "compare these plans in a table": a
+  separate code model writes a canvas, SVG or HTML scene that runs in a sandbox, on a paper card in front of the page.
+  Follow-ups edit it ("make it slower"). Anything physical is shown as a 3D model instead.
 - **Do things.** "Add the blue mug in large to my cart." A consent window shows the task word for word and which
   site's login it would use. A [browser-use](https://github.com/browser-use/browser-use) agent then works in a fresh
   browser profile, never leaves the sites you allowed, shows each step, and asks before ordering, paying or sending.

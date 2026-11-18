@@ -127,7 +127,7 @@
     height: 100%;
     border: 0;
     background: transparent;
-    color-scheme: dark;
+    color-scheme: light;
   }
   .cc-model-pill {
     position: absolute;

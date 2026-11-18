@@ -183,12 +183,12 @@ test.describe('scene pipeline (fake profile)', () => {
     await page.mouse.click(orb.x + orb.width / 2, orb.y + orb.height / 2);
     await expect.poll(async () => (await debugState(ui, tabId)).hudOpen).toBe(true);
 
-    await page.keyboard.type('[scene] show me a cube');
+    await page.keyboard.type('[scene] show me a wave');
     await page.keyboard.press('Enter');
     await expect.poll(async () => (await debugState(ui, tabId)).caption)
       .toBe('Here you go. It should appear in a moment.');                 // the <scene> brief is never shown
     await expect.poll(async () => (await debugState(ui, tabId)).scene?.status, { timeout: 15_000 }).toBe('shown');
-    expect((await debugState(ui, tabId)).scene).toMatchObject({ kind: 'three', title: 'Fake three scene', attempt: 1 });
+    expect((await debugState(ui, tabId)).scene).toMatchObject({ kind: 'canvas', title: 'Fake canvas scene', attempt: 1 });
 
     // A failing scene gets one automatic repair turn.
     await page.keyboard.type('[scene:svg] [broken] draw a diagram');

@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
 from clicky.capabilities.base import CoordSpace
-from clicky.kit.catalog import PREFABS, find_part, find_prefab, find_step
+from clicky.kit.catalog import PREFABS, find_part, find_prefab, find_step, spoken_term, spot_terms
 from clicky.protocol.events import (
     MAX_FLOW_BOXES,
     MAX_NOTE_TEXT_CHARS,
@@ -548,6 +548,20 @@ class DirectiveValidator:
             return None
         return StepDirective(model_id=model_id, name=step)
 
+    def spot(self, name: str) -> PartDirective | None:
+        """A part of the showing catalog model that the speech named without a tag: lit up all the same."""
+        if self.model is None or self.model[1] is None or self._used["model"] >= self._limits["model"]:
+            return None
+        prefab = PREFABS.get(self.model[1])
+        part = find_part(prefab, name) if prefab is not None else None
+        if part is None:
+            return None
+        self._used["model"] += 1
+        return PartDirective(model_id=self.model[0], name=part.name, label=part.label)
+
+    def spot_pattern(self) -> tuple[re.Pattern[str], dict[str, str], frozenset[str]] | None:
+        return spot_terms(self.model[1]) if self.model is not None and self.model[1] is not None else None
+
     def line(self, raw: RawLine) -> list[Directive]:
         """A note line (<w>, <row>, <flow>); a line with no note open starts one first."""
         self.stats.total += 1
@@ -605,6 +619,9 @@ class DirectiveValidator:
         if block.name == "build":
             return self.build(block)
         kind = (block.attrs.get("kind") or "").strip().lower()
+        if kind == "three":
+            # 3D is drawn by the kit from parts (a build), never by model-written code on the scene stage.
+            return self.build(block)
         title = " ".join((block.attrs.get("title") or "").split())[:80]
         brief = block.body.strip()
         if kind not in ("three", "canvas", "svg", "html") or not (brief or title):
@@ -680,6 +697,7 @@ LABEL_HOLD_CHARS = 24                     # speech held after a labelled tag whi
 _CONNECTORS = frozenset({"or", "and", "to", "then", "for"})
 _ACTIONS = frozenset({"click", "press", "tap", "select", "choose", "use", "open", "hit", "pick", "try"})
 _FIRST_WORD = re.compile(r"[A-Za-z']+")
+_WORD = re.compile(r"[A-Za-z0-9]+")
 _WORDS = re.compile(r"[A-Za-z0-9']+")
 
 
@@ -706,6 +724,9 @@ class ReplyParser:
         self._squeeze = False             # after a removed <scene>/<task> block: drop the doubled whitespace
         self._line_words: str | None = None   # a line written mid-sentence, until we know if it replaced words
         self._line_held = ""
+        self._spot_buf = ""                  # speech held back until its last word is complete (part spotting)
+        self._spotted: dict[str, set[str]] = {}   # model id -> parts already lit up in this reply
+        self._said = 0                        # characters of speech handed out so far
 
     @property
     def stats(self) -> DirectiveStats:
@@ -732,11 +753,13 @@ class ReplyParser:
                 directive = self.validator.check(event)
                 if isinstance(directive, BuildRequest):
                     self._settle(out)
-                    out.append(directive)
+                    self._push(directive, out)
                     self._squeeze = True
                 elif directive is not None:
                     self._settle(out)
-                    out.append(DirectiveAt(event.at_char + self._shift, directive))
+                    if isinstance(directive, PartDirective):
+                        self._spotted.setdefault(directive.model_id, set()).add(directive.name)
+                    self._push(DirectiveAt(event.at_char + self._shift, directive), out)
                     label = getattr(directive, "label", None)
                     if isinstance(directive, PointDirective | MarkDirective) and label:
                         self._label = label
@@ -747,7 +770,7 @@ class ReplyParser:
                 self._flush_line(out, final=False)
                 written = self.validator.line(event)
                 for directive in written:
-                    out.append(DirectiveAt(event.at_char + self._shift, directive))
+                    self._push(DirectiveAt(event.at_char + self._shift, directive), out)
                 self._squeeze = True      # "another, <w>...</w> you" -> "another, you"
                 before = self._recent.rstrip()
                 if written and before and before[-1] not in ".!?:":
@@ -757,11 +780,69 @@ class ReplyParser:
                 self._settle(out)
                 self._squeeze = True      # "Sure. <scene>…</scene> It's coming." -> "Sure. It's coming."
                 if request is not None:
-                    out.append(request)
+                    self._push(request, out)
         if final:
             self._flush_line(out, final=True)
             self._settle(out)
+            self._spot_flush(out)
         return out
+
+    def _push(self, event: ReplyEvent, out: list[ReplyEvent]) -> None:
+        """A non-speech event, after any speech still held back, so the order of words and tags is kept."""
+        self._spot_flush(out)
+        out.append(event)
+
+    # ------------------------------------------------------------------------------------- part spotting
+
+    def _speak(self, text: str, out: list[ReplyEvent]) -> None:
+        """While a catalog model shows, a part the speech names lights up as it is said, tag or no tag (small
+        models rarely write <part> tags). The last, possibly unfinished word is held until the next text."""
+        spot = self.validator.spot_pattern()
+        if spot is None:
+            self._spot_flush(out)
+            self._said_text(text, out)
+            return
+        self._spot_buf += text
+        buffer = self._spot_buf
+        cut = next((i + 1 for i in range(len(buffer) - 1, -1, -1) if not buffer[i].isalnum()), 0)
+        # Speech ending in the first words of a multi-word part ("the split ") waits for the next word too.
+        words = list(_WORD.finditer(buffer[:cut]))
+        for k in (3, 2, 1):
+            if len(words) >= k and spoken_term(buffer[words[-k].start():cut]) in spot[2]:
+                cut = words[-k].start()
+                break
+        self._spot_buf = buffer[cut:]
+        self._spot_scan(buffer[:cut], out)
+
+    def _spot_flush(self, out: list[ReplyEvent]) -> None:
+        buffer, self._spot_buf = self._spot_buf, ""
+        self._spot_scan(buffer, out)
+
+    def _spot_scan(self, text: str, out: list[ReplyEvent]) -> None:
+        spot = self.validator.spot_pattern()
+        if not text or spot is None or self.validator.model is None:
+            self._said_text(text, out)
+            return
+        pattern, terms, _prefixes = spot
+        seen = self._spotted.setdefault(self.validator.model[0], set())
+        start = 0
+        for match in pattern.finditer(text):
+            name = terms.get(spoken_term(match.group(1)))
+            if name is None or name in seen:
+                continue
+            directive = self.validator.spot(name)
+            if directive is None:
+                continue
+            seen.add(name)
+            self._said_text(text[start:match.start()], out)
+            out.append(DirectiveAt(self._said, directive))
+            start = match.start()
+        self._said_text(text[start:], out)
+
+    def _said_text(self, text: str, out: list[ReplyEvent]) -> None:
+        if text:
+            out.append(SpeechText(text))
+            self._said += len(text)
 
     def _speech(self, text: str, out: list[ReplyEvent]) -> None:
         if self._line_words is not None:
@@ -827,6 +908,6 @@ class ReplyParser:
                 if not text:
                     return                                    # still only whitespace: keep squeezing
             self._squeeze = False
-        out.append(SpeechText(text))
+        self._speak(text, out)
         self._tail = text[-1]
         self._recent = (self._recent + text)[-48:]

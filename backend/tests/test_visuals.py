@@ -327,3 +327,46 @@ def test_a_line_written_instead_of_words_is_spoken_in_their_place(step: int) -> 
 def test_a_line_between_sentences_is_never_spoken() -> None:
     speech, _events, _ = run('Write it down. <w>outside first</w> You differentiate the outside. <w>then inside</w>')
     assert speech.strip() == "Write it down. You differentiate the outside."
+
+
+@pytest.mark.parametrize("step", [1, 2, 5, 1000])
+def test_parts_light_up_as_the_speech_names_them_without_tags(step: int) -> None:
+    text = ('Here is a jet engine. <show model="jet-engine"/> Air moves into the fan. The compressor squeezes it, fuel '
+            'burns in the combustion chamber, and the gas spins the turbines. The fan again.')
+    speech, events, _ = run(text, step)
+    assert speech == ("Here is a jet engine. Air moves into the fan. The compressor squeezes it, fuel burns in the "
+                      "combustion chamber, and the gas spins the turbines. The fan again.")
+    parts = [d for d in directives(events) if isinstance(d, PartDirective)]
+    assert [p.name for p in parts] == ["fan", "compressor", "combustor", "turbine"]   # each once, plural too
+    at = {e.directive.name: e.at_char for e in events
+          if isinstance(e, DirectiveAt) and isinstance(e.directive, PartDirective)}
+    assert speech[at["fan"]:].startswith("fan.") and speech[at["combustor"]:].startswith("combustion chamber")
+
+
+def test_spotting_keeps_explicit_tags_needs_a_model_and_skips_vague_words() -> None:
+    _s, events, _ = run('<show model="jet-engine"/> The <part name="fan"/>fan pulls air in. The fan is big.')
+    assert [d.name for d in directives(events) if isinstance(d, PartDirective)] == ["fan"]
+    _s, events, _ = run("The fan and the compressor of a jet engine.")          # no model showing: nothing lights up
+    assert directives(events) == []
+    _s, events, _ = run('<show model="animal-cell"/> The cell has a nucleus and the body of the cell.')
+    assert [d.name for d in directives(events) if isinstance(d, PartDirective)] == ["nucleus"]
+    page = PAGE.model_copy(update={"model": OpenModel(model_id="x-m1", prefab="electric-motor", title="Motor")})
+    _s, events, _ = run("The rotor turns and the split ring flips the current.", 3, page=page)
+    assert [d.name for d in directives(events) if isinstance(d, PartDirective)] == ["coil", "commutator"]
+
+
+def test_a_3d_scene_becomes_a_build() -> None:
+    speech, events, _ = run('Sure. <scene kind="three" title="Tungsten bulb">A glass bulb with a coiled filament'
+                            '</scene> Here it comes.')
+    assert speech == "Sure. Here it comes."
+    assert [e for e in events if isinstance(e, BuildRequest)] == [
+        BuildRequest(model_id="abcdef-m1", title="Tungsten bulb", brief="A glass bulb with a coiled filament")]
+
+
+def test_prompts_send_physical_things_to_models_and_answer_beyond_the_page() -> None:
+    full = system_prompt(ModelInfo(name="big", prompt="full"))
+    compact = system_prompt(ModelInfo(name="small", prompt="compact"))
+    assert 'kind="three"' not in full and 'kind="three"' not in compact
+    assert "Never use a scene for a 3D object" in full
+    assert '<show model="tungsten light bulb"/>' in compact
+    assert "from what you know" in full and "from what you know" in compact

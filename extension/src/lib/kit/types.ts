@@ -15,6 +15,8 @@ export type KitOp =
   | { op: 'add'; modelId: string; part: PartSpec }
   | { op: 'part'; modelId: string; name: string; label: string }
   | { op: 'step'; modelId: string; name: string }
+  /** A finished build: label every part the codegen model labelled. */
+  | { op: 'labels'; modelId: string }
   | { op: 'dispose' };
 
 /** A label's anchor and the model's center, in canvas CSS px (the sandbox page places the chip). */
@@ -60,6 +62,8 @@ export function parseKitOp(raw: unknown): KitOp | null {
       return isModelId(raw.modelId) && isName(raw.prefab) ? { op: 'show', modelId: raw.modelId, prefab: raw.prefab } : null;
     case 'build':
       return isModelId(raw.modelId) ? { op: 'build', modelId: raw.modelId } : null;
+    case 'labels':
+      return isModelId(raw.modelId) ? { op: 'labels', modelId: raw.modelId } : null;
     case 'add':
       return isModelId(raw.modelId) && isRecord(raw.part) && isName(raw.part.name) && typeof raw.part.shape === 'string'
         ? { op: 'add', modelId: raw.modelId, part: raw.part as unknown as PartSpec } : null;

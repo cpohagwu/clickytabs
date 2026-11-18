@@ -13,7 +13,7 @@ Fields:
   lathe [thickness] around "points": [[radius, y, 0], ...] (a vase, bottle, bell or nozzle profile, bottom to top)
 - Round shapes (cylinder, cone, capsule, torus, ring, disc, gear, blades, helix) have their axis along y: a disc or gear lies flat and blades turn like a ceiling fan. Rotate them to stand up (rotate [90, 0, 0] makes the axis point at the viewer).
 - at: [x, y, z] position of the part's center. rotate: [x, y, z] in degrees (optional).
-- material: steel, dark-steel, copper, brass, glass, rubber, plastic-red, plastic-blue, plastic-green, plastic-yellow, plastic-white, plastic-black, glow-blue, glow-orange, water, leaf.
+- material: steel, dark-steel, copper, brass, glass, rubber, plastic-red, plastic-blue, plastic-green, plastic-yellow, plastic-white, plastic-black, glow-blue, glow-orange, water, leaf. The two glow materials are translucent and light up: use them for light, heat, flames, current and signals.
 - label: two or three words naming the part (optional; label the four to eight parts that matter most).
 - motion (optional): {"type": "spin" | "oscillate" | "orbit" | "pulse" | "flow", "axis": "x" | "y" | "z", "speed": 0.1-5, "amount": 0-3}. The axis is the part's own (after rotate). spin turns the part in place; oscillate moves it back and forth by amount; orbit circles the parent (or the center) at radius amount; pulse grows and shrinks; flow sends glowing dots along a tube.
 - parent (optional): the name of an earlier part; this part then moves and spins with it, and its "at" is relative to it.

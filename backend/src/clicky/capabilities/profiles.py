@@ -152,7 +152,7 @@ def _local(tier: T) -> dict[C, ProviderChoice]:
 def _cloud() -> dict[C, ProviderChoice]:
     return {
         C.BRAIN: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
-        C.CODEGEN: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "medium"}),
+        C.CODEGEN: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
         C.SUMMARIZER: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
         C.AGENT_LLM: ProviderChoice(provider="anthropic", model=CLAUDE),
         C.STT: ProviderChoice(provider="deepgram", model="nova-3", fallbacks=[

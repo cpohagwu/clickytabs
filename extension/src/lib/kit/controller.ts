@@ -126,7 +126,9 @@ export class KitController {
         if (event.model_id === this.state.modelId) this.send({ op: 'add', modelId: event.model_id, part: event.part });
         return;
       case 'model.done':
-        if (event.model_id === this.state.modelId) this.set({ status: 'shown' });
+        if (event.model_id !== this.state.modelId) return;
+        this.set({ status: 'shown' });
+        this.send({ op: 'labels', modelId: event.model_id });     // like a labelled diagram, once it is all there
         return;
       case 'model.failed':
         if (event.model_id !== this.state.modelId) return;

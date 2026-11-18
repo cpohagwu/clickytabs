@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
-   * The scene stage: a glass panel in front of the page holding the sandboxed scene frame, labelled
-   * "AI-generated". It can be moved (drag the header), resized (corner grip), pinned to the side and closed.
+   * The scene stage: a paper card in front of the page (like the notes) holding the sandboxed scene frame for 2D
+   * scenes. It can be moved (drag the header), resized (corner grip), pinned to the side and closed.
    * Positions go through style: directives (CSSOM), never style="" strings (strict page CSPs block those).
    */
   import { onDestroy, onMount } from 'svelte';
@@ -128,7 +128,7 @@
   data-status={stage.status}
   data-docked={stage.docked}
   data-interacting={interacting}
-  aria-label={`AI-generated scene: ${stage.title}`}
+  aria-label={`Scene: ${stage.title}`}
   style:left={`${box.left}px`}
   style:top={`${box.top}px`}
   style:width={`${box.width}px`}
@@ -145,7 +145,6 @@
     onpointercancel={end}
   >
     <div class="cc-stage-title">
-      <span class="cc-ai" title="Written by an AI model for this answer; it may contain mistakes">AI-generated</span>
       <strong>{stage.title || 'Scene'}</strong>
     </div>
     <span class="cc-stage-status" data-busy={busy}>{statusText}</span>
@@ -196,13 +195,15 @@
     position: fixed;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
-    border-radius: calc(var(--cc-radius) + 4px);
+    /* A paper card, like the notes: scenes are drawn in dark ink on it. */
+    --cc-ink: #25272d;
+    --cc-ink-dim: #6b6f7a;
+    border-radius: 6px 6px 12px 6px;
     background:
-      radial-gradient(120% 90% at 50% 0%, rgb(124 92 255 / 0.22), transparent 60%),
-      linear-gradient(180deg, rgb(12 16 34 / 0.94), rgb(8 10 22 / 0.96));
-    backdrop-filter: blur(var(--cc-blur)) saturate(150%);
-    box-shadow: var(--cc-shadow), 0 0 0 1px rgb(0 240 255 / 0.18), 0 0 48px rgb(124 92 255 / 0.28);
-    color: var(--cc-text);
+      linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 30%),
+      linear-gradient(0deg, #f1efe6, #fdfcf8 14%);
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.08), 0 14px 32px -10px rgb(20 22 30 / 0.4), 0 0 0 1px rgb(40 44 52 / 0.1);
+    color: var(--cc-ink);
     font: 13px/1.45 var(--cc-font);
     overflow: hidden;
     pointer-events: auto;
@@ -214,7 +215,7 @@
     align-items: center;
     gap: 10px;
     padding: 8px 8px 8px 14px;
-    border-bottom: 1px solid var(--cc-border);
+    border-bottom: 1px solid rgb(40 44 52 / 0.1);
     cursor: grab;
     touch-action: none;
     user-select: none;
@@ -235,28 +236,16 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .cc-ai {
-    flex: none;
-    padding: 2px 8px;
-    border-radius: 999px;
-    border: 1px solid rgb(255 43 214 / 0.45);
-    background: rgb(255 43 214 / 0.12);
-    color: #ffc2f2;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
   .cc-stage-status {
     margin-left: auto;
-    color: var(--cc-text-dim);
+    color: var(--cc-ink-dim);
     font-size: 11.5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .cc-stage-status[data-busy='true'] {
-    color: var(--cc-cyan);
+    color: #2f6fd6;
   }
   .cc-stage-tools {
     display: flex;
@@ -283,12 +272,12 @@
     border-radius: 50%;
     font-size: 18px;
     line-height: 1;
-    color: var(--cc-text-dim);
+    color: var(--cc-ink-dim);
   }
   .cc-icon:hover,
   .cc-icon[aria-pressed='true'] {
-    color: var(--cc-text);
-    background: rgb(255 255 255 / 0.08);
+    color: var(--cc-ink);
+    background: rgb(0 0 0 / 0.06);
   }
   .cc-icon svg {
     width: 15px;
@@ -298,8 +287,8 @@
   .cc-chip {
     padding: 4px 12px;
     border-radius: 999px;
-    border: 1px solid var(--cc-border);
-    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(40 44 52 / 0.2);
+    background: rgb(255 255 255 / 0.7);
     font-size: 12px;
     font-weight: 600;
   }
@@ -315,7 +304,7 @@
     height: 100%;
     border: 0;
     background: transparent;
-    color-scheme: dark;
+    color-scheme: light;     /* must match scene.html's, or Chrome paints the frame opaque */
   }
   .cc-stage[data-interacting='true'] .cc-stage-body :global(.cc-scene-frame) {
     pointer-events: none;
@@ -330,15 +319,15 @@
     gap: 14px;
     padding: 24px;
     text-align: center;
-    color: var(--cc-text-dim);
-    background: linear-gradient(180deg, rgb(12 16 34 / 0.6), rgb(8 10 22 / 0.85));
+    color: var(--cc-ink-dim);
+    background: rgb(253 252 248 / 0.85);
   }
   .cc-stage-cover p {
     margin: 0;
   }
   .cc-stage-error {
     max-width: 460px;
-    color: #ffc0cb;
+    color: #a3242e;
     overflow-wrap: anywhere;
   }
   .cc-stage-late {
@@ -350,8 +339,8 @@
     margin: 0;
     padding: 6px 10px;
     border-radius: 10px;
-    background: rgb(255 77 109 / 0.18);
-    color: #ffc0cb;
+    background: rgb(255 77 109 / 0.12);
+    color: #a3242e;
     font-size: 12px;
   }
   .cc-stage-spinner {

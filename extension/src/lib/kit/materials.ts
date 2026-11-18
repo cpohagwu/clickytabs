@@ -35,8 +35,9 @@ const PRESETS: Record<MaterialName, Preset> = {
   'plastic-yellow': { color: 0xf5c533, metalness: 0, roughness: 0.42 },
   'plastic-white': { color: 0xf1f3f7, metalness: 0, roughness: 0.5 },
   'plastic-black': { color: 0x2b2e35, metalness: 0, roughness: 0.5 },
-  'glow-blue': { color: 0x7fd8ff, metalness: 0, roughness: 0.4, emissive: 0x3fb8ff, emissiveIntensity: 1.6 },
-  'glow-orange': { color: 0xffb070, metalness: 0, roughness: 0.4, emissive: 0xff7a1f, emissiveIntensity: 1.8 },
+  // Glows are translucent and moderate: a halo shows what it surrounds, and tone mapping keeps the color.
+  'glow-blue': { color: 0x7fd8ff, metalness: 0, roughness: 0.4, emissive: 0x3fb8ff, emissiveIntensity: 0.9, opacity: 0.8 },
+  'glow-orange': { color: 0xffb070, metalness: 0, roughness: 0.4, emissive: 0xff7a1f, emissiveIntensity: 1.0, opacity: 0.8 },
   water: { color: 0x4aaaf0, metalness: 0, roughness: 0.08, opacity: 0.62 },
   leaf: { color: 0x4cae52, metalness: 0, roughness: 0.7 },
 };
