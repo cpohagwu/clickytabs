@@ -7,6 +7,8 @@
  * model-written markup (the page), so every message crossing into trusted code is shape-checked by the receiver.
  */
 
+import type { KitOp, KitWorkerReply } from '../kit/types';
+
 export const SCENE_KINDS = ['three', 'canvas', 'svg', 'html'] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 
@@ -91,7 +93,8 @@ export type WorkerRequest =
   | {
       type: 'init';
       token: string;
-      kind: 'three' | 'canvas';
+      /** "kit": the long-lived model view (lib/kit/runtime.ts); it runs no scene code, so `code` is empty. */
+      kind: 'three' | 'canvas' | 'kit';
       canvas: OffscreenCanvas;
       width: number;
       height: number;
@@ -99,11 +102,13 @@ export type WorkerRequest =
       code: string;
     }
   | { type: 'resize'; width: number; height: number; dpr: number }
-  | { type: 'event'; event: ForwardedEvent };
+  | { type: 'event'; event: ForwardedEvent }
+  | { type: 'kit'; op: KitOp };
 
 /** Every runtime message carries the init token: scene code can call postMessage too, but never learns it. */
 export type WorkerReply =
   | { type: 'heartbeat'; token: string }
   | { type: 'ready'; token: string; stats: RenderStats }
   | { type: 'error'; token: string; phase: 'compile' | 'setup' | 'frame' | 'blank'; message: string }
-  | { type: 'cursor'; token: string; value: string };
+  | { type: 'cursor'; token: string; value: string }
+  | ({ token: string } & KitWorkerReply);

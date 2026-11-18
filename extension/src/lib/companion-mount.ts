@@ -1,23 +1,29 @@
 /**
  * The companion's page half, shared by its two homes: the content script on websites and ClickyTabs' new tab page.
- * Both create the same controller, scene stage and task tracker, mount components/Companion.svelte with
- * `companion.props`, and hand every message from the service worker to `companion.handle` (the content script from
- * `runtime.onMessage`, the new tab page from its port, lib/page-port.ts). Only how the UI is mounted differs.
+ * Both create the same controller, scene stage, task tracker, note board and model kit, mount
+ * components/Companion.svelte with `companion.props`, and hand every message from the service worker to
+ * `companion.handle` (the content script from `runtime.onMessage`, the new tab page from its port,
+ * lib/page-port.ts). Only how the UI is mounted differs.
  *
  * Like the rest of the page half it never talks to the backend and gets everything through the service worker.
  */
 import { get } from 'svelte/store';
 import { browser } from 'wxt/browser';
 
+import { APP_NAME } from './brand';
 import { companion, displayOrb } from './companion';
 import { CompanionController } from './companion-controller';
 import { isConnState } from './conn';
+import { KitController, modelRect } from './kit/controller';
 import type { Ack, DebugStateReply, PublicStatus, SwRequest, TabMessage } from './messages';
 import { parseTabMessage } from './messages';
+import type { Rect } from './notes/layout';
+import { NoteBoard } from './notes/store';
 import type { ContentPrefs } from './prefs';
 import { SceneHost } from './scene-host';
 import { StageController } from './scene/stage';
 import { TrackerController } from './task/tracker';
+import { applyVisual } from './visuals/apply';
 
 export type Ask = <T>(request: SwRequest) => Promise<T | undefined>;
 
@@ -32,6 +38,8 @@ export interface CompanionProps {
   controller: CompanionController;
   stage: StageController;
   tracker: TrackerController;
+  board: NoteBoard;
+  kit: KitController;
   onSceneSlot: (slot: HTMLElement) => void;
   holdToTalk?: { start(): void; end(): void };
 }
@@ -49,6 +57,8 @@ export interface Companion {
   readonly controller: CompanionController;
   readonly stage: StageController;
   readonly tracker: TrackerController;
+  readonly board: NoteBoard;
+  readonly kit: KitController;
   readonly props: CompanionProps;
   /** Call once the UI exists (the handler removes it when the site gets disabled). */
   attachUi(ui: CompanionUi): void;
@@ -71,13 +81,48 @@ export function applyPrefs(prefs: ContentPrefs): void {
   companion.update((s) => ({ ...s, chord: prefs.pttChord, mode: prefs.companionMode, devTimeline: prefs.devTimeline }));
 }
 
+/** Room the companion's own UI needs: notes keep clear of the bubble, the panel (Hud.svelte: at most
+ * 360 x 420) and the model. */
+const PANEL_RESERVE = { w: 376, h: 430 };
+
 export function createCompanion(options: CompanionOptions): Companion {
   const ask = options.ask ?? askWorker;
-  const controller = new CompanionController({
+  const reducedMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kit = new KitController();
+  let probeLayout: () => { x: number; y: number; width: number; height: number } | null = () => null;
+  const board: NoteBoard = new NoteBoard({
+    viewport: () => ({ width: innerWidth, height: innerHeight }),
+    avoid: () => {
+      const rects: Rect[] = [];
+      const orb = probeLayout();
+      if (orb) {
+        rects.push({ x: orb.x - 8, y: orb.y - 8, w: orb.width + 16, h: orb.height + 16 });
+        if (get(companion).hudOpen) {
+          rects.push({ x: Math.max(0, orb.x + orb.width - PANEL_RESERVE.w), y: Math.max(0, orb.y - PANEL_RESERVE.h),
+            w: PANEL_RESERVE.w, h: PANEL_RESERVE.h });
+        }
+      }
+      const model = get(modelRect);
+      if (model) rects.push(model);
+      return rects;
+    },
+    rectOf: (ref): Rect | null => {
+      const rect = controller.registry.get(ref)?.getBoundingClientRect();
+      return rect && rect.width > 0 ? { x: rect.left, y: rect.top, w: rect.width, h: rect.height } : null;
+    },
+    reducedMotion,
+  });
+  const controller: CompanionController = new CompanionController({
     store: companion,
     request: ask,
-    reducedMotion: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+    reducedMotion,
     log: options.log,
+    visuals: (directive): boolean => applyVisual(directive, { board, kit }),
+  });
+  probeLayout = () => controller.layout()?.orb ?? null;
+  // Opening the panel means a question is coming: get the model view ready (the first use in the tab).
+  const stopWarming = companion.subscribe((state) => {
+    if (state.hudOpen) kit.warm();
   });
   const sceneUrl = (): string => browser.runtime.getURL('/scene.html');
   const stage = new StageController({
@@ -119,6 +164,7 @@ export function createCompanion(options: CompanionOptions): Companion {
         return undefined;
       case 'voice.turn':
         companion.update((s) => ({ ...s, visible: true }));
+        kit.warm();                                       // the first use in this tab: get the model view ready
         controller.beginVoiceTurn(message.turnId);
         return undefined;
       case 'voice.error':
@@ -141,7 +187,13 @@ export function createCompanion(options: CompanionOptions): Companion {
         });
         return undefined;
       case 'turn.event':
+        kit.warm();
         controller.onTurnEvent(message.event);
+        return undefined;
+      case 'model.event':
+        companion.update((s) => ({ ...s, visible: true }));
+        kit.onEvent(message.event);
+        sendResponse({ ok: true } satisfies Ack);
         return undefined;
       case 'demo.run':
         companion.update((s) => ({ ...s, visible: true }));
@@ -149,7 +201,8 @@ export function createCompanion(options: CompanionOptions): Companion {
         sendResponse({ ok: true } satisfies Ack);
         return undefined;
       case 'context.snapshot': {
-        const snapshot = { ...controller.snapshotForTurn(message.budget, message.hideUi), scene: stage.openScene() };
+        const snapshot = { ...controller.snapshotForTurn(message.budget, message.hideUi), scene: stage.openScene(),
+          notes: board.openNotes(), model: kit.openModel() };
         // Let the hidden companion reach the screen before the worker captures it.
         void (message.hideUi ? afterPaint() : Promise.resolve()).then(() => sendResponse(snapshot));
         return true;
@@ -163,7 +216,7 @@ export function createCompanion(options: CompanionOptions): Companion {
         sendResponse({ ok: true } satisfies Ack);
         return undefined;
       case 'debug.state':
-        void debugState(ui?.mounted ?? false, controller, stage, tracker).then(sendResponse);
+        void debugState(ui?.mounted ?? false, controller, stage, tracker, board, kit).then(sendResponse);
         return true;
       case 'scene.event':
         companion.update((s) => ({ ...s, visible: true }));
@@ -204,12 +257,19 @@ export function createCompanion(options: CompanionOptions): Companion {
     controller,
     stage,
     tracker,
+    board,
+    kit,
     props: {
       controller,
       stage,
       tracker,
+      board,
+      kit,
+      // The kit frame: one persistent sandbox frame for models (and debug.scenePing), never moved in the DOM.
       onSceneSlot: (slot) => {
-        sceneHost = new SceneHost(slot, sceneUrl);
+        sceneHost = new SceneHost(slot, sceneUrl, { visible: true, title: `${APP_NAME} model`,
+          onKit: (reply) => kit.onReply(reply) });
+        kit.attachHost(sceneHost);
       },
       holdToTalk: options.holdToTalk,
     },
@@ -221,6 +281,8 @@ export function createCompanion(options: CompanionOptions): Companion {
     destroy() {
       controller.destroy();
       stage.destroy();
+      kit.destroy();
+      stopWarming();
       sceneHost?.destroy();
     },
   };
@@ -250,7 +312,7 @@ function afterPaint(): Promise<void> {
 }
 
 async function debugState(mounted: boolean, controller: CompanionController,
-  stage: StageController, tracker: TrackerController): Promise<DebugStateReply> {
+  stage: StageController, tracker: TrackerController, board: NoteBoard, kit: KitController): Promise<DebugStateReply> {
   const state = get(companion);
   return {
     mounted,
@@ -270,6 +332,8 @@ async function debugState(mounted: boolean, controller: CompanionController,
     busy: state.busy,
     layout: controller.layout(),
     scene: stage.debug(),
+    notes: board.debug(),
+    model: kit.debug(),
     task: tracker.debug(),
   };
 }

@@ -56,6 +56,8 @@ for anything crossing the socket, run both.
 | Pointer and annotations | `extension/src/lib/overlay/` |
 | Screenshot + element map | `extension/src/lib/page-context/` |
 | Scenes (sandbox runtime) | `extension/public/scene.html`, `src/entrypoints/scene-harness.ts`, `src/lib/scene/` |
+| Sticky notes | `extension/src/lib/notes/` (`store.ts`, `layout.ts`, `texlite.ts`), `src/components/Note.svelte`, `NoteBoard.svelte` |
+| 3D models (catalog, prefabs, builds) | `backend/src/clicky/kit/catalog.py`, `brain/builds.py`; `extension/src/lib/kit/` (`prefabs/`, `runtime.ts`, `assemble.ts`), `src/components/ModelFloat.svelte` |
 | Microphone and playback | `extension/src/entrypoints/offscreen/` |
 
 ## Conventions
@@ -64,6 +66,11 @@ for anything crossing the socket, run both.
   `uv run clicky schema export` (backend) and `npm run gen:protocol` (extension), and commit
   `backend/protocol.schema.json` and `extension/src/lib/protocol.gen.ts` with the change. Never edit the generated
   files by hand. Keep changes backward compatible: add optional fields, don't rename or remove.
+- **The model catalog is defined once, too.** Edit `backend/src/clicky/kit/catalog.py`, run
+  `uv run python -m clicky.kit.export` and `npm run gen:catalog`, and commit `backend/kit.catalog.json` and
+  `extension/src/lib/kit/catalog.gen.ts`. A new prefab needs `extension/src/lib/kit/prefabs/<id>.ts` with exactly the
+  catalog's part names and steps (`tests/unit/kit.test.ts` checks it); look at it with
+  `node scripts/render-prefabs.mjs <id>` (PNGs in `extension/test-results/prefabs/`).
 - **Adding a provider:** an adapter in `capabilities/<kind>/`, an options model in `capabilities/options.py` (with
   `extra='forbid'`), a catalog row in `catalog.py` (its uv extra, the key it needs, the modules it imports), and tests.
   Every capability must keep at least one paid and one open provider (`tests/test_invariants.py`). Heavy imports stay
@@ -95,6 +102,8 @@ in an issue first.
   start URL; the backend rejects start URLs off the approved sites.
 - The agent's **click gate** (`guard.py`) asks before irreversible clicks and Enter submits, whatever the model does.
 - Scene code runs only in the sandboxed page, in a Worker, with `connect-src 'none'`; no page data enters it.
+- Notes and models are data drawn by our own code: no model-written markup or code reaches them (texlite builds
+  MathML with `createElementNS`; builds are clamped `PartSpec`s).
 - Page text is fenced as untrusted data in the prompt (`brain/context.py`); keep the defang when changing the fence.
 - Never log the pairing token, API keys, cookie values or user content at INFO or above. The redaction filter is a
   safety net, not a license.

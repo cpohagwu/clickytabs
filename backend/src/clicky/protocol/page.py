@@ -66,6 +66,26 @@ class OpenScene(_Model):
     title: str = Field(default="", max_length=200)
 
 
+MAX_OPEN_NOTES = 6
+MAX_NOTE_SUMMARY_CHARS = 300
+
+
+class OpenNote(_Model):
+    """A sticky note the companion wrote in this tab, so a follow-up can add to it."""
+
+    note_id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,40}$")
+    title: str = Field(default="", max_length=80)
+    text: str = Field(default="", max_length=MAX_NOTE_SUMMARY_CHARS)     # its lines, joined and cut
+
+
+class OpenModel(_Model):
+    """The model floating in front of the page (a catalog prefab, or a build when `prefab` is None)."""
+
+    model_id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,40}$")
+    prefab: str | None = Field(default=None, max_length=40)
+    title: str = Field(default="", max_length=80)
+
+
 class PageContext(_Model):
     url: str = Field(max_length=4096)
     title: str = Field(default="", max_length=500)
@@ -74,7 +94,16 @@ class PageContext(_Model):
     elements: list[ElementMark] = Field(default_factory=list, max_length=MAX_ELEMENTS)
     selection: str | None = Field(default=None, max_length=MAX_SELECTION_CHARS)
     text_excerpt: str | None = Field(default=None, max_length=MAX_TEXT_CHARS)  # budgeted visible text
-    scene: OpenScene | None = None                                             #
+    scene: OpenScene | None = None
+    notes: list[OpenNote] = Field(default_factory=list)
+    model: OpenModel | None = None
+
+    @field_validator("notes")
+    @classmethod
+    def _few_notes(cls, value: list[OpenNote]) -> list[OpenNote]:
+        if len(value) > MAX_OPEN_NOTES:
+            raise ValueError(f"at most {MAX_OPEN_NOTES} notes")
+        return value
 
 
 class PageBudget(_Model):

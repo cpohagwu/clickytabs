@@ -50,7 +50,7 @@ from clicky.protocol.events import (
     TurnState,
     VisualDirectiveEvent,
 )
-from clicky.session.brain_turn import BrainTurn, SceneStarter, TaskStarter, prefill_request
+from clicky.session.brain_turn import BrainTurn, BuildStarter, SceneStarter, TaskStarter, prefill_request
 from clicky.session.text_turn import DONE_REASONS
 from clicky.session.turn import TurnContext
 from clicky.speech.audio import pcm_duration_ms
@@ -316,7 +316,7 @@ class AudioTimeout(Exception):
 async def run_voice_turn(event: TurnStart, ctx: TurnContext, capabilities: Capabilities,
                          inbox: asyncio.Queue[AudioItem], conversation: Conversation, *,
                          audio_timeout_s: float = AUDIO_TIMEOUT_S, on_scene: SceneStarter | None = None,
-                         on_task: TaskStarter | None = None) -> None:
+                         on_task: TaskStarter | None = None, on_build: BuildStarter | None = None) -> None:
     """Never raises (except CancelledError): every failure becomes an `error` event plus turn.done(error)."""
     loop = asyncio.get_running_loop()
     released = loop.time()
@@ -360,7 +360,8 @@ async def run_voice_turn(event: TurnStart, ctx: TurnContext, capabilities: Capab
 
         voice = Speaker(ctx, capabilities.get(Capability.TTS), first_audio)
         speaker = voice
-        turn = brain = BrainTurn(conversation, capabilities, heard, event.page, on_scene, on_task)
+        turn = brain = BrainTurn(conversation, capabilities, heard, event.page, on_scene, on_task,
+                                 on_build=on_build, turn_id=ctx.turn_id)
         segmenter = SentenceSegmenter()
 
         def handle(reply_event: ReplyEvent) -> None:

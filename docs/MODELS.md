@@ -6,7 +6,7 @@ model on your own machine:
 | Capability | What it does |
 |---|---|
 | `brain` | Reads the page (screenshot + element list), answers, and decides where to point |
-| `codegen` | Writes the 3D / 2D / SVG / HTML scenes the brain asks for |
+| `codegen` | Writes the 3D / 2D / SVG / HTML scenes the brain asks for, and describes models the catalog lacks as kit parts |
 | `agent_llm` | Drives the browser agent during a browser task |
 | `stt` | Speech-to-text, including endpointing (finding where you spoke) |
 | `tts` | Text-to-speech |
@@ -414,6 +414,10 @@ repair. *Rendered*: the code ran, 20 frames went by without an error, and someth
 
 Small local models manage simple scenes; for complex 3D scenes, a cloud codegen model or a bigger local one makes the
 difference. Setup: [backend/evals/scenes](../backend/evals/scenes/README.md).
+
+Notes and the eleven catalog models don't depend on the codegen model at all: they are drawn by the extension from
+the brain's tags, the same on every machine, which is why the prompts prefer them to scenes. Only models outside the
+catalog (`<build>`) use the codegen model, and they ask it for a short list of parts rather than a program.
 
 ### Browser tasks
 

@@ -17,6 +17,9 @@ import type { CompanionMode, ContentPrefs, PttChord } from './prefs';
 import { isCompanionMode, isPttChord } from './prefs';
 import type { PageBudgetName } from './page-context/capture';
 import type { SnapshotBudget } from './page-context/snapshot';
+import type { KitDebug, ModelEvent } from './kit/controller';
+import { MODEL_ID } from './kit/types';
+import type { NoteDebug } from './notes/store';
 import type { SceneEvent, StageDebug } from './scene/stage';
 import { isSceneKind, MAX_SCENE_CODE_CHARS, type RenderResult, type SceneKind } from './scene/types';
 import type { Grants } from './task/sites';
@@ -183,6 +186,10 @@ export interface DebugStateReply {
   layout: LayoutProbe | null;
   /** The scene stage. */
   scene: StageDebug | null;
+  /** Notes on the board, with the text of each line written so far. */
+  notes?: NoteDebug[];
+  /** The floating model: what it is, its parts, and directive -> first frame timing. */
+  model?: KitDebug | null;
   /** The browser-task tracker. */
   task: (Omit<TrackerState, 'thumb'> & { hasThumb: boolean }) | null;
 }
@@ -309,6 +316,7 @@ export type TabMessage =
   | { type: 'speech.playback'; turnId: string; seq: number; state: PlaybackState; inMs: number }
   /** A scene of a turn from this tab: building, code to render, or failed. */
   | { type: 'scene.event'; event: SceneEvent }
+  | { type: 'model.event'; event: ModelEvent }
   | { type: 'debug.sceneRender'; kind: SceneKind; code: string; title: string }
   | { type: 'debug.sceneClose' }
   /** A browser task this tab asked for: consent, start, steps, questions, result. */
@@ -701,6 +709,26 @@ export function isSceneId(value: unknown): value is string {
   return typeof value === 'string' && SCENE_ID.test(value);
 }
 
+/** Shallow check of a build event the worker forwards (it parsed it from the backend already). */
+export function parseModelEvent(raw: unknown): ModelEvent | null {
+  if (!isRecord(raw) || typeof raw.turn_id !== 'string' || typeof raw.model_id !== 'string'
+    || !MODEL_ID.test(raw.model_id)) {
+    return null;
+  }
+  switch (raw.type) {
+    case 'model.building':
+    case 'model.done':
+      return raw as unknown as ModelEvent;
+    case 'model.part':
+      return isRecord(raw.part) && typeof raw.part.name === 'string' && typeof raw.part.shape === 'string'
+        ? (raw as unknown as ModelEvent) : null;
+    case 'model.failed':
+      return typeof raw.error === 'string' ? (raw as unknown as ModelEvent) : null;
+    default:
+      return null;
+  }
+}
+
 /** Shallow check of a scene event the worker forwards (it parsed it from the backend already). */
 export function parseSceneEvent(raw: unknown): SceneEvent | null {
   if (!isRecord(raw) || !isSceneId(raw.scene_id) || typeof raw.turn_id !== 'string') return null;
@@ -807,6 +835,10 @@ export function parseTabMessage(raw: unknown): TabMessage | null {
         && typeof raw.inMs === 'number'
         ? { type: 'speech.playback', turnId: raw.turnId, seq: raw.seq, state: raw.state, inMs: raw.inMs }
         : null;
+    case 'model.event': {
+      const event = parseModelEvent(raw.event);
+      return event ? { type: 'model.event', event } : null;
+    }
     case 'scene.event': {
       const event = parseSceneEvent(raw.event);
       return event ? { type: 'scene.event', event } : null;

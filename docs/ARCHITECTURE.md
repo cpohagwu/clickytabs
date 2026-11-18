@@ -102,8 +102,13 @@ root (`<clickytabs-ui>`; WXT's `createShadowRootUi` on websites, the same elemen
     ├ div.cc-bubble       caption while the HUD is closed
     ├ div.cc-hud-anchor   Hud.svelte (beside the orb when docked, bottom-right when following)
     ├ div.cc-orb-anchor   translate3d from a Svelte Spring; button > Orb.svelte (the bubble)
-    └ div.cc-scene-slot   scene sandbox iframe (the stage)
+    ├ div.cc-model        ModelFloat.svelte: the kit frame (a sandbox iframe for models), always mounted
+    ├ div.cc-notes        NoteBoard.svelte: the sticky notes
+    └ ScenePanel / AgentTracker, while open
 ```
+
+Every direct child of the layer turns invisible during screenshot capture (one global rule, so child components'
+roots match too).
 
 - **The bubble.** `Orb.svelte` draws a soap bubble with CSS only: a nearly clear film that blurs the page behind it, an
   iridescent rim (a turning conic gradient masked to the outer ring) that carries the colour on any page, two
@@ -288,7 +293,7 @@ flowchart LR
 
 Directives are plain-text tags embedded in the model's spoken stream. Any model can emit them; the parser is
 chunk-safe and directives are never spoken. The system prompts (`brain/prompts/full.md`, `compact.md`) teach them;
-compact (small local models) teaches only `point` and `mark`, with few-shot examples.
+compact (small local models) teaches only `point`, `mark`, `note`, `w`, `show` and `part`, with few-shot examples.
 
 | Tag | Meaning |
 |---|---|
@@ -299,11 +304,56 @@ compact (small local models) teaches only `point` and `mark`, with few-shot exam
 | `<path points="x,y …"/>` | Freehand path in screenshot pixels |
 | `<scroll to="e42"/>` | Scroll an element into view |
 | `<clear/>` | Remove all annotations |
+| `<note title="Chain rule" near="e17"/>` | Start a sticky note (beside `e17` if given); it becomes the current note |
+| `<w>text</w>`, `<w as="title\|math">…</w>` | Write one line on the current note (math: a small TeX subset); with no note open, one starts |
+| `<row>A \| B</row>` | A table row; consecutive rows form a table, the first is the header |
+| `<flow>Guess -> Check -> Adjust</flow>` | Boxes joined by arrows |
+| `<erase/>` | Remove every note and model |
+| `<show model="jet-engine"/>` | Show a catalog model; an unknown name becomes a build |
+| `<part name="fan"/>`, `<step name="power"/>` | Light up and label a part of the current model; switch it to a stage |
+| `<build title="…">brief</build>` | Ask the codegen model to describe a model as kit parts (see below) |
 | `<scene kind="three\|canvas\|svg\|html" title="…">brief</scene>` | Ask the codegen model for a scene (see below) |
 | `<task start_url="…" session="yes\|no">goal</task>` | Propose a browser task (consent required) |
 
 Small local models get a compact prompt with few-shot examples. The wire form of each directive is in
 [PROTOCOL.md](PROTOCOL.md#directives).
+
+- **Line tags** (`w`, `row`, `flow`) are forgiving: a line ends at its closing tag, a newline, the next known tag,
+  300 characters or the end of the reply, so a forgotten `</w>` never swallows the rest of the answer. Their content
+  is never spoken.
+- **Limits per family**: 8 pointer tags, 30 note directives, 12 model directives per reply. Note and model tags work
+  without page context (only `near` needs a page).
+- **No server-side visual state.** One conversation spans every tab, but notes and models belong to one tab, so each
+  turn reads what is showing from its page context (`notes`, `model`; the newest note is the current one) and names
+  new ones after the turn (`{turn}-n1`, `{turn}-m1`).
+
+## Notes and models
+
+Notes and models are drawn by the extension's own renderers from data: no model writes code for them, so they
+appear the moment the voice reaches their tag and look the same every time.
+
+- **Notes** (`lib/notes/`, `components/Note.svelte`, `NoteBoard.svelte`, in the companion's shadow root): paper made
+  with CSS gradients, a handwriting font stack (no font file, so no page CSP issue), colors cycling yellow, blue,
+  green, pink. Each line is revealed left to right (about 28 ms per character, at most 1.2 s), after the line before
+  it finishes, so a burst of lines (a typed turn) still writes out. Formulas go through `texlite.ts` (a TeX subset to
+  MathML, built with `createElementNS`); flows are boxes with hand-drawn arrows (`rough.ts`, seeded). `layout.ts`
+  places a note in a column from the right edge, clear of the bubble, the panel and the model; when nothing fits, the
+  oldest unpinned note goes. Drag, pin and close on hover; Esc closes the newest.
+- **Models** (`lib/kit/`): `catalog.gen.ts` (generated from `backend/src/clicky/kit/catalog.py` through
+  `backend/kit.catalog.json`) lists the prefabs with their parts and stages; `prefabs/*.ts` builds each from three.js
+  geometry (a unit test checks they match the catalog). `<show>` sends `kit.show` to the **kit frame**: one sandboxed
+  `scene.html` frame per tab, created at the first use of the companion and never moved in the DOM (moving an iframe
+  reloads it). Its Worker (`lib/scene/worker.ts`, init kind `kit`, running `lib/kit/runtime.ts`) is long-lived:
+  shaders are compiled at start, so a model draws within a frame or two (measured: ~0.2-0.35 s for the first model in
+  a tab, ~20 ms after). `<part>` lights the part up, fades the rest and numbers its label; labels are DOM chips in the
+  sandbox page, placed from points the Worker projects (`labels.ts`). `ModelFloat.svelte` frames it right of center
+  with no background; the page stays clickable through it.
+- **Builds** (`brain/builds.py`): a model the catalog lacks is described by the codegen chain as JSON lines, one kit
+  part each (a shape, a size, a position, a material, an optional label and motion; `prompts/build_*.md`). Each line
+  is validated and clamped as a `PartSpec` and sent at once as `model.part`, so the model assembles while the voice
+  talks; `model.done` / `model.failed` close it. Invalid lines are skipped and counted; no valid part is a failure.
+- **Not in screenshots.** Notes and the model hide with the rest of the companion during capture; the next turn's
+  page context lists them instead, so "add the product rule" writes on the same note.
 
 ## Scenes
 

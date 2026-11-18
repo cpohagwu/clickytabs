@@ -72,8 +72,10 @@ import {
 import type { PageSnapshot, SnapshotBudget } from '@/lib/page-context/snapshot';
 import { isSiteDisabled } from '@/lib/prefs';
 import type {
-  ClientEvent, ConfigState, PageBudget, PageContext, SceneBuilding, SceneFailed, SceneRender, Screenshot, ServerEvent,
+  ClientEvent, ConfigState, ModelBuilding, ModelDone, ModelFailed, ModelPart, OpenNote, PageBudget, PageContext,
+  SceneBuilding, SceneFailed, SceneRender, Screenshot, ServerEvent,
 } from '@/lib/protocol.gen';
+import { MODEL_ID } from '@/lib/kit/types';
 import { PttController, type PttReleaseReason } from '@/lib/ptt';
 import {
   CONNECTION_KEYS,
@@ -110,6 +112,8 @@ export default defineBackground(() => {
   /** Scenes: scene id -> the tab whose stage shows it (scene events outlive their turn). */
   const sceneTabs = new Map<string, number>();
   const MAX_SCENE_TABS = 32;
+  /** Model builds: model id -> the tab whose companion shows it (parts keep arriving after the turn). */
+  const modelTabs = new Map<string, number>();
 
   // ------------------------------------------------------------------------------------------- storage lockdown
 
@@ -210,6 +214,11 @@ export default defineBackground(() => {
       routeSceneEvent(event);
       return;
     }
+    if (event.type === 'model.building' || event.type === 'model.part' || event.type === 'model.done'
+      || event.type === 'model.failed') {
+      routeModelEvent(event);
+      return;
+    }
     if (event.type === 'consent.request') {             // a browser task the brain proposed
       void tasks.onConsentRequest(event);
       return;
@@ -261,6 +270,21 @@ export default defineBackground(() => {
       if (reply === undefined) unavailable('the tab is gone or has no companion');
     });
     if (event.type === 'scene.failed') sceneTabs.delete(event.scene_id);
+  }
+
+  /** Build events go to the tab whose turn asked for the model; nobody else has a frame for it. */
+  function routeModelEvent(event: ModelBuilding | ModelPart | ModelDone | ModelFailed): void {
+    let tabId = modelTabs.get(event.model_id);
+    if (tabId === undefined && event.type === 'model.building') {
+      tabId = tabTurns.get(event.turn_id) ?? voiceRecord(event.turn_id)?.tabId;
+      if (tabId !== undefined) {
+        modelTabs.set(event.model_id, tabId);
+        while (modelTabs.size > MAX_SCENE_TABS) modelTabs.delete(modelTabs.keys().next().value!);
+      }
+    }
+    if (tabId === undefined) return;
+    void toTab(tabId, { type: 'model.event', event });
+    if (event.type === 'model.done' || event.type === 'model.failed') modelTabs.delete(event.model_id);
   }
 
   function failPendingTurns(detail: string): void {
@@ -411,6 +435,18 @@ export default defineBackground(() => {
     };
     if (snapshot.scene && isSceneId(snapshot.scene.scene_id) && typeof snapshot.scene.title === 'string') {
       page.scene = { scene_id: snapshot.scene.scene_id, title: snapshot.scene.title.slice(0, 200) };
+    }
+    // The companion's own notes and model (it wrote them; still checked, like everything the page side sends).
+    const notes: OpenNote[] = (Array.isArray(snapshot.notes) ? snapshot.notes : [])
+      .filter((n) => typeof n?.note_id === 'string' && MODEL_ID.test(n.note_id) && typeof n.title === 'string'
+        && typeof n.text === 'string')
+      .slice(-6)
+      .map((n) => ({ note_id: n.note_id, title: n.title.slice(0, 80), text: n.text.slice(0, 300) }));
+    if (notes.length) page.notes = notes;
+    const model = snapshot.model;
+    if (model && typeof model.model_id === 'string' && MODEL_ID.test(model.model_id) && typeof model.title === 'string'
+      && (model.prefab === null || (typeof model.prefab === 'string' && model.prefab.length <= 40))) {
+      page.model = { model_id: model.model_id, prefab: model.prefab, title: model.title.slice(0, 80) };
     }
     return { page, snapshotMs: snapshot.took_ms, capture, phases: snapshot.phases ?? {} };
   }

@@ -67,6 +67,13 @@ def render_page(page: PageContext) -> str:
     if page.scene is not None:
         lines.append(f'Scene you built, showing in front of the page: "{_clean(page.scene.title)[:120]}" '
                      "(not in the screenshot)")
+    for note in page.notes:                       # oldest first: the last one is the current note
+        lines.append(f'Note you wrote, showing (not in the screenshot): "{_clean(note.title)[:80]}": '
+                     f'{_clean(note.text)[:300]}')
+    if page.model is not None:
+        kind = f"model {page.model.prefab}" if page.model.prefab else "model you built"
+        title = _clean(page.model.title)[:80]
+        lines.append(f'3D {kind} showing in front of the page (not in the screenshot): "{title}"')
     if page.elements:
         lines.append("Elements on screen (id role \"name\" [x,y,w,h]):")
         lines.extend(_element_line(mark) for mark in page.elements)

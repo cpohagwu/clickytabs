@@ -100,8 +100,10 @@ Base URLs, hosts and keys can't be set over the socket (`clicky.toml` / `.env` o
 
 | Model | Fields |
 |---|---|
-| `PageContext` | `url: str ≤ 4096` (fragment dropped, secret-looking parameters redacted), `title: str ≤ 500`, `viewport: Viewport`, `screenshot: Screenshot?`, `elements: ElementMark[] ≤ 400`, `selection: str? ≤ 4000`, `text_excerpt: str? ≤ 20000` (budgeted visible text), `scene: OpenScene?`. All of it is **untrusted** |
+| `PageContext` | `url: str ≤ 4096` (fragment dropped, secret-looking parameters redacted), `title: str ≤ 500`, `viewport: Viewport`, `screenshot: Screenshot?`, `elements: ElementMark[] ≤ 400`, `selection: str? ≤ 4000`, `text_excerpt: str? ≤ 20000` (budgeted visible text), `scene: OpenScene?`, `notes: OpenNote[] ≤ 6`, `model: OpenModel?`. All of it is **untrusted** |
 | `OpenScene` | `scene_id: str`, `title: str ≤ 200`: the scene the stage is showing, so a follow-up ("make it spin faster") edits it |
+| `OpenNote` | `note_id: str`, `title: str ≤ 80`, `text: str ≤ 300` (its lines, joined): a note the companion wrote in this tab, oldest first; the last is the current note |
+| `OpenModel` | `model_id: str`, `prefab: str?` (null for a build), `title: str ≤ 80`: the model floating in front of the page |
 | `Viewport` | `width: int ≥ 1`, `height: int ≥ 1` (CSS px), `dpr: float > 0 = 1.0`, `scroll_x = 0`, `scroll_y = 0` |
 | `Screenshot` | `data_b64: str` (≤ 6 MB of base64; already resized to the model's budget; text fields masked), `mime: "image/jpeg" \| "image/png" \| "image/webp"`, `width`, `height` ≤ 8192 (pixel size of this image; element boxes and directive coordinates refer to it) |
 | `ElementMark` | `id: "e1"…"e9999"` (stable for the turn), `role: str`, `name: str ≤ 200` (accessible name; never input values), `tag: str` (`input:<type>` for inputs), `level: 1–6?` (headings), `states: ("disabled" \| "checked" \| "mixed" \| "selected" \| "expanded" \| "collapsed" \| "pressed" \| "required" \| "readonly" \| "current")[] ≤ 10`, `bbox: [x, y, w, h]` in screenshot pixels (CSS px when there is no screenshot) |
@@ -127,6 +129,10 @@ Base URLs, hosts and keys can't be set over the socket (`clicky.toml` / `.env` o
 | `scene.building` | `turn_id: str`, `scene_id: str`, `kind: "three" \| "canvas" \| "svg" \| "html"`, `title: str = ""` | The brain asked for a scene and the codegen model is writing it: the stage opens with a placeholder. Scene events outlive their turn |
 | `scene.render` | `turn_id: str`, `scene_id: str`, `kind`, `title: str = ""`, `code: str`, `attempt: int = 1`, `codegen_ms: float?` | Code for the scene sandbox; `attempt` 2 is the automatic repair |
 | `scene.failed` | `turn_id: str`, `scene_id: str`, `error: str` | No scene this time: codegen failed, or the repaired code still didn't render |
+| `model.building` | `turn_id: str`, `model_id: str`, `title: str ≤ 80` | The brain asked for a model the catalog lacks; the codegen model is describing it as kit parts. Model events outlive their turn |
+| `model.part` | `turn_id: str`, `model_id: str`, `part: PartSpec` | One validated part, sent as soon as it is written |
+| `model.done` | `turn_id: str`, `model_id: str`, `parts: int`, `skipped: int = 0`, `ms: float?` | Every part is in (`skipped`: lines that weren't valid parts) |
+| `model.failed` | `turn_id: str`, `model_id: str`, `error: str ≤ 500` | No usable part, a timeout, or a provider error |
 | `consent.request` | `turn_id: str`, `task_id: str`, `goal: str`, `start_url: str?` (validated http(s)), `session: bool` | The brain proposed a browser task. Sent before the turn's `turn.done`. The extension works out the sites itself from the turn's tab (cookie scope = that tab's registrable domain, never the model's) and opens the consent window, or allows it at once under an "Always" grant |
 | `task.started` | `task_id: str`, `goal: str`, `sites: str[]`, `cookies: int` | The worker started; how many of the user's cookies its browser got |
 | `task.step` | `task_id: str`, `n: int`, `action_text: str`, `url: str?`, `thumb_b64: str?` | Progress for the tracker |
@@ -164,13 +170,28 @@ Directives are discriminated by `kind`. The brain writes them as inline tags (se
 | `path` | `points: [float, float][]`, `label: str?` | Screenshot px |
 | `scroll` | `to: str` | Element id |
 | `clear` | — | Removes all annotations |
+| `note` | `note_id: str`, `title: str? ≤ 80`, `near: str?` | Starts a sticky note (beside element `near`); it becomes the current note |
+| `write` | `note_id: str`, `style: "text" \| "title" \| "math" \| "row" \| "flow" = "text"`, `text: str ≤ 300`, `cells: str[]? ≤ 8` | One line on a note. `math` is a TeX subset; `row` and `flow` carry their cells (table cells, flow boxes) |
+| `erase` | — | Removes every note and model the companion made in the tab |
+| `model` | `model_id: str`, `prefab: str`, `title: str?` | Shows a catalog model (`backend/kit.catalog.json`) |
+| `part` | `model_id: str`, `name: str`, `label: str` | Lights up and labels one part of the current model (names from the catalog) |
+| `step` | `model_id: str`, `name: str` | Switches the current model to one of its stages |
+
+**`PartSpec`** (`model.part`): `name: str` (`^[a-z0-9][a-z0-9-]{0,39}$`), `shape` (box, sphere, cylinder, cone, torus,
+ring, disc, capsule, tube, lathe, gear, blades, helix, arrow), `size: float[1..3]`, `points: [x, y, z][2..32]?` (tube
+path, lathe profile), `at: [x, y, z]`, `rotate: [x, y, z]` (degrees), `material` (one of 16 presets), `label: str? ≤ 40`,
+`motion: {type: spin|oscillate|orbit|pulse|flow, axis, speed, amount}?`, `parent: str?` (an earlier part). Positions
+are clamped to ±10 units and sizes to 0.01-10 before sending.
 
 **`TimedDirective`**: `at_char: int ≥ 0` (offset into the segment's spoken `text`: where the tag was written, i.e. the
 start of the words that name its target), `directive: Directive`. The content script fires it at
 `segment_start + duration_ms × at_char / len(text)`, or at the exact character time when the TTS reports alignment.
 
 The backend validates every directive before sending it: element ids must exist in the turn's page, coordinates are
-converted from the model's convention to screenshot pixels and must lie on the screenshot, at most 8 per reply.
+converted from the model's convention to screenshot pixels and must lie on the screenshot. Per reply: at most 8
+pointer directives, 30 note directives and 12 model directives. Note and model ids are made by the backend from the
+turn id (`{turn}-n1`, `{turn}-m1`); `<show>` of a model the catalog lacks, and `<build>`, start a build
+(`model.building` → `model.part`… → `model.done`).
 A `<scene kind title>brief</scene>` block becomes a scene job (`scene.building` → `scene.render` → `scene.result`,
 see [ARCHITECTURE.md](ARCHITECTURE.md#scenes)) when the turn came from a tab; its brief is never spoken. `<task>`
 tags start the consent flow (`consent.request`, see Browser tasks below).
@@ -287,7 +308,7 @@ sequenceDiagram
   Note over SB: accepts exactly one window message:<br/>source is window.parent, type init, matching nonce.<br/>Keeps the port, removes the listener.
   CS->>SB: port: ping {id}
   SB-->>CS: port: pong {id}
-  Note over CS,SB: port-only from here: render, result, late-error, dispose
+  Note over CS,SB: port-only from here: render, result, late-error, dispose<br/>(the kit frame: kit.start, kit.op -> kit.ready, kit.parts, kit.error)
 ```
 
 Rules:
@@ -351,6 +372,7 @@ validated by the service worker's sender rules:
 | `debug.state` | page -> SW -> content | extension pages | Orb state, visibility, connection, whether `storage.local` is locked, orb mode, HUD open, annotation count, the latest directive and the text of its target, caption, a layout probe (orb rect, hit-test at the orb, top-layer state, canvas size) and the scene stage (status, attempt, error, codegen time, render stats). the error, whether a turn is in flight, the last turn's latency timeline. The shadow root is closed, so tests ask |
 | `debug.scenePing` | page -> SW -> content | extension pages | Round-trips a ping through the scene sandbox handshake |
 | `scene.event` | SW -> content | SW | `scene.building` / `scene.render` / `scene.failed` of a scene this tab's turn asked for (the SW maps scene id → tab; a render no tab acknowledges is answered `unavailable`) |
+| `model.event` | SW -> content | SW | `model.building` / `model.part` / `model.done` / `model.failed` of a build this tab's turn asked for (the SW maps model id → tab) |
 | `scene.result` | content -> SW | top frame of the tab that owns the scene | The stage's verdict on a render, forwarded upstream as `scene.result` |
 | `debug.sceneRender` / `debug.sceneClose` | page -> SW -> content | extension pages | Render code straight into a tab's stage without the backend (sandbox tests); close the stage |
 | `task.event` | SW -> content | SW | A browser task this tab asked for: `task.consent` (the sites, whether the login is shared and how many cookies, waiting for the window or allowed by an "Always" grant), `task.started`, `task.step`, `task.confirm.request`, `task.done` |

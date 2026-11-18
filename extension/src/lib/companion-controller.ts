@@ -53,6 +53,8 @@ export interface ControllerDeps {
   reducedMotion?(): boolean;
   timers?: TimelineTimers;
   log?(message: string, error?: unknown): void;
+  /** Note and model directives (lib/visuals/apply.ts); true when it handled the directive. */
+  visuals?(directive: Directive): boolean;
 }
 
 const MAX_CAPTION_CHARS = 4000;
@@ -514,6 +516,12 @@ export class CompanionController {
 
   private apply(directive: Directive, host: DirectiveHost): void {
     this.lastDirective = { kind: directive.kind, target: this.describeTarget(directive) };
+    try {
+      if (this.deps.visuals?.(directive)) return;
+    } catch (error) {
+      this.deps.log?.('directive failed', error);
+      return;
+    }
     applyDirective(directive, host).catch((error: unknown) => this.deps.log?.('directive failed', error));
   }
 

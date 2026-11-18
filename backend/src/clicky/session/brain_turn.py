@@ -18,7 +18,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from clicky.brain.context import brief_message, page_message, page_parts
-from clicky.brain.directives import ReplyEvent, ReplyParser, SceneRequest, TaskRequest
+from clicky.brain.directives import BuildRequest, ReplyEvent, ReplyParser, SceneRequest, TaskRequest
 from clicky.brain.history import SUMMARIZER_SYSTEM, Conversation, make_exchange
 from clicky.brain.prompts import system_prompt
 from clicky.capabilities.base import ChatMessage, ChatRequest, Finish, ModelInfo, TextPart
@@ -36,6 +36,8 @@ SUMMARY_MAX_TOKENS = 400
 SceneStarter = Callable[[SceneRequest, str, PageContext | None], object]
 # Asks the user to consent to a browser task the brain proposed: (request, the page)
 TaskStarter = Callable[[TaskRequest, PageContext | None], object]
+# Starts describing a model the catalog lacks as kit parts: (request, what the user said)
+BuildStarter = Callable[[BuildRequest, str], object]
 
 
 def member_info(member: ChainMember) -> ModelInfo | None:
@@ -78,10 +80,13 @@ def prefill_request(conversation: Conversation, member: ChainMember, page: PageC
 class BrainTurn:
     def __init__(self, conversation: Conversation, capabilities: Capabilities, utterance: str,
                  page: PageContext | None, on_scene: SceneStarter | None = None,
-                 on_task: TaskStarter | None = None) -> None:
+                 on_task: TaskStarter | None = None, *, on_build: BuildStarter | None = None,
+                 turn_id: str = "turn") -> None:
         self.conversation = conversation
         self.on_scene = on_scene
         self.on_task = on_task
+        self.on_build = on_build
+        self.turn_id = turn_id
         self.capabilities = capabilities
         self.utterance = utterance
         self.page = page
@@ -91,6 +96,7 @@ class BrainTurn:
         self.reply: ReplyParser | None = None
         self.tasks: list[TaskRequest] = []
         self.scenes: list[SceneRequest] = []
+        self.builds: list[BuildRequest] = []
         self._recorded = False
 
     def request_for(self, member: ChainMember) -> ChatRequest:
@@ -102,7 +108,8 @@ class BrainTurn:
 
     def feed(self, delta: str) -> list[ReplyEvent]:
         if self.reply is None:
-            self.reply = ReplyParser(self.page, self.info.coord_space if self.info else None)
+            self.reply = ReplyParser(self.page, self.info.coord_space if self.info else None,
+                                     id_prefix=self.turn_id[:6])
         return self._note(self.reply.feed(delta))
 
     def close(self) -> list[ReplyEvent]:
@@ -126,6 +133,14 @@ class BrainTurn:
                     log.info("the brain asked for a %s scene, but this turn has no tab to show it", event.kind)
                 else:
                     self.on_scene(event, self.utterance, self.page)
+            elif isinstance(event, BuildRequest):
+                self.builds.append(event)
+                if len(self.builds) > 1:
+                    log.info("ignoring a second model build in one reply")
+                elif self.on_build is None:
+                    log.info("the brain asked for a model build, but this turn has no tab to show it")
+                else:
+                    self.on_build(event, self.utterance)
         return events
 
     # ----------------------------------------------------------------------------------------------- history

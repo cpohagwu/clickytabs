@@ -921,6 +921,23 @@
       "title": "ElementMark",
       "type": "object"
     },
+    "EraseDirective": {
+      "additionalProperties": false,
+      "description": "Remove every note and model the companion made in this tab.",
+      "properties": {
+        "kind": {
+          "const": "erase",
+          "default": "erase",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "EraseDirective",
+      "type": "object"
+    },
     "ErrorEvent": {
       "additionalProperties": false,
       "properties": {
@@ -1059,6 +1076,309 @@
       "title": "MarkDirective",
       "type": "object"
     },
+    "ModelBuilding": {
+      "additionalProperties": false,
+      "description": "The brain asked for a model the catalog lacks: the codegen model is describing it as kit parts.",
+      "properties": {
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Title",
+          "type": "string"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "model.building",
+          "default": "model.building",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "model_id"
+      ],
+      "title": "ModelBuilding",
+      "type": "object"
+    },
+    "ModelDirective": {
+      "additionalProperties": false,
+      "description": "Show a model from the catalog (`prefab`), floating in front of the page.",
+      "properties": {
+        "kind": {
+          "const": "model",
+          "default": "model",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "prefab": {
+          "maxLength": 40,
+          "title": "Prefab",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "kind",
+        "model_id",
+        "prefab"
+      ],
+      "title": "ModelDirective",
+      "type": "object"
+    },
+    "ModelDone": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ms"
+        },
+        "parts": {
+          "minimum": 0,
+          "title": "Parts",
+          "type": "integer"
+        },
+        "skipped": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Skipped",
+          "type": "integer"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "model.done",
+          "default": "model.done",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "model_id",
+        "parts"
+      ],
+      "title": "ModelDone",
+      "type": "object"
+    },
+    "ModelFailed": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "maxLength": 500,
+          "title": "Error",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "model.failed",
+          "default": "model.failed",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "model_id",
+        "error"
+      ],
+      "title": "ModelFailed",
+      "type": "object"
+    },
+    "ModelPart": {
+      "additionalProperties": false,
+      "description": "One validated part of a model being built; parts arrive one by one as the codegen model writes them.",
+      "properties": {
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartSpec"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "model.part",
+          "default": "model.part",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "model_id",
+        "part"
+      ],
+      "title": "ModelPart",
+      "type": "object"
+    },
+    "NoteDirective": {
+      "additionalProperties": false,
+      "description": "Start a sticky note; it becomes the current note. `near` places it beside a page element.",
+      "properties": {
+        "kind": {
+          "const": "note",
+          "default": "note",
+          "title": "Kind",
+          "type": "string"
+        },
+        "near": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Near"
+        },
+        "note_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Note Id",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "kind",
+        "note_id"
+      ],
+      "title": "NoteDirective",
+      "type": "object"
+    },
+    "OpenModel": {
+      "additionalProperties": false,
+      "description": "The model floating in front of the page (a catalog prefab, or a build when `prefab` is None).",
+      "properties": {
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "prefab": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prefab"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id"
+      ],
+      "title": "OpenModel",
+      "type": "object"
+    },
+    "OpenNote": {
+      "additionalProperties": false,
+      "description": "A sticky note the companion wrote in this tab, so a follow-up can add to it.",
+      "properties": {
+        "note_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Note Id",
+          "type": "string"
+        },
+        "text": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "note_id"
+      ],
+      "title": "OpenNote",
+      "type": "object"
+    },
     "OpenScene": {
       "additionalProperties": false,
       "description": "The scene the companion is showing in front of the page, so a follow-up can change it.",
@@ -1169,6 +1489,24 @@
           "title": "Elements",
           "type": "array"
         },
+        "model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OpenModel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/$defs/OpenNote"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
         "scene": {
           "anyOf": [
             {
@@ -1237,6 +1575,262 @@
         "viewport"
       ],
       "title": "PageContext",
+      "type": "object"
+    },
+    "PartDirective": {
+      "additionalProperties": false,
+      "description": "Light up and label one part of the current model.",
+      "properties": {
+        "kind": {
+          "const": "part",
+          "default": "part",
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 60,
+          "title": "Label",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 40,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "model_id",
+        "name",
+        "label"
+      ],
+      "title": "PartDirective",
+      "type": "object"
+    },
+    "PartMotion": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "default": 0.5,
+          "maximum": 3.0,
+          "minimum": 0.0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "axis": {
+          "default": "y",
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ],
+          "title": "Axis",
+          "type": "string"
+        },
+        "speed": {
+          "default": 1.0,
+          "maximum": 5.0,
+          "minimum": 0.1,
+          "title": "Speed",
+          "type": "number"
+        },
+        "type": {
+          "enum": [
+            "spin",
+            "oscillate",
+            "orbit",
+            "pulse",
+            "flow"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "PartMotion",
+      "type": "object"
+    },
+    "PartSpec": {
+      "additionalProperties": false,
+      "description": "One part. `size` depends on the shape: box [w, h, d]; sphere [r]; cylinder, cone, capsule [r, h]; torus\n[radius, tube]; ring [inner, outer]; disc [r]; gear [radius, thickness, teeth]; blades [radius, count];\nhelix [radius, height, turns]; arrow [length]; tube [thickness] along `points`; lathe [thickness] around the\nprofile `points` (x = radius, y = height).",
+      "properties": {
+        "at": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "At",
+          "type": "array"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "material": {
+          "default": "steel",
+          "enum": [
+            "steel",
+            "dark-steel",
+            "copper",
+            "brass",
+            "glass",
+            "rubber",
+            "plastic-red",
+            "plastic-blue",
+            "plastic-green",
+            "plastic-yellow",
+            "plastic-white",
+            "plastic-black",
+            "glow-blue",
+            "glow-orange",
+            "water",
+            "leaf"
+          ],
+          "title": "Material",
+          "type": "string"
+        },
+        "motion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartMotion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "points": {
+          "anyOf": [
+            {
+              "items": {
+                "maxItems": 3,
+                "minItems": 3,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Points"
+        },
+        "rotate": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rotate",
+          "type": "array"
+        },
+        "shape": {
+          "enum": [
+            "box",
+            "sphere",
+            "cylinder",
+            "cone",
+            "torus",
+            "ring",
+            "disc",
+            "capsule",
+            "tube",
+            "lathe",
+            "gear",
+            "blades",
+            "helix",
+            "arrow"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "size": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Size",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "shape"
+      ],
+      "title": "PartSpec",
       "type": "object"
     },
     "PathDirective": {
@@ -2112,6 +2706,35 @@
       "title": "SpeechSegmentEnd",
       "type": "object"
     },
+    "StepDirective": {
+      "additionalProperties": false,
+      "description": "Switch the current model to one of its named stages (the strokes of an engine).",
+      "properties": {
+        "kind": {
+          "const": "step",
+          "default": "step",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 40,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "model_id",
+        "name"
+      ],
+      "title": "StepDirective",
+      "type": "object"
+    },
     "TaskCancel": {
       "additionalProperties": false,
       "properties": {
@@ -2382,10 +3005,16 @@
             "mapping": {
               "arrow": "#/$defs/ArrowDirective",
               "clear": "#/$defs/ClearDirective",
+              "erase": "#/$defs/EraseDirective",
               "mark": "#/$defs/MarkDirective",
+              "model": "#/$defs/ModelDirective",
+              "note": "#/$defs/NoteDirective",
+              "part": "#/$defs/PartDirective",
               "path": "#/$defs/PathDirective",
               "point": "#/$defs/PointDirective",
-              "scroll": "#/$defs/ScrollDirective"
+              "scroll": "#/$defs/ScrollDirective",
+              "step": "#/$defs/StepDirective",
+              "write": "#/$defs/WriteDirective"
             },
             "propertyName": "kind"
           },
@@ -2407,6 +3036,24 @@
             },
             {
               "$ref": "#/$defs/ClearDirective"
+            },
+            {
+              "$ref": "#/$defs/NoteDirective"
+            },
+            {
+              "$ref": "#/$defs/WriteDirective"
+            },
+            {
+              "$ref": "#/$defs/EraseDirective"
+            },
+            {
+              "$ref": "#/$defs/ModelDirective"
+            },
+            {
+              "$ref": "#/$defs/PartDirective"
+            },
+            {
+              "$ref": "#/$defs/StepDirective"
             }
           ],
           "title": "Directive"
@@ -2696,10 +3343,16 @@
             "mapping": {
               "arrow": "#/$defs/ArrowDirective",
               "clear": "#/$defs/ClearDirective",
+              "erase": "#/$defs/EraseDirective",
               "mark": "#/$defs/MarkDirective",
+              "model": "#/$defs/ModelDirective",
+              "note": "#/$defs/NoteDirective",
+              "part": "#/$defs/PartDirective",
               "path": "#/$defs/PathDirective",
               "point": "#/$defs/PointDirective",
-              "scroll": "#/$defs/ScrollDirective"
+              "scroll": "#/$defs/ScrollDirective",
+              "step": "#/$defs/StepDirective",
+              "write": "#/$defs/WriteDirective"
             },
             "propertyName": "kind"
           },
@@ -2721,6 +3374,24 @@
             },
             {
               "$ref": "#/$defs/ClearDirective"
+            },
+            {
+              "$ref": "#/$defs/NoteDirective"
+            },
+            {
+              "$ref": "#/$defs/WriteDirective"
+            },
+            {
+              "$ref": "#/$defs/EraseDirective"
+            },
+            {
+              "$ref": "#/$defs/ModelDirective"
+            },
+            {
+              "$ref": "#/$defs/PartDirective"
+            },
+            {
+              "$ref": "#/$defs/StepDirective"
             }
           ],
           "title": "Directive"
@@ -3245,6 +3916,62 @@
       ],
       "title": "WorkerTaskStep",
       "type": "object"
+    },
+    "WriteDirective": {
+      "additionalProperties": false,
+      "description": "One line on a note: text, a title, a formula (a small TeX subset), a table row or a flow of boxes.",
+      "properties": {
+        "cells": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cells"
+        },
+        "kind": {
+          "const": "write",
+          "default": "write",
+          "title": "Kind",
+          "type": "string"
+        },
+        "note_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Note Id",
+          "type": "string"
+        },
+        "style": {
+          "default": "text",
+          "enum": [
+            "text",
+            "title",
+            "math",
+            "row",
+            "flow"
+          ],
+          "title": "Style",
+          "type": "string"
+        },
+        "text": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "note_id"
+      ],
+      "title": "WriteDirective",
+      "type": "object"
     }
   },
   "description": "Bundle model: one property per message family so every model lands in $defs.",
@@ -3328,6 +4055,10 @@
           "consent.request": "#/$defs/ConsentRequest",
           "conversation.started": "#/$defs/ConversationStarted",
           "error": "#/$defs/ErrorEvent",
+          "model.building": "#/$defs/ModelBuilding",
+          "model.done": "#/$defs/ModelDone",
+          "model.failed": "#/$defs/ModelFailed",
+          "model.part": "#/$defs/ModelPart",
           "pong": "#/$defs/Pong",
           "scene.building": "#/$defs/SceneBuilding",
           "scene.failed": "#/$defs/SceneFailed",
@@ -3397,6 +4128,18 @@
         },
         {
           "$ref": "#/$defs/SceneFailed"
+        },
+        {
+          "$ref": "#/$defs/ModelBuilding"
+        },
+        {
+          "$ref": "#/$defs/ModelPart"
+        },
+        {
+          "$ref": "#/$defs/ModelDone"
+        },
+        {
+          "$ref": "#/$defs/ModelFailed"
         },
         {
           "$ref": "#/$defs/ConsentRequest"

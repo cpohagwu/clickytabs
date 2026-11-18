@@ -35,6 +35,10 @@ export type ServerEvent =
   | SceneBuilding
   | SceneRender
   | SceneFailed
+  | ModelBuilding
+  | ModelPart
+  | ModelDone
+  | ModelFailed
   | ConsentRequest
   | TaskStarted
   | TaskStep
@@ -88,6 +92,8 @@ export interface PageContext {
    * @maxItems 400
    */
   elements?: ElementMark[];
+  model?: OpenModel | null;
+  notes?: OpenNote[];
   scene?: OpenScene | null;
   screenshot?: Screenshot | null;
   selection?: string | null;
@@ -119,6 +125,22 @@ export interface ElementMark {
     | 'current'
   )[];
   tag?: string;
+}
+/**
+ * The model floating in front of the page (a catalog prefab, or a build when `prefab` is None).
+ */
+export interface OpenModel {
+  model_id: string;
+  prefab?: string | null;
+  title?: string;
+}
+/**
+ * A sticky note the companion wrote in this tab, so a follow-up can add to it.
+ */
+export interface OpenNote {
+  note_id: string;
+  text?: string;
+  title?: string;
 }
 /**
  * The scene the companion is showing in front of the page, so a follow-up can change it.
@@ -358,7 +380,18 @@ export interface SpeechSegment {
 export interface TimedDirective {
   at_char: number;
   directive:
-    PointDirective | MarkDirective | ArrowDirective | PathDirective | ScrollDirective | ClearDirective;
+    | PointDirective
+    | MarkDirective
+    | ArrowDirective
+    | PathDirective
+    | ScrollDirective
+    | ClearDirective
+    | NoteDirective
+    | WriteDirective
+    | EraseDirective
+    | ModelDirective
+    | PartDirective
+    | StepDirective;
 }
 export interface PointDirective {
   kind: 'point';
@@ -391,6 +424,57 @@ export interface ScrollDirective {
 export interface ClearDirective {
   kind: 'clear';
 }
+/**
+ * Start a sticky note; it becomes the current note. `near` places it beside a page element.
+ */
+export interface NoteDirective {
+  kind: 'note';
+  near?: string | null;
+  note_id: string;
+  title?: string | null;
+}
+/**
+ * One line on a note: text, a title, a formula (a small TeX subset), a table row or a flow of boxes.
+ */
+export interface WriteDirective {
+  cells?: string[] | null;
+  kind: 'write';
+  note_id: string;
+  style?: 'text' | 'title' | 'math' | 'row' | 'flow';
+  text?: string;
+}
+/**
+ * Remove every note and model the companion made in this tab.
+ */
+export interface EraseDirective {
+  kind: 'erase';
+}
+/**
+ * Show a model from the catalog (`prefab`), floating in front of the page.
+ */
+export interface ModelDirective {
+  kind: 'model';
+  model_id: string;
+  prefab: string;
+  title?: string | null;
+}
+/**
+ * Light up and label one part of the current model.
+ */
+export interface PartDirective {
+  kind: 'part';
+  label: string;
+  model_id: string;
+  name: string;
+}
+/**
+ * Switch the current model to one of its named stages (the strokes of an engine).
+ */
+export interface StepDirective {
+  kind: 'step';
+  model_id: string;
+  name: string;
+}
 export interface SpeechAudio {
   data_b64: string;
   index: number;
@@ -407,7 +491,18 @@ export interface SpeechSegmentEnd {
 }
 export interface VisualDirectiveEvent {
   directive:
-    PointDirective | MarkDirective | ArrowDirective | PathDirective | ScrollDirective | ClearDirective;
+    | PointDirective
+    | MarkDirective
+    | ArrowDirective
+    | PathDirective
+    | ScrollDirective
+    | ClearDirective
+    | NoteDirective
+    | WriteDirective
+    | EraseDirective
+    | ModelDirective
+    | PartDirective
+    | StepDirective;
   turn_id: string;
   type: 'visual.directive';
 }
@@ -442,6 +537,100 @@ export interface SceneFailed {
   scene_id: string;
   turn_id: string;
   type: 'scene.failed';
+}
+/**
+ * The brain asked for a model the catalog lacks: the codegen model is describing it as kit parts.
+ */
+export interface ModelBuilding {
+  model_id: string;
+  title?: string;
+  turn_id: string;
+  type: 'model.building';
+}
+/**
+ * One validated part of a model being built; parts arrive one by one as the codegen model writes them.
+ */
+export interface ModelPart {
+  model_id: string;
+  part: PartSpec;
+  turn_id: string;
+  type: 'model.part';
+}
+/**
+ * One part. `size` depends on the shape: box [w, h, d]; sphere [r]; cylinder, cone, capsule [r, h]; torus
+ * [radius, tube]; ring [inner, outer]; disc [r]; gear [radius, thickness, teeth]; blades [radius, count];
+ * helix [radius, height, turns]; arrow [length]; tube [thickness] along `points`; lathe [thickness] around the
+ * profile `points` (x = radius, y = height).
+ */
+export interface PartSpec {
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  at?: [number, number, number];
+  label?: string | null;
+  material?:
+    | 'steel'
+    | 'dark-steel'
+    | 'copper'
+    | 'brass'
+    | 'glass'
+    | 'rubber'
+    | 'plastic-red'
+    | 'plastic-blue'
+    | 'plastic-green'
+    | 'plastic-yellow'
+    | 'plastic-white'
+    | 'plastic-black'
+    | 'glow-blue'
+    | 'glow-orange'
+    | 'water'
+    | 'leaf';
+  motion?: PartMotion | null;
+  name: string;
+  parent?: string | null;
+  points?: [number, number, number][] | null;
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  rotate?: [number, number, number];
+  shape:
+    | 'box'
+    | 'sphere'
+    | 'cylinder'
+    | 'cone'
+    | 'torus'
+    | 'ring'
+    | 'disc'
+    | 'capsule'
+    | 'tube'
+    | 'lathe'
+    | 'gear'
+    | 'blades'
+    | 'helix'
+    | 'arrow';
+  size?: number[];
+}
+export interface PartMotion {
+  amount?: number;
+  axis?: 'x' | 'y' | 'z';
+  speed?: number;
+  type: 'spin' | 'oscillate' | 'orbit' | 'pulse' | 'flow';
+}
+export interface ModelDone {
+  model_id: string;
+  ms?: number | null;
+  parts: number;
+  skipped?: number;
+  turn_id: string;
+  type: 'model.done';
+}
+export interface ModelFailed {
+  error: string;
+  model_id: string;
+  turn_id: string;
+  type: 'model.failed';
 }
 /**
  * The brain proposed a browser task: ask the user. The extension works out the sites itself (cookie scope =

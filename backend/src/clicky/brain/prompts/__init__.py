@@ -37,6 +37,21 @@ def coordinates_rule(info: ModelInfo) -> str:
     return _NO_COORDINATES
 
 
+@cache
+def models_list(variant: PromptVariant) -> str:
+    """The catalog for the prompt: ids, parts and stages for big models; ids only for small ones."""
+    from clicky.kit.catalog import PREFABS
+
+    if variant == "compact":
+        return ", ".join(PREFABS)
+    lines = []
+    for prefab in PREFABS.values():
+        steps = f"; stages {', '.join(prefab.steps)}" if prefab.steps else ""
+        lines.append(f"  {prefab.id} ({prefab.blurb}): parts {', '.join(p.name for p in prefab.parts)}{steps}")
+    return "\n".join(lines)
+
+
 def system_prompt(info: ModelInfo | None) -> str:
     info = info or _UNKNOWN
-    return template(info.prompt).replace("{{COORDINATES}}", coordinates_rule(info)).strip()
+    return (template(info.prompt).replace("{{COORDINATES}}", coordinates_rule(info))
+            .replace("{{MODELS}}", models_list(info.prompt)).strip())

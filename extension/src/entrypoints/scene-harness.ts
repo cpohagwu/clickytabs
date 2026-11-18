@@ -12,7 +12,12 @@
  *   pointer/wheel/key events and resizes, and watches the Worker's heartbeat: a frozen Worker is terminated.
  * - `render` svg/html: sanitized markup (lib/scene/sanitize.ts) adopted into this page; no code runs.
  * - Each render answers one `result` (ok, or why not); a scene that breaks later sends `late-error`.
+ * - `kit.start` / `kit.op` (the kit frame only): the kit's long-lived Worker draws our own models (prefabs and
+ *   builds, lib/kit/runtime.ts); this page draws their labels (lib/kit/labels.ts) and answers `kit.ready`,
+ *   `kit.parts` and `kit.error`. No model-written code runs there.
  */
+import { LabelLayer } from '@/lib/kit/labels';
+import { type KitOp, parseKitOp } from '@/lib/kit/types';
 import SceneWorker from '@/lib/scene/worker?worker&inline';
 import { sanitizeScene } from '@/lib/scene/sanitize';
 import {
@@ -263,6 +268,97 @@ export default defineUnlistedScript(() => {
     }
   }
 
+  // ------------------------------------------------------------------------------------------------- kit
+
+  let kitView: { worker: Worker; labels: LabelLayer; stop(): void } | null = null;
+
+  function startKitView(): NonNullable<typeof kitView> {
+    if (kitView) return kitView;
+    const root = document.createElement('div');
+    root.id = 'kit';
+    const canvas = document.createElement('canvas');
+    canvas.className = 'cc-canvas';
+    const overlay = document.createElement('div');
+    overlay.className = 'kit-labels';
+    root.append(canvas, overlay);
+    document.body.append(root);
+    const labels = new LabelLayer(overlay);
+    const token = randomToken();
+    const worker = new SceneWorker({ name: 'clickytabs-kit' });
+    let lastBeat = performance.now();
+    const report = (modelId: string | null, error: string): void => {
+      port?.postMessage({ type: 'kit.error', modelId, error: error.slice(0, 300) });
+    };
+    const resize = new ResizeObserver(() => {
+      const rect = root.getBoundingClientRect();
+      worker.postMessage({ type: 'resize', width: Math.max(1, Math.round(rect.width)),
+        height: Math.max(1, Math.round(rect.height)), dpr: devicePixelRatio } satisfies WorkerRequest);
+    });
+    const watch = setInterval(() => {
+      if (document.visibilityState !== 'visible') {
+        lastBeat = performance.now();
+        return;
+      }
+      if (performance.now() - lastBeat > FROZEN_MS) {
+        view.stop();
+        report(null, 'the model view stopped responding and was restarted');
+      }
+    }, WATCH_EVERY_MS);
+    const view = {
+      worker,
+      labels,
+      stop: () => {
+        clearInterval(watch);
+        resize.disconnect();
+        worker.terminate();
+        root.remove();
+        kitView = null;
+      },
+    };
+    worker.onmessage = (event: MessageEvent<WorkerReply>) => {
+      const message = event.data;
+      if (!message || typeof message !== 'object' || message.token !== token) return;
+      lastBeat = performance.now();
+      switch (message.type) {
+        case 'kit.ready':
+        case 'kit.parts':
+          port?.postMessage({ type: message.type, modelId: message.modelId, parts: message.parts });
+          break;
+        case 'kit.labels':
+          labels.update(message.labels, message.cx, message.cy);
+          break;
+        case 'kit.error':
+          report(message.modelId, message.message);
+          break;
+        case 'error':
+          report(null, message.message);
+          break;
+        default:
+          break;
+      }
+    };
+    worker.onerror = (event: ErrorEvent) => {
+      event.preventDefault();
+      view.stop();
+      report(null, event.message || 'the model view failed');
+    };
+    resize.observe(root);
+    const rect = root.getBoundingClientRect();
+    const offscreen = canvas.transferControlToOffscreen();
+    worker.postMessage({
+      type: 'init', token, kind: 'kit', canvas: offscreen, width: Math.max(1, Math.round(rect.width || innerWidth)),
+      height: Math.max(1, Math.round(rect.height || innerHeight)), dpr: devicePixelRatio, code: '',
+    } satisfies WorkerRequest, [offscreen]);
+    kitView = view;
+    return view;
+  }
+
+  function kitOp(op: KitOp): void {
+    const view = startKitView();
+    if (op.op === 'show' || op.op === 'build' || op.op === 'dispose') view.labels.clear();
+    view.worker.postMessage({ type: 'kit', op } satisfies WorkerRequest);
+  }
+
   const onMessage = (event: MessageEvent): void => {
     if (event.source !== window.parent || !isInit(event.data)) return;
     if (event.data.nonce !== expected || event.ports.length !== 1) return;
@@ -274,6 +370,11 @@ export default defineUnlistedScript(() => {
       const data = message.data as { type?: unknown } | null;
       if (data?.type === 'ping') received.postMessage({ type: 'pong', at: Date.now() });
       else if (data?.type === 'dispose') dispose();
+      else if (data?.type === 'kit.start') startKitView();
+      else if (data?.type === 'kit.op') {
+        const op = parseKitOp((data as { op?: unknown }).op);
+        if (op) kitOp(op);
+      }
       else if (isRenderRequest(data)) void render(data).then((result) => received.postMessage(result));
     };
   };

@@ -22,9 +22,15 @@ self-hosted Python backend.
 
 - **Talk about the page.** Each question carries a screenshot and a map of the page's elements. The answer is spoken
   and captioned, and the pointer flies to "the Sign in button" as the voice says it.
-- **Show things.** "Show me how a four-stroke engine works", "draw the TCP handshake", "compare these plans in a
-  table": a separate code model writes a three.js, canvas, SVG or HTML scene that runs in a sandbox on a stage
-  labelled *AI-generated*. Follow-ups edit it ("make it spin slower").
+- **Write it down.** "Explain the chain rule": it writes on sticky notes in front of the page while it talks, line
+  by line as the voice gets there: short lines, formulas, small tables, and steps joined by arrows.
+- **Show how things work.** "How does a jet engine work?": a 3D model floats beside the page at once, and each part
+  lights up with a numbered label as the voice names it. Eleven hand-built models (engines, motors, gears, the solar
+  system, the Earth, atoms, DNA, cells, neurons, neural networks); anything else is assembled from simple parts while
+  it talks.
+- **Draw scenes.** "Draw the TCP handshake", "simulate a bouncing ball", "compare these plans in a table": a separate
+  code model writes a three.js, canvas, SVG or HTML scene that runs in a sandbox on a stage labelled *AI-generated*.
+  Follow-ups edit it ("make it spin slower").
 - **Do things.** "Add the blue mug in large to my cart." A consent window shows the task word for word and which
   site's login it would use. A [browser-use](https://github.com/browser-use/browser-use) agent then works in a fresh
   browser profile, never leaves the sites you allowed, shows each step, and asks before ordering, paying or sending.

@@ -41,6 +41,9 @@ export interface PageSnapshot {
   phases: Record<string, number>;
   /** The scene the companion's stage is showing, if any: the brain may be asked to change it. */
   scene?: { scene_id: string; title: string } | null;
+  /** The notes and the model the companion is showing: the brain may add to them or name the model's parts. */
+  notes?: { note_id: string; title: string; text: string }[];
+  model?: { model_id: string; prefab: string | null; title: string } | null;
 }
 
 type State = NonNullable<ElementMark['states']>[number];

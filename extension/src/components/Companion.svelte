@@ -4,12 +4,16 @@
 
   import AgentTracker from '@/components/AgentTracker.svelte';
   import Hud from '@/components/Hud.svelte';
+  import ModelFloat from '@/components/ModelFloat.svelte';
+  import NoteBoard from '@/components/NoteBoard.svelte';
   import Orb from '@/components/Orb.svelte';
   import ScenePanel from '@/components/ScenePanel.svelte';
   import { APP_NAME } from '@/lib/brand';
   import { companion, displayOrb } from '@/lib/companion';
   import type { CompanionController } from '@/lib/companion-controller';
+  import type { KitController } from '@/lib/kit/controller';
   import type { LayoutProbe } from '@/lib/messages';
+  import type { NoteBoard as Board } from '@/lib/notes/store';
   import { clamp, type Point, type Size } from '@/lib/overlay/geometry';
   import { OverlayRenderer } from '@/lib/overlay/renderer';
   import type { Rgb } from '@/lib/page-context/capture';
@@ -23,7 +27,10 @@
     stage: StageController;
     /** The browser-task tracker. */
     tracker: TrackerController;
+    board: Board;
+    kit: KitController;
     /** Receives the hidden element the sandbox probe frame (debug.scenePing) is mounted in. */
+    /** Receives the element the kit frame (models; also the debug.scenePing probe) is mounted in. */
     onSceneSlot: (slot: HTMLElement) => void;
     /**
      * Press and hold the orb to talk (the new tab page, where the address bar keeps the keyboard until the page is
@@ -32,7 +39,7 @@
     holdToTalk?: { start(): void; end(): void };
   }
 
-  let { controller, stage, tracker, onSceneSlot, holdToTalk }: Props = $props();
+  let { controller, stage, tracker, board, kit, onSceneSlot, holdToTalk }: Props = $props();
 
   type Side = 'left' | 'right';
   interface Dock {
@@ -52,7 +59,6 @@
 
   let layer: HTMLDivElement;
   let canvas: HTMLCanvasElement;
-  let sceneSlot: HTMLDivElement;
   let orbButton: HTMLButtonElement;
   let sentinelEl: HTMLDivElement;
 
@@ -267,7 +273,6 @@
   }
 
   onMount(() => {
-    onSceneSlot(sceneSlot);
     const renderer = new OverlayRenderer(canvas, { reducedMotion: reduceMotion });
     controller.attachView({
       renderer,
@@ -407,7 +412,8 @@
     </button>
   </div>
 
-  <div bind:this={sceneSlot} class="cc-scene-slot"></div>
+  <ModelFloat {kit} onBody={onSceneSlot} />
+  <NoteBoard {board} />
 </div>
 
 <style>
@@ -433,8 +439,9 @@
   .cc-layer[data-visible='false'] {
     display: none;
   }
-  /* Capture: everything but the sentinel turns invisible (opacity keeps focus in the HUD input). */
-  .cc-layer[data-capturing='true'] > :not(.cc-sentinel) {
+  /* Capture: everything but the sentinel turns invisible (opacity keeps focus in the HUD input). Global, so the
+     roots of child components (scene panel, tracker, notes, model) match too, not only this component's elements. */
+  .cc-layer[data-capturing='true'] > :global(:not(.cc-sentinel)) {
     opacity: 0 !important;
     transition: none !important;
     animation-play-state: paused;
@@ -517,18 +524,6 @@
     box-shadow: var(--cc-shadow), 0 0 22px rgb(255 77 109 / 0.3);
   }
 
-  .cc-scene-slot {
-    position: fixed;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-  }
-  .cc-scene-slot :global(.cc-scene-frame) {
-    width: 1px;
-    height: 1px;
-    border: 0;
-    opacity: 0;
-  }
 
   @keyframes cc-bubble-in {
     from {

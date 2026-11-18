@@ -28,22 +28,38 @@ from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
 from clicky.capabilities.base import CoordSpace
+from clicky.kit.catalog import PREFABS, find_part, find_prefab, find_step
 from clicky.protocol.events import (
+    MAX_FLOW_BOXES,
+    MAX_NOTE_TEXT_CHARS,
+    MAX_ROW_CELLS,
     ArrowDirective,
     ClearDirective,
     Directive,
+    EraseDirective,
     MarkDirective,
+    ModelDirective,
+    NoteDirective,
+    PartDirective,
     PathDirective,
     PointDirective,
     ScrollDirective,
+    StepDirective,
+    WriteDirective,
 )
 from clicky.protocol.page import PageContext
 
 log = logging.getLogger(__name__)
 
-INLINE_TAGS = frozenset({"point", "mark", "arrow", "path", "scroll", "clear"})
-BLOCK_TAGS = frozenset({"scene", "task"})
-KNOWN_TAGS = INLINE_TAGS | BLOCK_TAGS
+POINTER_TAGS = frozenset({"point", "mark", "arrow", "path", "scroll", "clear"})
+NOTE_TAGS = frozenset({"note", "erase"})
+MODEL_TAGS = frozenset({"show", "part", "step"})
+INLINE_TAGS = POINTER_TAGS | NOTE_TAGS | MODEL_TAGS
+# Line tags hold one line of a note. They are forgiving: a line ends at its closing tag, a newline, the next known tag,
+# MAX_LINE_CHARS or the end of the reply, so a forgotten "</w>" never swallows the rest of the answer.
+LINE_TAGS = frozenset({"w", "row", "flow"})
+BLOCK_TAGS = frozenset({"scene", "task", "build"})
+KNOWN_TAGS = INLINE_TAGS | LINE_TAGS | BLOCK_TAGS
 # Formatting/wrapper tags some models emit around (or inside) an answer: dropped without a word.
 SILENT_TAGS = frozenset({
     "a", "answer", "b", "br", "code", "div", "em", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "i", "kbd", "li", "ol",
@@ -52,8 +68,11 @@ SILENT_TAGS = frozenset({
 })
 MAX_TAG_CHARS = 400                       # "<point ... />" longer than this is malformed
 MAX_UNKNOWN_TAG_CHARS = 40                # "<b>", "<Enter>"; a longer "<word ..." without ">" is plain text
-MAX_BLOCK_CHARS = {"scene": 60_000, "task": 2_000}
-MAX_DIRECTIVES_PER_TURN = 8
+MAX_BLOCK_CHARS = {"scene": 60_000, "task": 2_000, "build": 2_000}
+MAX_LINE_CHARS = 300
+MAX_DIRECTIVES_PER_TURN = 8               # pointer tags
+MAX_NOTE_DIRECTIVES = 30                  # notes, lines, erase
+MAX_MODEL_DIRECTIVES = 12                 # show, part, step
 MAX_LABEL_CHARS = 60
 MAX_PATH_POINTS = 64
 
@@ -88,7 +107,20 @@ class RawBlock:
     body: str
 
 
-ParserEvent = SpeechText | RawTag | RawBlock
+@dataclass(frozen=True)
+class RawLine:
+    """A line tag (<w>, <row>, <flow>) and its content, which is never spoken."""
+
+    at_char: int
+    name: str
+    attrs: dict[str, str]
+    body: str
+
+
+ParserEvent = SpeechText | RawTag | RawBlock | RawLine
+# Where an unclosed line ends: a newline, or the start of any known tag (its own closing tag included).
+_LINE_STOP = re.compile(r"\n|<\s*/?\s*(" + "|".join(sorted(KNOWN_TAGS, key=len, reverse=True)) + r")(?![\w-])",
+                        re.IGNORECASE)
 
 
 def parse_attrs(text: str) -> dict[str, str]:
@@ -104,6 +136,7 @@ class DirectiveParser:
         self._buffer = ""
         self._spoken = 0                  # characters of speech text emitted so far
         self._block: tuple[str, dict[str, str], int] | None = None   # (name, attrs, at_char) of an open block tag
+        self._line: tuple[str, dict[str, str], int] | None = None    # the same for an open line tag
         self.dropped = 0                  # malformed or oversized tags
 
     @property
@@ -116,6 +149,11 @@ class DirectiveParser:
 
     def close(self) -> list[ParserEvent]:
         events = self._drain(final=True)
+        if self._line is not None:        # the reply ended inside a line: that is where the line ends
+            name, attrs, at_char = self._line
+            events.append(RawLine(at_char, name, attrs, self._buffer[:MAX_LINE_CHARS].strip()))
+            self._line = None
+            self._buffer = ""
         if self._block is not None:
             log.debug("unterminated <%s> block dropped", self._block[0])
             self.dropped += 1
@@ -135,6 +173,10 @@ class DirectiveParser:
     def _drain(self, *, final: bool) -> list[ParserEvent]:
         events: list[ParserEvent] = []
         while self._buffer:
+            if self._line is not None:
+                if not self._close_line(events, final=final):
+                    break
+                continue
             if self._block is not None:
                 if not self._close_block(events):
                     break
@@ -166,6 +208,28 @@ class DirectiveParser:
         events.append(RawBlock(at_char, name, attrs, self._buffer[:end.start()]))
         self._buffer = self._buffer[end.end():]
         self._block = None
+        return True
+
+    def _close_line(self, events: list[ParserEvent], *, final: bool) -> bool:
+        """Consume an open line's content up to where it ends; False = wait for more input."""
+        assert self._line is not None
+        name, attrs, at_char = self._line
+        buffer = self._buffer
+        stop = _LINE_STOP.search(buffer, 0, MAX_LINE_CHARS + 1)
+        if stop is not None and stop.end() == len(buffer) and stop.group(1) and not final:
+            stop = None                   # "<w" at the end of a chunk may still grow into "<wrap": wait
+        if stop is None:
+            if len(buffer) <= MAX_LINE_CHARS and not final:
+                return False
+            end = rest = min(len(buffer), MAX_LINE_CHARS)
+        else:
+            end = rest = stop.start()
+            closing = re.match(rf"</\s*{name}\s*>", buffer[end:], re.IGNORECASE)
+            if closing is not None:
+                rest = end + closing.end()            # its own closing tag goes with it
+        events.append(RawLine(at_char, name, attrs, buffer[:end].strip()))
+        self._buffer = buffer[rest:]
+        self._line = None
         return True
 
     def _tag(self, events: list[ParserEvent], *, final: bool) -> bool:
@@ -220,6 +284,12 @@ class DirectiveParser:
             else:
                 self._block = (name, attrs, self._spoken)
             return True
+        if name in LINE_TAGS:
+            if self_closing:
+                events.append(RawLine(self._spoken, name, attrs, ""))
+            else:
+                self._line = (name, attrs, self._spoken)
+            return True
         events.append(RawTag(self._spoken, name, attrs))
         return True
 
@@ -246,6 +316,16 @@ class SceneRequest:
     brief: str
 
 
+@dataclass(frozen=True)
+class BuildRequest:
+    """A model the catalog lacks (<build>, or <show> of an unknown model): the codegen model describes it as kit parts
+    (brain/builds.py), which the extension draws as they arrive."""
+
+    model_id: str
+    title: str
+    brief: str
+
+
 @dataclass
 class DirectiveStats:
     total: int = 0
@@ -262,6 +342,18 @@ def _label(attrs: dict[str, str]) -> str | None:
     return label[:MAX_LABEL_CHARS] or None
 
 
+def _line_text(text: str | None, limit: int = MAX_NOTE_TEXT_CHARS) -> str:
+    return " ".join((text or "").split())[:limit]
+
+
+def _family(name: str) -> str:
+    if name in NOTE_TAGS or name in LINE_TAGS:
+        return "note"
+    if name in MODEL_TAGS or name == "build":
+        return "model"
+    return "pointer"
+
+
 def _number(value: str | None) -> float | None:
     if value is None:
         return None
@@ -276,12 +368,20 @@ class DirectiveValidator:
     """Checks raw tags against the turn's page and converts coordinates to screenshot pixels."""
 
     def __init__(self, page: PageContext | None, coord_space: CoordSpace | None, *,
-                 max_directives: int = MAX_DIRECTIVES_PER_TURN) -> None:
+                 max_directives: int = MAX_DIRECTIVES_PER_TURN, id_prefix: str = "turn") -> None:
         self.stats = DirectiveStats()
         self._ids = {mark.id for mark in page.elements} if page else set()
         self._page = page
         self._coord_space = coord_space if page is not None else None
-        self._max = max_directives
+        self._limits = {"pointer": max_directives, "note": MAX_NOTE_DIRECTIVES, "model": MAX_MODEL_DIRECTIVES}
+        self._used = {"pointer": 0, "note": 0, "model": 0}
+        # Notes and models live in the tab, not in the backend: each turn starts from what the page context says is
+        # showing (the newest note is the current one) and names new ones after the turn.
+        self._prefix = re.sub(r"[^A-Za-z0-9_-]", "", id_prefix)[:6] or "turn"
+        self._minted = 0
+        self.note_id: str | None = page.notes[-1].note_id if page is not None and page.notes else None
+        self.model: tuple[str, str | None] | None = (
+            (page.model.model_id, page.model.prefab) if page is not None and page.model is not None else None)
         if page is not None and page.screenshot is not None:
             self._width, self._height = float(page.screenshot.width), float(page.screenshot.height)
         elif page is not None:
@@ -328,21 +428,40 @@ class DirectiveValidator:
     def _reject(self, tag: str, why: str) -> None:
         self.stats.problems.append(f"<{tag}>: {why}")
 
-    def check(self, tag: RawTag) -> Directive | None:
-        self.stats.total += 1
-        if self.stats.valid >= self._max:
-            self._reject(tag.name, f"more than {self._max} directives in one reply")
-            return None
-        directive = self._build(tag)
-        if directive is not None:
-            self.stats.valid += 1
-        return directive
+    def _mint(self, kind: str) -> str:
+        self._minted += 1
+        return f"{self._prefix}-{kind}{self._minted}"
 
-    def _build(self, tag: RawTag) -> Directive | None:
+    def _admit(self, name: str, count: int = 1) -> bool:
+        """Room for `count` more directives of this tag's family in this reply."""
+        family = _family(name)
+        if self._used[family] + count > self._limits[family]:
+            self._reject(name, f"more than {self._limits[family]} {family} directives in one reply")
+            return False
+        return True
+
+    def _accept(self, name: str, count: int = 1) -> None:
+        self._used[_family(name)] += count
+        self.stats.valid += 1
+
+    def check(self, tag: RawTag) -> Directive | BuildRequest | None:
+        self.stats.total += 1
+        if not self._admit(tag.name):
+            return None
+        result = self._build(tag)
+        if result is not None:
+            self._accept(tag.name)
+        return result
+
+    def _build(self, tag: RawTag) -> Directive | BuildRequest | None:
         attrs = tag.attrs
         name = tag.name
         if name == "clear":
             return ClearDirective()
+        if name in NOTE_TAGS:
+            return self._note(name, attrs)
+        if name in MODEL_TAGS:
+            return self._model(name, attrs)
         if self._page is None:
             self._reject(name, "no page context this turn")
             return None
@@ -384,6 +503,93 @@ class DirectiveValidator:
         self._reject(name, "unknown directive")
         return None
 
+    # ------------------------------------------------------------------------------------------- notes, models
+
+    def _note(self, name: str, attrs: dict[str, str]) -> Directive | None:
+        if name == "erase":
+            self.note_id = None
+            self.model = None
+            return EraseDirective()
+        self.note_id = self._mint("n")
+        return NoteDirective(note_id=self.note_id, title=_line_text(attrs.get("title"), 80) or None,
+                             near=self.element(attrs.get("near")))
+
+    def _model(self, name: str, attrs: dict[str, str]) -> Directive | BuildRequest | None:
+        if name == "show":
+            wanted = _line_text(attrs.get("model") or attrs.get("name") or attrs.get("id"), 80)
+            title = _line_text(attrs.get("title"), 80)
+            if not wanted:
+                self._reject(name, "missing model")
+                return None
+            model_id = self._mint("m")
+            prefab = find_prefab(wanted)
+            if prefab is None:                        # not in the catalog: the codegen model describes it
+                self.model = (model_id, None)
+                return BuildRequest(model_id=model_id, title=title or wanted[:1].upper() + wanted[1:], brief=wanted)
+            self.model = (model_id, prefab.id)
+            return ModelDirective(model_id=model_id, prefab=prefab.id, title=title or prefab.title)
+        if self.model is None:
+            self._reject(name, "no model is showing")
+            return None
+        model_id, prefab_id = self.model
+        prefab = PREFABS.get(prefab_id) if prefab_id else None
+        if prefab is None:
+            self._reject(name, "only catalog models have named parts and steps")
+            return None
+        if name == "part":
+            part = find_part(prefab, attrs.get("name") or attrs.get("to"))
+            if part is None:
+                self._reject(name, f"{prefab.id} has no part {attrs.get('name')!r}")
+                return None
+            return PartDirective(model_id=model_id, name=part.name, label=_label(attrs) or part.label)
+        step = find_step(prefab, attrs.get("name"))
+        if step is None:
+            self._reject(name, f"{prefab.id} has no step {attrs.get('name')!r}")
+            return None
+        return StepDirective(model_id=model_id, name=step)
+
+    def line(self, raw: RawLine) -> list[Directive]:
+        """A note line (<w>, <row>, <flow>); a line with no note open starts one first."""
+        self.stats.total += 1
+        directive = self._line(raw)
+        if directive is None:
+            return []
+        opens = self.note_id is None
+        if not self._admit(raw.name, 2 if opens else 1):
+            return []
+        out: list[Directive] = []
+        if opens:
+            self.note_id = self._mint("n")
+            out.append(NoteDirective(note_id=self.note_id))
+        out.append(directive.model_copy(update={"note_id": self.note_id}))
+        self._accept(raw.name, len(out))
+        return out
+
+    def _line(self, raw: RawLine) -> WriteDirective | None:
+        text = _line_text(raw.body)
+        if not text:
+            self._reject(raw.name, "empty line")
+            return None
+        placeholder = "pending"                       # the real note id is set by line()
+        if raw.name == "row":
+            cells = [_line_text(cell, 80) for cell in text.strip().strip("|").split("|")]
+            cells = [cell for cell in cells if cell][:MAX_ROW_CELLS]
+            if not cells:
+                self._reject(raw.name, "a row needs cells separated by |")
+                return None
+            return WriteDirective(note_id=placeholder, style="row", text=" | ".join(cells), cells=cells)
+        if raw.name == "flow":
+            boxes = [_line_text(box, 80) for box in re.split(r"\s*(?:->|=>|\u2192|\u27f6)\s*", text)]
+            boxes = [box for box in boxes if box][:MAX_FLOW_BOXES]
+            if not boxes:
+                self._reject(raw.name, "a flow needs boxes separated by ->")
+                return None
+            return WriteDirective(note_id=placeholder, style="flow", text=" \u2192 ".join(boxes), cells=boxes)
+        style = (raw.attrs.get("as") or raw.attrs.get("style") or "text").strip().lower()
+        kind = ("math" if style in ("math", "formula", "tex", "latex", "equation")
+                else "title" if style in ("title", "heading") else "text")
+        return WriteDirective(note_id=placeholder, style=kind, text=text)  # type: ignore[arg-type]
+
     def _why(self, ref: str | None, x: str | None = None) -> str:
         if ref and _ELEMENT_ID.match(ref):
             return f"{ref.strip()} is not an element of this page"
@@ -393,9 +599,11 @@ class DirectiveValidator:
 
     # --------------------------------------------------------------------------------------------- blocks
 
-    def block(self, block: RawBlock) -> TaskRequest | SceneRequest | None:
+    def block(self, block: RawBlock) -> TaskRequest | SceneRequest | BuildRequest | None:
         if block.name == "task":
             return self.task(block)
+        if block.name == "build":
+            return self.build(block)
         kind = (block.attrs.get("kind") or "").strip().lower()
         title = " ".join((block.attrs.get("title") or "").split())[:80]
         brief = block.body.strip()
@@ -403,6 +611,20 @@ class DirectiveValidator:
             self._reject("scene", "needs kind three|canvas|svg|html and a brief")
             return None
         return SceneRequest(kind, title, brief)
+
+    def build(self, block: RawBlock) -> BuildRequest | None:
+        self.stats.total += 1
+        title = _line_text(block.attrs.get("title"), 80)
+        brief = block.body.strip()[:MAX_BLOCK_CHARS["build"]]
+        if not (title or brief):
+            self._reject("build", "needs a title or a brief")
+            return None
+        if not self._admit("build"):
+            return None
+        model_id = self._mint("m")
+        self.model = (model_id, None)
+        self._accept("build")
+        return BuildRequest(model_id=model_id, title=title or "Model", brief=brief or title)
 
     def task(self, block: RawBlock) -> TaskRequest | None:
         goal = " ".join(block.body.split())
@@ -432,13 +654,26 @@ def _bare(host: str | None) -> str:
 # ---------------------------------------------------------------------------------------------- combined stream
 
 
+def _spoken_line(directive: Directive) -> str:
+    """How a note line sounds when it has to stand in for words: a formula is "this", a flow its steps."""
+    if not isinstance(directive, WriteDirective):
+        return ""
+    if directive.style == "math":
+        return "this"
+    if directive.style == "flow" and directive.cells:
+        return ", then ".join(directive.cells)
+    if directive.style == "row" and directive.cells:
+        return ", ".join(directive.cells)
+    return directive.text
+
+
 @dataclass(frozen=True)
 class DirectiveAt:
     at_char: int
     directive: Directive
 
 
-ReplyEvent = SpeechText | DirectiveAt | TaskRequest | SceneRequest
+ReplyEvent = SpeechText | DirectiveAt | TaskRequest | SceneRequest | BuildRequest
 
 
 LABEL_HOLD_CHARS = 24                     # speech held after a labelled tag while deciding whether its name follows
@@ -458,9 +693,9 @@ class ReplyParser:
     that name the thing after the tag (as the prompts ask) are never changed.
     """
 
-    def __init__(self, page: PageContext | None, coord_space: CoordSpace | None) -> None:
+    def __init__(self, page: PageContext | None, coord_space: CoordSpace | None, *, id_prefix: str = "turn") -> None:
         self.parser = DirectiveParser()
-        self.validator = DirectiveValidator(page, coord_space)
+        self.validator = DirectiveValidator(page, coord_space, id_prefix=id_prefix)
         self.raw: list[str] = []          # the reply exactly as written (tags included): history replays it
         self.spoken_labels = 0            # labels spoken in place of missing words
         self._label: str | None = None    # label of the last tag, while deciding whether its name follows
@@ -469,6 +704,8 @@ class ReplyParser:
         self._tail = ""                   # last speech character emitted
         self._recent = ""                 # the last few dozen characters of speech emitted
         self._squeeze = False             # after a removed <scene>/<task> block: drop the doubled whitespace
+        self._line_words: str | None = None   # a line written mid-sentence, until we know if it replaced words
+        self._line_held = ""
 
     @property
     def stats(self) -> DirectiveStats:
@@ -492,12 +729,29 @@ class ReplyParser:
                 if event.text:
                     self._speech(event.text, out)
             elif isinstance(event, RawTag):
-                if (directive := self.validator.check(event)) is not None:
+                directive = self.validator.check(event)
+                if isinstance(directive, BuildRequest):
+                    self._settle(out)
+                    out.append(directive)
+                    self._squeeze = True
+                elif directive is not None:
                     self._settle(out)
                     out.append(DirectiveAt(event.at_char + self._shift, directive))
                     label = getattr(directive, "label", None)
                     if isinstance(directive, PointDirective | MarkDirective) and label:
                         self._label = label
+                if event.name not in POINTER_TAGS:
+                    self._squeeze = True          # "Here it is. <show/> This is" -> one space, even if dropped
+            elif isinstance(event, RawLine):
+                self._settle(out)
+                self._flush_line(out, final=False)
+                written = self.validator.line(event)
+                for directive in written:
+                    out.append(DirectiveAt(event.at_char + self._shift, directive))
+                self._squeeze = True      # "another, <w>...</w> you" -> "another, you"
+                before = self._recent.rstrip()
+                if written and before and before[-1] not in ".!?:":
+                    self._line_words = _spoken_line(written[-1])
             else:
                 request = self.validator.block(event)
                 self._settle(out)
@@ -505,10 +759,17 @@ class ReplyParser:
                 if request is not None:
                     out.append(request)
         if final:
+            self._flush_line(out, final=True)
             self._settle(out)
         return out
 
     def _speech(self, text: str, out: list[ReplyEvent]) -> None:
+        if self._line_words is not None:
+            self._line_held += text
+            if not self._line_held.strip():
+                return                    # only whitespace so far: keep deciding
+            text, self._line_held = self._line_held, ""
+            self._flush_line(out, final=False, after=text)
         if self._label is None:
             self._emit(text, out)
             return
@@ -516,6 +777,20 @@ class ReplyParser:
         held = "".join(self._held)
         if len(held.strip()) >= LABEL_HOLD_CHARS or re.search(r"[.!?]", held):
             self._settle(out)
+
+    def _flush_line(self, out: list[ReplyEvent], *, final: bool, after: str = "") -> None:
+        """Small models sometimes write a line *instead of* the words ("take the <w>outside first</w>. Then"), which
+        would leave a hole in the speech. A line written mid-sentence and followed by punctuation (or the end of the
+        reply) is spoken in its place; a line between sentences, as the prompts teach, never is."""
+        words, self._line_words = self._line_words, None
+        if words is None:
+            return
+        following = after.lstrip()
+        if (final and not following) or (following and following[0] in ".,;:!?)"):
+            spoken = ("" if not self._tail or self._tail.isspace() else " ") + words
+            self._shift += len(spoken)
+            self.spoken_labels += 1
+            self._emit(spoken, out)
 
     def _settle(self, out: list[ReplyEvent]) -> None:
         """Decide whether the held tag's name was spoken; flush the held speech."""

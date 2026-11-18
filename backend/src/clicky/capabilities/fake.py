@@ -70,6 +70,10 @@ SCENE_MARKER = re.compile(r"\[scene(?::(three|canvas|svg|html))?(?:\|([^\]\n]{1,
 TASK_MARKER = "[task]"          # proposes a browser task (session="yes") whose goal is the rest of the message
 BROKEN_MARKER = "[broken]"
 NOCODE_MARKER = "[nocode]"      # codegen answers with prose instead of code until the repair turn
+NOTE_MARKER = "[note]"          # writes a note: a title, a text line, a formula, a two-row table and a flow
+MODEL_MARKER = re.compile(r"\[model:([a-z0-9-]{1,40})\]")   # shows that catalog model and names two of its parts
+BUILD_MARKER = "[build]"        # asks for a kit build; the fake codegen then streams three parts, one by one
+BUILD_LINE_DELAY_S = 0.25
 _MARKERS = (SLOW_MARKER, ERROR_MARKER, REFUSAL_MARKER)
 _ELEMENT_LINE = re.compile(r'^(e\d+) ([a-z]+)\d? "([^"]*)"', re.MULTILINE)
 _KIND_LINE = re.compile(r"^Kind: (three|canvas|svg|html)$", re.MULTILINE)
@@ -204,6 +208,40 @@ def _scene_reply(match: re.Match[str], text: str) -> str:
     return f'Here you go. <scene kind="{kind}" title="{title}">{brief}</scene> It should appear in a moment.'
 
 
+def _note_reply() -> str:
+    return ('Let me write that down. <note title="Fake note"/> First the idea, <w>Listen, then answer.</w> '
+            'then the formula, <w as="math">\\frac{a}{b} = c^2</w> a small table, <row>Name | Value</row>'
+            '<row>Speed | 3</row> and the steps. <flow>Ask -> Think -> Answer</flow> That is the whole note.')
+
+
+def _model_reply(prefab_id: str) -> str:
+    from clicky.kit.catalog import PREFABS
+
+    prefab = PREFABS.get(prefab_id)
+    if prefab is None:
+        return f'Here it is. <show model="{prefab_id}"/> I will build it for you.'
+    first, second = prefab.parts[0], prefab.parts[min(1, len(prefab.parts) - 1)]
+    step = f' It is now in the <step name="{prefab.steps[0]}"/>{prefab.steps[0]} stage.' if prefab.steps else ""
+    return (f'Here is a {prefab.title.lower()}. <show model="{prefab.id}"/> This is the '
+            f'<part name="{first.name}"/>{first.label.lower()}, and here is the <part name="{second.name}"/>'
+            f'{second.label.lower()}.{step} That is the model.')
+
+
+FAKE_BUILD_PARTS = (
+    '{"name": "base", "shape": "box", "size": [3, 0.4, 2], "at": [0, -1, 0], "material": "dark-steel", '
+    '"label": "Base"}',
+    '{"name": "post", "shape": "cylinder", "size": [0.2, 2.4], "at": [0, 0.4, 0], "material": "steel", '
+    '"label": "Post"}',
+    '{"name": "lamp", "shape": "sphere", "size": [0.5], "at": [0, 1.8, 0], "material": "glow-orange", '
+    '"label": "Lamp", "motion": {"type": "pulse", "speed": 1}}',
+)
+
+
+def _is_build(req: ChatRequest) -> bool:
+    first = " ".join(p.text for p in req.messages[0].parts if isinstance(p, TextPart)) if req.messages else ""
+    return "Describe the model now" in first
+
+
 def _codegen_reply(req: ChatRequest) -> str:
     first = " ".join(p.text for p in req.messages[0].parts if isinstance(p, TextPart)) if req.messages else ""
     match = _KIND_LINE.search(first)
@@ -259,8 +297,18 @@ class FakeChat(_FakeBase):
         text = _last_user_text(req)
         if opts.deltas is not None:
             return _Script(opts.deltas, opts.delay_s, opts.fail_at, opts.stop_reason)
+        if req.purpose == "codegen" and _is_build(req):     # one part per delta, so they arrive one by one
+            return _Script(tuple(f"{line}\n" for line in FAKE_BUILD_PARTS), BUILD_LINE_DELAY_S, opts.fail_at,
+                           opts.stop_reason)
         if req.purpose == "codegen":
             return _Script(_words(_codegen_reply(req)), opts.delay_s, opts.fail_at, opts.stop_reason)
+        if NOTE_MARKER in text:
+            return _Script(_words(_note_reply()), opts.delay_s, opts.fail_at, opts.stop_reason)
+        if (model := MODEL_MARKER.search(text)) is not None:
+            return _Script(_words(_model_reply(model.group(1))), opts.delay_s, opts.fail_at, opts.stop_reason)
+        if BUILD_MARKER in text:
+            reply = 'Let me build that. <build title="Fake lamp">A lamp on a post</build> It is coming together.'
+            return _Script(_words(reply), opts.delay_s, opts.fail_at, opts.stop_reason)
         if TASK_MARKER in text:
             goal = " ".join(_utterance(text).replace(TASK_MARKER, " ").split()) or "Add the item to the cart"
             reply = f'On it. <task session="yes">{goal}</task> I will ask before anything you cannot undo.'

@@ -10,6 +10,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
 
+from clicky.protocol.kit import PartSpec
 from clicky.protocol.page import PageBudget, PageContext
 
 
@@ -60,8 +61,75 @@ class ClearDirective(Event):
     kind: Literal["clear"] = "clear"
 
 
+# Notes and models: drawn by the extension's own renderers from these fields (no markup, no code).
+NOTE_ID_PATTERN = r"^[A-Za-z0-9_-]{1,40}$"
+MAX_NOTE_TEXT_CHARS = 300
+MAX_ROW_CELLS = 8
+MAX_FLOW_BOXES = 8
+
+
+class NoteDirective(Event):
+    """Start a sticky note; it becomes the current note. `near` places it beside a page element."""
+
+    kind: Literal["note"] = "note"
+    note_id: str = Field(pattern=NOTE_ID_PATTERN)
+    title: str | None = Field(default=None, max_length=80)
+    near: str | None = None             # element mark id
+
+
+class WriteDirective(Event):
+    """One line on a note: text, a title, a formula (a small TeX subset), a table row or a flow of boxes."""
+
+    kind: Literal["write"] = "write"
+    note_id: str = Field(pattern=NOTE_ID_PATTERN)
+    style: Literal["text", "title", "math", "row", "flow"] = "text"
+    text: str = Field(default="", max_length=MAX_NOTE_TEXT_CHARS)
+    cells: list[str] | None = None      # row: table cells; flow: box labels
+
+    @field_validator("cells")
+    @classmethod
+    def _few_cells(cls, value: list[str] | None) -> list[str] | None:
+        # A validator, not max_length: a bounded array would generate a union of every tuple length in TypeScript.
+        if value is not None and (len(value) > MAX_ROW_CELLS or any(len(cell) > 80 for cell in value)):
+            raise ValueError(f"at most {MAX_ROW_CELLS} cells of 80 characters")
+        return value
+
+
+class EraseDirective(Event):
+    """Remove every note and model the companion made in this tab."""
+
+    kind: Literal["erase"] = "erase"
+
+
+class ModelDirective(Event):
+    """Show a model from the catalog (`prefab`), floating in front of the page."""
+
+    kind: Literal["model"] = "model"
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    prefab: str = Field(max_length=40)
+    title: str | None = Field(default=None, max_length=80)
+
+
+class PartDirective(Event):
+    """Light up and label one part of the current model."""
+
+    kind: Literal["part"] = "part"
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    name: str = Field(max_length=40)
+    label: str = Field(max_length=60)
+
+
+class StepDirective(Event):
+    """Switch the current model to one of its named stages (the strokes of an engine)."""
+
+    kind: Literal["step"] = "step"
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    name: str = Field(max_length=40)
+
+
 Directive = Annotated[
-    PointDirective | MarkDirective | ArrowDirective | PathDirective | ScrollDirective | ClearDirective,
+    PointDirective | MarkDirective | ArrowDirective | PathDirective | ScrollDirective | ClearDirective
+    | NoteDirective | WriteDirective | EraseDirective | ModelDirective | PartDirective | StepDirective,
     Field(discriminator="kind"),
 ]
 
@@ -419,6 +487,40 @@ class SceneFailed(Event):
     error: str
 
 
+class ModelBuilding(Event):
+    """The brain asked for a model the catalog lacks: the codegen model is describing it as kit parts."""
+
+    type: Literal["model.building"] = "model.building"
+    turn_id: str
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    title: str = Field(default="", max_length=80)
+
+
+class ModelPart(Event):
+    """One validated part of a model being built; parts arrive one by one as the codegen model writes them."""
+
+    type: Literal["model.part"] = "model.part"
+    turn_id: str
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    part: PartSpec
+
+
+class ModelDone(Event):
+    type: Literal["model.done"] = "model.done"
+    turn_id: str
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    parts: int = Field(ge=0)
+    skipped: int = Field(default=0, ge=0)                 # lines that were not valid parts
+    ms: float | None = None
+
+
+class ModelFailed(Event):
+    type: Literal["model.failed"] = "model.failed"
+    turn_id: str
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    error: str = Field(max_length=500)
+
+
 class ConsentRequest(Event):
     """The brain proposed a browser task: ask the user. The extension works out the sites itself (cookie scope =
     the registrable domain of the turn's real tab; a start URL on another site makes the task cross-site)."""
@@ -521,7 +623,8 @@ class ConfigState(Event):
 ServerEvent = Annotated[
     Welcome | Pong | ErrorEvent | TurnState | AssistantTextDelta | TurnDone | CapabilityStatusEvent
     | TranscriptPartial | TranscriptFinal | SpeechSegment | SpeechAudio | SpeechSegmentEnd | VisualDirectiveEvent
-    | SceneBuilding | SceneRender | SceneFailed | ConsentRequest
+    | SceneBuilding | SceneRender | SceneFailed | ModelBuilding | ModelPart | ModelDone | ModelFailed
+    | ConsentRequest
     | TaskStarted | TaskStep | TaskConfirmRequest | TaskDone | SetupProgress | ConversationStarted | ConfigState,
     Field(discriminator="type"),
 ]
