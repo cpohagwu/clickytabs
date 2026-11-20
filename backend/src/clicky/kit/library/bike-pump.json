@@ -1,0 +1,377 @@
+{
+ "id": "bike-pump",
+ "title": "Bicycle pump",
+ "aliases": [
+  "pump",
+  "bicycle pump",
+  "hand pump",
+  "tire pump",
+  "tyre pump",
+  "floor pump"
+ ],
+ "parts": [
+  {
+   "name": "barrel",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    4.5
+   ],
+   "at": [
+    -0.8,
+    -0.85,
+    0
+   ],
+   "material": "glass",
+   "label": "Barrel",
+   "aliases": [
+    "cylinder",
+    "pump barrel",
+    "tube",
+    "pump cylinder",
+    "chamber"
+   ]
+  },
+  {
+   "name": "bottom-cap",
+   "shape": "cylinder",
+   "size": [
+    0.68,
+    0.25
+   ],
+   "at": [
+    0.0,
+    -2.37,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "barrel"
+  },
+  {
+   "name": "top-cap",
+   "shape": "cylinder",
+   "size": [
+    0.68,
+    0.25
+   ],
+   "at": [
+    0.0,
+    2.37,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "barrel"
+  },
+  {
+   "name": "foot",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.25,
+    1.5
+   ],
+   "at": [
+    -0.8,
+    -3.55,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Foot plate",
+   "aliases": [
+    "foot",
+    "base",
+    "footplate",
+    "stand",
+    "foot rest"
+   ]
+  },
+  {
+   "name": "foot-left",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.5,
+    1.5
+   ],
+   "at": [
+    -1.1,
+    0.25,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "foot"
+  },
+  {
+   "name": "rod",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    4.2
+   ],
+   "at": [
+    -0.8,
+    1.4,
+    0
+   ],
+   "material": "steel",
+   "label": "Piston rod",
+   "aliases": [
+    "rod",
+    "shaft",
+    "plunger rod",
+    "pump rod"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 1.2
+   }
+  },
+  {
+   "name": "piston",
+   "shape": "cylinder",
+   "size": [
+    0.52,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -2.1,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Piston",
+   "aliases": [
+    "plunger",
+    "piston head",
+    "pump piston"
+   ],
+   "parent": "rod"
+  },
+  {
+   "name": "seal",
+   "shape": "torus",
+   "size": [
+    0.52,
+    0.06
+   ],
+   "at": [
+    0.0,
+    -2.1,
+    0.0
+   ],
+   "material": "rubber",
+   "label": "Rubber seal",
+   "aliases": [
+    "seal",
+    "gasket",
+    "o ring",
+    "cup seal",
+    "washer"
+   ],
+   "parent": "rod"
+  },
+  {
+   "name": "handle",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    2.2
+   ],
+   "at": [
+    0.0,
+    2.15,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-red",
+   "label": "Handle",
+   "aliases": [
+    "grip",
+    "t handle",
+    "pump handle",
+    "pull handle"
+   ],
+   "parent": "rod"
+  },
+  {
+   "name": "handle-end-l",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "at": [
+    -1.1,
+    2.15,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "rod"
+  },
+  {
+   "name": "handle-end-r",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "at": [
+    1.1,
+    2.15,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "rod"
+  },
+  {
+   "name": "air-in",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    -0.8,
+    -1.9,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    180
+   ],
+   "material": "glow-blue",
+   "label": "Air",
+   "aliases": [
+    "compressed air",
+    "air flow",
+    "airflow",
+    "air"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.25,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "valve-seat",
+   "shape": "cone",
+   "size": [
+    0.3,
+    0.4
+   ],
+   "at": [
+    0.0,
+    -2.03,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "brass",
+   "parent": "barrel"
+  },
+  {
+   "name": "valve-ball",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    -0.8,
+    -2.8,
+    0
+   ],
+   "material": "steel",
+   "label": "One-way valve",
+   "aliases": [
+    "valve",
+    "check valve",
+    "non return valve",
+    "one way valve",
+    "ball valve"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.12,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "hose",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -0.5,
+     -3.05,
+     0
+    ],
+    [
+     0.5,
+     -3.2,
+     0.3
+    ],
+    [
+     1.5,
+     -2.8,
+     0.8
+    ],
+    [
+     2.2,
+     -1.8,
+     1.0
+    ],
+    [
+     2.4,
+     -0.8,
+     1.0
+    ]
+   ],
+   "material": "rubber",
+   "label": "Hose",
+   "aliases": [
+    "air hose",
+    "flexible hose",
+    "pipe"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "hose-head",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.6
+   ],
+   "at": [
+    2.4,
+    -0.3,
+    1.0
+   ],
+   "material": "brass",
+   "label": "Pump head",
+   "aliases": [
+    "valve connector",
+    "nozzle",
+    "connector",
+    "tire valve connector"
+   ]
+  }
+ ]
+}

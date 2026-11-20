@@ -20,44 +20,68 @@ function motionUpdater(object: THREE.Object3D, motion: Motion, spec: PartSpec): 
   const axis = AXES[motion.axis ?? 'y'];
   const speed = motion.speed ?? 1;
   const amount = motion.amount ?? 0.5;
+  const phase = TAU * (motion.phase ?? 0);
   const base = object.position.clone();
   const baseScale = object.scale.clone();
   const localAxis = axis.clone().applyQuaternion(object.quaternion);
   switch (motion.type) {
     case 'spin':
+      object.rotateOnAxis(axis, phase);
       return (dt) => object.rotateOnAxis(axis, TAU * speed * 0.5 * dt);
     case 'oscillate':
-      return (_dt, t) => object.position.copy(base).addScaledVector(localAxis, Math.sin(TAU * speed * 0.5 * t) * amount);
+      return (_dt, t) => object.position.copy(base)
+        .addScaledVector(localAxis, Math.sin(TAU * speed * 0.5 * t + phase) * amount);
+    case 'swing': {                      // rocks about its own axis, like a pendulum hung from its origin
+      const rest = object.quaternion.clone();
+      const turn = new THREE.Quaternion();
+      return (_dt, t) => {
+        turn.setFromAxisAngle(axis, Math.sin(TAU * speed * 0.5 * t + phase) * amount);
+        object.quaternion.copy(rest).multiply(turn);
+      };
+    }
     case 'orbit': {
       const radius = amount > 0 ? amount : Math.max(base.length(), 0.5);
       const u = Math.abs(axis.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
       const v = new THREE.Vector3().crossVectors(axis, u).normalize();
       u.crossVectors(v, axis).normalize();
       return (_dt, t) => {
-        const angle = TAU * speed * 0.15 * t;
+        const angle = TAU * speed * 0.15 * t + phase;
         object.position.copy(u).multiplyScalar(Math.cos(angle) * radius).addScaledVector(v, Math.sin(angle) * radius);
       };
     }
     case 'pulse':
       return (_dt, t) => object.scale.copy(baseScale).multiplyScalar(1 + (0.06 + 0.1 * Math.min(amount, 1))
-        * Math.sin(TAU * speed * 0.6 * t));
+        * Math.sin(TAU * speed * 0.6 * t + phase));
     case 'flow': {
       if (spec.shape !== 'tube' || !spec.points || spec.points.length < 2) {
         return (_dt, t) => object.scale.copy(baseScale).multiplyScalar(1 + 0.05 * Math.sin(TAU * speed * t));
       }
       const curve = curveThrough(spec.points);
+      // Glowing beads along a wire; on a thicker pipe or vessel, thin glowing bands around it (beads as fat as the
+      // tube would hide it). Spaced by length, so a short tube isn't crowded.
+      const thickness = spec.size?.[0] ?? 0.1;
+      const banded = thickness > 0.08;
+      const count = Math.min(12, Math.max(3, Math.round(curve.getLength() / 0.8)));
+      const geometry = new THREE.SphereGeometry(banded ? thickness * 1.18 : Math.max(thickness * 1.4, 0.05), 16, 10);
+      if (banded) geometry.scale(1, 0.18, 1);
       const dots: THREE.Mesh[] = [];
-      const dotSize = Math.max((spec.size?.[0] ?? 0.1) * 1.4, 0.05);
-      for (let i = 0; i < 8; i += 1) {
-        const dot = new THREE.Mesh(new THREE.SphereGeometry(dotSize, 10, 8), material('glow-blue'));
+      for (let i = 0; i < count; i += 1) {
+        const dot = new THREE.Mesh(geometry, material(spec.material === 'glow-orange' ? 'glow-orange' : 'glow-blue',
+          { opacity: 0.9 }));
         dot.userData.kitDecor = true;
         object.parent?.add(dot);
         dots.push(dot);
       }
+      const tangent = new THREE.Vector3();
+      const turn = new THREE.Quaternion();
       return (_dt, t) => {
         dots.forEach((dot, i) => {
-          const u = (t * speed * 0.25 + i / dots.length) % 1;
+          const u = (((t * speed * 0.25 + i / dots.length + (motion.phase ?? 0)) % 1) + 1) % 1;   // reversed too
           dot.position.copy(curve.getPointAt(u)).applyMatrix4(object.matrix);
+          if (banded) {
+            turn.setFromUnitVectors(AXES.y, curve.getTangentAt(u, tangent).normalize());
+            dot.quaternion.copy(object.quaternion).multiply(turn);
+          }
         });
       };
     }
@@ -87,12 +111,27 @@ export class BuildAssembly {
   /** Adds a part (ignoring a bad shape, a duplicate name, or one past the limit); true if it was added. */
   add(spec: PartSpec): boolean {
     if (!isShapeName(spec.shape) || this.objects.has(spec.name) || this.names.length >= MAX_BUILD_PARTS) return false;
-    const flat = spec.shape === 'ring' || spec.shape === 'disc';
+    // Flat shapes and lathes (often an open dish or bowl) are seen from both sides.
+    const flat = spec.shape === 'ring' || spec.shape === 'disc' || spec.shape === 'lathe';
     const look = material(spec.material ?? 'steel', flat ? { side: THREE.DoubleSide } : {});
     const parent = (spec.parent && this.objects.get(spec.parent)) || this.builder.root;
     const mesh = place(new THREE.Mesh(shapeGeometry(spec), look), {
       at: spec.at ?? [0, 0, 0], rotate: spec.rotate ?? [0, 0, 0],
     });
+    // The label points at the part itself: the middle of a tube's path (the center of an arc is empty space), else
+    // the center of its own shape, not of the parts hung on it.
+    const marker = new THREE.Object3D();
+    if (spec.shape === 'tube' && spec.points && spec.points.length >= 2) {
+      marker.position.copy(curveThrough(spec.points).getPointAt(0.5));
+    } else {
+      mesh.geometry.computeBoundingBox();
+      mesh.geometry.boundingBox!.getCenter(marker.position);
+    }
+    mesh.add(marker);
+    this.builder.anchorAt(spec.name, marker);
+    // Glass and water shells draw after other see-through parts, so a glow inside them (a filament, a flame)
+    // still shows: see-through parts are otherwise sorted by distance, and a shell's center sits on what it holds.
+    if (spec.material === 'glass' || spec.material === 'water') mesh.renderOrder = 1;
     parent.add(mesh);
     this.builder.tag(spec.name, mesh);
     this.objects.set(spec.name, mesh);

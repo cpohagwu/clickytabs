@@ -1,0 +1,219 @@
+{
+ "id": "carbon-dioxide-molecule",
+ "title": "Carbon dioxide molecule",
+ "aliases": [
+  "carbon dioxide",
+  "co2",
+  "co2 molecule"
+ ],
+ "parts": [
+  {
+   "name": "c",
+   "shape": "sphere",
+   "size": [
+    0.95
+   ],
+   "material": "plastic-black",
+   "label": "Carbon atom",
+   "aliases": [
+    "carbon",
+    "central carbon"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.15
+   }
+  },
+  {
+   "name": "o-left",
+   "shape": "sphere",
+   "size": [
+    1.05
+   ],
+   "at": [
+    -2.6,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "c"
+  },
+  {
+   "name": "bond-o-left-a",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.4
+   ],
+   "at": [
+    -1.5,
+    -0.24,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "parent": "c"
+  },
+  {
+   "name": "bond-o-left-b",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.4
+   ],
+   "at": [
+    -1.5,
+    0.24,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "parent": "c"
+  },
+  {
+   "name": "o-right",
+   "shape": "sphere",
+   "size": [
+    1.05
+   ],
+   "at": [
+    2.6,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Oxygen atoms",
+   "aliases": [
+    "oxygen",
+    "oxygens",
+    "oxygen atom"
+   ],
+   "parent": "c"
+  },
+  {
+   "name": "bond-o-right-a",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.4
+   ],
+   "at": [
+    1.5,
+    -0.24,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -90.0
+   ],
+   "material": "steel",
+   "label": "Double bonds",
+   "aliases": [
+    "double bond",
+    "bonds",
+    "o=c=o",
+    "covalent bond"
+   ],
+   "parent": "c"
+  },
+  {
+   "name": "bond-o-right-b",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.4
+   ],
+   "at": [
+    1.5,
+    0.24,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -90.0
+   ],
+   "material": "steel",
+   "parent": "c"
+  },
+  {
+   "name": "angle",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -2.6,
+     1.7,
+     0
+    ],
+    [
+     0,
+     1.7,
+     0
+    ],
+    [
+     2.6,
+     1.7,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Linear 180 degrees",
+   "aliases": [
+    "linear",
+    "bond angle",
+    "180 degrees",
+    "straight line",
+    "linear shape"
+   ],
+   "parent": "c"
+  },
+  {
+   "name": "cloud-left",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -3.9,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "c"
+  },
+  {
+   "name": "cloud-right",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    3.9,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Partial charges",
+   "aliases": [
+    "delta minus",
+    "partial negative",
+    "electron cloud",
+    "polar bonds"
+   ],
+   "parent": "c"
+  }
+ ]
+}

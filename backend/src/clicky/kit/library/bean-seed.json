@@ -1,0 +1,493 @@
+{
+ "id": "bean-seed",
+ "title": "Sprouting bean seed",
+ "aliases": [
+  "seed",
+  "bean seed",
+  "germinating seed",
+  "germination",
+  "bean sprout",
+  "sprouting seed",
+  "bean"
+ ],
+ "parts": [
+  {
+   "name": "soil",
+   "shape": "box",
+   "size": [
+    6.4,
+    3.8,
+    1.4
+   ],
+   "at": [
+    0,
+    -1.5,
+    -0.85
+   ],
+   "material": "rubber",
+   "label": "Soil",
+   "aliases": [
+    "ground",
+    "dirt",
+    "earth"
+   ]
+  },
+  {
+   "name": "soil-top",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.16,
+    2.0
+   ],
+   "at": [
+    0.0,
+    1.87,
+    0.7
+   ],
+   "material": "rubber",
+   "parent": "soil"
+  },
+  {
+   "name": "seed-coat",
+   "shape": "capsule",
+   "size": [
+    0.36,
+    1.05
+   ],
+   "at": [
+    -0.4,
+    -0.77,
+    -0.08
+   ],
+   "rotate": [
+    0,
+    0,
+    84
+   ],
+   "material": "copper",
+   "label": "Seed coat",
+   "aliases": [
+    "testa",
+    "seed skin",
+    "shell",
+    "skin of the seed"
+   ]
+  },
+  {
+   "name": "seed-coat-lower",
+   "shape": "capsule",
+   "size": [
+    0.36,
+    1.05
+   ],
+   "at": [
+    -0.557,
+    -0.059,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    12.0
+   ],
+   "material": "copper",
+   "parent": "seed-coat"
+  },
+  {
+   "name": "cotyledons",
+   "shape": "capsule",
+   "size": [
+    0.24,
+    1.0
+   ],
+   "at": [
+    -0.35,
+    -0.78,
+    0.12
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-yellow",
+   "label": "Cotyledons",
+   "aliases": [
+    "cotyledon",
+    "seed leaves",
+    "bean halves",
+    "food store",
+    "seed halves"
+   ]
+  },
+  {
+   "name": "cotyledon-2",
+   "shape": "capsule",
+   "size": [
+    0.24,
+    1.0
+   ],
+   "at": [
+    -0.54,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "cotyledons"
+  },
+  {
+   "name": "radicle",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.4,
+     -1.05,
+     0.15
+    ],
+    [
+     0.55,
+     -1.65,
+     0.15
+    ],
+    [
+     0.45,
+     -2.45,
+     0.15
+    ],
+    [
+     0.25,
+     -3.25,
+     0.15
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Radicle",
+   "aliases": [
+    "root",
+    "primary root",
+    "first root",
+    "embryonic root",
+    "roots"
+   ]
+  },
+  {
+   "name": "root-hairs",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0.52,
+     -1.85,
+     0.15
+    ],
+    [
+     0.8,
+     -1.97,
+     0.17
+    ],
+    [
+     1.07,
+     -2.05,
+     0.17
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Root hairs",
+   "aliases": [
+    "root hair",
+    "hairs",
+    "fine roots"
+   ]
+  },
+  {
+   "name": "root-hair-254b",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0.47,
+     -2.1,
+     0.15
+    ],
+    [
+     0.19,
+     -2.22,
+     0.17
+    ],
+    [
+     -0.08,
+     -2.3,
+     0.17
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "root-hairs"
+  },
+  {
+   "name": "root-hair-285a",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0.41,
+     -2.4,
+     0.15
+    ],
+    [
+     0.69,
+     -2.52,
+     0.17
+    ],
+    [
+     0.96,
+     -2.6,
+     0.17
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "root-hairs"
+  },
+  {
+   "name": "root-hair-310b",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0.36,
+     -2.65,
+     0.15
+    ],
+    [
+     0.08,
+     -2.77,
+     0.17
+    ],
+    [
+     -0.19,
+     -2.85,
+     0.17
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "root-hairs"
+  },
+  {
+   "name": "root-hair-335a",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0.31,
+     -2.9,
+     0.15
+    ],
+    [
+     0.59,
+     -3.02,
+     0.17
+    ],
+    [
+     0.86,
+     -3.1,
+     0.17
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "root-hairs"
+  },
+  {
+   "name": "root-hair-270b",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0.44,
+     -2.25,
+     0.15
+    ],
+    [
+     0.16,
+     -2.37,
+     0.17
+    ],
+    [
+     -0.11,
+     -2.45,
+     0.17
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "root-hairs"
+  },
+  {
+   "name": "plumule",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.4,
+     -1.0,
+     0.15
+    ],
+    [
+     0.65,
+     -0.45,
+     0.15
+    ],
+    [
+     0.7,
+     -0.15,
+     0.15
+    ],
+    [
+     0.7,
+     0.5,
+     0.15
+    ]
+   ],
+   "material": "plastic-green",
+   "label": "Plumule",
+   "aliases": [
+    "shoot",
+    "first shoot",
+    "embryonic shoot",
+    "bud"
+   ]
+  },
+  {
+   "name": "stem",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.7,
+     0.45,
+     0.15
+    ],
+    [
+     0.75,
+     1.45,
+     0.15
+    ],
+    [
+     0.6,
+     2.55,
+     0.15
+    ]
+   ],
+   "material": "leaf",
+   "label": "Stem",
+   "aliases": [
+    "seedling stem",
+    "sprout"
+   ],
+   "parent": "plumule"
+  },
+  {
+   "name": "first-leaf-1",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    0.04
+   ],
+   "at": [
+    -0.06,
+    2.77,
+    0.2
+   ],
+   "rotate": [
+    28,
+    0,
+    22
+   ],
+   "material": "leaf",
+   "label": "First leaves",
+   "aliases": [
+    "leaves",
+    "true leaves",
+    "leaf",
+    "baby leaves",
+    "seedling leaves"
+   ]
+  },
+  {
+   "name": "first-leaf-2",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    0.04
+   ],
+   "at": [
+    1.224,
+    -0.494,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -44.0
+   ],
+   "material": "leaf",
+   "parent": "first-leaf-1"
+  },
+  {
+   "name": "water-drop",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -2.3,
+    1.45,
+    0.6
+   ],
+   "material": "water",
+   "label": "Water",
+   "aliases": [
+    "moisture",
+    "rain",
+    "drink"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.5
+   }
+  },
+  {
+   "name": "water-drop-2",
+   "shape": "sphere",
+   "size": [
+    0.16
+   ],
+   "at": [
+    -0.3,
+    -0.55,
+    0.0
+   ],
+   "material": "water",
+   "parent": "water-drop"
+  }
+ ]
+}

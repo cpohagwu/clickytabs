@@ -1,0 +1,456 @@
+{
+ "id": "simple-circuit",
+ "title": "Simple electric circuit",
+ "aliases": [
+  "circuit",
+  "electric circuit",
+  "electrical circuit",
+  "series circuit",
+  "closed circuit",
+  "battery and bulb"
+ ],
+ "parts": [
+  {
+   "name": "battery",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    2.1
+   ],
+   "at": [
+    -3.4,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Battery",
+   "aliases": [
+    "cell",
+    "power source",
+    "voltage source",
+    "dc source"
+   ]
+  },
+  {
+   "name": "battery-sleeve",
+   "shape": "cylinder",
+   "size": [
+    0.64,
+    1.2
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "battery"
+  },
+  {
+   "name": "battery-plus",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.28
+   ],
+   "at": [
+    0.0,
+    1.18,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Positive terminal",
+   "aliases": [
+    "plus",
+    "positive",
+    "+",
+    "anode"
+   ],
+   "parent": "battery"
+  },
+  {
+   "name": "battery-minus",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.1
+   ],
+   "at": [
+    0.0,
+    -1.1,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "battery"
+  },
+  {
+   "name": "wire-top",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -3.4,
+     1.3,
+     0
+    ],
+    [
+     -3.4,
+     2.2,
+     0
+    ],
+    [
+     -3.1,
+     2.2,
+     0
+    ],
+    [
+     3.1,
+     2.2,
+     0
+    ],
+    [
+     3.4,
+     2.2,
+     0
+    ],
+    [
+     3.4,
+     1.7,
+     0
+    ]
+   ],
+   "material": "copper",
+   "label": "Wires",
+   "aliases": [
+    "wire",
+    "cable",
+    "conductor",
+    "leads",
+    "connecting wire"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "wire-right",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     3.4,
+     -1.7,
+     0
+    ],
+    [
+     3.4,
+     -2.2,
+     0
+    ],
+    [
+     3.1,
+     -2.2,
+     0
+    ],
+    [
+     1.1,
+     -2.2,
+     0
+    ]
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7,
+    "phase": 0.5
+   },
+   "parent": "wire-top"
+  },
+  {
+   "name": "wire-left",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.1,
+     -2.2,
+     0
+    ],
+    [
+     -3.1,
+     -2.2,
+     0
+    ],
+    [
+     -3.4,
+     -2.2,
+     0
+    ],
+    [
+     -3.4,
+     -1.2,
+     0
+    ]
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7,
+    "phase": 0.8
+   },
+   "parent": "wire-top"
+  },
+  {
+   "name": "lamp",
+   "shape": "sphere",
+   "size": [
+    0.95
+   ],
+   "at": [
+    3.4,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Lamp",
+   "aliases": [
+    "bulb",
+    "light bulb",
+    "light",
+    "load"
+   ]
+  },
+  {
+   "name": "filament",
+   "shape": "helix",
+   "size": [
+    0.22,
+    0.9,
+    8
+   ],
+   "material": "glow-orange",
+   "label": "Filament",
+   "aliases": [
+    "glowing wire",
+    "element"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.3
+   },
+   "parent": "lamp"
+  },
+  {
+   "name": "lamp-top",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.55
+   ],
+   "at": [
+    0.0,
+    1.05,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "lamp"
+  },
+  {
+   "name": "lamp-bottom",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.55
+   ],
+   "at": [
+    0.0,
+    -1.05,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "lamp"
+  },
+  {
+   "name": "switch-base",
+   "shape": "box",
+   "size": [
+    2.8,
+    0.14,
+    0.9
+   ],
+   "at": [
+    0,
+    -2.4,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Switch",
+   "aliases": [
+    "on off switch",
+    "key",
+    "button",
+    "open switch",
+    "closed switch"
+   ]
+  },
+  {
+   "name": "post-a",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    -1.0,
+    0.2,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "switch-base"
+  },
+  {
+   "name": "post-b",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    1.0,
+    0.2,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "switch-base"
+  },
+  {
+   "name": "blade",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.09,
+    0.2
+   ],
+   "at": [
+    0.0,
+    0.25,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Switch blade",
+   "aliases": [
+    "blade",
+    "lever",
+    "contact"
+   ],
+   "parent": "switch-base"
+  },
+  {
+   "name": "handle",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.5,
+    0.3
+   ],
+   "at": [
+    0.0,
+    0.55,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "switch-base"
+  },
+  {
+   "name": "current-top",
+   "shape": "arrow",
+   "size": [
+    2.0
+   ],
+   "at": [
+    0.0,
+    2.75,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0,
+    -90.0
+   ],
+   "material": "glow-orange",
+   "label": "Current direction",
+   "aliases": [
+    "current",
+    "current flow",
+    "flow of current",
+    "electric current",
+    "electrons",
+    "conventional current",
+    "arrows"
+   ]
+  },
+  {
+   "name": "current-bottom",
+   "shape": "arrow",
+   "size": [
+    2.0
+   ],
+   "at": [
+    5.7,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "glow-orange",
+   "parent": "current-top"
+  },
+  {
+   "name": "current-right",
+   "shape": "arrow",
+   "size": [
+    1.0
+   ],
+   "at": [
+    2.75,
+    4.25,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-orange",
+   "parent": "current-top"
+  },
+  {
+   "name": "current-left",
+   "shape": "arrow",
+   "size": [
+    1.0
+   ],
+   "at": [
+    2.75,
+    -4.25,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-orange",
+   "parent": "current-top"
+  }
+ ]
+}

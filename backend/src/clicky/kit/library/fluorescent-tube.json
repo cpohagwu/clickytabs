@@ -1,0 +1,665 @@
+{
+ "id": "fluorescent-tube",
+ "title": "Fluorescent tube",
+ "aliases": [
+  "fluorescent tube",
+  "fluorescent lamp",
+  "fluorescent light",
+  "fluorescent bulb",
+  "strip light",
+  "tube light",
+  "tube lamp",
+  "t8 tube"
+ ],
+ "parts": [
+  {
+   "name": "glass-tube",
+   "shape": "cylinder",
+   "size": [
+    0.66,
+    7.0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Glass tube",
+   "aliases": [
+    "tube",
+    "glass",
+    "glass envelope",
+    "envelope",
+    "glass cylinder"
+   ]
+  },
+  {
+   "name": "phosphor-coating",
+   "shape": "cylinder",
+   "size": [
+    0.61,
+    3.3
+   ],
+   "at": [
+    -1.0,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-white",
+   "label": "Phosphor coating",
+   "aliases": [
+    "phosphor",
+    "phosphors",
+    "coating",
+    "phosphor layer",
+    "white coating",
+    "fluorescent coating",
+    "powder coating"
+   ]
+  },
+  {
+   "name": "end-caps",
+   "shape": "cylinder",
+   "size": [
+    0.72,
+    0.5
+   ],
+   "at": [
+    -3.6,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "End caps",
+   "aliases": [
+    "end cap",
+    "caps",
+    "lamp cap",
+    "lamp caps",
+    "aluminium cap",
+    "aluminum cap",
+    "bi-pin cap"
+   ]
+  },
+  {
+   "name": "end-cap-right",
+   "shape": "cylinder",
+   "size": [
+    0.72,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -7.2,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "end-caps"
+  },
+  {
+   "name": "pins",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.45
+   ],
+   "at": [
+    -4.05,
+    0.26,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "brass",
+   "label": "Pins",
+   "aliases": [
+    "pin",
+    "bi-pin",
+    "contact pins",
+    "contacts",
+    "connector pins"
+   ]
+  },
+  {
+   "name": "pin-2",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.45
+   ],
+   "at": [
+    -0.52,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "pins"
+  },
+  {
+   "name": "pin-3",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.45
+   ],
+   "at": [
+    0.0,
+    -8.1,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "pins"
+  },
+  {
+   "name": "pin-4",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.45
+   ],
+   "at": [
+    -0.52,
+    -8.1,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "pins"
+  },
+  {
+   "name": "electrodes",
+   "shape": "helix",
+   "size": [
+    0.1,
+    0.55,
+    6
+   ],
+   "at": [
+    -3.0,
+    0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Electrodes",
+   "aliases": [
+    "electrode",
+    "cathode",
+    "cathodes",
+    "filament",
+    "filaments",
+    "heated cathode",
+    "tungsten coil",
+    "coil",
+    "coils"
+   ]
+  },
+  {
+   "name": "electrode-right",
+   "shape": "helix",
+   "size": [
+    0.1,
+    0.55,
+    6
+   ],
+   "at": [
+    6.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "electrodes"
+  },
+  {
+   "name": "lead-0",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -3.35,
+     0.26,
+     0
+    ],
+    [
+     -3.15,
+     0.3,
+     0
+    ],
+    [
+     -3.0,
+     0.29,
+     0
+    ]
+   ],
+   "at": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "electrodes"
+  },
+  {
+   "name": "lead-1",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -3.35,
+     -0.26,
+     0
+    ],
+    [
+     -3.15,
+     -0.3,
+     0
+    ],
+    [
+     -3.0,
+     -0.29,
+     0
+    ]
+   ],
+   "at": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "electrodes"
+  },
+  {
+   "name": "lead-2",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     3.35,
+     0.26,
+     0
+    ],
+    [
+     3.15,
+     0.3,
+     0
+    ],
+    [
+     3.0,
+     0.29,
+     0
+    ]
+   ],
+   "at": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "electrodes"
+  },
+  {
+   "name": "lead-3",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     3.35,
+     -0.26,
+     0
+    ],
+    [
+     3.15,
+     -0.3,
+     0
+    ],
+    [
+     3.0,
+     -0.29,
+     0
+    ]
+   ],
+   "at": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "electrodes"
+  },
+  {
+   "name": "electrons",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -2.85,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2.85,
+     0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Electron flow",
+   "aliases": [
+    "electrons",
+    "electric arc",
+    "arc",
+    "discharge",
+    "electric current",
+    "current",
+    "gas discharge"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.9
+   }
+  },
+  {
+   "name": "mercury-vapour",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.9,
+    0.3,
+    0.15
+   ],
+   "material": "steel",
+   "label": "Mercury vapour",
+   "aliases": [
+    "mercury",
+    "mercury vapor",
+    "mercury atoms",
+    "mercury atom",
+    "vapour",
+    "vapor",
+    "gas",
+    "argon"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.7,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "mercury-2",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.55,
+    -0.55,
+    -0.25
+   ],
+   "material": "steel",
+   "parent": "mercury-vapour"
+  },
+  {
+   "name": "mercury-3",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    1.1,
+    -0.08,
+    -0.35
+   ],
+   "material": "steel",
+   "parent": "mercury-vapour"
+  },
+  {
+   "name": "mercury-4",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    1.5,
+    -0.6,
+    0.05
+   ],
+   "material": "steel",
+   "parent": "mercury-vapour"
+  },
+  {
+   "name": "mercury-5",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.3,
+    -0.4,
+    0.2
+   ],
+   "material": "steel",
+   "parent": "mercury-vapour"
+  },
+  {
+   "name": "mercury-6",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.85,
+    -0.25,
+    0.23
+   ],
+   "material": "steel",
+   "parent": "mercury-vapour"
+  },
+  {
+   "name": "uv-light",
+   "shape": "arrow",
+   "size": [
+    0.45
+   ],
+   "at": [
+    1.0,
+    0.4,
+    0.15
+   ],
+   "rotate": [
+    0,
+    0,
+    -20
+   ],
+   "material": "glow-blue",
+   "label": "Ultraviolet light",
+   "aliases": [
+    "uv",
+    "uv light",
+    "ultraviolet",
+    "ultraviolet radiation",
+    "uv rays",
+    "invisible light"
+   ]
+  },
+  {
+   "name": "uv-2",
+   "shape": "arrow",
+   "size": [
+    0.45
+   ],
+   "at": [
+    0.75,
+    -0.6,
+    -0.25
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "glow-blue",
+   "parent": "uv-light"
+  },
+  {
+   "name": "uv-3",
+   "shape": "arrow",
+   "size": [
+    0.45
+   ],
+   "at": [
+    1.041,
+    0.357,
+    -0.35
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "material": "glow-blue",
+   "parent": "uv-light"
+  },
+  {
+   "name": "uv-4",
+   "shape": "arrow",
+   "size": [
+    0.45
+   ],
+   "at": [
+    -0.196,
+    -0.338,
+    0.3
+   ],
+   "rotate": [
+    -68.827,
+    -18.747,
+    7.096
+   ],
+   "material": "glow-blue",
+   "parent": "uv-light"
+  },
+  {
+   "name": "visible-light",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    -1.0,
+    1.2,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Visible light",
+   "aliases": [
+    "light",
+    "white light",
+    "light output",
+    "glow",
+    "visible light rays"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "visible-2",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    -1.3,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "visible-light"
+  },
+  {
+   "name": "visible-3",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    1.3,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "visible-light"
+  },
+  {
+   "name": "visible-4",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    -0.65,
+    -2.4,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "glow-orange",
+   "parent": "visible-light"
+  },
+  {
+   "name": "visible-5",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    0.65,
+    -2.4,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "glow-orange",
+   "parent": "visible-light"
+  }
+ ]
+}

@@ -1,0 +1,474 @@
+{
+ "id": "refracting-telescope",
+ "title": "Refracting telescope",
+ "aliases": [
+  "telescope",
+  "refractor",
+  "refractor telescope"
+ ],
+ "parts": [
+  {
+   "name": "scope",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    0,
+    0.6,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -50
+   ],
+   "material": "dark-steel",
+   "label": "Pivot",
+   "aliases": [
+    "altazimuth head",
+    "mount head",
+    "pivot point"
+   ]
+  },
+  {
+   "name": "tube",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    4.6
+   ],
+   "at": [
+    0,
+    0.5,
+    0
+   ],
+   "material": "glass",
+   "label": "Telescope tube",
+   "aliases": [
+    "tube",
+    "optical tube",
+    "barrel"
+   ],
+   "parent": "scope"
+  },
+  {
+   "name": "dew-shield",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    0.9
+   ],
+   "at": [
+    0,
+    3.1,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Dew shield",
+   "aliases": [
+    "hood",
+    "lens hood"
+   ],
+   "parent": "scope"
+  },
+  {
+   "name": "objective",
+   "shape": "lathe",
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "points": [
+    [
+     0,
+     0.13,
+     0
+    ],
+    [
+     0.25,
+     0.11,
+     0
+    ],
+    [
+     0.45,
+     0.06,
+     0
+    ],
+    [
+     0.52,
+     0.0,
+     0
+    ],
+    [
+     0.45,
+     -0.06,
+     0
+    ],
+    [
+     0.25,
+     -0.11,
+     0
+    ],
+    [
+     0,
+     -0.13,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    2.7,
+    0
+   ],
+   "material": "glass",
+   "label": "Objective lens",
+   "aliases": [
+    "objective",
+    "front lens",
+    "main lens",
+    "big lens",
+    "lens"
+   ],
+   "parent": "scope"
+  },
+  {
+   "name": "ray-l",
+   "shape": "arrow",
+   "size": [
+    1.3
+   ],
+   "at": [
+    -0.32,
+    4.1,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    180
+   ],
+   "material": "glow-orange",
+   "label": "Light rays",
+   "aliases": [
+    "light",
+    "rays",
+    "incoming light",
+    "parallel rays"
+   ],
+   "parent": "scope"
+  },
+  {
+   "name": "ray-m",
+   "shape": "arrow",
+   "size": [
+    1.3
+   ],
+   "at": [
+    0,
+    4.1,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    180
+   ],
+   "material": "glow-orange",
+   "parent": "scope"
+  },
+  {
+   "name": "ray-r",
+   "shape": "arrow",
+   "size": [
+    1.3
+   ],
+   "at": [
+    0.32,
+    4.1,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    180
+   ],
+   "material": "glow-orange",
+   "parent": "scope"
+  },
+  {
+   "name": "bend-l",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.4,
+     2.65,
+     0
+    ],
+    [
+     0,
+     -1.3,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "scope"
+  },
+  {
+   "name": "bend-r",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.4,
+     2.65,
+     0
+    ],
+    [
+     0,
+     -1.3,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "scope"
+  },
+  {
+   "name": "focal-point",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0,
+    -1.3,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Focal point",
+   "aliases": [
+    "focus",
+    "image",
+    "focal plane"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.2,
+    "amount": 0.3
+   },
+   "parent": "scope"
+  },
+  {
+   "name": "focuser",
+   "shape": "cylinder",
+   "size": [
+    0.28,
+    0.9
+   ],
+   "at": [
+    0,
+    -2.15,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Focuser",
+   "aliases": [
+    "focus tube",
+    "draw tube",
+    "focusing"
+   ],
+   "parent": "scope"
+  },
+  {
+   "name": "focus-knob",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.3
+   ],
+   "at": [
+    0.45,
+    -2.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "scope"
+  },
+  {
+   "name": "eyepiece",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.9
+   ],
+   "at": [
+    0,
+    -2.9,
+    0
+   ],
+   "material": "steel",
+   "label": "Eyepiece",
+   "aliases": [
+    "eye piece",
+    "ocular",
+    "eyepiece lens",
+    "small lens"
+   ],
+   "parent": "scope"
+  },
+  {
+   "name": "eyepiece-lens",
+   "shape": "disc",
+   "size": [
+    0.18
+   ],
+   "at": [
+    0,
+    -3.36,
+    0
+   ],
+   "material": "glass",
+   "parent": "scope"
+  },
+  {
+   "name": "mount-post",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    1.3
+   ],
+   "at": [
+    0,
+    -0.2,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Mount",
+   "aliases": [
+    "mount head",
+    "stand",
+    "pier"
+   ]
+  },
+  {
+   "name": "leg-1",
+   "shape": "tube",
+   "size": [
+    0.17
+   ],
+   "points": [
+    [
+     0,
+     -0.8,
+     0
+    ],
+    [
+     -1.9,
+     -3.6,
+     0.9
+    ]
+   ],
+   "material": "steel",
+   "label": "Tripod",
+   "aliases": [
+    "tripod legs",
+    "legs",
+    "tripod stand"
+   ]
+  },
+  {
+   "name": "leg-2",
+   "shape": "tube",
+   "size": [
+    0.17
+   ],
+   "points": [
+    [
+     0,
+     -0.8,
+     0
+    ],
+    [
+     1.9,
+     -3.6,
+     0.9
+    ]
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "leg-3",
+   "shape": "tube",
+   "size": [
+    0.17
+   ],
+   "points": [
+    [
+     0,
+     -0.8,
+     0
+    ],
+    [
+     0,
+     -3.6,
+     -1.8
+    ]
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "tray",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.0,
+     -2.2,
+     0.5
+    ],
+    [
+     1.0,
+     -2.2,
+     0.5
+    ],
+    [
+     0,
+     -2.2,
+     -1.0
+    ],
+    [
+     -1.0,
+     -2.2,
+     0.5
+    ]
+   ],
+   "material": "steel"
+  }
+ ]
+}

@@ -1,0 +1,824 @@
+{
+ "id": "skeleton",
+ "title": "Human skeleton",
+ "aliases": [
+  "bones",
+  "human skeleton",
+  "skeletal system",
+  "skeleton anatomy",
+  "bones of the body"
+ ],
+ "parts": [
+  {
+   "name": "skull",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    0,
+    3.74,
+    -0.05
+   ],
+   "material": "brass",
+   "label": "Skull",
+   "aliases": [
+    "cranium",
+    "head bones"
+   ]
+  },
+  {
+   "name": "face",
+   "shape": "box",
+   "size": [
+    0.52,
+    0.6,
+    0.42
+   ],
+   "at": [
+    0.0,
+    -0.44,
+    0.17
+   ],
+   "material": "brass",
+   "parent": "skull"
+  },
+  {
+   "name": "eye-sockets",
+   "shape": "cylinder",
+   "size": [
+    0.105,
+    0.04
+   ],
+   "at": [
+    -0.135,
+    -0.27,
+    0.385
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "skull"
+  },
+  {
+   "name": "eye-socket-right",
+   "shape": "cylinder",
+   "size": [
+    0.105,
+    0.04
+   ],
+   "at": [
+    0.135,
+    -0.27,
+    0.385
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "skull"
+  },
+  {
+   "name": "nose-hole",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.12,
+    0.03
+   ],
+   "at": [
+    0.0,
+    -0.46,
+    0.385
+   ],
+   "material": "plastic-black",
+   "parent": "skull"
+  },
+  {
+   "name": "spine",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    0.2
+   ],
+   "at": [
+    0,
+    0.55,
+    -0.3
+   ],
+   "material": "brass",
+   "label": "Spine",
+   "aliases": [
+    "backbone",
+    "spinal column",
+    "vertebral column",
+    "vertebrae"
+   ]
+  },
+  {
+   "name": "vertebra-0",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    0.16
+   ],
+   "at": [
+    0.0,
+    2.43,
+    0.22
+   ],
+   "material": "brass",
+   "parent": "spine"
+  },
+  {
+   "name": "vertebra-1",
+   "shape": "cylinder",
+   "size": [
+    0.085,
+    0.16
+   ],
+   "at": [
+    0.0,
+    2.21,
+    0.18
+   ],
+   "material": "brass",
+   "parent": "spine"
+  },
+  {
+   "name": "vertebra-2",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.2
+   ],
+   "at": [
+    0.0,
+    0.28,
+    -0.02
+   ],
+   "material": "brass",
+   "parent": "spine"
+  },
+  {
+   "name": "spine-chest",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     0,
+     2.62,
+     -0.18
+    ],
+    [
+     0,
+     2.0,
+     -0.42
+    ],
+    [
+     0,
+     1.35,
+     -0.42
+    ],
+    [
+     0,
+     0.95,
+     -0.33
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.55,
+    0.3
+   ],
+   "material": "brass",
+   "parent": "spine"
+  },
+  {
+   "name": "rib-cage",
+   "shape": "torus",
+   "size": [
+    0.74,
+    0.035
+   ],
+   "at": [
+    0,
+    1.82,
+    0.0
+   ],
+   "rotate": [
+    20,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Rib cage",
+   "aliases": [
+    "ribs",
+    "rib",
+    "ribcage",
+    "thorax"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.3,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "rib-0",
+   "shape": "torus",
+   "size": [
+    0.5,
+    0.035
+   ],
+   "at": [
+    0.0,
+    0.526,
+    -0.192
+   ],
+   "material": "brass",
+   "parent": "rib-cage"
+  },
+  {
+   "name": "rib-1",
+   "shape": "torus",
+   "size": [
+    0.66,
+    0.035
+   ],
+   "at": [
+    0.0,
+    0.263,
+    -0.096
+   ],
+   "material": "brass",
+   "parent": "rib-cage"
+  },
+  {
+   "name": "rib-3",
+   "shape": "torus",
+   "size": [
+    0.74,
+    0.035
+   ],
+   "at": [
+    0.0,
+    -0.263,
+    0.096
+   ],
+   "material": "brass",
+   "parent": "rib-cage"
+  },
+  {
+   "name": "rib-4",
+   "shape": "torus",
+   "size": [
+    0.66,
+    0.035
+   ],
+   "at": [
+    0.0,
+    -0.526,
+    0.192
+   ],
+   "material": "brass",
+   "parent": "rib-cage"
+  },
+  {
+   "name": "sternum",
+   "shape": "box",
+   "size": [
+    0.15,
+    0.95,
+    0.06
+   ],
+   "at": [
+    0,
+    1.8,
+    0.66
+   ],
+   "rotate": [
+    -12,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Sternum",
+   "aliases": [
+    "breastbone",
+    "breast bone"
+   ]
+  },
+  {
+   "name": "collarbone",
+   "shape": "capsule",
+   "size": [
+    0.05,
+    0.919
+   ],
+   "at": [
+    0.55,
+    2.66,
+    0.225
+   ],
+   "rotate": [
+    -70.427,
+    0.0,
+    -62.047
+   ],
+   "material": "brass",
+   "label": "Collarbone",
+   "aliases": [
+    "clavicle",
+    "collar bone",
+    "clavicles"
+   ]
+  },
+  {
+   "name": "collarbone-right",
+   "shape": "capsule",
+   "size": [
+    0.05,
+    0.919
+   ],
+   "at": [
+    -0.55,
+    2.66,
+    0.225
+   ],
+   "rotate": [
+    -70.427,
+    0.0,
+    62.047
+   ],
+   "material": "brass"
+  },
+  {
+   "name": "shoulder-blade",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.7,
+    0.05
+   ],
+   "at": [
+    0.68,
+    2.2,
+    -0.55
+   ],
+   "rotate": [
+    0,
+    -20,
+    -8
+   ],
+   "material": "brass",
+   "label": "Shoulder blade",
+   "aliases": [
+    "scapula",
+    "shoulder blades",
+    "scapulae"
+   ]
+  },
+  {
+   "name": "pelvis",
+   "shape": "torus",
+   "size": [
+    0.34,
+    0.075
+   ],
+   "at": [
+    0,
+    -0.55,
+    0.05
+   ],
+   "rotate": [
+    55,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Pelvis",
+   "aliases": [
+    "hip bone",
+    "hip bones",
+    "hips",
+    "pelvic girdle"
+   ]
+  },
+  {
+   "name": "hip-wing-l",
+   "shape": "cylinder",
+   "size": [
+    0.34,
+    0.05
+   ],
+   "at": [
+    -0.4,
+    0.05,
+    -0.368
+   ],
+   "rotate": [
+    20.44,
+    0.0,
+    37.023
+   ],
+   "material": "brass",
+   "parent": "pelvis"
+  },
+  {
+   "name": "hip-wing-r",
+   "shape": "cylinder",
+   "size": [
+    0.34,
+    0.05
+   ],
+   "at": [
+    0.4,
+    0.05,
+    -0.368
+   ],
+   "rotate": [
+    20.44,
+    0.0,
+    -37.023
+   ],
+   "material": "brass",
+   "parent": "pelvis"
+  },
+  {
+   "name": "humerus",
+   "shape": "capsule",
+   "size": [
+    0.075,
+    1.158
+   ],
+   "at": [
+    1.13,
+    2.01,
+    -0.04
+   ],
+   "rotate": [
+    179.119,
+    0.0,
+    -6.146
+   ],
+   "material": "brass",
+   "label": "Humerus",
+   "aliases": [
+    "upper arm bone",
+    "upper arm"
+   ]
+  },
+  {
+   "name": "elbow",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    1.22,
+    1.24,
+    -0.02
+   ],
+   "material": "dark-steel",
+   "label": "Elbow",
+   "aliases": [
+    "elbow joint"
+   ]
+  },
+  {
+   "name": "radius",
+   "shape": "capsule",
+   "size": [
+    0.045,
+    1.097
+   ],
+   "at": [
+    1.36,
+    0.53,
+    0.095
+   ],
+   "rotate": [
+    177.574,
+    0.0,
+    -5.802
+   ],
+   "material": "brass",
+   "label": "Radius and ulna",
+   "aliases": [
+    "radius",
+    "ulna",
+    "forearm bones",
+    "forearm"
+   ]
+  },
+  {
+   "name": "ulna",
+   "shape": "capsule",
+   "size": [
+    0.042,
+    1.111
+   ],
+   "at": [
+    -0.138,
+    -0.026,
+    0.155
+   ],
+   "rotate": [
+    0.499,
+    0.051,
+    1.001
+   ],
+   "material": "brass",
+   "parent": "radius"
+  },
+  {
+   "name": "hand",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.5,
+    0.08
+   ],
+   "at": [
+    1.37,
+    -0.4,
+    0.03
+   ],
+   "rotate": [
+    0,
+    0,
+    -4
+   ],
+   "material": "brass",
+   "label": "Hand bones",
+   "aliases": [
+    "hand",
+    "carpals",
+    "metacarpals",
+    "finger bones",
+    "phalanges"
+   ]
+  },
+  {
+   "name": "femur",
+   "shape": "capsule",
+   "size": [
+    0.095,
+    1.631
+   ],
+   "at": [
+    0.45,
+    -1.59,
+    0.01
+   ],
+   "rotate": [
+    179.37,
+    0.0,
+    1.888
+   ],
+   "material": "brass",
+   "label": "Femur",
+   "aliases": [
+    "thigh bone",
+    "thighbone",
+    "thigh"
+   ]
+  },
+  {
+   "name": "kneecap",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    0.42,
+    -2.62,
+    0.1
+   ],
+   "material": "dark-steel",
+   "label": "Kneecap",
+   "aliases": [
+    "patella",
+    "knee",
+    "kneecaps"
+   ]
+  },
+  {
+   "name": "tibia",
+   "shape": "capsule",
+   "size": [
+    0.07,
+    1.08
+   ],
+   "at": [
+    0.41,
+    -3.37,
+    0.01
+   ],
+   "rotate": [
+    -179.061,
+    0.0,
+    0.939
+   ],
+   "material": "brass",
+   "label": "Tibia and fibula",
+   "aliases": [
+    "tibia",
+    "fibula",
+    "shin bone",
+    "shinbone",
+    "lower leg"
+   ]
+  },
+  {
+   "name": "foot",
+   "shape": "box",
+   "size": [
+    0.28,
+    0.12,
+    0.72
+   ],
+   "at": [
+    0.42,
+    -4.1,
+    0.2
+   ],
+   "material": "brass",
+   "label": "Foot bones",
+   "aliases": [
+    "foot",
+    "feet",
+    "tarsals",
+    "metatarsals",
+    "toes",
+    "ankle"
+   ]
+  },
+  {
+   "name": "humerus-right",
+   "shape": "capsule",
+   "size": [
+    0.075,
+    1.158
+   ],
+   "at": [
+    -1.13,
+    2.01,
+    -0.04
+   ],
+   "rotate": [
+    179.119,
+    0.0,
+    6.146
+   ],
+   "material": "brass"
+  },
+  {
+   "name": "elbow-right",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -1.22,
+    1.24,
+    -0.02
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "radius-right",
+   "shape": "capsule",
+   "size": [
+    0.045,
+    1.097
+   ],
+   "at": [
+    -1.36,
+    0.53,
+    0.095
+   ],
+   "rotate": [
+    177.574,
+    0.0,
+    5.802
+   ],
+   "material": "brass"
+  },
+  {
+   "name": "ulna-right",
+   "shape": "capsule",
+   "size": [
+    0.042,
+    1.111
+   ],
+   "at": [
+    0.138,
+    -0.026,
+    0.155
+   ],
+   "rotate": [
+    0.499,
+    -0.051,
+    -1.001
+   ],
+   "material": "brass",
+   "parent": "radius-right"
+  },
+  {
+   "name": "hand-right",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.5,
+    0.08
+   ],
+   "at": [
+    -1.37,
+    -0.4,
+    0.03
+   ],
+   "rotate": [
+    0,
+    0,
+    4
+   ],
+   "material": "brass"
+  },
+  {
+   "name": "femur-right",
+   "shape": "capsule",
+   "size": [
+    0.095,
+    1.631
+   ],
+   "at": [
+    -0.45,
+    -1.59,
+    0.01
+   ],
+   "rotate": [
+    179.37,
+    0.0,
+    -1.888
+   ],
+   "material": "brass"
+  },
+  {
+   "name": "kneecap-right",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    -0.42,
+    -2.62,
+    0.1
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "tibia-right",
+   "shape": "capsule",
+   "size": [
+    0.07,
+    1.08
+   ],
+   "at": [
+    -0.41,
+    -3.37,
+    0.01
+   ],
+   "rotate": [
+    -179.061,
+    0.0,
+    -0.939
+   ],
+   "material": "brass"
+  },
+  {
+   "name": "foot-right",
+   "shape": "box",
+   "size": [
+    0.28,
+    0.12,
+    0.72
+   ],
+   "at": [
+    -0.42,
+    -4.1,
+    0.2
+   ],
+   "material": "brass"
+  }
+ ]
+}

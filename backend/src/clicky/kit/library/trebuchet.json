@@ -1,0 +1,417 @@
+{
+ "id": "trebuchet",
+ "title": "Trebuchet",
+ "aliases": [
+  "catapult",
+  "siege engine",
+  "medieval catapult",
+  "siege catapult"
+ ],
+ "parts": [
+  {
+   "name": "frame",
+   "shape": "box",
+   "size": [
+    8.0,
+    0.3,
+    0.4
+   ],
+   "at": [
+    0.0,
+    -1.8,
+    1.3
+   ],
+   "material": "brass",
+   "label": "Frame",
+   "aliases": [
+    "base",
+    "wooden frame",
+    "base frame",
+    "frame",
+    "supports",
+    "legs",
+    "a-frame"
+   ]
+  },
+  {
+   "name": "base-beam-b",
+   "shape": "box",
+   "size": [
+    8.0,
+    0.3,
+    0.4
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.6
+   ],
+   "material": "brass",
+   "parent": "frame"
+  },
+  {
+   "name": "cross-0",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.3,
+    2.9
+   ],
+   "at": [
+    -3.6,
+    0.0,
+    -1.3
+   ],
+   "material": "brass",
+   "parent": "frame"
+  },
+  {
+   "name": "cross-1",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.3,
+    2.9
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.3
+   ],
+   "material": "brass",
+   "parent": "frame"
+  },
+  {
+   "name": "cross-2",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.3,
+    2.9
+   ],
+   "at": [
+    3.6,
+    0.0,
+    -1.3
+   ],
+   "material": "brass",
+   "parent": "frame"
+  },
+  {
+   "name": "leg-al",
+   "shape": "box",
+   "size": [
+    0.32,
+    3.4,
+    0.32
+   ],
+   "at": [
+    -0.5,
+    1.6,
+    -0.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -16.0
+   ],
+   "material": "brass",
+   "parent": "frame"
+  },
+  {
+   "name": "leg-ar",
+   "shape": "box",
+   "size": [
+    0.32,
+    3.4,
+    0.32
+   ],
+   "at": [
+    0.5,
+    1.6,
+    -0.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    16.0
+   ],
+   "material": "brass",
+   "parent": "frame"
+  },
+  {
+   "name": "leg-bl",
+   "shape": "box",
+   "size": [
+    0.32,
+    3.4,
+    0.32
+   ],
+   "at": [
+    -0.5,
+    1.6,
+    -2.4
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -16.0
+   ],
+   "material": "brass",
+   "parent": "frame"
+  },
+  {
+   "name": "leg-br",
+   "shape": "box",
+   "size": [
+    0.32,
+    3.4,
+    0.32
+   ],
+   "at": [
+    0.5,
+    1.6,
+    -2.4
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    16.0
+   ],
+   "material": "brass",
+   "parent": "frame"
+  },
+  {
+   "name": "pivot",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    3.0
+   ],
+   "at": [
+    0,
+    1.4,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Pivot",
+   "aliases": [
+    "axle",
+    "fulcrum",
+    "hinge",
+    "pin",
+    "rotation point"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.35,
+    "amount": 0.5
+   }
+  },
+  {
+   "name": "arm",
+   "shape": "box",
+   "size": [
+    5.4,
+    0.28,
+    0.28
+   ],
+   "at": [
+    1.1,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Throwing arm",
+   "aliases": [
+    "arm",
+    "beam",
+    "lever",
+    "long arm",
+    "wooden arm",
+    "swinging arm"
+   ],
+   "parent": "pivot"
+  },
+  {
+   "name": "arm-short",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.34,
+    0.34
+   ],
+   "at": [
+    -2.6,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm"
+  },
+  {
+   "name": "hinge",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    1.4
+   ],
+   "at": [
+    -3.2,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "arm"
+  },
+  {
+   "name": "hanger-0",
+   "shape": "box",
+   "size": [
+    0.1,
+    1.4,
+    0.1
+   ],
+   "at": [
+    -3.2,
+    -0.75,
+    -0.55
+   ],
+   "material": "steel",
+   "parent": "arm"
+  },
+  {
+   "name": "hanger-1",
+   "shape": "box",
+   "size": [
+    0.1,
+    1.4,
+    0.1
+   ],
+   "at": [
+    -3.2,
+    -0.75,
+    0.55
+   ],
+   "material": "steel",
+   "parent": "arm"
+  },
+  {
+   "name": "counterweight",
+   "shape": "box",
+   "size": [
+    1.5,
+    1.4,
+    1.5
+   ],
+   "at": [
+    -3.2,
+    -1.8,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Counterweight",
+   "aliases": [
+    "weight",
+    "counter weight",
+    "heavy weight",
+    "box of stones",
+    "ballast"
+   ],
+   "parent": "arm"
+  },
+  {
+   "name": "sling",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     3.8,
+     1.4,
+     0
+    ],
+    [
+     3.9,
+     0.4,
+     0
+    ],
+    [
+     3.2,
+     -0.6,
+     0
+    ]
+   ],
+   "at": [
+    -1.1,
+    -1.4,
+    0.0
+   ],
+   "material": "rubber",
+   "label": "Sling",
+   "aliases": [
+    "rope",
+    "pouch",
+    "cord",
+    "strap"
+   ],
+   "parent": "arm"
+  },
+  {
+   "name": "projectile",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    2.1,
+    -2.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Projectile",
+   "aliases": [
+    "stone",
+    "boulder",
+    "rock",
+    "ball",
+    "missile",
+    "ammunition",
+    "payload"
+   ],
+   "parent": "arm"
+  },
+  {
+   "name": "trough",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.12,
+    0.7
+   ],
+   "at": [
+    2.8,
+    -1.6,
+    0
+   ],
+   "material": "dark-steel"
+  }
+ ]
+}

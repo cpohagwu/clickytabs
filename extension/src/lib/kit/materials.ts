@@ -27,7 +27,7 @@ const PRESETS: Record<MaterialName, Preset> = {
   'dark-steel': { color: 0x59606c, metalness: 0.85, roughness: 0.42 },
   copper: { color: 0xd0804a, metalness: 0.95, roughness: 0.35 },
   brass: { color: 0xd4b05a, metalness: 0.95, roughness: 0.3 },
-  glass: { color: 0xd8f0ff, metalness: 0, roughness: 0.05, opacity: 0.22 },
+  glass: { color: 0x7fb8e8, metalness: 0.1, roughness: 0.08, opacity: 0.34 },
   rubber: { color: 0x26282d, metalness: 0, roughness: 0.92 },
   'plastic-red': { color: 0xe0483d, metalness: 0, roughness: 0.42 },
   'plastic-blue': { color: 0x3f7fe6, metalness: 0, roughness: 0.42 },
@@ -35,9 +35,10 @@ const PRESETS: Record<MaterialName, Preset> = {
   'plastic-yellow': { color: 0xf5c533, metalness: 0, roughness: 0.42 },
   'plastic-white': { color: 0xf1f3f7, metalness: 0, roughness: 0.5 },
   'plastic-black': { color: 0x2b2e35, metalness: 0, roughness: 0.5 },
-  // Glows are translucent and moderate: a halo shows what it surrounds, and tone mapping keeps the color.
-  'glow-blue': { color: 0x7fd8ff, metalness: 0, roughness: 0.4, emissive: 0x3fb8ff, emissiveIntensity: 0.9, opacity: 0.8 },
-  'glow-orange': { color: 0xffb070, metalness: 0, roughness: 0.4, emissive: 0xff7a1f, emissiveIntensity: 1.0, opacity: 0.8 },
+  // Glows are translucent and saturated: a halo shows what it surrounds, and a deep color with a modest glow stays
+  // orange or blue on a light page (a bright, pale one washes out to cream).
+  'glow-blue': { color: 0x1f7fff, metalness: 0, roughness: 0.4, emissive: 0x0a5cff, emissiveIntensity: 0.55, opacity: 0.85 },
+  'glow-orange': { color: 0xff5a14, metalness: 0, roughness: 0.4, emissive: 0xff3c00, emissiveIntensity: 0.6, opacity: 0.88 },
   water: { color: 0x4aaaf0, metalness: 0, roughness: 0.08, opacity: 0.62 },
   leaf: { color: 0x4cae52, metalness: 0, roughness: 0.7 },
 };

@@ -1,0 +1,466 @@
+{
+ "id": "laser",
+ "title": "Laser",
+ "aliases": [
+  "ruby laser",
+  "laser beam",
+  "laser device"
+ ],
+ "parts": [
+  {
+   "name": "rail",
+   "shape": "box",
+   "size": [
+    6.2,
+    0.2,
+    1.6
+   ],
+   "at": [
+    0,
+    -1.7,
+    0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "support-l",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.9,
+    0.9
+   ],
+   "at": [
+    -2.4,
+    0.5,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rail"
+  },
+  {
+   "name": "support-r",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.9,
+    0.9
+   ],
+   "at": [
+    2.4,
+    0.5,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rail"
+  },
+  {
+   "name": "gain-medium",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    4.4
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Gain medium",
+   "aliases": [
+    "ruby rod",
+    "laser rod",
+    "active medium",
+    "ruby",
+    "rod",
+    "crystal",
+    "gain material"
+   ]
+  },
+  {
+   "name": "atom-0",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    0.18,
+    1.8,
+    0.12
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "label": "Excited atoms",
+   "aliases": [
+    "atoms",
+    "excited atom",
+    "population inversion",
+    "electrons"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.5
+   },
+   "parent": "gain-medium"
+  },
+  {
+   "name": "atom-1",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -0.18,
+    1.2,
+    -0.1
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.5,
+    "phase": 0.14285714285714285
+   },
+   "parent": "gain-medium"
+  },
+  {
+   "name": "atom-2",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    0.18,
+    0.6,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.5,
+    "phase": 0.2857142857142857
+   },
+   "parent": "gain-medium"
+  },
+  {
+   "name": "atom-3",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -0.18,
+    0.0,
+    0.12
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.5,
+    "phase": 0.42857142857142855
+   },
+   "parent": "gain-medium"
+  },
+  {
+   "name": "atom-4",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    0.18,
+    -0.6,
+    -0.1
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.5,
+    "phase": 0.5714285714285714
+   },
+   "parent": "gain-medium"
+  },
+  {
+   "name": "atom-5",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -0.18,
+    -1.2,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.5,
+    "phase": 0.7142857142857143
+   },
+   "parent": "gain-medium"
+  },
+  {
+   "name": "atom-6",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    0.18,
+    -1.8,
+    0.12
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.5,
+    "phase": 0.8571428571428571
+   },
+   "parent": "gain-medium"
+  },
+  {
+   "name": "pump",
+   "shape": "helix",
+   "size": [
+    0.85,
+    3.6,
+    8
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glow-blue",
+   "label": "Pump light",
+   "aliases": [
+    "flash lamp",
+    "flashtube",
+    "flash tube",
+    "pump",
+    "pumping",
+    "xenon lamp",
+    "energy source",
+    "pump source"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.2,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "full-mirror",
+   "shape": "box",
+   "size": [
+    0.16,
+    1.7,
+    1.7
+   ],
+   "at": [
+    -2.55,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Full mirror",
+   "aliases": [
+    "rear mirror",
+    "back mirror",
+    "totally reflecting mirror",
+    "high reflector",
+    "mirror",
+    "fully reflecting mirror",
+    "100 percent mirror"
+   ]
+  },
+  {
+   "name": "partial-mirror",
+   "shape": "box",
+   "size": [
+    0.12,
+    1.7,
+    1.7
+   ],
+   "at": [
+    2.55,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Partial mirror",
+   "aliases": [
+    "output coupler",
+    "front mirror",
+    "half silvered mirror",
+    "semi transparent mirror",
+    "partially reflecting mirror",
+    "output mirror"
+   ]
+  },
+  {
+   "name": "bounce",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -2.45,
+     0.0,
+     0
+    ],
+    [
+     2.45,
+     0.0,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Light bouncing",
+   "aliases": [
+    "stimulated emission",
+    "photons",
+    "light",
+    "resonant cavity",
+    "cavity",
+    "optical cavity"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 1.0
+   }
+  },
+  {
+   "name": "beam",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     2.65,
+     0,
+     0
+    ],
+    [
+     4.5,
+     0,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Coherent beam",
+   "aliases": [
+    "beam",
+    "laser beam",
+    "output beam",
+    "laser light",
+    "light beam",
+    "coherent light"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 1.2
+   }
+  },
+  {
+   "name": "psu",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.8,
+    1.0
+   ],
+   "at": [
+    -1.6,
+    -0.7,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Power supply",
+   "aliases": [
+    "power source",
+    "battery",
+    "supply",
+    "power"
+   ],
+   "parent": "rail"
+  },
+  {
+   "name": "wire",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.6,
+     -2.0,
+     0
+    ],
+    [
+     -1.6,
+     -1.7,
+     0.9
+    ],
+    [
+     -0.6,
+     -0.6,
+     1.1
+    ],
+    [
+     0,
+     0.85,
+     0.5
+    ]
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  }
+ ]
+}

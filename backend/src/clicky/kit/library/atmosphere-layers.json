@@ -1,0 +1,418 @@
+{
+ "id": "atmosphere-layers",
+ "title": "Layers of the atmosphere",
+ "aliases": [
+  "atmosphere",
+  "earth atmosphere",
+  "atmospheric layers",
+  "layers of atmosphere"
+ ],
+ "parts": [
+  {
+   "name": "surface",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.35,
+    2.8
+   ],
+   "at": [
+    0,
+    -3.55,
+    0
+   ],
+   "material": "leaf",
+   "label": "Earth's surface",
+   "aliases": [
+    "surface",
+    "ground",
+    "land",
+    "earths surface"
+   ]
+  },
+  {
+   "name": "sea",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.37,
+    2.8
+   ],
+   "at": [
+    -1.9,
+    0.0,
+    0.0
+   ],
+   "material": "water",
+   "parent": "surface"
+  },
+  {
+   "name": "troposphere",
+   "shape": "box",
+   "size": [
+    4.8,
+    1.16,
+    2.6
+   ],
+   "at": [
+    0,
+    -2.77,
+    0
+   ],
+   "material": "plastic-blue",
+   "label": "Troposphere",
+   "aliases": [
+    "lowest layer",
+    "weather layer"
+   ]
+  },
+  {
+   "name": "stratosphere",
+   "shape": "box",
+   "size": [
+    4.8,
+    1.16,
+    2.6
+   ],
+   "at": [
+    0,
+    -1.57,
+    0
+   ],
+   "material": "glow-blue",
+   "label": "Stratosphere",
+   "aliases": [
+    "strat"
+   ]
+  },
+  {
+   "name": "mesosphere",
+   "shape": "box",
+   "size": [
+    4.8,
+    1.16,
+    2.6
+   ],
+   "at": [
+    0,
+    -0.37,
+    0
+   ],
+   "material": "plastic-blue",
+   "label": "Mesosphere",
+   "aliases": [
+    "meso"
+   ]
+  },
+  {
+   "name": "thermosphere",
+   "shape": "box",
+   "size": [
+    4.8,
+    1.76,
+    2.6
+   ],
+   "at": [
+    0,
+    1.13,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Thermosphere",
+   "aliases": [
+    "thermo",
+    "hot layer"
+   ]
+  },
+  {
+   "name": "exosphere",
+   "shape": "box",
+   "size": [
+    4.8,
+    1.76,
+    2.6
+   ],
+   "at": [
+    0,
+    2.93,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Exosphere",
+   "aliases": [
+    "outer layer",
+    "edge of space",
+    "space"
+   ]
+  },
+  {
+   "name": "ozone",
+   "shape": "box",
+   "size": [
+    4.9,
+    0.14,
+    2.7
+   ],
+   "at": [
+    0,
+    -1.6,
+    0
+   ],
+   "material": "plastic-green",
+   "label": "Ozone layer",
+   "aliases": [
+    "ozone",
+    "ozone shield",
+    "o3"
+   ]
+  },
+  {
+   "name": "clouds",
+   "shape": "sphere",
+   "size": [
+    0.33
+   ],
+   "at": [
+    -1.2,
+    -2.9,
+    1.4
+   ],
+   "material": "plastic-white",
+   "label": "Clouds",
+   "aliases": [
+    "cloud"
+   ]
+  },
+  {
+   "name": "clouds-l",
+   "shape": "sphere",
+   "size": [
+    0.248
+   ],
+   "at": [
+    -0.358,
+    -0.066,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "clouds"
+  },
+  {
+   "name": "clouds-r",
+   "shape": "sphere",
+   "size": [
+    0.275
+   ],
+   "at": [
+    0.385,
+    -0.055,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "clouds"
+  },
+  {
+   "name": "clouds-t",
+   "shape": "sphere",
+   "size": [
+    0.248
+   ],
+   "at": [
+    0.055,
+    0.22,
+    -0.055
+   ],
+   "material": "plastic-white",
+   "parent": "clouds"
+  },
+  {
+   "name": "clouds-2",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    2.4,
+    0.1,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "clouds"
+  },
+  {
+   "name": "plane",
+   "shape": "capsule",
+   "size": [
+    0.13,
+    0.7
+   ],
+   "at": [
+    0.4,
+    -2.35,
+    1.5
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-white",
+   "label": "Airplane",
+   "aliases": [
+    "plane",
+    "aeroplane",
+    "aircraft",
+    "jet plane"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.2,
+    "amount": 0.8
+   }
+  },
+  {
+   "name": "wing",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.05,
+    0.9
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-white",
+   "parent": "plane"
+  },
+  {
+   "name": "balloon",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    -1.7,
+    -1.5,
+    1.45
+   ],
+   "material": "plastic-red",
+   "label": "Weather balloon",
+   "aliases": [
+    "balloon",
+    "high altitude balloon"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "shooting",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    1.3,
+    -0.35,
+    1.4
+   ],
+   "material": "glow-orange",
+   "label": "Meteor",
+   "aliases": [
+    "shooting star",
+    "meteoroid",
+    "falling star"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.8,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "satellite",
+   "shape": "box",
+   "size": [
+    0.35,
+    0.3,
+    0.3
+   ],
+   "at": [
+    0.0,
+    1.2,
+    1.5
+   ],
+   "material": "steel",
+   "label": "Satellite",
+   "aliases": [
+    "spacecraft",
+    "space station",
+    "iss"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.2,
+    "amount": 0.7
+   }
+  },
+  {
+   "name": "panel-l",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.04,
+    0.3
+   ],
+   "at": [
+    -0.45,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "satellite"
+  },
+  {
+   "name": "panel-r",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.04,
+    0.3
+   ],
+   "at": [
+    0.45,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "satellite"
+  },
+  {
+   "name": "heat",
+   "shape": "arrow",
+   "size": [
+    3.5
+   ],
+   "at": [
+    3.2,
+    -1.25,
+    0.5
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.1
+   }
+  }
+ ]
+}

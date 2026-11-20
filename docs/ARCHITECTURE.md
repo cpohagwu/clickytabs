@@ -309,9 +309,9 @@ compact (small local models) teaches only `point`, `mark`, `note`, `w`, `show` a
 | `<row>A \| B</row>` | A table row; consecutive rows form a table, the first is the header |
 | `<flow>Guess -> Check -> Adjust</flow>` | Boxes joined by arrows |
 | `<erase/>` | Remove every note and model |
-| `<show model="jet-engine"/>` | Show a catalog model; an unknown name becomes a build |
+| `<show model="jet-engine"/>` | Show a prefab or a library model; an unknown name becomes a build |
 | `<part name="fan"/>`, `<step name="power"/>` | Light up and label a part of the current model; switch it to a stage |
-| `<build title="…">brief</build>` | Ask the codegen model to describe a model as kit parts (see below) |
+| `<build title="…">brief</build>` | Ask the codegen model to describe a model as kit parts (see below); a title the library knows shows that model instead |
 | `<scene kind="three\|canvas\|svg\|html" title="…">brief</scene>` | Ask the codegen model for a scene (see below) |
 | `<task start_url="…" session="yes\|no">goal</task>` | Propose a browser task (consent required) |
 
@@ -321,7 +321,7 @@ Small local models get a compact prompt with few-shot examples. The wire form of
 - **Line tags** (`w`, `row`, `flow`) are forgiving: a line ends at its closing tag, a newline, the next known tag,
   300 characters or the end of the reply, so a forgotten `</w>` never swallows the rest of the answer. Their content
   is never spoken.
-- **Parts light up by themselves.** While a catalog model shows, a part the speech names (its label, its name, a
+- **Parts light up by themselves.** While a prefab or library model shows, a part the speech names (its label, its name, a
   synonym from the catalog, or a plural) gets a `part` directive right before the word, tag or no tag: small models
   rarely write `<part>` tags. The parser holds back the last unfinished word (and the first words of a multi-word part
   name) until the next text, so a name split across streamed chunks is still found. Vague words ("cell", "body",
@@ -355,7 +355,14 @@ appear the moment the voice reaches their tag and look the same every time.
   a tab, ~20 ms after). `<part>` lights the part up, fades the rest and numbers its label; labels are DOM chips in the
   sandbox page, placed from points the Worker projects (`labels.ts`). `ModelFloat.svelte` frames it right of center
   with no background; the page stays clickable through it.
-- **Builds** (`brain/builds.py`): a model the catalog lacks is described by the codegen chain as JSON lines, one kit
+- **The library** (`backend/src/clicky/kit/library/`, one JSON file per model, 245 everyday things): ready-made
+  models kept as kit parts, written by hand and checked by rendering ([LIBRARY.md](LIBRARY.md)). `find_model` looks
+  a name up among prefabs and library models (case, punctuation, a leading article and a plural don't matter, and
+  "old tungsten light bulb" finds the light bulb). On a match `<show>` or `<build>` becomes a `model` directive
+  that carries the parts, timed like any tag. The kit assembles them in one frame, and the labelled parts light up
+  as they are named. Local and cloud brains get the same model, instantly and offline, so only rarer things are
+  built.
+- **Builds** (`brain/builds.py`): a model neither the prefabs nor the library has is described by the codegen chain as JSON lines, one kit
   part each (a shape, a size, a position, a material, an optional label and motion; `prompts/build_*.md`). Each line
   is validated and clamped as a `PartSpec` and sent at once as `model.part`, so the model assembles while the voice
   talks; `model.done` / `model.failed` close it. Invalid lines are skipped and counted; no valid part is a failure.

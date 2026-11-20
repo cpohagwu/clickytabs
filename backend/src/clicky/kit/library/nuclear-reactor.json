@@ -1,0 +1,898 @@
+{
+ "id": "nuclear-reactor",
+ "title": "Pressurized water reactor",
+ "aliases": [
+  "nuclear reactor",
+  "pressurized water reactor",
+  "pressurised water reactor",
+  "pwr",
+  "nuclear power plant",
+  "nuclear power station",
+  "nuclear plant",
+  "atomic reactor"
+ ],
+ "parts": [
+  {
+   "name": "ground",
+   "shape": "box",
+   "size": [
+    8.8,
+    0.15,
+    3.4
+   ],
+   "at": [
+    0.15,
+    -2.075,
+    0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "containment",
+   "shape": "lathe",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.5,
+     -2.0,
+     0
+    ],
+    [
+     1.5,
+     0.4,
+     0
+    ],
+    [
+     1.299,
+     1.15,
+     0
+    ],
+    [
+     0.86,
+     1.629,
+     0
+    ],
+    [
+     0.388,
+     1.849,
+     0
+    ],
+    [
+     0.0,
+     1.9,
+     0
+    ]
+   ],
+   "at": [
+    -2.55,
+    -0.05,
+    0
+   ],
+   "material": "glass",
+   "label": "Containment building",
+   "aliases": [
+    "containment",
+    "containment dome",
+    "reactor building",
+    "dome",
+    "concrete shield"
+   ]
+  },
+  {
+   "name": "reactor-vessel",
+   "shape": "capsule",
+   "size": [
+    0.42,
+    1.0
+   ],
+   "at": [
+    -3.15,
+    -0.95,
+    0
+   ],
+   "material": "glass",
+   "label": "Reactor vessel",
+   "aliases": [
+    "pressure vessel",
+    "reactor pressure vessel",
+    "vessel",
+    "reactor core",
+    "core"
+   ]
+  },
+  {
+   "name": "vessel-flange",
+   "shape": "torus",
+   "size": [
+    0.43,
+    0.06
+   ],
+   "at": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "reactor-vessel"
+  },
+  {
+   "name": "fuel-rods",
+   "shape": "cylinder",
+   "size": [
+    0.055,
+    0.95
+   ],
+   "at": [
+    -3.39,
+    -1.2,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Fuel rods",
+   "aliases": [
+    "fuel",
+    "uranium",
+    "fuel assemblies",
+    "uranium fuel",
+    "fuel rod",
+    "fuel pellets"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "fuel-rod-2",
+   "shape": "cylinder",
+   "size": [
+    0.055,
+    0.95
+   ],
+   "at": [
+    0.16,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "fuel-rods"
+  },
+  {
+   "name": "fuel-rod-3",
+   "shape": "cylinder",
+   "size": [
+    0.055,
+    0.95
+   ],
+   "at": [
+    0.32,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "fuel-rods"
+  },
+  {
+   "name": "fuel-rod-4",
+   "shape": "cylinder",
+   "size": [
+    0.055,
+    0.95
+   ],
+   "at": [
+    0.48,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "fuel-rods"
+  },
+  {
+   "name": "control-rods",
+   "shape": "cylinder",
+   "size": [
+    0.035,
+    1.3
+   ],
+   "at": [
+    -3.31,
+    -0.55,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Control rods",
+   "aliases": [
+    "control rod",
+    "boron rods",
+    "cadmium rods",
+    "neutron absorbers"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 0.18
+   }
+  },
+  {
+   "name": "control-rod-2",
+   "shape": "cylinder",
+   "size": [
+    0.035,
+    1.3
+   ],
+   "at": [
+    0.16,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "control-rods"
+  },
+  {
+   "name": "control-rod-3",
+   "shape": "cylinder",
+   "size": [
+    0.035,
+    1.3
+   ],
+   "at": [
+    0.32,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "control-rods"
+  },
+  {
+   "name": "rod-drive",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.18,
+    0.3
+   ],
+   "at": [
+    0.16,
+    0.7,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "control-rods"
+  },
+  {
+   "name": "coolant-loop",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     -2.73,
+     -0.7,
+     0
+    ],
+    [
+     -2.5,
+     -0.7,
+     0
+    ],
+    [
+     -2.3,
+     -0.85,
+     0
+    ],
+    [
+     -2.12,
+     -1.0,
+     0
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Coolant loop",
+   "aliases": [
+    "primary loop",
+    "primary coolant",
+    "hot leg",
+    "coolant",
+    "pressurized water",
+    "primary circuit",
+    "cooling water loop"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "cold-leg",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     -2.1,
+     -1.5,
+     0
+    ],
+    [
+     -2.3,
+     -1.65,
+     0
+    ],
+    [
+     -2.55,
+     -1.7,
+     0.05
+    ],
+    [
+     -2.8,
+     -1.5,
+     0
+    ]
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   },
+   "parent": "coolant-loop"
+  },
+  {
+   "name": "coolant-pump",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.22
+   ],
+   "at": [
+    -2.48,
+    -1.7,
+    0.08
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Coolant pump",
+   "aliases": [
+    "reactor coolant pump",
+    "pump",
+    "primary pump"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "pressurizer",
+   "shape": "capsule",
+   "size": [
+    0.15,
+    0.45
+   ],
+   "at": [
+    -2.4,
+    -0.05,
+    -0.35
+   ],
+   "material": "steel",
+   "label": "Pressurizer",
+   "aliases": [
+    "pressuriser",
+    "pressure tank"
+   ]
+  },
+  {
+   "name": "pressurizer-pipe",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -2.4,
+     -0.45,
+     -0.35
+    ],
+    [
+     -2.42,
+     -0.6,
+     -0.2
+    ],
+    [
+     -2.42,
+     -0.7,
+     0
+    ]
+   ],
+   "at": [
+    2.4,
+    0.05,
+    0.35
+   ],
+   "material": "steel",
+   "parent": "pressurizer"
+  },
+  {
+   "name": "steam-generator",
+   "shape": "capsule",
+   "size": [
+    0.33,
+    1.5
+   ],
+   "at": [
+    -1.8,
+    -0.65,
+    0
+   ],
+   "material": "steel",
+   "label": "Steam generator",
+   "aliases": [
+    "heat exchanger",
+    "boiler",
+    "steam boiler"
+   ]
+  },
+  {
+   "name": "steam-line",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     -1.8,
+     0.4,
+     0
+    ],
+    [
+     -1.7,
+     0.65,
+     0
+    ],
+    [
+     -0.6,
+     0.55,
+     0
+    ],
+    [
+     -0.15,
+     0.0,
+     0
+    ],
+    [
+     0.05,
+     -0.75,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Steam line",
+   "aliases": [
+    "steam",
+    "steam pipe",
+    "main steam line",
+    "steam pipes",
+    "secondary loop"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "turbine",
+   "shape": "cone",
+   "size": [
+    0.55,
+    1.4
+   ],
+   "at": [
+    0.75,
+    -0.85,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Turbine",
+   "aliases": [
+    "steam turbine",
+    "turbines",
+    "turbine blades"
+   ]
+  },
+  {
+   "name": "turbine-blades-0",
+   "shape": "blades",
+   "size": [
+    0.22,
+    14
+   ],
+   "at": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   },
+   "parent": "turbine"
+  },
+  {
+   "name": "turbine-blades-1",
+   "shape": "blades",
+   "size": [
+    0.33,
+    14
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   },
+   "parent": "turbine"
+  },
+  {
+   "name": "turbine-blades-2",
+   "shape": "blades",
+   "size": [
+    0.44,
+    14
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   },
+   "parent": "turbine"
+  },
+  {
+   "name": "shaft",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    1.9
+   ],
+   "at": [
+    1.15,
+    -0.85,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "generator",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.8
+   ],
+   "at": [
+    2.0,
+    -0.85,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "copper",
+   "label": "Generator",
+   "aliases": [
+    "electric generator",
+    "alternator",
+    "dynamo"
+   ]
+  },
+  {
+   "name": "power-out",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     2.0,
+     -0.43,
+     0
+    ],
+    [
+     2.0,
+     0.3,
+     0
+    ],
+    [
+     2.25,
+     0.9,
+     -0.3
+    ]
+   ],
+   "at": [
+    0.85,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.9
+   },
+   "parent": "generator"
+  },
+  {
+   "name": "condenser",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.9
+   ],
+   "at": [
+    0.8,
+    -1.75,
+    0
+   ],
+   "material": "steel",
+   "label": "Condenser",
+   "aliases": [
+    "steam condenser",
+    "cooler"
+   ]
+  },
+  {
+   "name": "exhaust",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.4
+   ],
+   "at": [
+    0.3,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "condenser"
+  },
+  {
+   "name": "feedwater",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.15,
+     -1.75,
+     0
+    ],
+    [
+     -0.7,
+     -1.75,
+     0.1
+    ],
+    [
+     -1.25,
+     -1.6,
+     0.1
+    ],
+    [
+     -1.5,
+     -1.4,
+     0.05
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Feedwater",
+   "aliases": [
+    "feed water",
+    "feedwater pipe",
+    "return water",
+    "condensed water"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "cooling-tower",
+   "shape": "lathe",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     1.0,
+     -2.0,
+     0
+    ],
+    [
+     0.88,
+     -1.3,
+     0
+    ],
+    [
+     0.74,
+     -0.45,
+     0
+    ],
+    [
+     0.66,
+     0.3,
+     0
+    ],
+    [
+     0.7,
+     0.8,
+     0
+    ],
+    [
+     0.77,
+     1.1,
+     0
+    ]
+   ],
+   "at": [
+    3.4,
+    -0.45,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Cooling tower",
+   "aliases": [
+    "cooling towers",
+    "tower",
+    "hyperboloid tower"
+   ]
+  },
+  {
+   "name": "cooling-water",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.45,
+     -1.65,
+     0.25
+    ],
+    [
+     2.0,
+     -1.6,
+     0.4
+    ],
+    [
+     2.5,
+     -1.65,
+     0.45
+    ]
+   ],
+   "at": [
+    -3.4,
+    0.45,
+    0.0
+   ],
+   "material": "water",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "cooling-tower"
+  },
+  {
+   "name": "cooling-water-back",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     2.5,
+     -1.88,
+     0.1
+    ],
+    [
+     2.0,
+     -1.88,
+     0.1
+    ],
+    [
+     1.45,
+     -1.88,
+     0.1
+    ]
+   ],
+   "at": [
+    -3.4,
+    0.45,
+    0.0
+   ],
+   "material": "water",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "cooling-tower"
+  },
+  {
+   "name": "steam-plume",
+   "shape": "sphere",
+   "size": [
+    0.6
+   ],
+   "at": [
+    0.0,
+    2.25,
+    0.0
+   ],
+   "material": "glass",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.12
+   },
+   "parent": "cooling-tower"
+  },
+  {
+   "name": "steam-plume-2",
+   "shape": "sphere",
+   "size": [
+    0.45
+   ],
+   "at": [
+    0.5,
+    2.8,
+    -0.1
+   ],
+   "material": "glass",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.12,
+    "phase": 0.5
+   },
+   "parent": "cooling-tower"
+  }
+ ]
+}

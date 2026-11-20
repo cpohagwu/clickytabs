@@ -1,0 +1,717 @@
+{
+ "id": "compass",
+ "title": "Magnetic compass",
+ "aliases": [
+  "magnetic compass",
+  "navigation compass",
+  "hiking compass"
+ ],
+ "parts": [
+  {
+   "name": "housing",
+   "shape": "cylinder",
+   "size": [
+    2.9,
+    0.5
+   ],
+   "at": [
+    0,
+    -0.25,
+    0
+   ],
+   "material": "brass",
+   "label": "Housing",
+   "aliases": [
+    "case",
+    "compass case",
+    "casing",
+    "bezel"
+   ]
+  },
+  {
+   "name": "dial",
+   "shape": "disc",
+   "size": [
+    2.6
+   ],
+   "at": [
+    0,
+    0.02,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Dial",
+   "aliases": [
+    "compass dial",
+    "face",
+    "compass card",
+    "card",
+    "degree marks",
+    "scale"
+   ]
+  },
+  {
+   "name": "rim",
+   "shape": "torus",
+   "size": [
+    2.7,
+    0.12
+   ],
+   "at": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "housing"
+  },
+  {
+   "name": "tick-15",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    0.608,
+    0.03,
+    -2.27
+   ],
+   "rotate": [
+    -180.0,
+    15.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-30",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    1.175,
+    0.03,
+    -2.035
+   ],
+   "rotate": [
+    -180.0,
+    30.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-45",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.3
+   ],
+   "at": [
+    1.662,
+    0.03,
+    -1.662
+   ],
+   "rotate": [
+    -180.0,
+    45.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-60",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    2.035,
+    0.03,
+    -1.175
+   ],
+   "rotate": [
+    -180.0,
+    60.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-75",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    2.27,
+    0.03,
+    -0.608
+   ],
+   "rotate": [
+    -180.0,
+    75.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-105",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    2.27,
+    0.03,
+    0.608
+   ],
+   "rotate": [
+    0.0,
+    75.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-120",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    2.035,
+    0.03,
+    1.175
+   ],
+   "rotate": [
+    0.0,
+    60.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-135",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.3
+   ],
+   "at": [
+    1.662,
+    0.03,
+    1.662
+   ],
+   "rotate": [
+    0.0,
+    45.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-150",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    1.175,
+    0.03,
+    2.035
+   ],
+   "rotate": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-165",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    0.608,
+    0.03,
+    2.27
+   ],
+   "rotate": [
+    0.0,
+    15.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-195",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    -0.608,
+    0.03,
+    2.27
+   ],
+   "rotate": [
+    0.0,
+    -15.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-210",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    -1.175,
+    0.03,
+    2.035
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-225",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.3
+   ],
+   "at": [
+    -1.662,
+    0.03,
+    1.662
+   ],
+   "rotate": [
+    0.0,
+    -45.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-240",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    -2.035,
+    0.03,
+    1.175
+   ],
+   "rotate": [
+    0.0,
+    -60.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-255",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    -2.27,
+    0.03,
+    0.608
+   ],
+   "rotate": [
+    0.0,
+    -75.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-285",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    -2.27,
+    0.03,
+    -0.608
+   ],
+   "rotate": [
+    -180.0,
+    -75.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-300",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    -2.035,
+    0.03,
+    -1.175
+   ],
+   "rotate": [
+    -180.0,
+    -60.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-315",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.3
+   ],
+   "at": [
+    -1.662,
+    0.03,
+    -1.662
+   ],
+   "rotate": [
+    -180.0,
+    -45.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-330",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    -1.175,
+    0.03,
+    -2.035
+   ],
+   "rotate": [
+    -180.0,
+    -30.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-345",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.03,
+    0.18
+   ],
+   "at": [
+    -0.608,
+    0.03,
+    -2.27
+   ],
+   "rotate": [
+    -180.0,
+    -15.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "mark-n",
+   "shape": "box",
+   "size": [
+    0.28,
+    0.04,
+    0.75
+   ],
+   "at": [
+    0.0,
+    0.04,
+    -2.05
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -180.0
+   ],
+   "material": "plastic-red",
+   "label": "North mark",
+   "aliases": [
+    "north",
+    "n",
+    "north marking"
+   ],
+   "parent": "dial"
+  },
+  {
+   "name": "mark-e",
+   "shape": "box",
+   "size": [
+    0.28,
+    0.04,
+    0.75
+   ],
+   "at": [
+    2.05,
+    0.04,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "East mark",
+   "aliases": [
+    "east",
+    "e"
+   ],
+   "parent": "dial"
+  },
+  {
+   "name": "mark-s",
+   "shape": "box",
+   "size": [
+    0.28,
+    0.04,
+    0.75
+   ],
+   "at": [
+    0.0,
+    0.04,
+    2.05
+   ],
+   "material": "plastic-black",
+   "label": "South mark",
+   "aliases": [
+    "south",
+    "s"
+   ],
+   "parent": "dial"
+  },
+  {
+   "name": "mark-w",
+   "shape": "box",
+   "size": [
+    0.28,
+    0.04,
+    0.75
+   ],
+   "at": [
+    -2.05,
+    0.04,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "West mark",
+   "aliases": [
+    "west",
+    "w"
+   ],
+   "parent": "dial"
+  },
+  {
+   "name": "pivot",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    0,
+    0.3,
+    0
+   ],
+   "material": "brass",
+   "label": "Pivot",
+   "aliases": [
+    "pin",
+    "needle pivot",
+    "bearing",
+    "jewel"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 0.18
+   }
+  },
+  {
+   "name": "needle-north",
+   "shape": "cone",
+   "size": [
+    0.22,
+    2.0
+   ],
+   "at": [
+    0.0,
+    0.02,
+    -1.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Magnetic needle",
+   "aliases": [
+    "needle",
+    "north end",
+    "red end",
+    "compass needle",
+    "magnet"
+   ],
+   "parent": "pivot"
+  },
+  {
+   "name": "needle-south",
+   "shape": "cone",
+   "size": [
+    0.22,
+    2.0
+   ],
+   "at": [
+    0.0,
+    0.02,
+    1.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "aliases": [
+    "south end"
+   ],
+   "parent": "pivot"
+  },
+  {
+   "name": "field-0",
+   "shape": "arrow",
+   "size": [
+    1.3
+   ],
+   "at": [
+    -1.7,
+    0.7,
+    0
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "glow-blue",
+   "label": "Magnetic field",
+   "aliases": [
+    "earth's magnetic field",
+    "field lines",
+    "magnetism",
+    "field",
+    "north pole"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "field-1",
+   "shape": "arrow",
+   "size": [
+    1.3
+   ],
+   "at": [
+    3.4,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.12,
+    "phase": 0.5
+   },
+   "parent": "field-0"
+  }
+ ]
+}

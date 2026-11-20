@@ -1,0 +1,403 @@
+{
+ "id": "tectonic-plates",
+ "title": "Tectonic plates",
+ "aliases": [
+  "plate tectonics",
+  "plates",
+  "subduction",
+  "continental drift",
+  "tectonic plate"
+ ],
+ "parts": [
+  {
+   "name": "mantle",
+   "shape": "box",
+   "size": [
+    8.2,
+    2.4,
+    3.0
+   ],
+   "at": [
+    0,
+    -1.6,
+    0
+   ],
+   "material": "glass",
+   "label": "Mantle",
+   "aliases": [
+    "asthenosphere",
+    "hot mantle",
+    "mantle rock"
+   ]
+  },
+  {
+   "name": "oceanic-plate",
+   "shape": "box",
+   "size": [
+    3.6,
+    0.5,
+    3.0
+   ],
+   "at": [
+    -2.3,
+    -0.2,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Oceanic plate",
+   "aliases": [
+    "ocean plate",
+    "oceanic crust",
+    "ocean floor"
+   ]
+  },
+  {
+   "name": "subducting-slab",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.5,
+    3.0
+   ],
+   "at": [
+    0.65,
+    -1.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -35
+   ],
+   "material": "dark-steel",
+   "label": "Subduction zone",
+   "aliases": [
+    "subduction",
+    "sinking plate",
+    "slab",
+    "subducting plate"
+   ]
+  },
+  {
+   "name": "continental-plate",
+   "shape": "box",
+   "size": [
+    3.6,
+    0.9,
+    3.0
+   ],
+   "at": [
+    2.2,
+    0.15,
+    0
+   ],
+   "material": "copper",
+   "label": "Continental plate",
+   "aliases": [
+    "continent",
+    "continental crust",
+    "land plate"
+   ]
+  },
+  {
+   "name": "ocean",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.3,
+    3.0
+   ],
+   "at": [
+    -2.25,
+    0.2,
+    0
+   ],
+   "material": "water",
+   "label": "Ocean",
+   "aliases": [
+    "sea",
+    "seawater"
+   ]
+  },
+  {
+   "name": "trench",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.3,
+    3.0
+   ],
+   "at": [
+    -0.3,
+    0.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -35
+   ],
+   "material": "plastic-black",
+   "label": "Ocean trench",
+   "aliases": [
+    "trench",
+    "deep sea trench"
+   ]
+  },
+  {
+   "name": "ridge",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.55,
+    3.0
+   ],
+   "at": [
+    -4.0,
+    0.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    45
+   ],
+   "material": "steel",
+   "label": "Mid-ocean ridge",
+   "aliases": [
+    "ridge",
+    "spreading ridge",
+    "mid ocean ridge",
+    "divergent boundary"
+   ]
+  },
+  {
+   "name": "ridge-magma",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -4.0,
+     -0.4,
+     1.0
+    ],
+    [
+     -4.0,
+     0.0,
+     1.0
+    ],
+    [
+     -4.0,
+     0.35,
+     1.0
+    ]
+   ],
+   "at": [
+    2.828,
+    -2.828,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "ridge"
+  },
+  {
+   "name": "volcano",
+   "shape": "cone",
+   "size": [
+    0.75,
+    1.1
+   ],
+   "at": [
+    2.2,
+    1.15,
+    0.2
+   ],
+   "material": "brass",
+   "label": "Volcano",
+   "aliases": [
+    "volcanoes",
+    "volcanic arc",
+    "volcanic mountain"
+   ]
+  },
+  {
+   "name": "volcano-glow",
+   "shape": "sphere",
+   "size": [
+    0.25
+   ],
+   "at": [
+    0.0,
+    0.55,
+    0.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.2
+   },
+   "parent": "volcano"
+  },
+  {
+   "name": "magma-feed",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     1.3,
+     -0.85,
+     0.2
+    ],
+    [
+     1.9,
+     -0.3,
+     0.2
+    ],
+    [
+     2.2,
+     0.5,
+     0.2
+    ]
+   ],
+   "at": [
+    -2.2,
+    -1.15,
+    -0.2
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "volcano"
+  },
+  {
+   "name": "convection",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -3.6,
+     -2.2,
+     0.9
+    ],
+    [
+     -3.7,
+     -1.0,
+     0.9
+    ],
+    [
+     -3.0,
+     -0.7,
+     0.9
+    ],
+    [
+     0.0,
+     -1.0,
+     0.9
+    ],
+    [
+     0.9,
+     -1.6,
+     0.9
+    ],
+    [
+     0.0,
+     -2.3,
+     0.9
+    ],
+    [
+     -2.5,
+     -2.4,
+     0.9
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Mantle convection",
+   "aliases": [
+    "convection",
+    "convection currents",
+    "convection arrows",
+    "mantle currents",
+    "heat currents"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "motion-ocean",
+   "shape": "arrow",
+   "size": [
+    1.7
+   ],
+   "at": [
+    -0.15,
+    1.2,
+    1.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "oceanic-plate"
+  },
+  {
+   "name": "motion-continent",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    1.15,
+    0.85,
+    1.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-red",
+   "parent": "continental-plate"
+  },
+  {
+   "name": "ridge-left",
+   "shape": "arrow",
+   "size": [
+    0.6
+   ],
+   "at": [
+    -1.6,
+    1.2,
+    1.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "oceanic-plate"
+  }
+ ]
+}

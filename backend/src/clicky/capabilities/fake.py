@@ -215,9 +215,9 @@ def _note_reply() -> str:
 
 
 def _model_reply(prefab_id: str) -> str:
-    from clicky.kit.catalog import PREFABS
+    from clicky.kit.catalog import model_info
 
-    prefab = PREFABS.get(prefab_id)
+    prefab = model_info(prefab_id)                 # a prefab or a library model
     if prefab is None:
         return f'Here it is. <show model="{prefab_id}"/> I will build it for you.'
     first, second = prefab.parts[0], prefab.parts[min(1, len(prefab.parts) - 1)]

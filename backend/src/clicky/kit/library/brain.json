@@ -1,0 +1,802 @@
+{
+ "id": "brain",
+ "title": "Human brain",
+ "aliases": [
+  "human brain",
+  "brain anatomy",
+  "lobes of the brain",
+  "cerebrum"
+ ],
+ "parts": [
+  {
+   "name": "frontal-lobe",
+   "shape": "capsule",
+   "size": [
+    1.45,
+    0.9
+   ],
+   "at": [
+    -1.6,
+    1.37,
+    1.45
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-blue",
+   "label": "Frontal lobe",
+   "aliases": [
+    "frontal cortex",
+    "prefrontal cortex",
+    "motor cortex"
+   ]
+  },
+  {
+   "name": "frontal-lobe-right",
+   "shape": "capsule",
+   "size": [
+    1.45,
+    0.9
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.9
+   ],
+   "material": "plastic-blue",
+   "parent": "frontal-lobe"
+  },
+  {
+   "name": "parietal-lobe",
+   "shape": "sphere",
+   "size": [
+    1.5
+   ],
+   "at": [
+    0.8,
+    1.72,
+    1.4
+   ],
+   "material": "plastic-yellow",
+   "label": "Parietal lobe",
+   "aliases": [
+    "parietal cortex",
+    "sensory cortex",
+    "somatosensory cortex"
+   ]
+  },
+  {
+   "name": "parietal-lobe-right",
+   "shape": "sphere",
+   "size": [
+    1.5
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.8
+   ],
+   "material": "plastic-yellow",
+   "parent": "parietal-lobe"
+  },
+  {
+   "name": "occipital-lobe",
+   "shape": "sphere",
+   "size": [
+    1.2
+   ],
+   "at": [
+    2.45,
+    1.02,
+    1.3
+   ],
+   "material": "plastic-red",
+   "label": "Occipital lobe",
+   "aliases": [
+    "occipital cortex",
+    "visual cortex"
+   ]
+  },
+  {
+   "name": "occipital-lobe-right",
+   "shape": "sphere",
+   "size": [
+    1.2
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.6
+   ],
+   "material": "plastic-red",
+   "parent": "occipital-lobe"
+  },
+  {
+   "name": "temporal-lobe",
+   "shape": "capsule",
+   "size": [
+    0.9,
+    1.4
+   ],
+   "at": [
+    -0.3,
+    -0.13,
+    1.85
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-green",
+   "label": "Temporal lobe",
+   "aliases": [
+    "temporal cortex",
+    "auditory cortex"
+   ]
+  },
+  {
+   "name": "temporal-lobe-right",
+   "shape": "capsule",
+   "size": [
+    0.9,
+    1.4
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -3.7
+   ],
+   "material": "plastic-green",
+   "parent": "temporal-lobe"
+  },
+  {
+   "name": "sulcus-0",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -3.35,
+     1.078,
+     1.942
+    ],
+    [
+     -2.89,
+     1.626,
+     2.134
+    ],
+    [
+     -2.43,
+     1.575,
+     2.514
+    ],
+    [
+     -1.97,
+     1.846,
+     2.287
+    ],
+    [
+     -1.51,
+     1.608,
+     2.552
+    ],
+    [
+     -1.05,
+     1.843,
+     2.285
+    ]
+   ],
+   "at": [
+    -0.65,
+    -1.6,
+    -1.45
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "frontal-lobe"
+  },
+  {
+   "name": "sulcus-1",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -3.45,
+     0.684,
+     1.836
+    ],
+    [
+     -2.96,
+     1.021,
+     2.527
+    ],
+    [
+     -2.47,
+     0.772,
+     2.843
+    ],
+    [
+     -1.98,
+     1.125,
+     2.83
+    ],
+    [
+     -1.49,
+     0.777,
+     2.904
+    ],
+    [
+     -1.0,
+     1.123,
+     2.823
+    ]
+   ],
+   "at": [
+    -0.65,
+    -1.6,
+    -1.45
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "frontal-lobe"
+  },
+  {
+   "name": "sulcus-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -0.97,
+     -0.181,
+     2.637
+    ],
+    [
+     -0.73,
+     0.383,
+     2.822
+    ],
+    [
+     -0.97,
+     0.976,
+     2.862
+    ],
+    [
+     -0.73,
+     1.491,
+     2.566
+    ],
+    [
+     -0.97,
+     1.917,
+     2.152
+    ],
+    [
+     -0.73,
+     2.043,
+     1.572
+    ]
+   ],
+   "at": [
+    -0.65,
+    -1.6,
+    -1.45
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "frontal-lobe"
+  },
+  {
+   "name": "sulcus-3",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -0.1,
+     1.605,
+     2.448
+    ],
+    [
+     0.35,
+     2.037,
+     2.401
+    ],
+    [
+     0.8,
+     1.755,
+     2.708
+    ],
+    [
+     1.25,
+     2.037,
+     2.401
+    ],
+    [
+     1.7,
+     1.605,
+     2.448
+    ]
+   ],
+   "at": [
+    -0.8,
+    -1.0,
+    -1.4
+   ],
+   "material": "plastic-black",
+   "parent": "parietal-lobe"
+  },
+  {
+   "name": "sulcus-4",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.83,
+     0.738,
+     2.887
+    ],
+    [
+     1.07,
+     1.322,
+     2.85
+    ],
+    [
+     0.83,
+     1.866,
+     2.637
+    ],
+    [
+     1.07,
+     2.253,
+     2.198
+    ],
+    [
+     0.83,
+     2.487,
+     1.662
+    ]
+   ],
+   "at": [
+    -0.8,
+    -1.0,
+    -1.4
+   ],
+   "material": "plastic-black",
+   "parent": "parietal-lobe"
+  },
+  {
+   "name": "sulcus-5",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     2.15,
+     0.422,
+     2.465
+    ],
+    [
+     2.425,
+     0.792,
+     2.405
+    ],
+    [
+     2.7,
+     0.424,
+     2.477
+    ],
+    [
+     2.975,
+     0.743,
+     2.295
+    ],
+    [
+     3.25,
+     0.395,
+     2.199
+    ]
+   ],
+   "at": [
+    -2.45,
+    -0.3,
+    -1.3
+   ],
+   "material": "plastic-black",
+   "parent": "occipital-lobe"
+  },
+  {
+   "name": "sulcus-6",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -1.7,
+     -0.672,
+     2.398
+    ],
+    [
+     -1.18,
+     -0.377,
+     2.606
+    ],
+    [
+     -0.66,
+     -0.569,
+     2.715
+    ],
+    [
+     -0.14,
+     -0.368,
+     2.622
+    ],
+    [
+     0.38,
+     -0.569,
+     2.715
+    ],
+    [
+     0.9,
+     -0.448,
+     2.493
+    ]
+   ],
+   "at": [
+    0.85,
+    -0.3,
+    -1.85
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "temporal-lobe"
+  },
+  {
+   "name": "sulcus-7",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -1.5,
+     -1.252,
+     2.493
+    ],
+    [
+     -1.04,
+     -1.131,
+     2.715
+    ],
+    [
+     -0.58,
+     -1.332,
+     2.622
+    ],
+    [
+     -0.12,
+     -1.131,
+     2.715
+    ],
+    [
+     0.34,
+     -1.332,
+     2.622
+    ],
+    [
+     0.8,
+     -1.102,
+     2.626
+    ]
+   ],
+   "at": [
+    0.85,
+    -0.3,
+    -1.85
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "temporal-lobe"
+  },
+  {
+   "name": "cerebellum",
+   "shape": "capsule",
+   "size": [
+    0.95,
+    1.3
+   ],
+   "at": [
+    2.25,
+    -0.78,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Cerebellum",
+   "aliases": [
+    "little brain",
+    "balance center"
+   ]
+  },
+  {
+   "name": "folia-0",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     1.827,
+     -1.654,
+     1.487
+    ],
+    [
+     1.932,
+     -1.818,
+     1.487
+    ],
+    [
+     2.096,
+     -1.923,
+     1.487
+    ],
+    [
+     2.289,
+     -1.948,
+     1.487
+    ],
+    [
+     2.475,
+     -1.89,
+     1.487
+    ],
+    [
+     2.619,
+     -1.758,
+     1.487
+    ],
+    [
+     2.693,
+     -1.578,
+     1.487
+    ],
+    [
+     2.685,
+     -1.384,
+     1.487
+    ],
+    [
+     2.595,
+     -1.211,
+     1.487
+    ]
+   ],
+   "at": [
+    -2.25,
+    0.0,
+    -1.5
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "cerebellum"
+  },
+  {
+   "name": "folia-1",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     1.545,
+     -1.757,
+     1.233
+    ],
+    [
+     1.72,
+     -2.03,
+     1.233
+    ],
+    [
+     1.993,
+     -2.205,
+     1.233
+    ],
+    [
+     2.315,
+     -2.247,
+     1.233
+    ],
+    [
+     2.625,
+     -2.15,
+     1.233
+    ],
+    [
+     2.864,
+     -1.93,
+     1.233
+    ],
+    [
+     2.989,
+     -1.63,
+     1.233
+    ],
+    [
+     2.974,
+     -1.306,
+     1.233
+    ],
+    [
+     2.825,
+     -1.018,
+     1.233
+    ]
+   ],
+   "at": [
+    -2.25,
+    0.0,
+    -1.5
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "cerebellum"
+  },
+  {
+   "name": "brain-stem",
+   "shape": "capsule",
+   "size": [
+    0.45,
+    1.5
+   ],
+   "at": [
+    0.85,
+    -1.38,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    15
+   ],
+   "material": "brass",
+   "label": "Brain stem",
+   "aliases": [
+    "brainstem",
+    "medulla",
+    "pons",
+    "midbrain",
+    "medulla oblongata"
+   ]
+  },
+  {
+   "name": "spinal-cord",
+   "shape": "tube",
+   "size": [
+    0.26
+   ],
+   "points": [
+    [
+     1.1,
+     -3.0,
+     0
+    ],
+    [
+     1.25,
+     -3.5,
+     0
+    ],
+    [
+     1.38,
+     -4.0,
+     0
+    ]
+   ],
+   "at": [
+    -0.278,
+    2.248,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -15.0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "brain-stem"
+  },
+  {
+   "name": "corpus-callosum",
+   "shape": "tube",
+   "size": [
+    0.2
+   ],
+   "points": [
+    [
+     -1.3,
+     0.35,
+     0
+    ],
+    [
+     -0.6,
+     0.85,
+     0
+    ],
+    [
+     0.4,
+     0.98,
+     0
+    ],
+    [
+     1.3,
+     0.78,
+     0
+    ],
+    [
+     1.65,
+     0.35,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    0.72,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Corpus callosum",
+   "aliases": [
+    "callosum",
+    "bridge between hemispheres"
+   ]
+  }
+ ]
+}

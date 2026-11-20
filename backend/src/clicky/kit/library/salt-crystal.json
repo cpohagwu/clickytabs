@@ -1,0 +1,1070 @@
+{
+ "id": "salt-crystal",
+ "title": "Salt crystal lattice",
+ "aliases": [
+  "salt",
+  "table salt",
+  "sodium chloride",
+  "nacl",
+  "salt lattice"
+ ],
+ "parts": [
+  {
+   "name": "lattice",
+   "shape": "sphere",
+   "size": [
+    0.05
+   ],
+   "material": "steel",
+   "label": "Ionic lattice",
+   "aliases": [
+    "lattice",
+    "crystal lattice",
+    "ionic bond",
+    "ionic bonds",
+    "cubic lattice",
+    "crystal",
+    "ionic crystal"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.12
+   }
+  },
+  {
+   "name": "grid-x-0",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.9,
+     -1.9,
+     -1.9
+    ],
+    [
+     -1.8,
+     -1.9,
+     -1.9
+    ],
+    [
+     1.8,
+     -1.9,
+     -1.9
+    ],
+    [
+     1.9,
+     -1.9,
+     -1.9
+    ],
+    [
+     1.9,
+     0,
+     -1.9
+    ],
+    [
+     1.8,
+     0,
+     -1.9
+    ],
+    [
+     -1.8,
+     0,
+     -1.9
+    ],
+    [
+     -1.9,
+     0,
+     -1.9
+    ],
+    [
+     -1.9,
+     1.9,
+     -1.9
+    ],
+    [
+     -1.8,
+     1.9,
+     -1.9
+    ],
+    [
+     1.8,
+     1.9,
+     -1.9
+    ],
+    [
+     1.9,
+     1.9,
+     -1.9
+    ]
+   ],
+   "material": "steel",
+   "parent": "lattice"
+  },
+  {
+   "name": "grid-y-0",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.9,
+     -1.9,
+     -1.9
+    ],
+    [
+     -1.9,
+     -1.8,
+     -1.9
+    ],
+    [
+     -1.9,
+     1.8,
+     -1.9
+    ],
+    [
+     -1.9,
+     1.9,
+     -1.9
+    ],
+    [
+     0,
+     1.9,
+     -1.9
+    ],
+    [
+     0,
+     1.8,
+     -1.9
+    ],
+    [
+     0,
+     -1.8,
+     -1.9
+    ],
+    [
+     0,
+     -1.9,
+     -1.9
+    ],
+    [
+     1.9,
+     -1.9,
+     -1.9
+    ],
+    [
+     1.9,
+     -1.8,
+     -1.9
+    ],
+    [
+     1.9,
+     1.8,
+     -1.9
+    ],
+    [
+     1.9,
+     1.9,
+     -1.9
+    ]
+   ],
+   "material": "steel",
+   "parent": "lattice"
+  },
+  {
+   "name": "grid-x-1",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.9,
+     -1.9,
+     0
+    ],
+    [
+     -1.8,
+     -1.9,
+     0
+    ],
+    [
+     1.8,
+     -1.9,
+     0
+    ],
+    [
+     1.9,
+     -1.9,
+     0
+    ],
+    [
+     1.9,
+     0,
+     0
+    ],
+    [
+     1.8,
+     0,
+     0
+    ],
+    [
+     -1.8,
+     0,
+     0
+    ],
+    [
+     -1.9,
+     0,
+     0
+    ],
+    [
+     -1.9,
+     1.9,
+     0
+    ],
+    [
+     -1.8,
+     1.9,
+     0
+    ],
+    [
+     1.8,
+     1.9,
+     0
+    ],
+    [
+     1.9,
+     1.9,
+     0
+    ]
+   ],
+   "material": "steel",
+   "parent": "lattice"
+  },
+  {
+   "name": "grid-y-1",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.9,
+     -1.9,
+     0
+    ],
+    [
+     -1.9,
+     -1.8,
+     0
+    ],
+    [
+     -1.9,
+     1.8,
+     0
+    ],
+    [
+     -1.9,
+     1.9,
+     0
+    ],
+    [
+     0,
+     1.9,
+     0
+    ],
+    [
+     0,
+     1.8,
+     0
+    ],
+    [
+     0,
+     -1.8,
+     0
+    ],
+    [
+     0,
+     -1.9,
+     0
+    ],
+    [
+     1.9,
+     -1.9,
+     0
+    ],
+    [
+     1.9,
+     -1.8,
+     0
+    ],
+    [
+     1.9,
+     1.8,
+     0
+    ],
+    [
+     1.9,
+     1.9,
+     0
+    ]
+   ],
+   "material": "steel",
+   "parent": "lattice"
+  },
+  {
+   "name": "grid-x-2",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.9,
+     -1.9,
+     1.9
+    ],
+    [
+     -1.8,
+     -1.9,
+     1.9
+    ],
+    [
+     1.8,
+     -1.9,
+     1.9
+    ],
+    [
+     1.9,
+     -1.9,
+     1.9
+    ],
+    [
+     1.9,
+     0,
+     1.9
+    ],
+    [
+     1.8,
+     0,
+     1.9
+    ],
+    [
+     -1.8,
+     0,
+     1.9
+    ],
+    [
+     -1.9,
+     0,
+     1.9
+    ],
+    [
+     -1.9,
+     1.9,
+     1.9
+    ],
+    [
+     -1.8,
+     1.9,
+     1.9
+    ],
+    [
+     1.8,
+     1.9,
+     1.9
+    ],
+    [
+     1.9,
+     1.9,
+     1.9
+    ]
+   ],
+   "material": "steel",
+   "parent": "lattice"
+  },
+  {
+   "name": "grid-y-2",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.9,
+     -1.9,
+     1.9
+    ],
+    [
+     -1.9,
+     -1.8,
+     1.9
+    ],
+    [
+     -1.9,
+     1.8,
+     1.9
+    ],
+    [
+     -1.9,
+     1.9,
+     1.9
+    ],
+    [
+     0,
+     1.9,
+     1.9
+    ],
+    [
+     0,
+     1.8,
+     1.9
+    ],
+    [
+     0,
+     -1.8,
+     1.9
+    ],
+    [
+     0,
+     -1.9,
+     1.9
+    ],
+    [
+     1.9,
+     -1.9,
+     1.9
+    ],
+    [
+     1.9,
+     -1.8,
+     1.9
+    ],
+    [
+     1.9,
+     1.8,
+     1.9
+    ],
+    [
+     1.9,
+     1.9,
+     1.9
+    ]
+   ],
+   "material": "steel",
+   "parent": "lattice"
+  },
+  {
+   "name": "grid-z-0",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.9,
+     -1.9,
+     -1.9
+    ],
+    [
+     -1.9,
+     -1.9,
+     -1.8
+    ],
+    [
+     -1.9,
+     -1.9,
+     1.8
+    ],
+    [
+     -1.9,
+     -1.9,
+     1.9
+    ],
+    [
+     -1.9,
+     0,
+     1.9
+    ],
+    [
+     -1.9,
+     0,
+     1.8
+    ],
+    [
+     -1.9,
+     0,
+     -1.8
+    ],
+    [
+     -1.9,
+     0,
+     -1.9
+    ],
+    [
+     -1.9,
+     1.9,
+     -1.9
+    ],
+    [
+     -1.9,
+     1.9,
+     -1.8
+    ],
+    [
+     -1.9,
+     1.9,
+     1.8
+    ],
+    [
+     -1.9,
+     1.9,
+     1.9
+    ]
+   ],
+   "material": "steel",
+   "parent": "lattice"
+  },
+  {
+   "name": "grid-z-1",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0,
+     -1.9,
+     -1.9
+    ],
+    [
+     0,
+     -1.9,
+     -1.8
+    ],
+    [
+     0,
+     -1.9,
+     1.8
+    ],
+    [
+     0,
+     -1.9,
+     1.9
+    ],
+    [
+     0,
+     0,
+     1.9
+    ],
+    [
+     0,
+     0,
+     1.8
+    ],
+    [
+     0,
+     0,
+     -1.8
+    ],
+    [
+     0,
+     0,
+     -1.9
+    ],
+    [
+     0,
+     1.9,
+     -1.9
+    ],
+    [
+     0,
+     1.9,
+     -1.8
+    ],
+    [
+     0,
+     1.9,
+     1.8
+    ],
+    [
+     0,
+     1.9,
+     1.9
+    ]
+   ],
+   "material": "steel",
+   "parent": "lattice"
+  },
+  {
+   "name": "grid-z-2",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     1.9,
+     -1.9,
+     -1.9
+    ],
+    [
+     1.9,
+     -1.9,
+     -1.8
+    ],
+    [
+     1.9,
+     -1.9,
+     1.8
+    ],
+    [
+     1.9,
+     -1.9,
+     1.9
+    ],
+    [
+     1.9,
+     0,
+     1.9
+    ],
+    [
+     1.9,
+     0,
+     1.8
+    ],
+    [
+     1.9,
+     0,
+     -1.8
+    ],
+    [
+     1.9,
+     0,
+     -1.9
+    ],
+    [
+     1.9,
+     1.9,
+     -1.9
+    ],
+    [
+     1.9,
+     1.9,
+     -1.8
+    ],
+    [
+     1.9,
+     1.9,
+     1.8
+    ],
+    [
+     1.9,
+     1.9,
+     1.9
+    ]
+   ],
+   "material": "steel",
+   "parent": "lattice"
+  },
+  {
+   "name": "cl--1-1-1",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    -1.9,
+    -1.9,
+    -1.9
+   ],
+   "material": "plastic-green",
+   "label": "Chloride ions",
+   "aliases": [
+    "chloride",
+    "cl-",
+    "chloride ion",
+    "chlorine",
+    "negative ions",
+    "anions"
+   ],
+   "parent": "lattice"
+  },
+  {
+   "name": "na--1-10",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    -1.9,
+    -1.9,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Sodium ions",
+   "aliases": [
+    "sodium",
+    "na+",
+    "sodium ion",
+    "positive ions",
+    "cations"
+   ],
+   "parent": "lattice"
+  },
+  {
+   "name": "cl--1-11",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    0.0,
+    0.0,
+    3.8
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na--10-1",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    1.9,
+    -1.9
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl--100",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    0.0,
+    1.9,
+    1.9
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na--101",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    1.9,
+    1.9
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl--11-1",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    0.0,
+    3.8,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na--110",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    3.8,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl--111",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    0.0,
+    3.8,
+    3.8
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na-0-1-1",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    1.9,
+    0.0,
+    -1.9
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl-0-10",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    1.9,
+    0.0,
+    1.9
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na-0-11",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    1.9,
+    0.0,
+    1.9
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl-00-1",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    1.9,
+    1.9,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na-000",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    1.9,
+    1.9,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl-001",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    1.9,
+    1.9,
+    3.8
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na-01-1",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    1.9,
+    3.8,
+    -1.9
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl-010",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    1.9,
+    3.8,
+    1.9
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na-011",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    1.9,
+    3.8,
+    1.9
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl-1-1-1",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    3.8,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na-1-10",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    3.8,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl-1-11",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    3.8,
+    0.0,
+    3.8
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na-10-1",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    3.8,
+    1.9,
+    -1.9
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl-100",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    3.8,
+    1.9,
+    1.9
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na-101",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    3.8,
+    1.9,
+    1.9
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl-11-1",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    3.8,
+    3.8,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  },
+  {
+   "name": "na-110",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    3.8,
+    3.8,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "na--1-10"
+  },
+  {
+   "name": "cl-111",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    3.8,
+    3.8,
+    3.8
+   ],
+   "material": "plastic-green",
+   "parent": "cl--1-1-1"
+  }
+ ]
+}

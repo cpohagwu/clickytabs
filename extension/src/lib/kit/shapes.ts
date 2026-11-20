@@ -159,6 +159,8 @@ export function shapeGeometry(spec: Pick<PartSpec, 'shape' | 'size' | 'points'>)
     case 'lathe': {
       const points = (spec.points ?? []).map(([x, y]) => new THREE.Vector2(Math.max(0, Math.abs(x)), y));
       if (points.length < 2) return new THREE.CylinderGeometry(a, a, 1, 24);
+      // A profile written top to bottom would face inward and vanish; either order works.
+      if (points[0]!.y > points[points.length - 1]!.y) points.reverse();
       const geometry = new THREE.LatheGeometry(points, 48);
       geometry.computeBoundingBox();
       const box = geometry.boundingBox!;

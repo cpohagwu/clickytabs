@@ -1,0 +1,835 @@
+{
+ "id": "tooth",
+ "title": "Tooth",
+ "aliases": [
+  "molar",
+  "human tooth",
+  "teeth",
+  "tooth anatomy",
+  "tooth cross section"
+ ],
+ "parts": [
+  {
+   "name": "jawbone",
+   "shape": "box",
+   "size": [
+    5.2,
+    3.1,
+    1.35
+   ],
+   "at": [
+    0,
+    -1.3,
+    -0.325
+   ],
+   "material": "brass",
+   "label": "Jawbone",
+   "aliases": [
+    "jaw",
+    "jaw bone",
+    "alveolar bone",
+    "bone socket",
+    "socket"
+   ]
+  },
+  {
+   "name": "gum",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.75,
+    1.35
+   ],
+   "at": [
+    -1.85,
+    0.45,
+    -0.325
+   ],
+   "material": "plastic-red",
+   "label": "Gum",
+   "aliases": [
+    "gums",
+    "gingiva",
+    "gum line"
+   ]
+  },
+  {
+   "name": "gum-right",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.75,
+    1.35
+   ],
+   "at": [
+    3.7,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "gum"
+  },
+  {
+   "name": "gum-margin-left",
+   "shape": "box",
+   "size": [
+    0.75,
+    0.5,
+    1.35
+   ],
+   "at": [
+    0.6,
+    0.23,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    28.0
+   ],
+   "material": "plastic-red",
+   "parent": "gum"
+  },
+  {
+   "name": "gum-margin-right",
+   "shape": "box",
+   "size": [
+    0.75,
+    0.5,
+    1.35
+   ],
+   "at": [
+    3.1,
+    0.23,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -28.0
+   ],
+   "material": "plastic-red",
+   "parent": "gum"
+  },
+  {
+   "name": "cementum",
+   "shape": "box",
+   "size": [
+    0.66,
+    2.252,
+    0.8
+   ],
+   "at": [
+    -0.87,
+    -0.725,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    2.545
+   ],
+   "material": "copper",
+   "label": "Cementum",
+   "aliases": [
+    "roots",
+    "root",
+    "root surface",
+    "tooth root"
+   ]
+  },
+  {
+   "name": "cementum-root-l-1",
+   "shape": "box",
+   "size": [
+    0.66,
+    2.305,
+    0.8
+   ],
+   "at": [
+    0.2,
+    -0.009,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    9.984
+   ],
+   "material": "copper",
+   "parent": "cementum"
+  },
+  {
+   "name": "cementum-tip-l",
+   "shape": "cylinder",
+   "size": [
+    0.33,
+    0.8
+   ],
+   "at": [
+    0.0,
+    1.126,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    2.545,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "cementum"
+  },
+  {
+   "name": "cementum-root-r-0",
+   "shape": "box",
+   "size": [
+    0.66,
+    2.305,
+    0.8
+   ],
+   "at": [
+    1.538,
+    -0.068,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -15.074
+   ],
+   "material": "copper",
+   "parent": "cementum"
+  },
+  {
+   "name": "cementum-root-r-1",
+   "shape": "box",
+   "size": [
+    0.66,
+    2.252,
+    0.8
+   ],
+   "at": [
+    1.738,
+    -0.077,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -5.09
+   ],
+   "material": "copper",
+   "parent": "cementum"
+  },
+  {
+   "name": "cementum-tip-r",
+   "shape": "cylinder",
+   "size": [
+    0.33,
+    0.8
+   ],
+   "at": [
+    1.838,
+    1.044,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    2.545,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "cementum"
+  },
+  {
+   "name": "enamel",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.85,
+    0.9
+   ],
+   "at": [
+    0,
+    1.9,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Enamel",
+   "aliases": [
+    "tooth enamel",
+    "crown",
+    "cusps",
+    "cusp"
+   ]
+  },
+  {
+   "name": "enamel-neck",
+   "shape": "box",
+   "size": [
+    2.5,
+    0.5,
+    0.9
+   ],
+   "at": [
+    0.0,
+    -0.55,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "enamel"
+  },
+  {
+   "name": "cusp-l",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.3,
+    0.9
+   ],
+   "at": [
+    -0.72,
+    0.55,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "enamel"
+  },
+  {
+   "name": "cusp-r",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.3,
+    0.9
+   ],
+   "at": [
+    0.72,
+    0.55,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "enamel"
+  },
+  {
+   "name": "dentin",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.8,
+    1.0
+   ],
+   "at": [
+    0,
+    1.85,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Dentin",
+   "aliases": [
+    "dentine",
+    "ivory"
+   ]
+  },
+  {
+   "name": "dentin-neck",
+   "shape": "box",
+   "size": [
+    2.2,
+    1.35,
+    1.0
+   ],
+   "at": [
+    0.0,
+    -0.9,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "dentin"
+  },
+  {
+   "name": "dentin-root-l-0",
+   "shape": "box",
+   "size": [
+    0.48,
+    2.254,
+    1.0
+   ],
+   "at": [
+    -0.855,
+    -2.575,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    3.307
+   ],
+   "material": "plastic-yellow",
+   "parent": "dentin"
+  },
+  {
+   "name": "dentin-root-l-1",
+   "shape": "box",
+   "size": [
+    0.48,
+    2.299,
+    1.0
+   ],
+   "at": [
+    -0.685,
+    -2.575,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    11.799
+   ],
+   "material": "plastic-yellow",
+   "parent": "dentin"
+  },
+  {
+   "name": "dentin-tip-l",
+   "shape": "cylinder",
+   "size": [
+    0.24,
+    1.0
+   ],
+   "at": [
+    -0.92,
+    -3.66,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "dentin"
+  },
+  {
+   "name": "dentin-root-r-0",
+   "shape": "box",
+   "size": [
+    0.48,
+    2.299,
+    1.0
+   ],
+   "at": [
+    0.685,
+    -2.575,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    -11.799
+   ],
+   "material": "plastic-yellow",
+   "parent": "dentin"
+  },
+  {
+   "name": "dentin-root-r-1",
+   "shape": "box",
+   "size": [
+    0.48,
+    2.254,
+    1.0
+   ],
+   "at": [
+    0.855,
+    -2.575,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    -3.307
+   ],
+   "material": "plastic-yellow",
+   "parent": "dentin"
+  },
+  {
+   "name": "dentin-tip-r",
+   "shape": "cylinder",
+   "size": [
+    0.24,
+    1.0
+   ],
+   "at": [
+    0.92,
+    -3.66,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "dentin"
+  },
+  {
+   "name": "pulp",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.6,
+    1.1
+   ],
+   "at": [
+    0,
+    1.4,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Pulp",
+   "aliases": [
+    "pulp chamber",
+    "dental pulp",
+    "soft tissue"
+   ]
+  },
+  {
+   "name": "pulp-horn-l",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.407,
+    1.1
+   ],
+   "at": [
+    -0.465,
+    0.335,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    24.677
+   ],
+   "material": "plastic-red",
+   "parent": "pulp"
+  },
+  {
+   "name": "pulp-horn-r",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.407,
+    1.1
+   ],
+   "at": [
+    0.465,
+    0.335,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -24.677
+   ],
+   "material": "plastic-red",
+   "parent": "pulp"
+  },
+  {
+   "name": "root-canal",
+   "shape": "box",
+   "size": [
+    0.24,
+    3.059,
+    1.1
+   ],
+   "at": [
+    -0.71,
+    -0.215,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    7.892
+   ],
+   "material": "plastic-red",
+   "label": "Root canal",
+   "aliases": [
+    "root canals",
+    "canal",
+    "pulp canal"
+   ]
+  },
+  {
+   "name": "root-canal-right",
+   "shape": "box",
+   "size": [
+    0.24,
+    3.059,
+    1.1
+   ],
+   "at": [
+    1.407,
+    -0.195,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -15.783
+   ],
+   "material": "plastic-red",
+   "parent": "root-canal"
+  },
+  {
+   "name": "nerve",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     -2.55,
+     -2.35,
+     0.6
+    ],
+    [
+     -1.6,
+     -2.35,
+     0.6
+    ],
+    [
+     -1.05,
+     -2.05,
+     0.6
+    ],
+    [
+     -0.93,
+     -1.7,
+     0.6
+    ],
+    [
+     -0.6,
+     0.1,
+     0.6
+    ],
+    [
+     -0.42,
+     1.25,
+     0.6
+    ],
+    [
+     0,
+     1.45,
+     0.6
+    ],
+    [
+     0.42,
+     1.25,
+     0.6
+    ],
+    [
+     0.6,
+     0.1,
+     0.6
+    ],
+    [
+     0.93,
+     -1.7,
+     0.6
+    ],
+    [
+     1.05,
+     -2.05,
+     0.6
+    ],
+    [
+     1.6,
+     -2.35,
+     0.6
+    ],
+    [
+     2.55,
+     -2.35,
+     0.6
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Nerve",
+   "aliases": [
+    "tooth nerve",
+    "dental nerve"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "blood-vessels",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     -2.55,
+     -2.43,
+     0.6
+    ],
+    [
+     -1.6,
+     -2.43,
+     0.6
+    ],
+    [
+     -1.13,
+     -2.05,
+     0.6
+    ],
+    [
+     -1.01,
+     -1.7,
+     0.6
+    ],
+    [
+     -0.68,
+     0.1,
+     0.6
+    ],
+    [
+     -0.5,
+     1.25,
+     0.6
+    ],
+    [
+     0,
+     1.37,
+     0.6
+    ],
+    [
+     0.5,
+     1.25,
+     0.6
+    ],
+    [
+     0.68,
+     0.1,
+     0.6
+    ],
+    [
+     1.01,
+     -1.7,
+     0.6
+    ],
+    [
+     1.13,
+     -2.05,
+     0.6
+    ],
+    [
+     1.6,
+     -2.43,
+     0.6
+    ],
+    [
+     2.55,
+     -2.43,
+     0.6
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Blood vessels",
+   "aliases": [
+    "artery",
+    "vein",
+    "blood supply",
+    "vessels"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "vein",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     -2.55,
+     -2.27,
+     0.6
+    ],
+    [
+     -1.6,
+     -2.27,
+     0.6
+    ],
+    [
+     -0.97,
+     -2.05,
+     0.6
+    ],
+    [
+     -0.85,
+     -1.7,
+     0.6
+    ],
+    [
+     -0.52,
+     0.1,
+     0.6
+    ],
+    [
+     -0.34,
+     1.25,
+     0.6
+    ],
+    [
+     0,
+     1.53,
+     0.6
+    ],
+    [
+     0.34,
+     1.25,
+     0.6
+    ],
+    [
+     0.52,
+     0.1,
+     0.6
+    ],
+    [
+     0.85,
+     -1.7,
+     0.6
+    ],
+    [
+     0.97,
+     -2.05,
+     0.6
+    ],
+    [
+     1.6,
+     -2.27,
+     0.6
+    ],
+    [
+     2.55,
+     -2.27,
+     0.6
+    ]
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "blood-vessels"
+  }
+ ]
+}

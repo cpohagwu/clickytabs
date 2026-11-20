@@ -1,0 +1,561 @@
+{
+ "id": "comet",
+ "title": "Comet",
+ "aliases": [
+  "comet tail",
+  "halley's comet",
+  "dirty snowball",
+  "icy comet"
+ ],
+ "parts": [
+  {
+   "name": "sun",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    -3.95,
+    0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Sun",
+   "aliases": [
+    "the sun",
+    "sun direction",
+    "toward the sun"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "solar-wind",
+   "shape": "arrow",
+   "size": [
+    0.75
+   ],
+   "at": [
+    -2.75,
+    0.55,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "plastic-yellow",
+   "label": "Solar wind",
+   "aliases": [
+    "sunlight",
+    "radiation pressure",
+    "wind from the sun"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "solar-wind-2",
+   "shape": "arrow",
+   "size": [
+    0.75
+   ],
+   "at": [
+    1.1,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "solar-wind"
+  },
+  {
+   "name": "nucleus",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -1.55,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Nucleus",
+   "aliases": [
+    "icy core",
+    "dirty snowball",
+    "core",
+    "ice and dust"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "nucleus-lump",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    0.15,
+    0.08,
+    0.05
+   ],
+   "material": "dark-steel",
+   "parent": "nucleus"
+  },
+  {
+   "name": "nucleus-lump-2",
+   "shape": "sphere",
+   "size": [
+    0.13
+   ],
+   "at": [
+    -0.08,
+    -0.12,
+    -0.08
+   ],
+   "material": "dark-steel",
+   "parent": "nucleus"
+  },
+  {
+   "name": "gas-jets",
+   "shape": "cone",
+   "size": [
+    0.06,
+    0.32
+   ],
+   "at": [
+    -0.33,
+    0.1,
+    0.1
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-blue",
+   "label": "Gas jets",
+   "aliases": [
+    "jets",
+    "outgassing",
+    "sublimating ice"
+   ],
+   "parent": "nucleus"
+  },
+  {
+   "name": "gas-jet-2",
+   "shape": "cone",
+   "size": [
+    0.06,
+    0.32
+   ],
+   "at": [
+    -0.33,
+    -0.12,
+    -0.15
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-blue",
+   "parent": "nucleus"
+  },
+  {
+   "name": "coma",
+   "shape": "sphere",
+   "size": [
+    0.72
+   ],
+   "at": [
+    -1.55,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Coma",
+   "aliases": [
+    "head",
+    "gas cloud",
+    "fuzzy head",
+    "atmosphere"
+   ]
+  },
+  {
+   "name": "ion-tail",
+   "shape": "cone",
+   "size": [
+    0.42,
+    5.4
+   ],
+   "at": [
+    1.45,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glow-blue",
+   "label": "Ion tail",
+   "aliases": [
+    "gas tail",
+    "plasma tail",
+    "blue tail"
+   ]
+  },
+  {
+   "name": "ion-stream-0",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -1.15,
+     0.0,
+     0.0
+    ],
+    [
+     1.2,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "at": [
+    0.0,
+    1.45,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "ion-tail"
+  },
+  {
+   "name": "ion-stream-1",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -1.15,
+     0.04,
+     0.01
+    ],
+    [
+     1.2,
+     0.12,
+     0.05
+    ],
+    [
+     4.0,
+     0.2,
+     0.05
+    ]
+   ],
+   "at": [
+    0.0,
+    1.45,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "ion-tail"
+  },
+  {
+   "name": "ion-stream-2",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -1.15,
+     -0.04,
+     -0.01
+    ],
+    [
+     1.2,
+     -0.12,
+     -0.05
+    ],
+    [
+     4.0,
+     -0.2,
+     -0.05
+    ]
+   ],
+   "at": [
+    0.0,
+    1.45,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "ion-tail"
+  },
+  {
+   "name": "dust-tail",
+   "shape": "tube",
+   "size": [
+    0.2
+   ],
+   "points": [
+    [
+     -1.1,
+     -0.08,
+     0
+    ],
+    [
+     0.3,
+     -0.45,
+     0
+    ],
+    [
+     2.0,
+     -1.2,
+     0
+    ],
+    [
+     3.5,
+     -2.15,
+     0
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Dust tail",
+   "aliases": [
+    "curved tail",
+    "yellow tail",
+    "dust"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "dust-edge-1",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -1.1,
+     -0.056,
+     0
+    ],
+    [
+     0.3,
+     -0.315,
+     0
+    ],
+    [
+     2.0,
+     -0.84,
+     0
+    ],
+    [
+     3.5,
+     -1.505,
+     0
+    ]
+   ],
+   "material": "brass",
+   "parent": "dust-tail"
+  },
+  {
+   "name": "dust-edge-2",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -1.1,
+     -0.104,
+     0
+    ],
+    [
+     0.3,
+     -0.585,
+     0
+    ],
+    [
+     2.0,
+     -1.56,
+     0
+    ],
+    [
+     3.5,
+     -2.795,
+     0
+    ]
+   ],
+   "material": "brass",
+   "parent": "dust-tail"
+  },
+  {
+   "name": "orbit",
+   "shape": "tube",
+   "size": [
+    0.014
+   ],
+   "points": [
+    [
+     -2.823,
+     -2.119,
+     0
+    ],
+    [
+     -2.539,
+     -1.942,
+     0
+    ],
+    [
+     -2.283,
+     -1.726,
+     0
+    ],
+    [
+     -2.059,
+     -1.478,
+     0
+    ],
+    [
+     -1.872,
+     -1.2,
+     0
+    ],
+    [
+     -1.725,
+     -0.899,
+     0
+    ],
+    [
+     -1.621,
+     -0.581,
+     0
+    ],
+    [
+     -1.563,
+     -0.251,
+     0
+    ],
+    [
+     -1.551,
+     0.084,
+     0
+    ],
+    [
+     -1.586,
+     0.417,
+     0
+    ],
+    [
+     -1.667,
+     0.742,
+     0
+    ],
+    [
+     -1.793,
+     1.052,
+     0
+    ],
+    [
+     -1.96,
+     1.342,
+     0
+    ],
+    [
+     -2.166,
+     1.606,
+     0
+    ],
+    [
+     -2.407,
+     1.839,
+     0
+    ],
+    [
+     -2.678,
+     2.035,
+     0
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Orbit",
+   "aliases": [
+    "path",
+    "orbital path",
+    "elliptical orbit"
+   ]
+  },
+  {
+   "name": "orbit-arrow",
+   "shape": "arrow",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -1.872,
+    1.2,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "material": "dark-steel",
+   "parent": "orbit"
+  }
+ ]
+}

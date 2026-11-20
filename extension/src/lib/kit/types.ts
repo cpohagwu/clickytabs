@@ -8,9 +8,11 @@
 import type { PartSpec } from '../protocol.gen';
 
 export const MODEL_ID = /^[A-Za-z0-9_-]{1,40}$/;
+const MAX_SHOW_PARTS = 40;
 
 export type KitOp =
-  | { op: 'show'; modelId: string; prefab: string }
+  /** A prefab (drawn by our code), or a ready-made library model whose parts come along, assembled at once. */
+  | { op: 'show'; modelId: string; prefab: string; parts?: PartSpec[] }
   | { op: 'build'; modelId: string }
   | { op: 'add'; modelId: string; part: PartSpec }
   | { op: 'part'; modelId: string; name: string; label: string }
@@ -53,20 +55,28 @@ function isName(value: unknown, max = 40): value is string {
   return typeof value === 'string' && value.length > 0 && value.length <= max;
 }
 
+/** Enough of a part to try: the assembly checks the shape and skips anything it can't draw. */
+function isPart(value: unknown): value is Record<string, unknown> {
+  return isRecord(value) && isName(value.name) && typeof value.shape === 'string';
+}
+
 export function parseKitOp(raw: unknown): KitOp | null {
   if (!isRecord(raw) || typeof raw.op !== 'string') return null;
   switch (raw.op) {
     case 'dispose':
       return { op: 'dispose' };
-    case 'show':
-      return isModelId(raw.modelId) && isName(raw.prefab) ? { op: 'show', modelId: raw.modelId, prefab: raw.prefab } : null;
+    case 'show': {
+      if (!isModelId(raw.modelId) || !isName(raw.prefab)) return null;
+      if (raw.parts === undefined) return { op: 'show', modelId: raw.modelId, prefab: raw.prefab };
+      if (!Array.isArray(raw.parts) || raw.parts.length > MAX_SHOW_PARTS || !raw.parts.every(isPart)) return null;
+      return { op: 'show', modelId: raw.modelId, prefab: raw.prefab, parts: raw.parts as unknown as PartSpec[] };
+    }
     case 'build':
       return isModelId(raw.modelId) ? { op: 'build', modelId: raw.modelId } : null;
     case 'labels':
       return isModelId(raw.modelId) ? { op: 'labels', modelId: raw.modelId } : null;
     case 'add':
-      return isModelId(raw.modelId) && isRecord(raw.part) && isName(raw.part.name) && typeof raw.part.shape === 'string'
-        ? { op: 'add', modelId: raw.modelId, part: raw.part as unknown as PartSpec } : null;
+      return isModelId(raw.modelId) && isPart(raw.part) ? { op: 'add', modelId: raw.modelId, part: raw.part as unknown as PartSpec } : null;
     case 'part':
       return isModelId(raw.modelId) && isName(raw.name) && isName(raw.label, 60)
         ? { op: 'part', modelId: raw.modelId, name: raw.name, label: raw.label } : null;

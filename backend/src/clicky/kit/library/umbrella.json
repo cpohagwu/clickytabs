@@ -1,0 +1,804 @@
+{
+ "id": "umbrella",
+ "title": "Umbrella",
+ "aliases": [
+  "brolly",
+  "rain umbrella",
+  "parasol"
+ ],
+ "parts": [
+  {
+   "name": "canopy",
+   "shape": "lathe",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     0.0,
+     2.9,
+     0
+    ],
+    [
+     1.0,
+     2.8,
+     0
+    ],
+    [
+     2.0,
+     2.4,
+     0
+    ],
+    [
+     2.8,
+     1.7,
+     0
+    ],
+    [
+     3.2,
+     1.1,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    2.0,
+    0
+   ],
+   "material": "glass",
+   "label": "Canopy",
+   "aliases": [
+    "fabric",
+    "cover",
+    "dome",
+    "cloth"
+   ]
+  },
+  {
+   "name": "shaft",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    6.0
+   ],
+   "at": [
+    0,
+    0.1,
+    0
+   ],
+   "material": "steel",
+   "label": "Shaft",
+   "aliases": [
+    "pole",
+    "stick",
+    "centre pole",
+    "center pole"
+   ]
+  },
+  {
+   "name": "tip",
+   "shape": "cone",
+   "size": [
+    0.1,
+    0.5
+   ],
+   "at": [
+    0,
+    3.15,
+    0
+   ],
+   "material": "brass",
+   "label": "Tip",
+   "aliases": [
+    "ferrule",
+    "top cap",
+    "spike"
+   ]
+  },
+  {
+   "name": "handle",
+   "shape": "tube",
+   "size": [
+    0.13
+   ],
+   "points": [
+    [
+     0,
+     -2.7,
+     0
+    ],
+    [
+     0,
+     -3.4,
+     0
+    ],
+    [
+     0.3,
+     -3.8,
+     0
+    ],
+    [
+     0.8,
+     -3.7,
+     0
+    ],
+    [
+     0.95,
+     -3.3,
+     0
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Handle",
+   "aliases": [
+    "hook",
+    "grip",
+    "j handle"
+   ]
+  },
+  {
+   "name": "runner",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.5
+   ],
+   "at": [
+    0,
+    0.4,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Runner",
+   "aliases": [
+    "slider",
+    "sliding ring",
+    "collar"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "spring-catch",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.3,
+    0.1
+   ],
+   "at": [
+    0.12,
+    -0.7,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "shaft"
+  },
+  {
+   "name": "ribs",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0,
+     2.88,
+     0
+    ],
+    [
+     0.924,
+     2.73,
+     0.383
+    ],
+    [
+     1.848,
+     2.33,
+     0.765
+    ],
+    [
+     2.587,
+     1.63,
+     1.072
+    ],
+    [
+     2.956,
+     1.03,
+     1.225
+    ]
+   ],
+   "material": "steel",
+   "label": "Ribs",
+   "aliases": [
+    "rib",
+    "spokes",
+    "frame",
+    "metal ribs",
+    "arms"
+   ]
+  },
+  {
+   "name": "tip-0",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    2.956,
+    1.03,
+    1.225
+   ],
+   "material": "plastic-black",
+   "parent": "ribs"
+  },
+  {
+   "name": "stretchers",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0,
+     0.55,
+     0
+    ],
+    [
+     1.802,
+     2.33,
+     0.746
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Stretchers",
+   "aliases": [
+    "stretcher",
+    "struts",
+    "support rods",
+    "supports"
+   ],
+   "parent": "runner"
+  },
+  {
+   "name": "rib-1",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0,
+     2.88,
+     0
+    ],
+    [
+     0.383,
+     2.73,
+     0.924
+    ],
+    [
+     0.765,
+     2.33,
+     1.848
+    ],
+    [
+     1.072,
+     1.63,
+     2.587
+    ],
+    [
+     1.225,
+     1.03,
+     2.956
+    ]
+   ],
+   "material": "steel",
+   "parent": "ribs"
+  },
+  {
+   "name": "tip-1",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    1.225,
+    1.03,
+    2.956
+   ],
+   "material": "plastic-black",
+   "parent": "ribs"
+  },
+  {
+   "name": "stretcher-1",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0,
+     0.55,
+     0
+    ],
+    [
+     0.746,
+     2.33,
+     1.802
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "runner"
+  },
+  {
+   "name": "rib-2",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0,
+     2.88,
+     0
+    ],
+    [
+     -0.383,
+     2.73,
+     0.924
+    ],
+    [
+     -0.765,
+     2.33,
+     1.848
+    ],
+    [
+     -1.072,
+     1.63,
+     2.587
+    ],
+    [
+     -1.225,
+     1.03,
+     2.956
+    ]
+   ],
+   "material": "steel",
+   "parent": "ribs"
+  },
+  {
+   "name": "tip-2",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -1.225,
+    1.03,
+    2.956
+   ],
+   "material": "plastic-black",
+   "parent": "ribs"
+  },
+  {
+   "name": "stretcher-2",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0,
+     0.55,
+     0
+    ],
+    [
+     -0.746,
+     2.33,
+     1.802
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "runner"
+  },
+  {
+   "name": "rib-3",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0,
+     2.88,
+     0
+    ],
+    [
+     -0.924,
+     2.73,
+     0.383
+    ],
+    [
+     -1.848,
+     2.33,
+     0.765
+    ],
+    [
+     -2.587,
+     1.63,
+     1.072
+    ],
+    [
+     -2.956,
+     1.03,
+     1.225
+    ]
+   ],
+   "material": "steel",
+   "parent": "ribs"
+  },
+  {
+   "name": "tip-3",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -2.956,
+    1.03,
+    1.225
+   ],
+   "material": "plastic-black",
+   "parent": "ribs"
+  },
+  {
+   "name": "stretcher-3",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0,
+     0.55,
+     0
+    ],
+    [
+     -1.802,
+     2.33,
+     0.746
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "runner"
+  },
+  {
+   "name": "rib-4",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0,
+     2.88,
+     0
+    ],
+    [
+     -0.924,
+     2.73,
+     -0.383
+    ],
+    [
+     -1.848,
+     2.33,
+     -0.765
+    ],
+    [
+     -2.587,
+     1.63,
+     -1.072
+    ],
+    [
+     -2.956,
+     1.03,
+     -1.225
+    ]
+   ],
+   "material": "steel",
+   "parent": "ribs"
+  },
+  {
+   "name": "tip-4",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -2.956,
+    1.03,
+    -1.225
+   ],
+   "material": "plastic-black",
+   "parent": "ribs"
+  },
+  {
+   "name": "stretcher-4",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0,
+     0.55,
+     0
+    ],
+    [
+     -1.802,
+     2.33,
+     -0.746
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "runner"
+  },
+  {
+   "name": "rib-5",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0,
+     2.88,
+     0
+    ],
+    [
+     -0.383,
+     2.73,
+     -0.924
+    ],
+    [
+     -0.765,
+     2.33,
+     -1.848
+    ],
+    [
+     -1.072,
+     1.63,
+     -2.587
+    ],
+    [
+     -1.225,
+     1.03,
+     -2.956
+    ]
+   ],
+   "material": "steel",
+   "parent": "ribs"
+  },
+  {
+   "name": "tip-5",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -1.225,
+    1.03,
+    -2.956
+   ],
+   "material": "plastic-black",
+   "parent": "ribs"
+  },
+  {
+   "name": "stretcher-5",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0,
+     0.55,
+     0
+    ],
+    [
+     -0.746,
+     2.33,
+     -1.802
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "runner"
+  },
+  {
+   "name": "rib-6",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0,
+     2.88,
+     0
+    ],
+    [
+     0.383,
+     2.73,
+     -0.924
+    ],
+    [
+     0.765,
+     2.33,
+     -1.848
+    ],
+    [
+     1.072,
+     1.63,
+     -2.587
+    ],
+    [
+     1.225,
+     1.03,
+     -2.956
+    ]
+   ],
+   "material": "steel",
+   "parent": "ribs"
+  },
+  {
+   "name": "tip-6",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    1.225,
+    1.03,
+    -2.956
+   ],
+   "material": "plastic-black",
+   "parent": "ribs"
+  },
+  {
+   "name": "stretcher-6",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0,
+     0.55,
+     0
+    ],
+    [
+     0.746,
+     2.33,
+     -1.802
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "runner"
+  },
+  {
+   "name": "rib-7",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0,
+     2.88,
+     0
+    ],
+    [
+     0.924,
+     2.73,
+     -0.383
+    ],
+    [
+     1.848,
+     2.33,
+     -0.765
+    ],
+    [
+     2.587,
+     1.63,
+     -1.072
+    ],
+    [
+     2.956,
+     1.03,
+     -1.225
+    ]
+   ],
+   "material": "steel",
+   "parent": "ribs"
+  },
+  {
+   "name": "tip-7",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    2.956,
+    1.03,
+    -1.225
+   ],
+   "material": "plastic-black",
+   "parent": "ribs"
+  },
+  {
+   "name": "stretcher-7",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0,
+     0.55,
+     0
+    ],
+    [
+     1.802,
+     2.33,
+     -0.746
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "runner"
+  }
+ ]
+}

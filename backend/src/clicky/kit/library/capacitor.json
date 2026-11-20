@@ -1,0 +1,765 @@
+{
+ "id": "capacitor",
+ "title": "Capacitor",
+ "aliases": [
+  "condenser",
+  "electrolytic capacitor",
+  "parallel plate capacitor",
+  "capacitance"
+ ],
+ "parts": [
+  {
+   "name": "top-plate",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.12,
+    2.2
+   ],
+   "at": [
+    -2.5,
+    0.8,
+    0
+   ],
+   "material": "copper",
+   "label": "Top plate",
+   "aliases": [
+    "positive plate",
+    "upper plate",
+    "plate",
+    "plates",
+    "metal plate"
+   ]
+  },
+  {
+   "name": "bottom-plate",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.12,
+    2.2
+   ],
+   "at": [
+    -2.5,
+    -0.8,
+    0
+   ],
+   "material": "copper",
+   "label": "Bottom plate",
+   "aliases": [
+    "negative plate",
+    "lower plate"
+   ]
+  },
+  {
+   "name": "dielectric",
+   "shape": "box",
+   "size": [
+    2.6,
+    1.5,
+    2.2
+   ],
+   "at": [
+    -2.5,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Dielectric",
+   "aliases": [
+    "insulator",
+    "insulating layer",
+    "gap",
+    "electric field"
+   ]
+  },
+  {
+   "name": "lead-top",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.2,
+     0.8,
+     0
+    ],
+    [
+     -0.5,
+     0.8,
+     0
+    ],
+    [
+     -0.5,
+     2.2,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Leads",
+   "aliases": [
+    "lead",
+    "wires",
+    "wire",
+    "terminals",
+    "current"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "lead-bottom",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -3.8,
+     -0.8,
+     0
+    ],
+    [
+     -4.5,
+     -0.8,
+     0
+    ],
+    [
+     -4.5,
+     -2.2,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "lead-top"
+  },
+  {
+   "name": "positive-charge",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    -0.9,
+    -0.2,
+    -0.6
+   ],
+   "material": "glow-orange",
+   "label": "Positive charge",
+   "aliases": [
+    "positive charges",
+    "plus charges",
+    "charge",
+    "charges"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25
+   },
+   "parent": "top-plate"
+  },
+  {
+   "name": "minus-1",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    -0.9,
+    0.2,
+    -0.6
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.07
+   },
+   "parent": "bottom-plate"
+  },
+  {
+   "name": "plus-2",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    -0.9,
+    -0.2,
+    0.6
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.14
+   },
+   "parent": "top-plate"
+  },
+  {
+   "name": "minus-3",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    -0.9,
+    0.2,
+    0.6
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.21000000000000002
+   },
+   "parent": "bottom-plate"
+  },
+  {
+   "name": "plus-4",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    -0.3,
+    -0.2,
+    -0.6
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.28
+   },
+   "parent": "top-plate"
+  },
+  {
+   "name": "minus-5",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    -0.3,
+    0.2,
+    -0.6
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.35000000000000003
+   },
+   "parent": "bottom-plate"
+  },
+  {
+   "name": "plus-6",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    -0.3,
+    -0.2,
+    0.6
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.42000000000000004
+   },
+   "parent": "top-plate"
+  },
+  {
+   "name": "minus-7",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    -0.3,
+    0.2,
+    0.6
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.49000000000000005
+   },
+   "parent": "bottom-plate"
+  },
+  {
+   "name": "plus-8",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    0.3,
+    -0.2,
+    -0.6
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.56
+   },
+   "parent": "top-plate"
+  },
+  {
+   "name": "minus-9",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    0.3,
+    0.2,
+    -0.6
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.6300000000000001
+   },
+   "parent": "bottom-plate"
+  },
+  {
+   "name": "plus-10",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    0.3,
+    -0.2,
+    0.6
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.7000000000000001
+   },
+   "parent": "top-plate"
+  },
+  {
+   "name": "minus-11",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    0.3,
+    0.2,
+    0.6
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.77
+   },
+   "parent": "bottom-plate"
+  },
+  {
+   "name": "plus-12",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    0.9,
+    -0.2,
+    -0.6
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.8400000000000001
+   },
+   "parent": "top-plate"
+  },
+  {
+   "name": "minus-13",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    0.9,
+    0.2,
+    -0.6
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.9100000000000001
+   },
+   "parent": "bottom-plate"
+  },
+  {
+   "name": "plus-14",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    0.9,
+    -0.2,
+    0.6
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.9800000000000001
+   },
+   "parent": "top-plate"
+  },
+  {
+   "name": "minus-15",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    0.9,
+    0.2,
+    0.6
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.25,
+    "phase": 0.050000000000000044
+   },
+   "parent": "bottom-plate"
+  },
+  {
+   "name": "field-arrows",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    -0.7,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.2
+   },
+   "parent": "dielectric"
+  },
+  {
+   "name": "field-1",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    0.7,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.2,
+    "phase": 0.3
+   },
+   "parent": "field-arrows"
+  },
+  {
+   "name": "field-2",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    1.4,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.2,
+    "phase": 0.6
+   },
+   "parent": "field-arrows"
+  },
+  {
+   "name": "can",
+   "shape": "cylinder",
+   "size": [
+    1.05,
+    3.0
+   ],
+   "at": [
+    2.6,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Aluminium can",
+   "aliases": [
+    "can",
+    "electrolytic can",
+    "electrolytic",
+    "aluminum can",
+    "casing"
+   ]
+  },
+  {
+   "name": "sleeve",
+   "shape": "cylinder",
+   "size": [
+    1.08,
+    1.9
+   ],
+   "at": [
+    0.0,
+    -0.55,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "can"
+  },
+  {
+   "name": "stripe",
+   "shape": "box",
+   "size": [
+    0.3,
+    1.9,
+    0.05
+   ],
+   "at": [
+    0.0,
+    -0.55,
+    1.1
+   ],
+   "material": "plastic-white",
+   "label": "Polarity stripe",
+   "aliases": [
+    "stripe",
+    "minus stripe",
+    "negative stripe",
+    "polarity mark"
+   ],
+   "parent": "can"
+  },
+  {
+   "name": "foil-roll",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    1.2
+   ],
+   "at": [
+    0.0,
+    0.9,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Rolled foil",
+   "aliases": [
+    "foil",
+    "rolled foils",
+    "foils",
+    "aluminium foil",
+    "electrodes"
+   ],
+   "parent": "can"
+  },
+  {
+   "name": "foil-spiral",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     2.758,
+     1.52,
+     0.04
+    ],
+    [
+     2.751,
+     1.52,
+     0.13
+    ],
+    [
+     2.652,
+     1.52,
+     0.205
+    ],
+    [
+     2.494,
+     1.52,
+     0.189
+    ],
+    [
+     2.354,
+     1.52,
+     0.049
+    ],
+    [
+     2.323,
+     1.52,
+     -0.186
+    ],
+    [
+     2.46,
+     1.52,
+     -0.427
+    ],
+    [
+     2.749,
+     1.52,
+     -0.558
+    ],
+    [
+     3.1,
+     1.52,
+     -0.487
+    ],
+    [
+     3.372,
+     1.52,
+     -0.196
+    ],
+    [
+     3.432,
+     1.52,
+     0.24
+    ]
+   ],
+   "at": [
+    -2.6,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "can"
+  },
+  {
+   "name": "seal",
+   "shape": "cylinder",
+   "size": [
+    1.0,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -1.35,
+    0.0
+   ],
+   "material": "rubber",
+   "label": "Rubber seal",
+   "aliases": [
+    "seal",
+    "bung",
+    "rubber bung"
+   ],
+   "parent": "can"
+  },
+  {
+   "name": "can-leads",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     2.2,
+     -1.2,
+     0
+    ],
+    [
+     2.2,
+     -2.6,
+     0
+    ]
+   ],
+   "at": [
+    -2.6,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Can leads",
+   "aliases": [
+    "legs",
+    "pins",
+    "terminals"
+   ],
+   "parent": "can"
+  },
+  {
+   "name": "can-lead-2",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     3.0,
+     -1.2,
+     0
+    ],
+    [
+     3.0,
+     -2.6,
+     0
+    ]
+   ],
+   "material": "steel",
+   "parent": "can-leads"
+  }
+ ]
+}

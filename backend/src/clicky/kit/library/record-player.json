@@ -1,0 +1,622 @@
+{
+ "id": "record-player",
+ "title": "Record player",
+ "aliases": [
+  "turntable",
+  "gramophone",
+  "phonograph",
+  "vinyl player",
+  "record deck"
+ ],
+ "parts": [
+  {
+   "name": "plinth",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.5,
+    4.2
+   ],
+   "at": [
+    0,
+    -0.5,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Plinth",
+   "aliases": [
+    "base",
+    "cabinet",
+    "deck"
+   ]
+  },
+  {
+   "name": "foot-0",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.2
+   ],
+   "at": [
+    -2.4,
+    -0.35,
+    1.7
+   ],
+   "material": "dark-steel",
+   "parent": "plinth"
+  },
+  {
+   "name": "foot-1",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.2
+   ],
+   "at": [
+    2.4,
+    -0.35,
+    1.7
+   ],
+   "material": "dark-steel",
+   "parent": "plinth"
+  },
+  {
+   "name": "foot-2",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.2
+   ],
+   "at": [
+    -2.4,
+    -0.35,
+    -1.7
+   ],
+   "material": "dark-steel",
+   "parent": "plinth"
+  },
+  {
+   "name": "foot-3",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.2
+   ],
+   "at": [
+    2.4,
+    -0.35,
+    -1.7
+   ],
+   "material": "dark-steel",
+   "parent": "plinth"
+  },
+  {
+   "name": "platter",
+   "shape": "cylinder",
+   "size": [
+    1.78,
+    0.2
+   ],
+   "at": [
+    -0.5,
+    -0.15,
+    0.1
+   ],
+   "material": "steel",
+   "label": "Platter",
+   "aliases": [
+    "turntable platter",
+    "plate"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "record",
+   "shape": "cylinder",
+   "size": [
+    1.7,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.12,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Record",
+   "aliases": [
+    "vinyl",
+    "vinyl record",
+    "lp",
+    "disc",
+    "album",
+    "single"
+   ],
+   "parent": "platter"
+  },
+  {
+   "name": "grooves",
+   "shape": "ring",
+   "size": [
+    0.85,
+    0.87
+   ],
+   "at": [
+    0.0,
+    0.143,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Grooves",
+   "aliases": [
+    "groove",
+    "spiral groove",
+    "tracks"
+   ],
+   "parent": "platter"
+  },
+  {
+   "name": "groove-1",
+   "shape": "ring",
+   "size": [
+    1.15,
+    1.17
+   ],
+   "at": [
+    0.0,
+    0.143,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "platter"
+  },
+  {
+   "name": "groove-2",
+   "shape": "ring",
+   "size": [
+    1.45,
+    1.47
+   ],
+   "at": [
+    0.0,
+    0.143,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "platter"
+  },
+  {
+   "name": "centre-label",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    0.045
+   ],
+   "at": [
+    0.0,
+    0.125,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Centre label",
+   "aliases": [
+    "center label",
+    "record label",
+    "label"
+   ],
+   "parent": "platter"
+  },
+  {
+   "name": "label-mark",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.012,
+    0.08
+   ],
+   "at": [
+    0.28,
+    0.025,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "centre-label"
+  },
+  {
+   "name": "spindle",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    0.3
+   ],
+   "at": [
+    -0.5,
+    0.1,
+    0.1
+   ],
+   "material": "steel",
+   "label": "Spindle",
+   "aliases": [
+    "centre spindle",
+    "center spindle",
+    "pin"
+   ]
+  },
+  {
+   "name": "motor",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.35
+   ],
+   "at": [
+    1.4,
+    -0.5,
+    1.4
+   ],
+   "material": "dark-steel",
+   "label": "Motor",
+   "aliases": [
+    "electric motor",
+    "drive motor"
+   ]
+  },
+  {
+   "name": "belt",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -0.839,
+     -0.4,
+     0.595
+    ],
+    [
+     -1.003,
+     -0.4,
+     0.428
+    ],
+    [
+     -1.09,
+     -0.4,
+     0.211
+    ],
+    [
+     -1.087,
+     -0.4,
+     -0.024
+    ],
+    [
+     -0.995,
+     -0.4,
+     -0.239
+    ],
+    [
+     -0.828,
+     -0.4,
+     -0.403
+    ],
+    [
+     -0.611,
+     -0.4,
+     -0.49
+    ],
+    [
+     -0.376,
+     -0.4,
+     -0.487
+    ],
+    [
+     -0.161,
+     -0.4,
+     -0.395
+    ],
+    [
+     1.456,
+     -0.4,
+     1.317
+    ],
+    [
+     1.498,
+     -0.4,
+     1.382
+    ],
+    [
+     1.483,
+     -0.4,
+     1.456
+    ],
+    [
+     1.418,
+     -0.4,
+     1.498
+    ],
+    [
+     1.344,
+     -0.4,
+     1.483
+    ],
+    [
+     -0.839,
+     -0.4,
+     0.595
+    ]
+   ],
+   "at": [
+    -1.4,
+    0.5,
+    -1.4
+   ],
+   "material": "rubber",
+   "label": "Drive belt",
+   "aliases": [
+    "belt",
+    "rubber belt"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "motor"
+  },
+  {
+   "name": "arm-base",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.4
+   ],
+   "at": [
+    2.0,
+    -0.05,
+    -1.3
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "tonearm",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.2
+   ],
+   "at": [
+    2.0,
+    0.3,
+    -1.3
+   ],
+   "material": "steel",
+   "label": "Tonearm",
+   "aliases": [
+    "tone arm",
+    "arm",
+    "pickup arm"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.08,
+    "amount": 0.05
+   }
+  },
+  {
+   "name": "arm-tube",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     2.0,
+     0.3,
+     -1.3
+    ],
+    [
+     1.6,
+     0.3,
+     -0.6
+    ],
+    [
+     1.05,
+     0.28,
+     0.15
+    ],
+    [
+     0.62,
+     0.25,
+     0.62
+    ]
+   ],
+   "at": [
+    -2.0,
+    -0.3,
+    1.3
+   ],
+   "material": "steel",
+   "parent": "tonearm"
+  },
+  {
+   "name": "counterweight",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.4
+   ],
+   "at": [
+    0.292,
+    0.0,
+    -0.406
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -35.707
+   ],
+   "material": "steel",
+   "label": "Counterweight",
+   "aliases": [
+    "counter weight",
+    "weight"
+   ],
+   "parent": "tonearm"
+  },
+  {
+   "name": "headshell",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.05,
+    0.26
+   ],
+   "at": [
+    -1.48,
+    -0.06,
+    2.0
+   ],
+   "rotate": [
+    -180.0,
+    -54.293,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "label": "Headshell",
+   "aliases": [
+    "head shell"
+   ],
+   "parent": "tonearm"
+  },
+  {
+   "name": "cartridge",
+   "shape": "box",
+   "size": [
+    0.28,
+    0.15,
+    0.2
+   ],
+   "at": [
+    -1.5,
+    -0.16,
+    2.02
+   ],
+   "rotate": [
+    -180.0,
+    -54.293,
+    -180.0
+   ],
+   "material": "plastic-red",
+   "label": "Cartridge",
+   "aliases": [
+    "pickup",
+    "magnet cartridge"
+   ],
+   "parent": "tonearm"
+  },
+  {
+   "name": "stylus",
+   "shape": "cone",
+   "size": [
+    0.03,
+    0.12
+   ],
+   "at": [
+    -1.5,
+    -0.25,
+    2.02
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Stylus",
+   "aliases": [
+    "needle",
+    "diamond",
+    "diamond tip"
+   ],
+   "parent": "tonearm"
+  },
+  {
+   "name": "signal-cable",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     2.0,
+     -0.2,
+     -1.3
+    ],
+    [
+     2.3,
+     -0.22,
+     -1.7
+    ],
+    [
+     2.6,
+     -0.22,
+     -2.15
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Signal cable",
+   "aliases": [
+    "audio signal",
+    "phono cable",
+    "signal",
+    "cable",
+    "wires"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "speed-selector",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.12
+   ],
+   "at": [
+    -2.3,
+    -0.19,
+    1.55
+   ],
+   "material": "plastic-black",
+   "label": "Speed selector",
+   "aliases": [
+    "speed switch",
+    "start button",
+    "controls",
+    "33 rpm",
+    "45 rpm"
+   ]
+  },
+  {
+   "name": "selector-mark",
+   "shape": "box",
+   "size": [
+    0.04,
+    0.03,
+    0.18
+   ],
+   "at": [
+    0.0,
+    0.07,
+    -0.08
+   ],
+   "material": "plastic-white",
+   "parent": "speed-selector"
+  }
+ ]
+}

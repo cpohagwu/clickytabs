@@ -1,0 +1,469 @@
+{
+ "id": "blender",
+ "title": "Blender",
+ "aliases": [
+  "liquidiser",
+  "liquidizer",
+  "food blender",
+  "countertop blender",
+  "smoothie maker"
+ ],
+ "parts": [
+  {
+   "name": "motor-base",
+   "shape": "box",
+   "size": [
+    2.7,
+    1.8,
+    2.7
+   ],
+   "at": [
+    0,
+    -2.55,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Motor base",
+   "aliases": [
+    "base",
+    "housing",
+    "power base"
+   ]
+  },
+  {
+   "name": "base-top",
+   "shape": "cylinder",
+   "size": [
+    1.15,
+    0.12
+   ],
+   "at": [
+    0.0,
+    0.95,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "motor-base"
+  },
+  {
+   "name": "motor",
+   "shape": "cylinder",
+   "size": [
+    0.75,
+    1.1
+   ],
+   "at": [
+    0,
+    -2.55,
+    0
+   ],
+   "material": "copper",
+   "label": "Motor",
+   "aliases": [
+    "electric motor",
+    "blender motor"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   }
+  },
+  {
+   "name": "drive-shaft",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.9
+   ],
+   "at": [
+    0.0,
+    0.8,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "motor"
+  },
+  {
+   "name": "coupling",
+   "shape": "gear",
+   "size": [
+    0.42,
+    0.18,
+    8
+   ],
+   "at": [
+    0,
+    -1.47,
+    0
+   ],
+   "material": "rubber",
+   "label": "Coupling",
+   "aliases": [
+    "drive coupling",
+    "drive socket",
+    "clutch",
+    "coupler"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   }
+  },
+  {
+   "name": "controls",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.7,
+    0.06
+   ],
+   "at": [
+    0,
+    -2.5,
+    1.36
+   ],
+   "material": "steel",
+   "label": "Controls",
+   "aliases": [
+    "buttons",
+    "speed dial",
+    "switch",
+    "control panel",
+    "pulse button"
+   ]
+  },
+  {
+   "name": "speed-dial",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.12
+   ],
+   "at": [
+    0.45,
+    0.0,
+    0.07
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "controls"
+  },
+  {
+   "name": "button-0",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.2,
+    0.08
+   ],
+   "at": [
+    -0.6,
+    0.0,
+    0.06
+   ],
+   "material": "plastic-white",
+   "parent": "controls"
+  },
+  {
+   "name": "button-1",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.2,
+    0.08
+   ],
+   "at": [
+    -0.25,
+    0.0,
+    0.06
+   ],
+   "material": "plastic-white",
+   "parent": "controls"
+  },
+  {
+   "name": "collar",
+   "shape": "cylinder",
+   "size": [
+    1.05,
+    0.38
+   ],
+   "at": [
+    0,
+    -1.2,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Jar collar",
+   "aliases": [
+    "blade assembly",
+    "jar base",
+    "bearing",
+    "seal"
+   ]
+  },
+  {
+   "name": "jar",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.0,
+     -1.02,
+     0
+    ],
+    [
+     1.12,
+     0.0,
+     0
+    ],
+    [
+     1.38,
+     2.6,
+     0
+    ],
+    [
+     1.42,
+     3.0,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    0.99,
+    0
+   ],
+   "material": "glass",
+   "label": "Jar",
+   "aliases": [
+    "pitcher",
+    "container",
+    "jug",
+    "goblet"
+   ]
+  },
+  {
+   "name": "jar-floor",
+   "shape": "cylinder",
+   "size": [
+    1.0,
+    0.05
+   ],
+   "at": [
+    0.0,
+    -1.99,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "jar"
+  },
+  {
+   "name": "handle",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     1.3,
+     2.6,
+     0
+    ],
+    [
+     2.05,
+     2.45,
+     0
+    ],
+    [
+     2.15,
+     1.0,
+     0
+    ],
+    [
+     1.95,
+     -0.25,
+     0
+    ],
+    [
+     1.15,
+     -0.55,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.99,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "jar"
+  },
+  {
+   "name": "lid",
+   "shape": "cylinder",
+   "size": [
+    1.5,
+    0.25
+   ],
+   "at": [
+    0,
+    3.1,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Lid",
+   "aliases": [
+    "cover",
+    "top"
+   ]
+  },
+  {
+   "name": "filler-cap",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.25
+   ],
+   "at": [
+    0.0,
+    0.22,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Filler cap",
+   "aliases": [
+    "cap",
+    "measuring cap",
+    "lid plug"
+   ],
+   "parent": "lid"
+  },
+  {
+   "name": "blades",
+   "shape": "blades",
+   "size": [
+    0.8,
+    4
+   ],
+   "at": [
+    0,
+    -0.82,
+    0
+   ],
+   "material": "steel",
+   "label": "Blades",
+   "aliases": [
+    "blade",
+    "knife",
+    "cutting blades",
+    "knives"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   }
+  },
+  {
+   "name": "blade-hub",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "blades"
+  },
+  {
+   "name": "contents",
+   "shape": "lathe",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     1.06,
+     -0.98,
+     0
+    ],
+    [
+     1.18,
+     0.6,
+     0
+    ],
+    [
+     1.26,
+     1.5,
+     0
+    ],
+    [
+     0.75,
+     1.15,
+     0
+    ],
+    [
+     0.3,
+     0.55,
+     0
+    ],
+    [
+     0.0,
+     0.3,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    0.26,
+    0
+   ],
+   "material": "water",
+   "label": "Contents",
+   "aliases": [
+    "smoothie",
+    "liquid",
+    "food",
+    "fruit"
+   ]
+  },
+  {
+   "name": "vortex",
+   "shape": "helix",
+   "size": [
+    0.55,
+    1.6,
+    3
+   ],
+   "at": [
+    0,
+    0.5,
+    0
+   ],
+   "material": "glow-blue",
+   "label": "Vortex",
+   "aliases": [
+    "whirlpool",
+    "swirl",
+    "circulation",
+    "flow"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.6
+   }
+  }
+ ]
+}

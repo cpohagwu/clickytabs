@@ -57,7 +57,7 @@ for anything crossing the socket, run both.
 | Screenshot + element map | `extension/src/lib/page-context/` |
 | Scenes (sandbox runtime) | `extension/public/scene.html`, `src/entrypoints/scene-harness.ts`, `src/lib/scene/` |
 | Sticky notes | `extension/src/lib/notes/` (`store.ts`, `layout.ts`, `texlite.ts`), `src/components/Note.svelte`, `NoteBoard.svelte` |
-| 3D models (catalog, prefabs, builds) | `backend/src/clicky/kit/catalog.py`, `brain/builds.py`; `extension/src/lib/kit/` (`prefabs/`, `runtime.ts`, `assemble.ts`), `src/components/ModelFloat.svelte` |
+| 3D models (catalog, prefabs, library, builds) | `backend/src/clicky/kit/catalog.py`, `kit/library.py` + `kit/library/*.json`, `brain/builds.py`; `extension/src/lib/kit/` (`prefabs/`, `runtime.ts`, `assemble.ts`), `src/components/ModelFloat.svelte` |
 | Microphone and playback | `extension/src/entrypoints/offscreen/` |
 
 ## Conventions
@@ -71,6 +71,9 @@ for anything crossing the socket, run both.
   `extension/src/lib/kit/catalog.gen.ts`. A new prefab needs `extension/src/lib/kit/prefabs/<id>.ts` with exactly the
   catalog's part names and steps (`tests/unit/kit.test.ts` checks it); look at it with
   `node scripts/render-prefabs.mjs <id>` (PNGs in `extension/test-results/prefabs/`).
+- **Library models are data.** One JSON file per model in `backend/src/clicky/kit/library/`, kit parts written by
+  hand ([docs/LIBRARY.md](docs/LIBRARY.md)). Check with `uv run python -m clicky.kit.library --check` and look at
+  it with `node scripts/render-library.mjs <id>` before committing; nothing is generated.
 - **Adding a provider:** an adapter in `capabilities/<kind>/`, an options model in `capabilities/options.py` (with
   `extra='forbid'`), a catalog row in `catalog.py` (its uv extra, the key it needs, the modules it imports), and tests.
   Every capability must keep at least one paid and one open provider (`tests/test_invariants.py`). Heavy imports stay

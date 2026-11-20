@@ -1,0 +1,697 @@
+{
+ "id": "flush-toilet",
+ "title": "Flush toilet",
+ "aliases": [
+  "toilet",
+  "flushing toilet",
+  "water closet",
+  "wc",
+  "loo",
+  "lavatory",
+  "commode"
+ ],
+ "parts": [
+  {
+   "name": "pedestal",
+   "shape": "box",
+   "size": [
+    2.7,
+    2.0,
+    1.3
+   ],
+   "at": [
+    -0.36,
+    -1.75,
+    0
+   ],
+   "material": "glass",
+   "label": "Ceramic body",
+   "aliases": [
+    "pedestal",
+    "ceramic",
+    "porcelain",
+    "toilet body"
+   ]
+  },
+  {
+   "name": "foot",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.12,
+    1.5
+   ],
+   "at": [
+    0.0,
+    -0.94,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "pedestal"
+  },
+  {
+   "name": "back-block",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.95,
+    1.3
+   ],
+   "at": [
+    -1.05,
+    1.475,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "pedestal"
+  },
+  {
+   "name": "bowl",
+   "shape": "lathe",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.35,
+     -1.15,
+     0
+    ],
+    [
+     0.75,
+     -0.6,
+     0
+    ],
+    [
+     1.1,
+     0.05,
+     0
+    ],
+    [
+     1.25,
+     0.55,
+     0
+    ]
+   ],
+   "at": [
+    0.79,
+    -0.65,
+    0
+   ],
+   "material": "glass",
+   "label": "Bowl",
+   "aliases": [
+    "toilet bowl",
+    "basin",
+    "pan"
+   ]
+  },
+  {
+   "name": "rim",
+   "shape": "torus",
+   "size": [
+    1.25,
+    0.08
+   ],
+   "at": [
+    0.0,
+    0.87,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "bowl"
+  },
+  {
+   "name": "seat",
+   "shape": "torus",
+   "size": [
+    1.2,
+    0.11
+   ],
+   "at": [
+    0.79,
+    0.37,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Seat",
+   "aliases": [
+    "toilet seat",
+    "lid",
+    "seat lid"
+   ]
+  },
+  {
+   "name": "lid",
+   "shape": "cylinder",
+   "size": [
+    1.2,
+    0.1
+   ],
+   "at": [
+    -1.37,
+    1.18,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    85.0
+   ],
+   "material": "plastic-white",
+   "parent": "seat"
+  },
+  {
+   "name": "cistern",
+   "shape": "box",
+   "size": [
+    1.4,
+    2.4,
+    2.6
+   ],
+   "at": [
+    -1.41,
+    1.4,
+    0
+   ],
+   "material": "glass",
+   "label": "Cistern",
+   "aliases": [
+    "tank",
+    "toilet tank",
+    "cistern tank",
+    "water tank"
+   ]
+  },
+  {
+   "name": "cistern-lid",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.15,
+    2.7
+   ],
+   "at": [
+    0.0,
+    1.28,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "cistern"
+  },
+  {
+   "name": "cistern-water",
+   "shape": "box",
+   "size": [
+    1.3,
+    1.65,
+    2.5
+   ],
+   "at": [
+    0.0,
+    -0.33,
+    0.0
+   ],
+   "material": "water",
+   "parent": "cistern"
+  },
+  {
+   "name": "lever",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.12,
+    0.4
+   ],
+   "at": [
+    -0.61,
+    2.25,
+    0.9
+   ],
+   "material": "steel",
+   "label": "Flush lever",
+   "aliases": [
+    "lever",
+    "handle",
+    "flush handle",
+    "flush button"
+   ]
+  },
+  {
+   "name": "lever-arm",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -0.95,
+     2.6,
+     0.9
+    ],
+    [
+     -1.65,
+     2.6,
+     0.45
+    ]
+   ],
+   "at": [
+    0.85,
+    -2.6,
+    -0.9
+   ],
+   "material": "steel",
+   "parent": "lever"
+  },
+  {
+   "name": "chain",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     -1.65,
+     2.6,
+     0.45
+    ],
+    [
+     -1.67,
+     1.7,
+     0.38
+    ],
+    [
+     -1.65,
+     0.75,
+     0.3
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Chain",
+   "aliases": [
+    "lift chain",
+    "flapper chain",
+    "lift wire"
+   ],
+   "at": [
+    0.24,
+    -0.35,
+    0.0
+   ]
+  },
+  {
+   "name": "flapper",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.1
+   ],
+   "at": [
+    -1.41,
+    0.31,
+    0.3
+   ],
+   "material": "rubber",
+   "label": "Flapper",
+   "aliases": [
+    "flapper valve",
+    "flush valve",
+    "seal",
+    "plug"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "overflow",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.6
+   ],
+   "at": [
+    -1.41,
+    1.1,
+    0.85
+   ],
+   "material": "plastic-white",
+   "label": "Overflow tube",
+   "aliases": [
+    "overflow",
+    "overflow pipe"
+   ]
+  },
+  {
+   "name": "fill-valve",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    1.9
+   ],
+   "at": [
+    -1.41,
+    1.25,
+    -0.8
+   ],
+   "material": "plastic-black",
+   "label": "Fill valve",
+   "aliases": [
+    "ballcock",
+    "inlet valve",
+    "refill valve",
+    "ball valve"
+   ]
+  },
+  {
+   "name": "float-arm",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -1.65,
+     2.5,
+     -0.8
+    ],
+    [
+     -1.45,
+     2.42,
+     -0.55
+    ],
+    [
+     -1.25,
+     2.3,
+     -0.3
+    ]
+   ],
+   "material": "steel",
+   "label": "Float",
+   "aliases": [
+    "float ball",
+    "ball float",
+    "float arm",
+    "float cup"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.08
+   },
+   "at": [
+    0.24,
+    -0.35,
+    0.0
+   ]
+  },
+  {
+   "name": "float-ball",
+   "shape": "sphere",
+   "size": [
+    0.22
+   ],
+   "at": [
+    -1.2,
+    2.28,
+    -0.22
+   ],
+   "material": "plastic-red",
+   "parent": "float-arm"
+  },
+  {
+   "name": "supply",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -1.9,
+     -1.45,
+     -0.95
+    ],
+    [
+     -1.9,
+     -0.6,
+     -0.95
+    ],
+    [
+     -1.78,
+     0.2,
+     -0.92
+    ],
+    [
+     -1.68,
+     0.45,
+     -0.85
+    ],
+    [
+     -1.65,
+     0.62,
+     -0.8
+    ]
+   ],
+   "material": "steel",
+   "label": "Water supply",
+   "aliases": [
+    "supply line",
+    "supply pipe",
+    "inlet pipe",
+    "water inlet"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "at": [
+    0.24,
+    -0.35,
+    0.0
+   ]
+  },
+  {
+   "name": "shutoff",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.25,
+    0.25
+   ],
+   "at": [
+    -1.9,
+    -1.55,
+    -0.95
+   ],
+   "material": "brass",
+   "parent": "supply"
+  },
+  {
+   "name": "rim-channel",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.65,
+     0.56,
+     0.3
+    ],
+    [
+     -1.5,
+     0.36,
+     0.15
+    ],
+    [
+     -1.0,
+     0.36,
+     0.0
+    ],
+    [
+     -0.57,
+     0.44,
+     0.0
+    ],
+    [
+     -0.485,
+     0.44,
+     -0.429
+    ],
+    [
+     -0.242,
+     0.44,
+     -0.792
+    ],
+    [
+     0.121,
+     0.44,
+     -1.035
+    ],
+    [
+     0.55,
+     0.44,
+     -1.12
+    ],
+    [
+     0.979,
+     0.44,
+     -1.035
+    ],
+    [
+     1.342,
+     0.44,
+     -0.792
+    ],
+    [
+     1.585,
+     0.44,
+     -0.429
+    ],
+    [
+     1.67,
+     0.44,
+     0.0
+    ],
+    [
+     1.585,
+     0.44,
+     0.429
+    ],
+    [
+     1.342,
+     0.44,
+     0.792
+    ],
+    [
+     0.979,
+     0.44,
+     1.035
+    ],
+    [
+     0.55,
+     0.44,
+     1.12
+    ],
+    [
+     0.121,
+     0.44,
+     1.035
+    ],
+    [
+     -0.242,
+     0.44,
+     0.792
+    ],
+    [
+     -0.485,
+     0.44,
+     0.429
+    ],
+    [
+     -0.57,
+     0.44,
+     0.0
+    ]
+   ],
+   "material": "water",
+   "label": "Rim channel",
+   "aliases": [
+    "rim holes",
+    "rim jets",
+    "flush water",
+    "flush passage"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "at": [
+    0.24,
+    -0.35,
+    0.0
+   ]
+  },
+  {
+   "name": "trap",
+   "shape": "tube",
+   "size": [
+    0.2
+   ],
+   "points": [
+    [
+     0.45,
+     -1.2,
+     0
+    ],
+    [
+     0.0,
+     -1.35,
+     0
+    ],
+    [
+     -0.5,
+     -1.0,
+     0
+    ],
+    [
+     -0.85,
+     -0.62,
+     0
+    ],
+    [
+     -1.2,
+     -0.85,
+     0
+    ],
+    [
+     -1.4,
+     -1.6,
+     0
+    ],
+    [
+     -1.45,
+     -2.3,
+     0
+    ]
+   ],
+   "material": "water",
+   "label": "Trap",
+   "aliases": [
+    "s-bend",
+    "u-bend",
+    "siphon",
+    "trapway",
+    "s-trap",
+    "waste outlet"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   },
+   "at": [
+    0.24,
+    -0.35,
+    0.0
+   ]
+  },
+  {
+   "name": "bowl-water",
+   "shape": "disc",
+   "size": [
+    0.73
+   ],
+   "at": [
+    0.55,
+    -0.6,
+    0.0
+   ],
+   "material": "water",
+   "parent": "trap"
+  }
+ ]
+}

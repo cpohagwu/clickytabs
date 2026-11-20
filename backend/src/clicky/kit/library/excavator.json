@@ -1,0 +1,853 @@
+{
+ "id": "excavator",
+ "title": "Excavator",
+ "aliases": [
+  "digger",
+  "backhoe",
+  "mechanical digger",
+  "earthmover"
+ ],
+ "parts": [
+  {
+   "name": "track-l",
+   "shape": "box",
+   "size": [
+    0.85,
+    0.95,
+    4.6
+   ],
+   "at": [
+    -1.2,
+    -1.9,
+    1.55
+   ],
+   "rotate": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "material": "rubber",
+   "label": "Tracks",
+   "aliases": [
+    "track",
+    "crawler tracks",
+    "caterpillar tracks",
+    "treads",
+    "tread",
+    "undercarriage"
+   ]
+  },
+  {
+   "name": "cap-l0",
+   "shape": "cylinder",
+   "size": [
+    0.475,
+    0.85
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "rubber",
+   "parent": "track-l"
+  },
+  {
+   "name": "cap-l1",
+   "shape": "cylinder",
+   "size": [
+    0.475,
+    0.85
+   ],
+   "at": [
+    0.0,
+    0.0,
+    2.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "rubber",
+   "parent": "track-l"
+  },
+  {
+   "name": "roller-l0",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.95
+   ],
+   "at": [
+    -0.05,
+    -0.3,
+    -1.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "track-l"
+  },
+  {
+   "name": "roller-l1",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.95
+   ],
+   "at": [
+    -0.05,
+    -0.3,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "track-l"
+  },
+  {
+   "name": "roller-l2",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.95
+   ],
+   "at": [
+    -0.05,
+    -0.3,
+    1.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "track-l"
+  },
+  {
+   "name": "track-r",
+   "shape": "box",
+   "size": [
+    0.85,
+    0.95,
+    4.6
+   ],
+   "at": [
+    3.1,
+    0.0,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "track-l"
+  },
+  {
+   "name": "cap-r0",
+   "shape": "cylinder",
+   "size": [
+    0.475,
+    0.85
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "rubber",
+   "parent": "track-r"
+  },
+  {
+   "name": "cap-r1",
+   "shape": "cylinder",
+   "size": [
+    0.475,
+    0.85
+   ],
+   "at": [
+    0.0,
+    0.0,
+    2.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "rubber",
+   "parent": "track-r"
+  },
+  {
+   "name": "roller-r0",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.95
+   ],
+   "at": [
+    0.05,
+    -0.3,
+    -1.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "track-r"
+  },
+  {
+   "name": "roller-r1",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.95
+   ],
+   "at": [
+    0.05,
+    -0.3,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "track-r"
+  },
+  {
+   "name": "roller-r2",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.95
+   ],
+   "at": [
+    0.05,
+    -0.3,
+    1.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "track-r"
+  },
+  {
+   "name": "frame",
+   "shape": "box",
+   "size": [
+    2.3,
+    0.5,
+    3.4
+   ],
+   "at": [
+    1.55,
+    0.4,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "track-l"
+  },
+  {
+   "name": "slew-ring",
+   "shape": "cylinder",
+   "size": [
+    1.5,
+    0.25
+   ],
+   "at": [
+    -1.2,
+    -1.1,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Slewing ring",
+   "aliases": [
+    "swing bearing",
+    "slew ring",
+    "turntable",
+    "swing circle",
+    "rotating base"
+   ]
+  },
+  {
+   "name": "house",
+   "shape": "box",
+   "size": [
+    3.0,
+    0.9,
+    3.4
+   ],
+   "at": [
+    0.0,
+    0.6,
+    -0.2
+   ],
+   "material": "plastic-yellow",
+   "label": "Upper body",
+   "aliases": [
+    "house",
+    "upper structure",
+    "engine house",
+    "body",
+    "engine"
+   ],
+   "parent": "slew-ring"
+  },
+  {
+   "name": "counterweight",
+   "shape": "box",
+   "size": [
+    2.9,
+    1.1,
+    0.9
+   ],
+   "at": [
+    0.0,
+    0.75,
+    -2.3
+   ],
+   "material": "dark-steel",
+   "label": "Counterweight",
+   "aliases": [
+    "counter weight",
+    "ballast",
+    "rear weight"
+   ],
+   "parent": "slew-ring"
+  },
+  {
+   "name": "engine-cover",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.6,
+    1.4
+   ],
+   "at": [
+    0.2,
+    1.35,
+    -1.3
+   ],
+   "material": "plastic-yellow",
+   "parent": "slew-ring"
+  },
+  {
+   "name": "exhaust",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.8
+   ],
+   "at": [
+    0.9,
+    2.0,
+    -1.7
+   ],
+   "material": "dark-steel",
+   "parent": "slew-ring"
+  },
+  {
+   "name": "cab",
+   "shape": "box",
+   "size": [
+    1.3,
+    1.5,
+    1.6
+   ],
+   "at": [
+    -0.85,
+    1.8,
+    0.4
+   ],
+   "material": "plastic-yellow",
+   "label": "Cab",
+   "aliases": [
+    "operator cab",
+    "cabin",
+    "driver cab",
+    "operator"
+   ],
+   "parent": "slew-ring"
+  },
+  {
+   "name": "cab-glass",
+   "shape": "box",
+   "size": [
+    1.15,
+    1.0,
+    0.05
+   ],
+   "at": [
+    -0.85,
+    1.95,
+    1.22
+   ],
+   "material": "glass",
+   "parent": "slew-ring"
+  },
+  {
+   "name": "cab-glass-side",
+   "shape": "box",
+   "size": [
+    0.05,
+    1.0,
+    1.3
+   ],
+   "at": [
+    -1.52,
+    1.95,
+    0.4
+   ],
+   "material": "glass",
+   "parent": "slew-ring"
+  },
+  {
+   "name": "cab-roof",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.1,
+    1.8
+   ],
+   "at": [
+    -0.85,
+    2.6,
+    0.4
+   ],
+   "material": "dark-steel",
+   "parent": "slew-ring"
+  },
+  {
+   "name": "boom-pivot",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "at": [
+    0.5,
+    1.3,
+    1.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.15,
+    "amount": 0.05
+   },
+   "parent": "slew-ring"
+  },
+  {
+   "name": "boom",
+   "shape": "tube",
+   "size": [
+    0.3
+   ],
+   "points": [
+    [
+     0.5,
+     0.2,
+     -0.2
+    ],
+    [
+     0.5,
+     2.5,
+     1.5
+    ],
+    [
+     0.5,
+     2.3,
+     3.2
+    ]
+   ],
+   "at": [
+    -0.5,
+    -0.2,
+    0.2
+   ],
+   "material": "plastic-yellow",
+   "label": "Boom",
+   "aliases": [
+    "main boom",
+    "main arm",
+    "first arm",
+    "lifting arm"
+   ],
+   "parent": "boom-pivot"
+  },
+  {
+   "name": "stick-pivot",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "at": [
+    0.5,
+    2.3,
+    3.2
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.15,
+    "amount": 0.08
+   },
+   "parent": "boom"
+  },
+  {
+   "name": "stick",
+   "shape": "tube",
+   "size": [
+    0.24
+   ],
+   "points": [
+    [
+     0.5,
+     2.3,
+     3.2
+    ],
+    [
+     0.5,
+     1.2,
+     3.8
+    ],
+    [
+     0.5,
+     0.5,
+     4.1
+    ]
+   ],
+   "at": [
+    -0.5,
+    -2.3,
+    -3.2
+   ],
+   "material": "plastic-yellow",
+   "label": "Stick",
+   "aliases": [
+    "dipper",
+    "dipper arm",
+    "arm",
+    "forearm",
+    "second arm",
+    "dipper stick"
+   ],
+   "parent": "stick-pivot"
+  },
+  {
+   "name": "bucket-pivot",
+   "shape": "sphere",
+   "size": [
+    0.24
+   ],
+   "at": [
+    0.5,
+    0.5,
+    4.1
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.2,
+    "amount": 0.12
+   },
+   "parent": "stick"
+  },
+  {
+   "name": "bucket",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.75,
+    0.9
+   ],
+   "at": [
+    0.0,
+    -0.5,
+    0.1
+   ],
+   "material": "dark-steel",
+   "label": "Bucket",
+   "aliases": [
+    "scoop",
+    "digging bucket",
+    "shovel",
+    "teeth"
+   ],
+   "parent": "bucket-pivot"
+  },
+  {
+   "name": "bucket-back",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.25,
+    0.9
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    -0.3
+   ],
+   "rotate": [
+    35.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "bucket-pivot"
+  },
+  {
+   "name": "tooth-0",
+   "shape": "cone",
+   "size": [
+    0.1,
+    0.3
+   ],
+   "at": [
+    -0.4,
+    -1.0,
+    0.55
+   ],
+   "rotate": [
+    -100.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "bucket-pivot"
+  },
+  {
+   "name": "tooth-1",
+   "shape": "cone",
+   "size": [
+    0.1,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -1.0,
+    0.55
+   ],
+   "rotate": [
+    -100.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "bucket-pivot"
+  },
+  {
+   "name": "tooth-2",
+   "shape": "cone",
+   "size": [
+    0.1,
+    0.3
+   ],
+   "at": [
+    0.4,
+    -1.0,
+    0.55
+   ],
+   "rotate": [
+    -100.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "bucket-pivot"
+  },
+  {
+   "name": "boom-cyl-barrel",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    1.352
+   ],
+   "at": [
+    0.787,
+    1.575,
+    1.35
+   ],
+   "rotate": [
+    31.329,
+    0.0,
+    5.305
+   ],
+   "material": "dark-steel",
+   "label": "Hydraulic cylinders",
+   "aliases": [
+    "hydraulic cylinder",
+    "hydraulic rams",
+    "cylinders",
+    "rams",
+    "pistons",
+    "hydraulics",
+    "hydraulic ram"
+   ],
+   "parent": "slew-ring"
+  },
+  {
+   "name": "boom-cyl-rod",
+   "shape": "capsule",
+   "size": [
+    0.08,
+    1.192
+   ],
+   "at": [
+    0.0,
+    1.352,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.15,
+    "amount": 0.12
+   },
+   "parent": "boom-cyl-barrel"
+  },
+  {
+   "name": "stick-cyl-barrel",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.892
+   ],
+   "at": [
+    0.75,
+    2.775,
+    1.825
+   ],
+   "rotate": [
+    106.39,
+    0.0,
+    6.44
+   ],
+   "material": "dark-steel",
+   "parent": "boom"
+  },
+  {
+   "name": "stick-cyl-rod",
+   "shape": "capsule",
+   "size": [
+    0.08,
+    0.732
+   ],
+   "at": [
+    0.0,
+    0.892,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.15,
+    "amount": 0.12
+   },
+   "parent": "stick-cyl-barrel"
+  },
+  {
+   "name": "bucket-cyl-barrel",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    1.316
+   ],
+   "at": [
+    0.7,
+    2.4,
+    2.725
+   ],
+   "rotate": [
+    139.635,
+    0.0,
+    4.357
+   ],
+   "material": "dark-steel",
+   "parent": "stick"
+  },
+  {
+   "name": "bucket-cyl-rod",
+   "shape": "capsule",
+   "size": [
+    0.08,
+    1.156
+   ],
+   "at": [
+    0.0,
+    1.316,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.15,
+    "amount": 0.12
+   },
+   "parent": "bucket-cyl-barrel"
+  }
+ ]
+}

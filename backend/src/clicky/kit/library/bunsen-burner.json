@@ -1,0 +1,322 @@
+{
+ "id": "bunsen-burner",
+ "title": "Bunsen burner",
+ "aliases": [
+  "bunsen",
+  "laboratory burner",
+  "lab burner",
+  "burner"
+ ],
+ "parts": [
+  {
+   "name": "base",
+   "shape": "cylinder",
+   "size": [
+    1.6,
+    0.4
+   ],
+   "at": [
+    0,
+    -3.4,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Base",
+   "aliases": [
+    "foot",
+    "stand",
+    "bottom"
+   ]
+  },
+  {
+   "name": "stem",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    0.7
+   ],
+   "at": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "base"
+  },
+  {
+   "name": "barrel",
+   "shape": "cylinder",
+   "size": [
+    0.4,
+    4.1
+   ],
+   "at": [
+    0,
+    -0.55,
+    0
+   ],
+   "material": "steel",
+   "label": "Barrel",
+   "aliases": [
+    "chimney",
+    "tube",
+    "burner tube",
+    "stem",
+    "pipe"
+   ]
+  },
+  {
+   "name": "collar",
+   "shape": "cylinder",
+   "size": [
+    0.58,
+    0.9
+   ],
+   "at": [
+    0,
+    -1.85,
+    0
+   ],
+   "material": "brass",
+   "label": "Air hole collar",
+   "aliases": [
+    "collar",
+    "air hole",
+    "air vent",
+    "air control",
+    "air inlet",
+    "air ring",
+    "air regulator",
+    "sleeve"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.15,
+    "amount": 0.6
+   }
+  },
+  {
+   "name": "hole-front",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.4,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.57
+   ],
+   "material": "plastic-black",
+   "parent": "collar"
+  },
+  {
+   "name": "hole-back",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.4,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.57
+   ],
+   "material": "plastic-black",
+   "parent": "collar"
+  },
+  {
+   "name": "nozzle",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    2.0
+   ],
+   "at": [
+    1.4,
+    -2.85,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Gas inlet",
+   "aliases": [
+    "gas nozzle",
+    "gas inlet",
+    "gas supply",
+    "gas jet",
+    "nozzle",
+    "gas tap",
+    "fuel inlet"
+   ]
+  },
+  {
+   "name": "hose",
+   "shape": "tube",
+   "size": [
+    0.15
+   ],
+   "points": [
+    [
+     2.2,
+     -2.85,
+     0
+    ],
+    [
+     2.9,
+     -2.85,
+     0
+    ],
+    [
+     3.4,
+     -2.5,
+     0.5
+    ],
+    [
+     3.6,
+     -2.0,
+     1.0
+    ]
+   ],
+   "at": [
+    2.85,
+    1.4,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "rubber",
+   "parent": "nozzle"
+  },
+  {
+   "name": "outer-flame",
+   "shape": "cone",
+   "size": [
+    0.8,
+    2.6
+   ],
+   "at": [
+    0,
+    2.8,
+    0
+   ],
+   "material": "glow-blue",
+   "label": "Outer cone",
+   "aliases": [
+    "outer flame",
+    "flame",
+    "blue flame",
+    "hottest part",
+    "outer",
+    "fire"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.3,
+    "amount": 0.6
+   }
+  },
+  {
+   "name": "inner-flame",
+   "shape": "cone",
+   "size": [
+    0.45,
+    1.6
+   ],
+   "at": [
+    0,
+    2.3,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Inner cone",
+   "aliases": [
+    "inner flame",
+    "inner",
+    "unburnt gas",
+    "cool cone",
+    "inner core"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.7,
+    "amount": 0.7,
+    "phase": 0.3
+   }
+  },
+  {
+   "name": "gas-arrow",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    2.1,
+    -2.25,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Gas flow",
+   "aliases": [
+    "gas",
+    "natural gas",
+    "methane",
+    "fuel"
+   ]
+  },
+  {
+   "name": "air-arrow-a",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    -1.5,
+    -1.85,
+    0.2
+   ],
+   "rotate": [
+    0.0,
+    0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "label": "Air",
+   "aliases": [
+    "oxygen",
+    "air intake",
+    "air in",
+    "incoming air"
+   ]
+  },
+  {
+   "name": "air-arrow-b",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    -0.4,
+    0.3,
+    0.3
+   ],
+   "material": "glow-blue",
+   "parent": "air-arrow-a"
+  }
+ ]
+}

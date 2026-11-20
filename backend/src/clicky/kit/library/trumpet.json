@@ -1,0 +1,617 @@
+{
+ "id": "trumpet",
+ "title": "Trumpet",
+ "aliases": [
+  "cornet",
+  "bugle"
+ ],
+ "parts": [
+  {
+   "name": "mouthpiece",
+   "shape": "lathe",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0.055,
+     0,
+     0
+    ],
+    [
+     0.065,
+     0.25,
+     0
+    ],
+    [
+     0.08,
+     0.42,
+     0
+    ],
+    [
+     0.15,
+     0.53,
+     0
+    ],
+    [
+     0.17,
+     0.6,
+     0
+    ]
+   ],
+   "at": [
+    -3.4,
+    -0.3,
+    -0.32
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Mouthpiece",
+   "aliases": [
+    "mouth piece",
+    "cup"
+   ]
+  },
+  {
+   "name": "leadpipe",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     -3.3,
+     0.1,
+     -0.32
+    ],
+    [
+     -1.2,
+     0.1,
+     -0.32
+    ],
+    [
+     0.9,
+     0.1,
+     -0.32
+    ]
+   ],
+   "material": "brass",
+   "label": "Leadpipe",
+   "aliases": [
+    "lead pipe",
+    "mouthpipe",
+    "mouth pipe"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "at": [
+    0.2,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "name": "main-slide",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     0.9,
+     0.1,
+     -0.32
+    ],
+    [
+     1.3,
+     -0.02,
+     -0.26
+    ],
+    [
+     1.45,
+     -0.42,
+     -0.12
+    ],
+    [
+     1.2,
+     -0.85,
+     0
+    ],
+    [
+     0.6,
+     -0.9,
+     0
+    ],
+    [
+     0.25,
+     -0.62,
+     0
+    ]
+   ],
+   "material": "brass",
+   "label": "Main tuning slide",
+   "aliases": [
+    "tuning slide",
+    "main slide"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "at": [
+    0.2,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "name": "valves",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    1.2
+   ],
+   "at": [
+    -0.35,
+    -0.3,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Valves",
+   "aliases": [
+    "valve",
+    "pistons",
+    "piston valves",
+    "valve casings",
+    "piston"
+   ]
+  },
+  {
+   "name": "valve-cap-0",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.08
+   ],
+   "at": [
+    0.0,
+    -0.62,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "valves"
+  },
+  {
+   "name": "valve-1",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    1.2
+   ],
+   "at": [
+    0.4,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "valves"
+  },
+  {
+   "name": "valve-cap-1",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.08
+   ],
+   "at": [
+    0.4,
+    -0.62,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "valves"
+  },
+  {
+   "name": "valve-2",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    1.2
+   ],
+   "at": [
+    0.8,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "valves"
+  },
+  {
+   "name": "valve-cap-2",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.08
+   ],
+   "at": [
+    0.8,
+    -0.62,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "valves"
+  },
+  {
+   "name": "buttons",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.07
+   ],
+   "at": [
+    -0.35,
+    0.82,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Finger buttons",
+   "aliases": [
+    "buttons",
+    "valve buttons",
+    "finger button",
+    "keys"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "buttons-stem",
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -0.29,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "buttons"
+  },
+  {
+   "name": "button-1",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.07
+   ],
+   "at": [
+    0.05,
+    0.82,
+    0.0
+   ],
+   "material": "plastic-white",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.12,
+    "phase": 0.3333333333333333
+   }
+  },
+  {
+   "name": "button-1-stem",
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -0.29,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "button-1"
+  },
+  {
+   "name": "button-2",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.07
+   ],
+   "at": [
+    0.45,
+    0.82,
+    0.0
+   ],
+   "material": "plastic-white",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.12,
+    "phase": 0.6666666666666666
+   }
+  },
+  {
+   "name": "button-2-stem",
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -0.29,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "button-2"
+  },
+  {
+   "name": "valve-slides",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.55,
+     -0.2,
+     0.18
+    ],
+    [
+     -1.25,
+     -0.2,
+     0.22
+    ],
+    [
+     -1.4,
+     -0.35,
+     0.22
+    ],
+    [
+     -1.25,
+     -0.5,
+     0.22
+    ],
+    [
+     -0.55,
+     -0.5,
+     0.18
+    ]
+   ],
+   "material": "brass",
+   "label": "Valve slides",
+   "aliases": [
+    "first valve slide",
+    "third valve slide",
+    "slides",
+    "valve slide"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "at": [
+    0.2,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "name": "third-slide",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.25,
+     -0.2,
+     0.18
+    ],
+    [
+     0.9,
+     -0.2,
+     0.22
+    ],
+    [
+     1.05,
+     -0.35,
+     0.22
+    ],
+    [
+     0.9,
+     -0.5,
+     0.22
+    ],
+    [
+     0.25,
+     -0.5,
+     0.18
+    ]
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "valve-slides"
+  },
+  {
+   "name": "bell-tubing",
+   "shape": "tube",
+   "size": [
+    0.065
+   ],
+   "points": [
+    [
+     -0.55,
+     -0.5,
+     0
+    ],
+    [
+     -0.65,
+     -0.85,
+     0
+    ],
+    [
+     -2.4,
+     -0.85,
+     0
+    ],
+    [
+     -2.85,
+     -0.4,
+     0.08
+    ],
+    [
+     -2.85,
+     0.4,
+     0.22
+    ],
+    [
+     -2.4,
+     0.85,
+     0.3
+    ],
+    [
+     -0.8,
+     0.85,
+     0.3
+    ],
+    [
+     0.9,
+     0.85,
+     0.3
+    ]
+   ],
+   "material": "brass",
+   "label": "Bell tubing",
+   "aliases": [
+    "tubing",
+    "bell bow",
+    "tubes",
+    "brass tubing"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "at": [
+    0.2,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "name": "bell",
+   "shape": "lathe",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.07,
+     0,
+     0
+    ],
+    [
+     0.1,
+     0.8,
+     0
+    ],
+    [
+     0.15,
+     1.4,
+     0
+    ],
+    [
+     0.25,
+     1.9,
+     0
+    ],
+    [
+     0.38,
+     2.2,
+     0
+    ],
+    [
+     0.55,
+     2.4,
+     0
+    ],
+    [
+     0.75,
+     2.53,
+     0
+    ],
+    [
+     0.9,
+     2.6,
+     0
+    ]
+   ],
+   "at": [
+    2.4,
+    0.45,
+    0.3
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "brass",
+   "label": "Bell",
+   "aliases": [
+    "flare",
+    "bell flare"
+   ]
+  },
+  {
+   "name": "sound",
+   "shape": "torus",
+   "size": [
+    0.95,
+    0.03
+   ],
+   "at": [
+    3.95,
+    0.45,
+    0.3
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glow-blue",
+   "label": "Sound waves",
+   "aliases": [
+    "sound",
+    "sound wave",
+    "vibrations"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.35
+   }
+  }
+ ]
+}

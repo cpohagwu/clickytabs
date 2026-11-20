@@ -14,6 +14,7 @@ import re
 import unicodedata
 
 from clicky.capabilities.base import ChatMessage, ImagePart, ModelInfo, TextPart
+from clicky.kit.catalog import model_info
 from clicky.protocol.page import ElementMark, PageContext
 
 log = logging.getLogger(__name__)
@@ -73,7 +74,9 @@ def render_page(page: PageContext) -> str:
     if page.model is not None:
         kind = f"model {page.model.prefab}" if page.model.prefab else "model you built"
         title = _clean(page.model.title)[:80]
-        lines.append(f'3D {kind} showing in front of the page (not in the screenshot): "{title}"')
+        info = model_info(page.model.prefab)
+        named = f"; its parts: {', '.join(part.name for part in info.parts)}" if info is not None else ""
+        lines.append(f'3D {kind} showing in front of the page (not in the screenshot): "{title}"{named}')
     if page.elements:
         lines.append("Elements on screen (id role \"name\" [x,y,w,h]):")
         lines.extend(_element_line(mark) for mark in page.elements)

@@ -1,0 +1,455 @@
+{
+ "id": "saturn",
+ "title": "Saturn",
+ "aliases": [
+  "ringed planet",
+  "planet saturn",
+  "saturn's rings",
+  "rings of saturn"
+ ],
+ "parts": [
+  {
+   "name": "planet",
+   "shape": "sphere",
+   "size": [
+    1.5
+   ],
+   "rotate": [
+    24.0,
+    0.0,
+    -12.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Saturn",
+   "aliases": [
+    "planet",
+    "gas giant",
+    "atmosphere"
+   ]
+  },
+  {
+   "name": "bands",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     1.251,
+     -0.844,
+     0
+    ],
+    [
+     1.287,
+     -0.788,
+     0
+    ],
+    [
+     1.32,
+     -0.732,
+     0
+    ],
+    [
+     1.35,
+     -0.673,
+     0
+    ],
+    [
+     1.379,
+     -0.614,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.729,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Cloud bands",
+   "aliases": [
+    "bands",
+    "belts",
+    "stripes",
+    "clouds"
+   ],
+   "parent": "planet"
+  },
+  {
+   "name": "band-1",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     1.476,
+     -0.314,
+     0
+    ],
+    [
+     1.487,
+     -0.256,
+     0
+    ],
+    [
+     1.496,
+     -0.197,
+     0
+    ],
+    [
+     1.503,
+     -0.138,
+     0
+    ],
+    [
+     1.507,
+     -0.079,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.196,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "planet"
+  },
+  {
+   "name": "band-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     1.49,
+     0.236,
+     0
+    ],
+    [
+     1.481,
+     0.288,
+     0
+    ],
+    [
+     1.47,
+     0.339,
+     0
+    ],
+    [
+     1.458,
+     0.391,
+     0
+    ],
+    [
+     1.443,
+     0.441,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.339,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "planet"
+  },
+  {
+   "name": "band-3",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     1.307,
+     0.754,
+     0
+    ],
+    [
+     1.28,
+     0.8,
+     0
+    ],
+    [
+     1.251,
+     0.844,
+     0
+    ],
+    [
+     1.221,
+     0.887,
+     0
+    ],
+    [
+     1.189,
+     0.929,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.842,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "planet"
+  },
+  {
+   "name": "band-4",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.929,
+     1.189,
+     0
+    ],
+    [
+     0.876,
+     1.229,
+     0
+    ],
+    [
+     0.822,
+     1.266,
+     0
+    ],
+    [
+     0.766,
+     1.3,
+     0
+    ],
+    [
+     0.708,
+     1.332,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    1.261,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "planet"
+  },
+  {
+   "name": "c-ring",
+   "shape": "ring",
+   "size": [
+    1.86,
+    2.28
+   ],
+   "rotate": [
+    24.0,
+    0.0,
+    -12.0
+   ],
+   "material": "glass",
+   "label": "C ring",
+   "aliases": [
+    "inner ring",
+    "crepe ring"
+   ]
+  },
+  {
+   "name": "b-ring",
+   "shape": "ring",
+   "size": [
+    2.28,
+    2.925
+   ],
+   "rotate": [
+    24.0,
+    0.0,
+    -12.0
+   ],
+   "material": "brass",
+   "label": "B ring",
+   "aliases": [
+    "brightest ring",
+    "main rings",
+    "ice particles"
+   ]
+  },
+  {
+   "name": "cassini",
+   "shape": "ring",
+   "size": [
+    2.925,
+    3.045
+   ],
+   "rotate": [
+    24.0,
+    0.0,
+    -12.0
+   ],
+   "material": "plastic-black",
+   "label": "Cassini division",
+   "aliases": [
+    "cassini gap",
+    "gap",
+    "division"
+   ]
+  },
+  {
+   "name": "a-ring",
+   "shape": "ring",
+   "size": [
+    3.045,
+    3.315
+   ],
+   "rotate": [
+    24.0,
+    0.0,
+    -12.0
+   ],
+   "material": "brass",
+   "label": "A ring",
+   "aliases": [
+    "outer ring"
+   ]
+  },
+  {
+   "name": "encke",
+   "shape": "ring",
+   "size": [
+    3.315,
+    3.339
+   ],
+   "rotate": [
+    24.0,
+    0.0,
+    -12.0
+   ],
+   "material": "plastic-black",
+   "label": "Encke gap",
+   "aliases": [
+    "encke division"
+   ]
+  },
+  {
+   "name": "a-ring-outer",
+   "shape": "ring",
+   "size": [
+    3.339,
+    3.405
+   ],
+   "material": "brass",
+   "parent": "a-ring"
+  },
+  {
+   "name": "f-ring",
+   "shape": "torus",
+   "size": [
+    3.495,
+    0.012
+   ],
+   "rotate": [
+    24.0,
+    0.0,
+    -12.0
+   ],
+   "material": "steel",
+   "label": "F ring",
+   "aliases": [
+    "thin outer ring"
+   ]
+  },
+  {
+   "name": "moon-plane",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "rotate": [
+    24.0,
+    0.0,
+    -12.0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "mimas",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "at": [
+    3.65,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Mimas",
+   "aliases": [
+    "death star moon"
+   ],
+   "motion": {
+    "type": "orbit",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0
+   },
+   "parent": "moon-plane"
+  },
+  {
+   "name": "enceladus",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    3.85,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Enceladus",
+   "aliases": [
+    "icy moon",
+    "geyser moon"
+   ],
+   "motion": {
+    "type": "orbit",
+    "axis": "y",
+    "speed": 0.38,
+    "amount": 0
+   },
+   "parent": "moon-plane"
+  },
+  {
+   "name": "titan",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    4.15,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Titan",
+   "aliases": [
+    "largest moon",
+    "hazy moon",
+    "moons",
+    "moon"
+   ],
+   "motion": {
+    "type": "orbit",
+    "axis": "y",
+    "speed": 0.22,
+    "amount": 0
+   },
+   "parent": "moon-plane"
+  }
+ ]
+}

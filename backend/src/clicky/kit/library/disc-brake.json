@@ -1,0 +1,554 @@
+{
+ "id": "disc-brake",
+ "title": "Disc brake",
+ "aliases": [
+  "disc brakes",
+  "disk brake",
+  "brake disc",
+  "brake rotor",
+  "car brake",
+  "brakes"
+ ],
+ "parts": [
+  {
+   "name": "rotor",
+   "shape": "cylinder",
+   "size": [
+    2.4,
+    0.3
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Brake disc",
+   "aliases": [
+    "rotor",
+    "disc",
+    "disk",
+    "brake rotor"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.35
+   }
+  },
+  {
+   "name": "hole-0",
+   "shape": "disc",
+   "size": [
+    0.09
+   ],
+   "at": [
+    1.764,
+    -0.16,
+    0.358
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rotor"
+  },
+  {
+   "name": "hole-1",
+   "shape": "disc",
+   "size": [
+    0.09
+   ],
+   "at": [
+    0.995,
+    -0.16,
+    1.5
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rotor"
+  },
+  {
+   "name": "hole-2",
+   "shape": "disc",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -0.358,
+    -0.16,
+    1.764
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rotor"
+  },
+  {
+   "name": "hole-3",
+   "shape": "disc",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -1.5,
+    -0.16,
+    0.995
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rotor"
+  },
+  {
+   "name": "hole-4",
+   "shape": "disc",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -1.764,
+    -0.16,
+    -0.358
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rotor"
+  },
+  {
+   "name": "hole-5",
+   "shape": "disc",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -0.995,
+    -0.16,
+    -1.5
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rotor"
+  },
+  {
+   "name": "hole-6",
+   "shape": "disc",
+   "size": [
+    0.09
+   ],
+   "at": [
+    0.358,
+    -0.16,
+    -1.764
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rotor"
+  },
+  {
+   "name": "hole-7",
+   "shape": "disc",
+   "size": [
+    0.09
+   ],
+   "at": [
+    1.5,
+    -0.16,
+    -0.995
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rotor"
+  },
+  {
+   "name": "hat",
+   "shape": "cylinder",
+   "size": [
+    1.15,
+    0.45
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rotor"
+  },
+  {
+   "name": "hub",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    0.25
+   ],
+   "at": [
+    0.0,
+    -0.62,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Wheel hub",
+   "aliases": [
+    "hub",
+    "axle",
+    "wheel studs",
+    "studs",
+    "lug nuts",
+    "wheel"
+   ],
+   "parent": "rotor"
+  },
+  {
+   "name": "stud-0",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.55
+   ],
+   "at": [
+    0.0,
+    -0.13,
+    0.82
+   ],
+   "material": "steel",
+   "parent": "hub"
+  },
+  {
+   "name": "stud-1",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.55
+   ],
+   "at": [
+    -0.78,
+    -0.13,
+    0.253
+   ],
+   "material": "steel",
+   "parent": "hub"
+  },
+  {
+   "name": "stud-2",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.55
+   ],
+   "at": [
+    -0.482,
+    -0.13,
+    -0.663
+   ],
+   "material": "steel",
+   "parent": "hub"
+  },
+  {
+   "name": "stud-3",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.55
+   ],
+   "at": [
+    0.482,
+    -0.13,
+    -0.663
+   ],
+   "material": "steel",
+   "parent": "hub"
+  },
+  {
+   "name": "stud-4",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.55
+   ],
+   "at": [
+    0.78,
+    -0.13,
+    0.253
+   ],
+   "material": "steel",
+   "parent": "hub"
+  },
+  {
+   "name": "caliper",
+   "shape": "box",
+   "size": [
+    0.4,
+    1.9,
+    1.7
+   ],
+   "at": [
+    2.277,
+    1.595,
+    -0.05
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    35.0
+   ],
+   "material": "plastic-red",
+   "label": "Caliper",
+   "aliases": [
+    "brake caliper",
+    "calliper",
+    "clamp"
+   ]
+  },
+  {
+   "name": "finger-top",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.38,
+    0.36
+   ],
+   "at": [
+    -0.48,
+    0.78,
+    0.6
+   ],
+   "material": "plastic-red",
+   "parent": "caliper"
+  },
+  {
+   "name": "finger-bottom",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.38,
+    0.36
+   ],
+   "at": [
+    -0.48,
+    -0.78,
+    0.6
+   ],
+   "material": "plastic-red",
+   "parent": "caliper"
+  },
+  {
+   "name": "cylinder-body",
+   "shape": "box",
+   "size": [
+    1.0,
+    1.9,
+    0.62
+   ],
+   "at": [
+    -0.53,
+    0.0,
+    -0.67
+   ],
+   "material": "plastic-red",
+   "parent": "caliper"
+  },
+  {
+   "name": "bleed-screw",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.35
+   ],
+   "at": [
+    -0.53,
+    1.05,
+    -0.75
+   ],
+   "material": "brass",
+   "parent": "caliper"
+  },
+  {
+   "name": "brake-pads",
+   "shape": "box",
+   "size": [
+    0.7,
+    1.5,
+    0.14
+   ],
+   "at": [
+    1.704,
+    1.193,
+    0.23
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    35.0
+   ],
+   "material": "rubber",
+   "label": "Brake pads",
+   "aliases": [
+    "pads",
+    "pad",
+    "brake pad",
+    "friction material",
+    "linings"
+   ]
+  },
+  {
+   "name": "pad-plate-out",
+   "shape": "box",
+   "size": [
+    0.75,
+    1.6,
+    0.06
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.1
+   ],
+   "material": "steel",
+   "parent": "brake-pads"
+  },
+  {
+   "name": "pad-in",
+   "shape": "box",
+   "size": [
+    0.7,
+    1.5,
+    0.14
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.46
+   ],
+   "material": "rubber",
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.4,
+    "amount": 0.05
+   },
+   "parent": "brake-pads"
+  },
+  {
+   "name": "pad-plate-in",
+   "shape": "box",
+   "size": [
+    0.75,
+    1.6,
+    0.06
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.1
+   ],
+   "material": "steel",
+   "parent": "pad-in"
+  },
+  {
+   "name": "piston",
+   "shape": "cylinder",
+   "size": [
+    0.45,
+    0.42
+   ],
+   "at": [
+    1.704,
+    1.193,
+    -0.57
+   ],
+   "rotate": [
+    90.0,
+    35.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Piston",
+   "aliases": [
+    "caliper piston",
+    "hydraulic piston"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.05
+   }
+  },
+  {
+   "name": "brake-line",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.732,
+     1.884,
+     -1.0
+    ],
+    [
+     1.72,
+     2.425,
+     -1.35
+    ],
+    [
+     1.507,
+     3.253,
+     -1.45
+    ],
+    [
+     0.966,
+     3.851,
+     -1.3
+    ],
+    [
+     0.294,
+     4.113,
+     -1.1
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Brake line",
+   "aliases": [
+    "brake hose",
+    "hydraulic line",
+    "brake fluid",
+    "fluid",
+    "hose"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  }
+ ]
+}

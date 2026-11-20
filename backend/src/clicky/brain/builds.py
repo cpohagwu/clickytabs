@@ -33,7 +33,7 @@ from clicky.capabilities.kinds import Capability
 from clicky.capabilities.registry import Capabilities, ChainMember
 from clicky.kit.catalog import MATERIALS, SHAPES
 from clicky.protocol.events import Event, ModelBuilding, ModelDone, ModelFailed, ModelPart
-from clicky.protocol.kit import EXTENT, MAX_PARTS, MAX_POINTS, MIN_SIZE, PartSpec
+from clicky.protocol.kit import EXTENT, MAX_PARTS, MAX_POINTS, MIN_SIZE, MIN_SPEED, PartSpec
 
 log = logging.getLogger(__name__)
 
@@ -140,11 +140,14 @@ def clean_part(raw: Any, taken: set[str]) -> PartSpec | None:
     if isinstance(motion, str):
         motion = {"type": motion}
     if isinstance(motion, dict):
-        motion = {key: motion[key] for key in ("type", "axis", "speed", "amount") if key in motion}
-        for key, (low, high) in {"speed": (0.1, 5.0), "amount": (0.0, 3.0)}.items():
+        motion = {key: motion[key] for key in ("type", "axis", "speed", "amount", "phase") if key in motion}
+        for key, (low, high, fallback) in {"speed": (-5.0, 5.0, 1.0), "amount": (0.0, 3.0, 1.0),
+                                           "phase": (0.0, 1.0, 0.0)}.items():
             if key in motion:
                 number = _number(motion[key])
-                motion[key] = 1.0 if number is None else _clamp(number, low, high)
+                motion[key] = fallback if number is None else _clamp(number, low, high)
+        if abs(motion.get("speed", 1.0)) < MIN_SPEED:               # a stopped motion: the slowest, same way
+            motion["speed"] = MIN_SPEED if motion["speed"] >= 0 else -MIN_SPEED
     else:
         motion = None
     material = str(raw.get("material") or "steel").strip().lower()

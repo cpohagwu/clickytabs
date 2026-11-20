@@ -1,0 +1,947 @@
+{
+ "id": "coal-power-plant",
+ "title": "Coal power plant",
+ "aliases": [
+  "coal power plant",
+  "power station",
+  "power plant",
+  "coal power station",
+  "coal-fired power station",
+  "coal-fired power plant",
+  "coal fired power plant",
+  "coal plant",
+  "thermal power station",
+  "thermal power plant"
+ ],
+ "parts": [
+  {
+   "name": "ground",
+   "shape": "box",
+   "size": [
+    8.8,
+    0.15,
+    3.6
+   ],
+   "at": [
+    0.1,
+    -2.375,
+    0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "coal-pile",
+   "shape": "cone",
+   "size": [
+    0.8,
+    0.8
+   ],
+   "at": [
+    -3.45,
+    -1.9,
+    0.8
+   ],
+   "material": "plastic-black",
+   "label": "Coal pile",
+   "aliases": [
+    "coal",
+    "coal heap",
+    "coal stockpile",
+    "fuel"
+   ]
+  },
+  {
+   "name": "conveyor",
+   "shape": "box",
+   "size": [
+    0.06,
+    2.71,
+    0.4
+   ],
+   "at": [
+    -2.725,
+    -0.575,
+    0.8
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -29.876
+   ],
+   "material": "rubber",
+   "label": "Coal conveyor",
+   "aliases": [
+    "conveyor",
+    "conveyor belt",
+    "belt",
+    "coal belt"
+   ]
+  },
+  {
+   "name": "coal-on-belt",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -3.4,
+     -1.67,
+     0.8
+    ],
+    [
+     -2.05,
+     0.68,
+     0.8
+    ]
+   ],
+   "at": [
+    2.076,
+    1.856,
+    -0.8
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    29.876
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "conveyor"
+  },
+  {
+   "name": "conveyor-leg",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -2.4,
+     -2.3,
+     0.8
+    ],
+    [
+     -2.4,
+     0.15,
+     0.8
+    ]
+   ],
+   "at": [
+    2.076,
+    1.856,
+    -0.8
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    29.876
+   ],
+   "material": "dark-steel",
+   "parent": "conveyor"
+  },
+  {
+   "name": "boiler",
+   "shape": "box",
+   "size": [
+    1.5,
+    3.5,
+    1.6
+   ],
+   "at": [
+    -1.3,
+    -0.55,
+    0
+   ],
+   "material": "glass",
+   "label": "Boiler",
+   "aliases": [
+    "boiler house",
+    "steam boiler",
+    "boiler building"
+   ]
+  },
+  {
+   "name": "furnace",
+   "shape": "cone",
+   "size": [
+    0.5,
+    1.4
+   ],
+   "at": [
+    -1.3,
+    -1.35,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Furnace",
+   "aliases": [
+    "fire",
+    "flames",
+    "burning coal",
+    "combustion chamber",
+    "burners",
+    "flame"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.9,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "water-tubes",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -1.92,
+     -0.6,
+     -0.68
+    ],
+    [
+     -1.851,
+     0.75,
+     -0.68
+    ],
+    [
+     -1.782,
+     -1.95,
+     -0.68
+    ],
+    [
+     -1.713,
+     0.75,
+     -0.68
+    ],
+    [
+     -1.644,
+     -1.95,
+     -0.68
+    ],
+    [
+     -1.576,
+     0.75,
+     -0.68
+    ],
+    [
+     -1.507,
+     -1.95,
+     -0.68
+    ],
+    [
+     -1.438,
+     0.75,
+     -0.68
+    ],
+    [
+     -1.369,
+     -1.95,
+     -0.68
+    ],
+    [
+     -1.3,
+     0.75,
+     -0.68
+    ],
+    [
+     -1.231,
+     -1.95,
+     -0.68
+    ],
+    [
+     -1.162,
+     0.75,
+     -0.68
+    ],
+    [
+     -1.093,
+     -1.95,
+     -0.68
+    ],
+    [
+     -1.024,
+     0.75,
+     -0.68
+    ],
+    [
+     -0.956,
+     -1.95,
+     -0.68
+    ],
+    [
+     -0.887,
+     0.75,
+     -0.68
+    ],
+    [
+     -0.818,
+     -1.95,
+     -0.68
+    ],
+    [
+     -0.749,
+     0.75,
+     -0.68
+    ],
+    [
+     -0.68,
+     -0.6,
+     -0.68
+    ]
+   ],
+   "material": "copper",
+   "label": "Water tubes",
+   "aliases": [
+    "boiler tubes",
+    "water walls",
+    "water wall",
+    "tubes",
+    "water pipes"
+   ]
+  },
+  {
+   "name": "steam-pipes",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -1.0,
+     1.1,
+     0
+    ],
+    [
+     -0.9,
+     1.45,
+     0
+    ],
+    [
+     -0.2,
+     1.3,
+     0
+    ],
+    [
+     0.15,
+     -0.1,
+     0
+    ],
+    [
+     0.3,
+     -0.95,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Steam pipes",
+   "aliases": [
+    "steam pipe",
+    "steam",
+    "steam line",
+    "main steam",
+    "high-pressure steam"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "turbine",
+   "shape": "cone",
+   "size": [
+    0.5,
+    1.3
+   ],
+   "at": [
+    0.95,
+    -1.15,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Turbine",
+   "aliases": [
+    "steam turbine",
+    "turbine blades",
+    "turbines"
+   ]
+  },
+  {
+   "name": "turbine-blades-0",
+   "shape": "blades",
+   "size": [
+    0.2,
+    14
+   ],
+   "at": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   },
+   "parent": "turbine"
+  },
+  {
+   "name": "turbine-blades-1",
+   "shape": "blades",
+   "size": [
+    0.3,
+    14
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   },
+   "parent": "turbine"
+  },
+  {
+   "name": "turbine-blades-2",
+   "shape": "blades",
+   "size": [
+    0.42,
+    14
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   },
+   "parent": "turbine"
+  },
+  {
+   "name": "shaft",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    1.8
+   ],
+   "at": [
+    1.35,
+    -1.15,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "generator",
+   "shape": "cylinder",
+   "size": [
+    0.4,
+    0.8
+   ],
+   "at": [
+    2.15,
+    -1.15,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "copper",
+   "label": "Generator",
+   "aliases": [
+    "electric generator",
+    "alternator",
+    "dynamo"
+   ]
+  },
+  {
+   "name": "condenser",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.45,
+    0.9
+   ],
+   "at": [
+    0.95,
+    -2.07,
+    0
+   ],
+   "material": "steel",
+   "label": "Condenser",
+   "aliases": [
+    "steam condenser"
+   ]
+  },
+  {
+   "name": "condenser-neck",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.35
+   ],
+   "at": [
+    0.25,
+    0.37,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "condenser"
+  },
+  {
+   "name": "feedwater",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.3,
+     -2.1,
+     0.2
+    ],
+    [
+     -0.3,
+     -2.1,
+     0.4
+    ],
+    [
+     -0.8,
+     -2.0,
+     0.5
+    ],
+    [
+     -1.0,
+     -1.7,
+     0.45
+    ]
+   ],
+   "at": [
+    -0.95,
+    2.07,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "condenser"
+  },
+  {
+   "name": "transformer",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.55,
+    0.5
+   ],
+   "at": [
+    2.15,
+    -2.025,
+    1.15
+   ],
+   "material": "dark-steel",
+   "label": "Transformer",
+   "aliases": [
+    "step-up transformer",
+    "substation"
+   ]
+  },
+  {
+   "name": "pylon",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     2.3,
+     -2.3,
+     -1.3
+    ],
+    [
+     2.3,
+     1.2,
+     -1.3
+    ]
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "pylon-arm",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.9,
+     0.95,
+     -1.3
+    ],
+    [
+     2.7,
+     0.95,
+     -1.3
+    ]
+   ],
+   "material": "steel",
+   "parent": "pylon"
+  },
+  {
+   "name": "power-lines",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     2.15,
+     -1.55,
+     0.2
+    ],
+    [
+     2.15,
+     -1.8,
+     1.0
+    ],
+    [
+     2.15,
+     -1.75,
+     1.15
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Power lines",
+   "aliases": [
+    "transmission lines",
+    "power cables",
+    "electricity",
+    "grid",
+    "cables"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "power-lines-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     2.15,
+     -1.75,
+     1.15
+    ],
+    [
+     2.0,
+     -0.3,
+     0.2
+    ],
+    [
+     1.95,
+     0.9,
+     -1.3
+    ],
+    [
+     2.5,
+     0.7,
+     -1.7
+    ],
+    [
+     3.0,
+     0.6,
+     -1.75
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "power-lines"
+  },
+  {
+   "name": "cooling-tower",
+   "shape": "lathe",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     0.95,
+     -2.3,
+     0
+    ],
+    [
+     0.84,
+     -1.6,
+     0
+    ],
+    [
+     0.7,
+     -0.8,
+     0
+    ],
+    [
+     0.62,
+     -0.1,
+     0
+    ],
+    [
+     0.66,
+     0.3,
+     0
+    ],
+    [
+     0.72,
+     0.55,
+     0
+    ]
+   ],
+   "at": [
+    3.5,
+    -0.875,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Cooling tower",
+   "aliases": [
+    "cooling towers",
+    "hyperboloid tower"
+   ]
+  },
+  {
+   "name": "cooling-water",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.6,
+     -1.98,
+     0.25
+    ],
+    [
+     2.2,
+     -1.95,
+     0.4
+    ],
+    [
+     2.65,
+     -2.0,
+     0.45
+    ]
+   ],
+   "at": [
+    -3.5,
+    0.875,
+    0.0
+   ],
+   "material": "water",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "cooling-tower"
+  },
+  {
+   "name": "cooling-water-back",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     2.65,
+     -2.18,
+     -0.2
+    ],
+    [
+     2.1,
+     -2.18,
+     -0.2
+    ],
+    [
+     1.6,
+     -2.18,
+     -0.2
+    ]
+   ],
+   "at": [
+    -3.5,
+    0.875,
+    0.0
+   ],
+   "material": "water",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "cooling-tower"
+  },
+  {
+   "name": "vapour",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    0.0,
+    1.975,
+    0.0
+   ],
+   "material": "glass",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.12
+   },
+   "parent": "cooling-tower"
+  },
+  {
+   "name": "chimney",
+   "shape": "cylinder",
+   "size": [
+    0.26,
+    3.5
+   ],
+   "at": [
+    -2.6,
+    -0.55,
+    -1.1
+   ],
+   "material": "plastic-white",
+   "label": "Chimney",
+   "aliases": [
+    "smokestack",
+    "stack",
+    "flue",
+    "flue gas",
+    "smoke stack"
+   ]
+  },
+  {
+   "name": "chimney-band",
+   "shape": "cylinder",
+   "size": [
+    0.27,
+    0.35
+   ],
+   "at": [
+    0.0,
+    1.55,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "chimney"
+  },
+  {
+   "name": "flue-duct",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     -1.6,
+     -1.8,
+     -0.75
+    ],
+    [
+     -2.0,
+     -1.75,
+     -1.0
+    ],
+    [
+     -2.5,
+     -1.7,
+     -1.1
+    ]
+   ],
+   "at": [
+    2.6,
+    0.55,
+    1.1
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "chimney"
+  },
+  {
+   "name": "smoke",
+   "shape": "sphere",
+   "size": [
+    0.38
+   ],
+   "at": [
+    0.15,
+    2.25,
+    0.0
+   ],
+   "material": "glass",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.15
+   },
+   "parent": "chimney"
+  },
+  {
+   "name": "smoke-2",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0.6,
+    2.6,
+    0.0
+   ],
+   "material": "glass",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.15,
+    "phase": 0.5
+   },
+   "parent": "chimney"
+  }
+ ]
+}

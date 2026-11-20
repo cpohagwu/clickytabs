@@ -1,0 +1,941 @@
+{
+ "id": "bar-magnet",
+ "title": "Bar magnet",
+ "aliases": [
+  "magnet",
+  "magnetic field",
+  "bar magnet field",
+  "permanent magnet"
+ ],
+ "parts": [
+  {
+   "name": "north-pole",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.9,
+    0.9
+   ],
+   "at": [
+    0.8,
+    0,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "North pole",
+   "aliases": [
+    "north",
+    "n pole",
+    "n"
+   ]
+  },
+  {
+   "name": "south-pole",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.9,
+    0.9
+   ],
+   "at": [
+    -0.8,
+    0,
+    0
+   ],
+   "material": "plastic-blue",
+   "label": "South pole",
+   "aliases": [
+    "south",
+    "s pole",
+    "s"
+   ]
+  },
+  {
+   "name": "magnet-body",
+   "shape": "box",
+   "size": [
+    0.04,
+    0.92,
+    0.92
+   ],
+   "material": "plastic-white",
+   "label": "Bar magnet",
+   "aliases": [
+    "magnet",
+    "magnetic bar",
+    "bar"
+   ]
+  },
+  {
+   "name": "field-0u",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.6,
+     0,
+     0
+    ],
+    [
+     2.156,
+     0.12,
+     0
+    ],
+    [
+     2.033,
+     0.383,
+     0
+    ],
+    [
+     1.556,
+     0.707,
+     0
+    ],
+    [
+     0.842,
+     0.924,
+     0
+    ],
+    [
+     0.0,
+     1.0,
+     0
+    ],
+    [
+     -0.842,
+     0.924,
+     0
+    ],
+    [
+     -1.556,
+     0.707,
+     0
+    ],
+    [
+     -2.033,
+     0.383,
+     0
+    ],
+    [
+     -2.156,
+     0.12,
+     0
+    ],
+    [
+     -1.6,
+     0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Field lines",
+   "aliases": [
+    "magnetic field lines",
+    "field",
+    "magnetic field",
+    "lines of force",
+    "flux lines"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "field-0d",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.6,
+     0,
+     0
+    ],
+    [
+     2.2,
+     0.0,
+     0
+    ],
+    [
+     2.033,
+     -0.383,
+     0
+    ],
+    [
+     1.556,
+     -0.707,
+     0
+    ],
+    [
+     0.842,
+     -0.924,
+     0
+    ],
+    [
+     0.0,
+     -1.0,
+     0
+    ],
+    [
+     -0.842,
+     -0.924,
+     0
+    ],
+    [
+     -1.556,
+     -0.707,
+     0
+    ],
+    [
+     -2.033,
+     -0.383,
+     0
+    ],
+    [
+     -2.2,
+     0.0,
+     0
+    ],
+    [
+     -1.6,
+     0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "field-0u"
+  },
+  {
+   "name": "field-1u",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.6,
+     0,
+     0
+    ],
+    [
+     2.94,
+     0.12,
+     0
+    ],
+    [
+     2.772,
+     0.765,
+     0
+    ],
+    [
+     2.121,
+     1.414,
+     0
+    ],
+    [
+     1.148,
+     1.848,
+     0
+    ],
+    [
+     0.0,
+     2.0,
+     0
+    ],
+    [
+     -1.148,
+     1.848,
+     0
+    ],
+    [
+     -2.121,
+     1.414,
+     0
+    ],
+    [
+     -2.772,
+     0.765,
+     0
+    ],
+    [
+     -2.94,
+     0.12,
+     0
+    ],
+    [
+     -1.6,
+     0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5,
+    "phase": 0.3
+   },
+   "parent": "field-0u"
+  },
+  {
+   "name": "field-1d",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.6,
+     0,
+     0
+    ],
+    [
+     3.0,
+     0.0,
+     0
+    ],
+    [
+     2.772,
+     -0.765,
+     0
+    ],
+    [
+     2.121,
+     -1.414,
+     0
+    ],
+    [
+     1.148,
+     -1.848,
+     0
+    ],
+    [
+     0.0,
+     -2.0,
+     0
+    ],
+    [
+     -1.148,
+     -1.848,
+     0
+    ],
+    [
+     -2.121,
+     -1.414,
+     0
+    ],
+    [
+     -2.772,
+     -0.765,
+     0
+    ],
+    [
+     -3.0,
+     0.0,
+     0
+    ],
+    [
+     -1.6,
+     0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5,
+    "phase": 0.3
+   },
+   "parent": "field-0u"
+  },
+  {
+   "name": "field-2u",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.6,
+     0,
+     0
+    ],
+    [
+     3.724,
+     0.12,
+     0
+    ],
+    [
+     3.511,
+     1.186,
+     0
+    ],
+    [
+     2.687,
+     2.192,
+     0
+    ],
+    [
+     1.454,
+     2.864,
+     0
+    ],
+    [
+     0.0,
+     3.1,
+     0
+    ],
+    [
+     -1.454,
+     2.864,
+     0
+    ],
+    [
+     -2.687,
+     2.192,
+     0
+    ],
+    [
+     -3.511,
+     1.186,
+     0
+    ],
+    [
+     -3.724,
+     0.12,
+     0
+    ],
+    [
+     -1.6,
+     0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5,
+    "phase": 0.6
+   },
+   "parent": "field-0u"
+  },
+  {
+   "name": "field-2d",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.6,
+     0,
+     0
+    ],
+    [
+     3.8,
+     0.0,
+     0
+    ],
+    [
+     3.511,
+     -1.186,
+     0
+    ],
+    [
+     2.687,
+     -2.192,
+     0
+    ],
+    [
+     1.454,
+     -2.864,
+     0
+    ],
+    [
+     0.0,
+     -3.1,
+     0
+    ],
+    [
+     -1.454,
+     -2.864,
+     0
+    ],
+    [
+     -2.687,
+     -2.192,
+     0
+    ],
+    [
+     -3.511,
+     -1.186,
+     0
+    ],
+    [
+     -3.8,
+     0.0,
+     0
+    ],
+    [
+     -1.6,
+     0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5,
+    "phase": 0.6
+   },
+   "parent": "field-0u"
+  },
+  {
+   "name": "field-arrow-up",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    0.0,
+    3.1,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-blue",
+   "parent": "field-0u"
+  },
+  {
+   "name": "field-arrow-down",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    0.0,
+    -3.1,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-blue",
+   "parent": "field-0u"
+  },
+  {
+   "name": "filing-u1",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    2.819,
+    0.684,
+    0.3
+   ],
+   "rotate": [
+    0,
+    0,
+    118.633
+   ],
+   "material": "dark-steel",
+   "label": "Iron filings",
+   "aliases": [
+    "filings",
+    "iron dust",
+    "metal filings"
+   ]
+  },
+  {
+   "name": "filing-u2",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    0.778,
+    0.169,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    22.9
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-u3",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    1.552,
+    0.656,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    40.316
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-u4",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    2.23,
+    1.401,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    54.663
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-u5",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    2.729,
+    2.316,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    68.072
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-u6",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    2.99,
+    3.289,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    82.419
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-u7",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    2.98,
+    4.203,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    99.835
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-u8",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    2.702,
+    4.949,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    122.735
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-d1",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    -1.201,
+    0.656,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    122.735
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-d2",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    -1.479,
+    1.401,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    99.835
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-d3",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    -1.489,
+    2.316,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    82.419
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-d4",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    -1.228,
+    3.289,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    68.072
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-d5",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    -0.729,
+    4.203,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    54.663
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-d6",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    -0.051,
+    4.949,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    40.316
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-d7",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    0.723,
+    5.435,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    22.9
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "filing-d8",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.05
+   ],
+   "at": [
+    1.501,
+    5.604,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "filing-u1"
+  },
+  {
+   "name": "compass",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.08
+   ],
+   "at": [
+    -1.2,
+    -1.6,
+    0.55
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Compass",
+   "aliases": [
+    "compass needle",
+    "needle"
+   ]
+  },
+  {
+   "name": "needle-n",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.05,
+    0.06
+   ],
+   "at": [
+    -0.17,
+    0.07,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "compass"
+  },
+  {
+   "name": "needle-s",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.05,
+    0.06
+   ],
+   "at": [
+    0.17,
+    0.07,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "compass"
+  }
+ ]
+}

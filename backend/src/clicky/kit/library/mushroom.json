@@ -1,0 +1,872 @@
+{
+ "id": "mushroom",
+ "title": "Mushroom",
+ "aliases": [
+  "toadstool",
+  "fungus",
+  "mushroom anatomy",
+  "mushrooms",
+  "fungi"
+ ],
+ "parts": [
+  {
+   "name": "soil",
+   "shape": "box",
+   "size": [
+    8,
+    2.6,
+    0.5
+   ],
+   "at": [
+    0,
+    -2.5,
+    -1.4
+   ],
+   "material": "brass",
+   "aliases": [
+    "ground",
+    "dirt",
+    "earth",
+    "underground"
+   ]
+  },
+  {
+   "name": "soil-top",
+   "shape": "box",
+   "size": [
+    8,
+    0.3,
+    1.6
+   ],
+   "at": [
+    0.0,
+    1.15,
+    0.6
+   ],
+   "material": "brass",
+   "parent": "soil"
+  },
+  {
+   "name": "stipe",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    2.4
+   ],
+   "at": [
+    0,
+    -0.1,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Stipe",
+   "aliases": [
+    "stem",
+    "stalk",
+    "mushroom stem",
+    "mushroom stalk"
+   ]
+  },
+  {
+   "name": "volva",
+   "shape": "sphere",
+   "size": [
+    0.75
+   ],
+   "at": [
+    0,
+    -1.35,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Volva",
+   "aliases": [
+    "bulb",
+    "base cup",
+    "sac",
+    "bulbous base"
+   ]
+  },
+  {
+   "name": "ring",
+   "shape": "torus",
+   "size": [
+    0.58,
+    0.14
+   ],
+   "at": [
+    0,
+    0.55,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Ring",
+   "aliases": [
+    "annulus",
+    "skirt",
+    "veil"
+   ]
+  },
+  {
+   "name": "cap",
+   "shape": "lathe",
+   "size": [
+    0.35
+   ],
+   "points": [
+    [
+     0,
+     2.35,
+     0
+    ],
+    [
+     0.7,
+     2.25,
+     0
+    ],
+    [
+     1.45,
+     1.95,
+     0
+    ],
+    [
+     2.0,
+     1.5,
+     0
+    ],
+    [
+     2.25,
+     1.05,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    1.7,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Cap",
+   "aliases": [
+    "mushroom cap",
+    "pileus",
+    "top",
+    "hat"
+   ]
+  },
+  {
+   "name": "spot-0",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "at": [
+    0.0,
+    0.75,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "cap"
+  },
+  {
+   "name": "spot-1",
+   "shape": "sphere",
+   "size": [
+    0.22
+   ],
+   "at": [
+    -1.0,
+    0.5,
+    0.7
+   ],
+   "material": "plastic-white",
+   "parent": "cap"
+  },
+  {
+   "name": "spot-2",
+   "shape": "sphere",
+   "size": [
+    0.22
+   ],
+   "at": [
+    1.0,
+    0.5,
+    0.6
+   ],
+   "material": "plastic-white",
+   "parent": "cap"
+  },
+  {
+   "name": "spot-3",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -1.7,
+    0.05,
+    0.2
+   ],
+   "material": "plastic-white",
+   "parent": "cap"
+  },
+  {
+   "name": "spot-4",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    1.6,
+    0.1,
+    0.1
+   ],
+   "material": "plastic-white",
+   "parent": "cap"
+  },
+  {
+   "name": "spot-5",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    0.3,
+    0.4,
+    1.2
+   ],
+   "material": "plastic-white",
+   "parent": "cap"
+  },
+  {
+   "name": "spot-6",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -0.5,
+    0.6,
+    -0.9
+   ],
+   "material": "plastic-white",
+   "parent": "cap"
+  },
+  {
+   "name": "spot-7",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    0.8,
+    0.5,
+    -1.0
+   ],
+   "material": "plastic-white",
+   "parent": "cap"
+  },
+  {
+   "name": "gills",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    0.0,
+    1.0,
+    1.05
+   ],
+   "rotate": [
+    0,
+    -90.0,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Gills",
+   "aliases": [
+    "gill",
+    "lamellae",
+    "underside of the cap"
+   ]
+  },
+  {
+   "name": "gill-1",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -0.08,
+    0.0,
+    -0.402
+   ],
+   "rotate": [
+    0.0,
+    22.5,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-2",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -0.308,
+    0.0,
+    -0.742
+   ],
+   "rotate": [
+    0.0,
+    45.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-3",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -0.648,
+    0.0,
+    -0.97
+   ],
+   "rotate": [
+    0.0,
+    67.5,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-4",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -1.05,
+    0.0,
+    -1.05
+   ],
+   "rotate": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-5",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -1.452,
+    0.0,
+    -0.97
+   ],
+   "rotate": [
+    -180.0,
+    67.5,
+    -180.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-6",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -1.792,
+    0.0,
+    -0.742
+   ],
+   "rotate": [
+    -180.0,
+    45.0,
+    -180.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-7",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -2.02,
+    0.0,
+    -0.402
+   ],
+   "rotate": [
+    -180.0,
+    22.5,
+    -180.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-8",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -2.1,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -180.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-9",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -2.02,
+    0.0,
+    0.402
+   ],
+   "rotate": [
+    -180.0,
+    -22.5,
+    -180.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-10",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -1.792,
+    0.0,
+    0.742
+   ],
+   "rotate": [
+    -180.0,
+    -45.0,
+    -180.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-11",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -1.452,
+    0.0,
+    0.97
+   ],
+   "rotate": [
+    -180.0,
+    -67.5,
+    -180.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-12",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -1.05,
+    0.0,
+    1.05
+   ],
+   "rotate": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-13",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -0.648,
+    0.0,
+    0.97
+   ],
+   "rotate": [
+    0.0,
+    -67.5,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-14",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -0.308,
+    0.0,
+    0.742
+   ],
+   "rotate": [
+    0.0,
+    -45.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "gill-15",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.5,
+    0.05
+   ],
+   "at": [
+    -0.08,
+    0.0,
+    0.402
+   ],
+   "rotate": [
+    0.0,
+    -22.5,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gills"
+  },
+  {
+   "name": "spores",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "at": [
+    1.5,
+    0.6,
+    1.2
+   ],
+   "material": "plastic-yellow",
+   "label": "Spores",
+   "aliases": [
+    "spore",
+    "reproductive cells",
+    "spore dust"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.5
+   }
+  },
+  {
+   "name": "spore-1",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "at": [
+    -2.9,
+    0.0,
+    -0.1
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.5,
+    "phase": 0.3
+   },
+   "parent": "spores"
+  },
+  {
+   "name": "spore-2",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "at": [
+    -1.3,
+    0.0,
+    0.5
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.5,
+    "phase": 0.6
+   },
+   "parent": "spores"
+  },
+  {
+   "name": "spore-3",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "at": [
+    -1.9,
+    0.0,
+    -2.7
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.5,
+    "phase": 0.15
+   },
+   "parent": "spores"
+  },
+  {
+   "name": "spore-4",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "at": [
+    0.6,
+    0.0,
+    -1.0
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.5,
+    "phase": 0.45
+   },
+   "parent": "spores"
+  },
+  {
+   "name": "mycelium",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0,
+     -1.9,
+     0.1
+    ],
+    [
+     -0.8,
+     -2.3,
+     0.35
+    ],
+    [
+     -1.8,
+     -2.6,
+     0.3
+    ],
+    [
+     -2.9,
+     -2.4,
+     0.3
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Mycelium",
+   "aliases": [
+    "hyphae",
+    "threads",
+    "root-like threads",
+    "fungal threads",
+    "underground network",
+    "mycelia"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "hypha-0",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0,
+     -1.9,
+     0.1
+    ],
+    [
+     0.9,
+     -2.4,
+     0.35
+    ],
+    [
+     2.0,
+     -2.5,
+     0.3
+    ],
+    [
+     3.0,
+     -2.9,
+     0.3
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "mycelium"
+  },
+  {
+   "name": "hypha-1",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.8,
+     -2.3,
+     0.35
+    ],
+    [
+     -1.2,
+     -3.0,
+     0.3
+    ],
+    [
+     -1.0,
+     -3.6,
+     0.3
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "mycelium"
+  },
+  {
+   "name": "hypha-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.9,
+     -2.4,
+     0.35
+    ],
+    [
+     1.3,
+     -3.2,
+     0.3
+    ],
+    [
+     1.9,
+     -3.7,
+     0.3
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "mycelium"
+  },
+  {
+   "name": "hypha-3",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.8,
+     -2.6,
+     0.3
+    ],
+    [
+     -2.4,
+     -3.2,
+     0.3
+    ],
+    [
+     -3.0,
+     -3.5,
+     0.3
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "mycelium"
+  }
+ ]
+}

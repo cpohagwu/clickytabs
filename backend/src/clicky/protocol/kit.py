@@ -19,7 +19,7 @@ Material = Literal[
     "steel", "dark-steel", "copper", "brass", "glass", "rubber", "plastic-red", "plastic-blue", "plastic-green",
     "plastic-yellow", "plastic-white", "plastic-black", "glow-blue", "glow-orange", "water", "leaf",
 ]
-MotionKind = Literal["spin", "oscillate", "orbit", "pulse", "flow"]
+MotionKind = Literal["spin", "oscillate", "orbit", "pulse", "flow", "swing"]
 Axis = Literal["x", "y", "z"]
 
 PART_NAME_PATTERN = r"^[a-z0-9][a-z0-9-]{0,39}$"
@@ -28,6 +28,7 @@ MAX_POINTS = 32
 MAX_PARTS = 40
 EXTENT = 10.0                          # positions stay within +-EXTENT; sizes within [MIN_SIZE, EXTENT]
 MIN_SIZE = 0.01
+MIN_SPEED = 0.02
 
 Vec3 = tuple[float, float, float]
 
@@ -39,8 +40,17 @@ class _Model(BaseModel):
 class PartMotion(_Model):
     type: MotionKind
     axis: Axis = "y"
-    speed: float = Field(default=1.0, ge=0.1, le=5.0)     # turns or cycles per second, roughly
-    amount: float = Field(default=0.5, ge=0.0, le=3.0)    # oscillate: distance; orbit: radius; pulse: scale
+    speed: float = Field(default=1.0, ge=-5.0, le=5.0)    # turns or cycles per second, roughly; negative: reversed
+    amount: float = Field(default=0.5, ge=0.0, le=3.0)    # oscillate: distance; orbit: radius; pulse: scale;
+    #                                                       swing: angle either way, in radians
+    phase: float = Field(default=0.0, ge=0.0, le=1.0)     # a head start, as a fraction of a cycle (pistons in turn)
+
+    @field_validator("speed")
+    @classmethod
+    def _moving(cls, value: float) -> float:
+        if abs(value) < MIN_SPEED:
+            raise ValueError(f"speed must be at least {MIN_SPEED} either way")
+        return value
 
 
 class PartSpec(_Model):

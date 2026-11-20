@@ -1,0 +1,417 @@
+{
+ "id": "cave",
+ "title": "Limestone cave",
+ "aliases": [
+  "limestone cave",
+  "cavern",
+  "stalactite cave",
+  "karst cave"
+ ],
+ "parts": [
+  {
+   "name": "back-wall",
+   "shape": "box",
+   "size": [
+    8.4,
+    5.2,
+    0.4
+   ],
+   "at": [
+    0,
+    0.2,
+    -1.5
+   ],
+   "material": "steel",
+   "label": "Limestone rock",
+   "aliases": [
+    "rock",
+    "limestone",
+    "cave wall",
+    "walls"
+   ]
+  },
+  {
+   "name": "ceiling",
+   "shape": "box",
+   "size": [
+    8.4,
+    1.2,
+    3.2
+   ],
+   "at": [
+    0.0,
+    2.0,
+    1.5
+   ],
+   "material": "steel",
+   "parent": "back-wall"
+  },
+  {
+   "name": "floor",
+   "shape": "box",
+   "size": [
+    8.4,
+    0.8,
+    3.2
+   ],
+   "at": [
+    0.0,
+    -2.0,
+    1.5
+   ],
+   "material": "dark-steel",
+   "parent": "back-wall"
+  },
+  {
+   "name": "wall-l",
+   "shape": "box",
+   "size": [
+    0.9,
+    5.2,
+    3.2
+   ],
+   "at": [
+    -3.75,
+    0.0,
+    1.5
+   ],
+   "material": "steel",
+   "parent": "back-wall"
+  },
+  {
+   "name": "wall-r",
+   "shape": "box",
+   "size": [
+    0.9,
+    5.2,
+    3.2
+   ],
+   "at": [
+    3.75,
+    0.0,
+    1.5
+   ],
+   "material": "steel",
+   "parent": "back-wall"
+  },
+  {
+   "name": "stalactite-0",
+   "shape": "cone",
+   "size": [
+    0.352,
+    1.2
+   ],
+   "at": [
+    -2.6,
+    1.0,
+    0.2
+   ],
+   "rotate": [
+    180,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Stalactites",
+   "aliases": [
+    "stalactite",
+    "hanging rock",
+    "icicle formations",
+    "ceiling formations"
+   ]
+  },
+  {
+   "name": "stalactite-1",
+   "shape": "cone",
+   "size": [
+    0.328,
+    0.8
+   ],
+   "at": [
+    1.2,
+    -0.2,
+    -0.6
+   ],
+   "material": "plastic-white",
+   "parent": "stalactite-0"
+  },
+  {
+   "name": "stalactite-2",
+   "shape": "cone",
+   "size": [
+    0.34,
+    1.0
+   ],
+   "at": [
+    3.5,
+    -0.1,
+    0.6
+   ],
+   "material": "plastic-white",
+   "parent": "stalactite-0"
+  },
+  {
+   "name": "stalactite-3",
+   "shape": "cone",
+   "size": [
+    0.358,
+    1.3
+   ],
+   "at": [
+    4.9,
+    0.05,
+    -0.3
+   ],
+   "material": "plastic-white",
+   "parent": "stalactite-0"
+  },
+  {
+   "name": "stalactite-4",
+   "shape": "cone",
+   "size": [
+    0.322,
+    0.7
+   ],
+   "at": [
+    2.4,
+    -0.25,
+    -0.7
+   ],
+   "material": "plastic-white",
+   "parent": "stalactite-0"
+  },
+  {
+   "name": "stalagmite-0",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.7
+   ],
+   "at": [
+    -2.6,
+    -1.05,
+    0.2
+   ],
+   "material": "plastic-white",
+   "label": "Stalagmites",
+   "aliases": [
+    "stalagmite",
+    "floor formations",
+    "rock spikes"
+   ]
+  },
+  {
+   "name": "stalagmite-1",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.9
+   ],
+   "at": [
+    4.1,
+    0.1,
+    0.7
+   ],
+   "material": "plastic-white",
+   "parent": "stalagmite-0"
+  },
+  {
+   "name": "stalagmite-2",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.8
+   ],
+   "at": [
+    -0.4,
+    0.05,
+    -0.8
+   ],
+   "material": "plastic-white",
+   "parent": "stalagmite-0"
+  },
+  {
+   "name": "column-top",
+   "shape": "cone",
+   "size": [
+    0.4,
+    1.3
+   ],
+   "at": [
+    0.0,
+    0.15,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "stalactite-2"
+  },
+  {
+   "name": "column",
+   "shape": "cylinder",
+   "size": [
+    0.28,
+    3.0
+   ],
+   "at": [
+    0.9,
+    0.1,
+    -0.4
+   ],
+   "material": "plastic-white",
+   "label": "Column",
+   "aliases": [
+    "pillar",
+    "joined formation",
+    "rock pillar"
+   ]
+  },
+  {
+   "name": "column-base",
+   "shape": "cone",
+   "size": [
+    0.45,
+    0.9
+   ],
+   "at": [
+    0.0,
+    -1.05,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "column"
+  },
+  {
+   "name": "drip-0",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -2.6,
+    0.0,
+    0.2
+   ],
+   "material": "water",
+   "label": "Dripping water",
+   "aliases": [
+    "drips",
+    "dripping",
+    "water drops",
+    "drip",
+    "drop",
+    "percolating water"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.8
+   }
+  },
+  {
+   "name": "drip-1",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    1.2,
+    0.5,
+    0.6
+   ],
+   "material": "water",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.8,
+    "phase": 0.3333333333333333
+   },
+   "parent": "drip-0"
+  },
+  {
+   "name": "drip-2",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    4.9,
+    0.1,
+    0.3
+   ],
+   "material": "water",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.8,
+    "phase": 0.6666666666666666
+   },
+   "parent": "drip-0"
+  },
+  {
+   "name": "river-bed",
+   "shape": "box",
+   "size": [
+    6.6,
+    0.15,
+    1.4
+   ],
+   "at": [
+    0,
+    -1.35,
+    0.5
+   ],
+   "material": "water",
+   "label": "Underground river",
+   "aliases": [
+    "river",
+    "stream",
+    "underground stream",
+    "cave stream",
+    "water"
+   ]
+  },
+  {
+   "name": "river",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -3.2,
+     -1.2,
+     0.5
+    ],
+    [
+     -1.0,
+     -1.2,
+     0.3
+    ],
+    [
+     1.0,
+     -1.2,
+     0.7
+    ],
+    [
+     3.2,
+     -1.2,
+     0.5
+    ]
+   ],
+   "at": [
+    0.0,
+    1.35,
+    -0.5
+   ],
+   "material": "water",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "river-bed"
+  }
+ ]
+}

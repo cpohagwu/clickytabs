@@ -1,0 +1,842 @@
+{
+ "id": "graphite",
+ "title": "Graphite",
+ "aliases": [
+  "graphite structure",
+  "pencil lead",
+  "graphite layers"
+ ],
+ "parts": [
+  {
+   "name": "layer-0",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.0,
+     0,
+     0.85
+    ],
+    [
+     -1.472,
+     0,
+     1.7
+    ],
+    [
+     -2.944,
+     0,
+     0.85
+    ],
+    [
+     -2.944,
+     0,
+     -0.85
+    ],
+    [
+     -1.472,
+     0,
+     -1.7
+    ],
+    [
+     0.0,
+     0,
+     -0.85
+    ],
+    [
+     1.472,
+     0,
+     -1.7
+    ],
+    [
+     2.944,
+     0,
+     -0.85
+    ],
+    [
+     2.944,
+     0,
+     0.85
+    ],
+    [
+     1.472,
+     0,
+     1.7
+    ],
+    [
+     0.0,
+     0,
+     0.85
+    ],
+    [
+     0.0,
+     0,
+     -0.85
+    ]
+   ],
+   "at": [
+    0,
+    2.3,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Carbon layer",
+   "aliases": [
+    "layer",
+    "layers",
+    "sheet",
+    "sheets",
+    "graphene",
+    "hexagonal layer",
+    "hexagons",
+    "carbon sheet"
+   ]
+  },
+  {
+   "name": "c0-0",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -2.94,
+    0.0,
+    -0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-0"
+  },
+  {
+   "name": "c0-1",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -2.94,
+    0.0,
+    0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-0"
+  },
+  {
+   "name": "c0-2",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -1.47,
+    0.0,
+    -1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-0"
+  },
+  {
+   "name": "c0-3",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -1.47,
+    0.0,
+    1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-0"
+  },
+  {
+   "name": "c0-4",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-0"
+  },
+  {
+   "name": "c0-5",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-0"
+  },
+  {
+   "name": "c0-6",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    1.47,
+    0.0,
+    -1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-0"
+  },
+  {
+   "name": "c0-7",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    1.47,
+    0.0,
+    1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-0"
+  },
+  {
+   "name": "c0-8",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    2.94,
+    0.0,
+    -0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-0"
+  },
+  {
+   "name": "c0-9",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    2.94,
+    0.0,
+    0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-0"
+  },
+  {
+   "name": "layer-1",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.0,
+     0,
+     0.85
+    ],
+    [
+     -1.472,
+     0,
+     1.7
+    ],
+    [
+     -2.944,
+     0,
+     0.85
+    ],
+    [
+     -2.944,
+     0,
+     -0.85
+    ],
+    [
+     -1.472,
+     0,
+     -1.7
+    ],
+    [
+     0.0,
+     0,
+     -0.85
+    ],
+    [
+     1.472,
+     0,
+     -1.7
+    ],
+    [
+     2.944,
+     0,
+     -0.85
+    ],
+    [
+     2.944,
+     0,
+     0.85
+    ],
+    [
+     1.472,
+     0,
+     1.7
+    ],
+    [
+     0.0,
+     0,
+     0.85
+    ],
+    [
+     0.0,
+     0,
+     -0.85
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.2,
+    "amount": 0.5,
+    "phase": 0.3
+   }
+  },
+  {
+   "name": "c1-0",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -2.94,
+    0.0,
+    -0.85
+   ],
+   "material": "plastic-black",
+   "label": "Carbon atoms",
+   "aliases": [
+    "carbon",
+    "carbon atom",
+    "atoms"
+   ],
+   "parent": "layer-1"
+  },
+  {
+   "name": "c1-1",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -2.94,
+    0.0,
+    0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-1"
+  },
+  {
+   "name": "c1-2",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -1.47,
+    0.0,
+    -1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-1"
+  },
+  {
+   "name": "c1-3",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -1.47,
+    0.0,
+    1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-1"
+  },
+  {
+   "name": "c1-4",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-1"
+  },
+  {
+   "name": "c1-5",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-1"
+  },
+  {
+   "name": "c1-6",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    1.47,
+    0.0,
+    -1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-1"
+  },
+  {
+   "name": "c1-7",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    1.47,
+    0.0,
+    1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-1"
+  },
+  {
+   "name": "c1-8",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    2.94,
+    0.0,
+    -0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-1"
+  },
+  {
+   "name": "c1-9",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    2.94,
+    0.0,
+    0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-1"
+  },
+  {
+   "name": "layer-2",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.0,
+     0,
+     0.85
+    ],
+    [
+     -1.472,
+     0,
+     1.7
+    ],
+    [
+     -2.944,
+     0,
+     0.85
+    ],
+    [
+     -2.944,
+     0,
+     -0.85
+    ],
+    [
+     -1.472,
+     0,
+     -1.7
+    ],
+    [
+     0.0,
+     0,
+     -0.85
+    ],
+    [
+     1.472,
+     0,
+     -1.7
+    ],
+    [
+     2.944,
+     0,
+     -0.85
+    ],
+    [
+     2.944,
+     0,
+     0.85
+    ],
+    [
+     1.472,
+     0,
+     1.7
+    ],
+    [
+     0.0,
+     0,
+     0.85
+    ],
+    [
+     0.0,
+     0,
+     -0.85
+    ]
+   ],
+   "at": [
+    0,
+    -2.3,
+    0.0
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "c2-0",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -2.94,
+    0.0,
+    -0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-2"
+  },
+  {
+   "name": "c2-1",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -2.94,
+    0.0,
+    0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-2"
+  },
+  {
+   "name": "c2-2",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -1.47,
+    0.0,
+    -1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-2"
+  },
+  {
+   "name": "c2-3",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    -1.47,
+    0.0,
+    1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-2"
+  },
+  {
+   "name": "c2-4",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-2"
+  },
+  {
+   "name": "c2-5",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-2"
+  },
+  {
+   "name": "c2-6",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    1.47,
+    0.0,
+    -1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-2"
+  },
+  {
+   "name": "c2-7",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    1.47,
+    0.0,
+    1.7
+   ],
+   "material": "plastic-black",
+   "parent": "layer-2"
+  },
+  {
+   "name": "c2-8",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    2.94,
+    0.0,
+    -0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-2"
+  },
+  {
+   "name": "c2-9",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    2.94,
+    0.0,
+    0.85
+   ],
+   "material": "plastic-black",
+   "parent": "layer-2"
+  },
+  {
+   "name": "weak-0",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.9,
+     2.3,
+     0.0
+    ],
+    [
+     -1.9,
+     1.917,
+     0.28
+    ],
+    [
+     -1.9,
+     1.533,
+     -0.28
+    ],
+    [
+     -1.9,
+     1.15,
+     0.28
+    ],
+    [
+     -1.9,
+     0.767,
+     -0.28
+    ],
+    [
+     -1.9,
+     0.383,
+     0.28
+    ],
+    [
+     -1.9,
+     0.0,
+     -0.28
+    ],
+    [
+     -1.9,
+     -0.383,
+     0.28
+    ],
+    [
+     -1.9,
+     -0.767,
+     -0.28
+    ],
+    [
+     -1.9,
+     -1.15,
+     0.28
+    ],
+    [
+     -1.9,
+     -1.533,
+     -0.28
+    ],
+    [
+     -1.9,
+     -1.917,
+     0.28
+    ],
+    [
+     -1.9,
+     -2.3,
+     0.0
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Weak forces between layers",
+   "aliases": [
+    "weak forces",
+    "van der waals",
+    "van der waals forces",
+    "weak bonds",
+    "forces between layers",
+    "layers slide"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "weak-1",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.9,
+     2.3,
+     0.0
+    ],
+    [
+     1.9,
+     1.917,
+     0.28
+    ],
+    [
+     1.9,
+     1.533,
+     -0.28
+    ],
+    [
+     1.9,
+     1.15,
+     0.28
+    ],
+    [
+     1.9,
+     0.767,
+     -0.28
+    ],
+    [
+     1.9,
+     0.383,
+     0.28
+    ],
+    [
+     1.9,
+     0.0,
+     -0.28
+    ],
+    [
+     1.9,
+     -0.383,
+     0.28
+    ],
+    [
+     1.9,
+     -0.767,
+     -0.28
+    ],
+    [
+     1.9,
+     -1.15,
+     0.28
+    ],
+    [
+     1.9,
+     -1.533,
+     -0.28
+    ],
+    [
+     1.9,
+     -1.917,
+     0.28
+    ],
+    [
+     1.9,
+     -2.3,
+     0.0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.3
+   }
+  }
+ ]
+}

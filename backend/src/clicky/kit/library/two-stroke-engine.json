@@ -1,0 +1,648 @@
+{
+ "id": "two-stroke-engine",
+ "title": "Two-stroke engine",
+ "aliases": [
+  "two stroke engine",
+  "2-stroke engine",
+  "2 stroke engine",
+  "two-stroke",
+  "two stroke",
+  "two cycle engine",
+  "moped engine",
+  "chainsaw engine"
+ ],
+ "parts": [
+  {
+   "name": "crankcase",
+   "shape": "cylinder",
+   "size": [
+    1.5,
+    1.6
+   ],
+   "at": [
+    0,
+    -2.0,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Crankcase",
+   "aliases": [
+    "crank case",
+    "case"
+   ]
+  },
+  {
+   "name": "cylinder",
+   "shape": "cylinder",
+   "size": [
+    1.0,
+    1.9
+   ],
+   "at": [
+    0,
+    0.3,
+    0
+   ],
+   "material": "glass",
+   "label": "Cylinder",
+   "aliases": [
+    "cooling fins",
+    "fins",
+    "cylinder barrel",
+    "barrel",
+    "bore"
+   ]
+  },
+  {
+   "name": "fin-0",
+   "shape": "ring",
+   "size": [
+    1.02,
+    1.55
+   ],
+   "at": [
+    0.0,
+    -0.65,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cylinder"
+  },
+  {
+   "name": "fin-1",
+   "shape": "ring",
+   "size": [
+    1.02,
+    1.55
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cylinder"
+  },
+  {
+   "name": "fin-2",
+   "shape": "ring",
+   "size": [
+    1.02,
+    1.55
+   ],
+   "at": [
+    0.0,
+    0.05,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cylinder"
+  },
+  {
+   "name": "fin-3",
+   "shape": "ring",
+   "size": [
+    1.02,
+    1.55
+   ],
+   "at": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cylinder"
+  },
+  {
+   "name": "fin-4",
+   "shape": "ring",
+   "size": [
+    1.02,
+    1.55
+   ],
+   "at": [
+    0.0,
+    0.75,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cylinder"
+  },
+  {
+   "name": "cylinder-head",
+   "shape": "cylinder",
+   "size": [
+    1.2,
+    0.36
+   ],
+   "at": [
+    0.0,
+    1.13,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "cylinder"
+  },
+  {
+   "name": "spark-plug",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.5
+   ],
+   "at": [
+    0,
+    1.95,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Spark plug",
+   "aliases": [
+    "plug",
+    "spark",
+    "ignition"
+   ]
+  },
+  {
+   "name": "plug-hex",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.14
+   ],
+   "at": [
+    0.0,
+    -0.29,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "spark-plug"
+  },
+  {
+   "name": "plug-terminal",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    0.15
+   ],
+   "at": [
+    0.0,
+    0.31,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "spark-plug"
+  },
+  {
+   "name": "spark",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.0,
+    -0.75,
+    0.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 1.0
+   },
+   "parent": "spark-plug"
+  },
+  {
+   "name": "piston",
+   "shape": "cylinder",
+   "size": [
+    0.95,
+    1.0
+   ],
+   "at": [
+    0,
+    0.1,
+    0
+   ],
+   "material": "steel",
+   "label": "Piston",
+   "aliases": [
+    "piston crown"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.5
+   }
+  },
+  {
+   "name": "ring-0",
+   "shape": "torus",
+   "size": [
+    0.95,
+    0.03
+   ],
+   "at": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "piston"
+  },
+  {
+   "name": "ring-1",
+   "shape": "torus",
+   "size": [
+    0.95,
+    0.03
+   ],
+   "at": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "piston"
+  },
+  {
+   "name": "piston-pin",
+   "shape": "cylinder",
+   "size": [
+    0.11,
+    1.2
+   ],
+   "at": [
+    0.0,
+    -0.2,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "piston"
+  },
+  {
+   "name": "connecting-rod",
+   "shape": "box",
+   "size": [
+    0.26,
+    1.9,
+    0.28
+   ],
+   "at": [
+    0.0,
+    -1.15,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Connecting rod",
+   "aliases": [
+    "con rod",
+    "conrod",
+    "rod"
+   ],
+   "parent": "piston"
+  },
+  {
+   "name": "crankshaft",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    2.4
+   ],
+   "at": [
+    0,
+    -2.0,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Crankshaft",
+   "aliases": [
+    "crank",
+    "flywheel",
+    "crank webs"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "web-0",
+   "shape": "cylinder",
+   "size": [
+    1.15,
+    0.18
+   ],
+   "at": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "crankshaft"
+  },
+  {
+   "name": "web-1",
+   "shape": "cylinder",
+   "size": [
+    1.15,
+    0.18
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "crankshaft"
+  },
+  {
+   "name": "crank-pin",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.45
+   ],
+   "at": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "crankshaft"
+  },
+  {
+   "name": "intake-port",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     -3.6,
+     -2.0,
+     0
+    ],
+    [
+     -2.6,
+     -2.0,
+     0
+    ],
+    [
+     -1.7,
+     -2.0,
+     0
+    ],
+    [
+     -1.3,
+     -1.9,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Intake port",
+   "aliases": [
+    "intake",
+    "inlet port",
+    "fuel air mixture",
+    "mixture",
+    "fresh charge"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "carburettor",
+   "shape": "cylinder",
+   "size": [
+    0.36,
+    0.8
+   ],
+   "at": [
+    -2.75,
+    -2.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Carburettor",
+   "aliases": [
+    "carburetor",
+    "carb",
+    "fuel mixer"
+   ]
+  },
+  {
+   "name": "float-bowl",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.4
+   ],
+   "at": [
+    -0.5,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "steel",
+   "parent": "carburettor"
+  },
+  {
+   "name": "reed-valve",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.7,
+    0.7
+   ],
+   "at": [
+    -1.55,
+    -2.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    8
+   ],
+   "material": "brass",
+   "label": "Reed valve",
+   "aliases": [
+    "reed",
+    "reeds",
+    "one way valve",
+    "non return valve"
+   ]
+  },
+  {
+   "name": "transfer-port",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -0.9,
+     -1.1,
+     0.2
+    ],
+    [
+     -1.2,
+     -0.7,
+     0.3
+    ],
+    [
+     -1.22,
+     -0.1,
+     0.3
+    ],
+    [
+     -0.95,
+     0.25,
+     0.25
+    ],
+    [
+     -0.45,
+     0.45,
+     0.2
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Transfer port",
+   "aliases": [
+    "transfer",
+    "transfer ports",
+    "transfer passage"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "exhaust-port",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     0.4,
+     0.4,
+     0
+    ],
+    [
+     0.95,
+     0.35,
+     0
+    ],
+    [
+     1.5,
+     0.3,
+     0.1
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Exhaust port",
+   "aliases": [
+    "exhaust",
+    "exhaust gases",
+    "outlet port"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "exhaust-pipe",
+   "shape": "tube",
+   "size": [
+    0.2
+   ],
+   "points": [
+    [
+     1.0,
+     0.35,
+     0
+    ],
+    [
+     1.7,
+     0.3,
+     0.2
+    ],
+    [
+     2.4,
+     -0.3,
+     0.4
+    ],
+    [
+     2.6,
+     -1.3,
+     0.5
+    ],
+    [
+     2.5,
+     -2.8,
+     0.5
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Exhaust pipe",
+   "aliases": [
+    "expansion chamber",
+    "pipe",
+    "silencer",
+    "muffler"
+   ]
+  },
+  {
+   "name": "expansion-chamber",
+   "shape": "capsule",
+   "size": [
+    0.42,
+    0.9
+   ],
+   "at": [
+    2.57,
+    -1.6,
+    0.5
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    3.0
+   ],
+   "material": "dark-steel",
+   "parent": "exhaust-pipe"
+  }
+ ]
+}

@@ -1,0 +1,1112 @@
+{
+ "id": "solar-panel",
+ "title": "Solar panel",
+ "aliases": [
+  "solar panel",
+  "photovoltaic panel",
+  "pv panel",
+  "solar module",
+  "photovoltaic module",
+  "solar cell panel"
+ ],
+ "parts": [
+  {
+   "name": "backsheet",
+   "shape": "box",
+   "size": [
+    5.6,
+    3.4,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.75,
+    -0.7
+   ],
+   "rotate": [
+    -50,
+    0,
+    0
+   ],
+   "material": "plastic-white"
+  },
+  {
+   "name": "cells",
+   "shape": "box",
+   "size": [
+    5.5,
+    3.3,
+    0.04
+   ],
+   "at": [
+    0,
+    0,
+    0.04
+   ],
+   "material": "plastic-blue",
+   "label": "Solar cells",
+   "aliases": [
+    "cells",
+    "solar cell",
+    "photovoltaic cells",
+    "pv cells",
+    "silicon cells",
+    "silicon wafers"
+   ],
+   "parent": "backsheet"
+  },
+  {
+   "name": "cell-gaps-v",
+   "shape": "tube",
+   "size": [
+    0.014
+   ],
+   "points": [
+    [
+     -1.833,
+     -1.65,
+     0.025
+    ],
+    [
+     -1.833,
+     -1.55,
+     0.025
+    ],
+    [
+     -1.833,
+     1.55,
+     0.025
+    ],
+    [
+     -1.833,
+     1.65,
+     0.025
+    ],
+    [
+     -0.917,
+     1.65,
+     0.025
+    ],
+    [
+     -0.917,
+     1.55,
+     0.025
+    ],
+    [
+     -0.917,
+     -1.55,
+     0.025
+    ],
+    [
+     -0.917,
+     -1.65,
+     0.025
+    ],
+    [
+     0.0,
+     -1.65,
+     0.025
+    ],
+    [
+     0.0,
+     -1.55,
+     0.025
+    ],
+    [
+     0.0,
+     1.55,
+     0.025
+    ],
+    [
+     0.0,
+     1.65,
+     0.025
+    ],
+    [
+     0.917,
+     1.65,
+     0.025
+    ],
+    [
+     0.917,
+     1.55,
+     0.025
+    ],
+    [
+     0.917,
+     -1.55,
+     0.025
+    ],
+    [
+     0.917,
+     -1.65,
+     0.025
+    ],
+    [
+     1.833,
+     -1.65,
+     0.025
+    ],
+    [
+     1.833,
+     -1.55,
+     0.025
+    ],
+    [
+     1.833,
+     1.55,
+     0.025
+    ],
+    [
+     1.833,
+     1.65,
+     0.025
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "cells"
+  },
+  {
+   "name": "cell-gaps-h",
+   "shape": "tube",
+   "size": [
+    0.014
+   ],
+   "points": [
+    [
+     -2.75,
+     -0.825,
+     0.025
+    ],
+    [
+     -2.65,
+     -0.825,
+     0.025
+    ],
+    [
+     2.65,
+     -0.825,
+     0.025
+    ],
+    [
+     2.75,
+     -0.825,
+     0.025
+    ],
+    [
+     2.75,
+     0.0,
+     0.025
+    ],
+    [
+     2.65,
+     0.0,
+     0.025
+    ],
+    [
+     -2.65,
+     0.0,
+     0.025
+    ],
+    [
+     -2.75,
+     0.0,
+     0.025
+    ],
+    [
+     -2.75,
+     0.825,
+     0.025
+    ],
+    [
+     -2.65,
+     0.825,
+     0.025
+    ],
+    [
+     2.65,
+     0.825,
+     0.025
+    ],
+    [
+     2.75,
+     0.825,
+     0.025
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "cells"
+  },
+  {
+   "name": "busbars-0",
+   "shape": "tube",
+   "size": [
+    0.01
+   ],
+   "points": [
+    [
+     -2.492,
+     -1.6,
+     0.03
+    ],
+    [
+     -2.492,
+     -1.5,
+     0.03
+    ],
+    [
+     -2.492,
+     1.5,
+     0.03
+    ],
+    [
+     -2.492,
+     1.6,
+     0.03
+    ],
+    [
+     -1.575,
+     1.6,
+     0.03
+    ],
+    [
+     -1.575,
+     1.5,
+     0.03
+    ],
+    [
+     -1.575,
+     -1.5,
+     0.03
+    ],
+    [
+     -1.575,
+     -1.6,
+     0.03
+    ],
+    [
+     -0.658,
+     -1.6,
+     0.03
+    ],
+    [
+     -0.658,
+     -1.5,
+     0.03
+    ],
+    [
+     -0.658,
+     1.5,
+     0.03
+    ],
+    [
+     -0.658,
+     1.6,
+     0.03
+    ],
+    [
+     0.258,
+     1.6,
+     0.03
+    ],
+    [
+     0.258,
+     1.5,
+     0.03
+    ],
+    [
+     0.258,
+     -1.5,
+     0.03
+    ],
+    [
+     0.258,
+     -1.6,
+     0.03
+    ],
+    [
+     1.175,
+     -1.6,
+     0.03
+    ],
+    [
+     1.175,
+     -1.5,
+     0.03
+    ],
+    [
+     1.175,
+     1.5,
+     0.03
+    ],
+    [
+     1.175,
+     1.6,
+     0.03
+    ],
+    [
+     2.092,
+     1.6,
+     0.03
+    ],
+    [
+     2.092,
+     1.5,
+     0.03
+    ],
+    [
+     2.092,
+     -1.5,
+     0.03
+    ],
+    [
+     2.092,
+     -1.6,
+     0.03
+    ]
+   ],
+   "material": "steel",
+   "parent": "cells"
+  },
+  {
+   "name": "busbars-1",
+   "shape": "tube",
+   "size": [
+    0.01
+   ],
+   "points": [
+    [
+     -2.092,
+     -1.6,
+     0.03
+    ],
+    [
+     -2.092,
+     -1.5,
+     0.03
+    ],
+    [
+     -2.092,
+     1.5,
+     0.03
+    ],
+    [
+     -2.092,
+     1.6,
+     0.03
+    ],
+    [
+     -1.175,
+     1.6,
+     0.03
+    ],
+    [
+     -1.175,
+     1.5,
+     0.03
+    ],
+    [
+     -1.175,
+     -1.5,
+     0.03
+    ],
+    [
+     -1.175,
+     -1.6,
+     0.03
+    ],
+    [
+     -0.258,
+     -1.6,
+     0.03
+    ],
+    [
+     -0.258,
+     -1.5,
+     0.03
+    ],
+    [
+     -0.258,
+     1.5,
+     0.03
+    ],
+    [
+     -0.258,
+     1.6,
+     0.03
+    ],
+    [
+     0.658,
+     1.6,
+     0.03
+    ],
+    [
+     0.658,
+     1.5,
+     0.03
+    ],
+    [
+     0.658,
+     -1.5,
+     0.03
+    ],
+    [
+     0.658,
+     -1.6,
+     0.03
+    ],
+    [
+     1.575,
+     -1.6,
+     0.03
+    ],
+    [
+     1.575,
+     -1.5,
+     0.03
+    ],
+    [
+     1.575,
+     1.5,
+     0.03
+    ],
+    [
+     1.575,
+     1.6,
+     0.03
+    ],
+    [
+     2.492,
+     1.6,
+     0.03
+    ],
+    [
+     2.492,
+     1.5,
+     0.03
+    ],
+    [
+     2.492,
+     -1.5,
+     0.03
+    ],
+    [
+     2.492,
+     -1.6,
+     0.03
+    ]
+   ],
+   "material": "steel",
+   "parent": "cells"
+  },
+  {
+   "name": "glass",
+   "shape": "box",
+   "size": [
+    5.6,
+    3.4,
+    0.05
+   ],
+   "at": [
+    0,
+    0,
+    0.1
+   ],
+   "material": "glass",
+   "label": "Glass cover",
+   "aliases": [
+    "glass",
+    "front glass",
+    "tempered glass",
+    "cover glass",
+    "protective glass"
+   ],
+   "parent": "backsheet"
+  },
+  {
+   "name": "frame",
+   "shape": "box",
+   "size": [
+    5.9,
+    0.13,
+    0.26
+   ],
+   "at": [
+    0,
+    -1.765,
+    0.03
+   ],
+   "material": "steel",
+   "label": "Aluminium frame",
+   "aliases": [
+    "frame",
+    "aluminum frame",
+    "metal frame",
+    "panel frame"
+   ],
+   "parent": "backsheet"
+  },
+  {
+   "name": "frame-top",
+   "shape": "box",
+   "size": [
+    5.9,
+    0.13,
+    0.26
+   ],
+   "at": [
+    0,
+    1.765,
+    0.03
+   ],
+   "material": "steel",
+   "parent": "frame"
+  },
+  {
+   "name": "frame-left",
+   "shape": "box",
+   "size": [
+    0.13,
+    3.4,
+    0.26
+   ],
+   "at": [
+    -2.885,
+    1.765,
+    0
+   ],
+   "material": "steel",
+   "parent": "frame"
+  },
+  {
+   "name": "frame-right",
+   "shape": "box",
+   "size": [
+    0.13,
+    3.4,
+    0.26
+   ],
+   "at": [
+    2.885,
+    1.765,
+    0
+   ],
+   "material": "steel",
+   "parent": "frame"
+  },
+  {
+   "name": "junction-box",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.45,
+    0.18
+   ],
+   "at": [
+    0,
+    1.05,
+    -0.13
+   ],
+   "material": "plastic-black",
+   "label": "Junction box",
+   "aliases": [
+    "j-box",
+    "connection box",
+    "bypass diodes",
+    "terminal box"
+   ],
+   "parent": "backsheet"
+  },
+  {
+   "name": "cables",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.15,
+     1.233,
+     -1.665
+    ],
+    [
+     0.15,
+     0.733,
+     -1.915
+    ],
+    [
+     0.75,
+     -1.25,
+     -2.0
+    ],
+    [
+     2.75,
+     -1.35,
+     -1.6
+    ],
+    [
+     3.65,
+     -1.35,
+     -0.6
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Cables",
+   "aliases": [
+    "cable",
+    "wires",
+    "wire",
+    "output cable",
+    "dc cable",
+    "leads"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "cable-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.15,
+     1.233,
+     -1.665
+    ],
+    [
+     -0.15,
+     0.733,
+     -1.915
+    ],
+    [
+     0.45,
+     -1.25,
+     -2.0
+    ],
+    [
+     2.45,
+     -1.35,
+     -1.6
+    ],
+    [
+     3.35,
+     -1.35,
+     -0.6
+    ]
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "cables"
+  },
+  {
+   "name": "stand",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -2.3,
+     1.766,
+     -2.067
+    ],
+    [
+     -2.3,
+     -1.4,
+     -2.067
+    ]
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "stand-foot-0",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -2.3,
+     -1.4,
+     -2.067
+    ],
+    [
+     -2.3,
+     -1.4,
+     0.9
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "stand"
+  },
+  {
+   "name": "stand-2",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     2.3,
+     1.766,
+     -2.067
+    ],
+    [
+     2.3,
+     -1.4,
+     -2.067
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "stand"
+  },
+  {
+   "name": "stand-foot-1",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     2.3,
+     -1.4,
+     -2.067
+    ],
+    [
+     2.3,
+     -1.4,
+     0.9
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "stand"
+  },
+  {
+   "name": "sunlight",
+   "shape": "arrow",
+   "size": [
+    1.1
+   ],
+   "at": [
+    -1.8,
+    1.965,
+    -0.203
+   ],
+   "rotate": [
+    -140.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Sunlight",
+   "aliases": [
+    "sun",
+    "light",
+    "sun rays",
+    "photons",
+    "solar radiation"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "sunlight-2",
+   "shape": "arrow",
+   "size": [
+    1.1
+   ],
+   "at": [
+    1.8,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "sunlight"
+  },
+  {
+   "name": "sunlight-3",
+   "shape": "arrow",
+   "size": [
+    1.1
+   ],
+   "at": [
+    3.6,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "sunlight"
+  },
+  {
+   "name": "back-contact",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.07,
+    1.3
+   ],
+   "at": [
+    0.4,
+    -1.45,
+    2.3
+   ],
+   "material": "steel",
+   "label": "Back contact",
+   "aliases": [
+    "rear contact",
+    "back electrode",
+    "aluminium back contact",
+    "positive contact"
+   ]
+  },
+  {
+   "name": "p-layer",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.45,
+    1.3
+   ],
+   "at": [
+    0.4,
+    -1.15,
+    2.3
+   ],
+   "material": "plastic-red",
+   "label": "P-type layer",
+   "aliases": [
+    "p-type silicon",
+    "p layer",
+    "p-type",
+    "boron-doped silicon",
+    "base layer"
+   ]
+  },
+  {
+   "name": "junction",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.05,
+    1.3
+   ],
+   "at": [
+    0.4,
+    -0.89,
+    2.3
+   ],
+   "material": "glow-orange",
+   "label": "P-N junction",
+   "aliases": [
+    "pn junction",
+    "junction",
+    "depletion zone",
+    "depletion region",
+    "electric field"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.25
+   }
+  },
+  {
+   "name": "n-layer",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.14,
+    1.3
+   ],
+   "at": [
+    0.4,
+    -0.78,
+    2.3
+   ],
+   "material": "plastic-blue",
+   "label": "N-type layer",
+   "aliases": [
+    "n-type silicon",
+    "n layer",
+    "n-type",
+    "phosphorus-doped silicon",
+    "emitter"
+   ]
+  },
+  {
+   "name": "fingers",
+   "shape": "box",
+   "size": [
+    0.07,
+    0.05,
+    1.3
+   ],
+   "at": [
+    -0.2,
+    -0.685,
+    2.3
+   ],
+   "material": "steel",
+   "label": "Metal contacts",
+   "aliases": [
+    "fingers",
+    "contact fingers",
+    "front contacts",
+    "grid lines",
+    "negative contact"
+   ]
+  },
+  {
+   "name": "finger-2",
+   "shape": "box",
+   "size": [
+    0.07,
+    0.05,
+    1.3
+   ],
+   "at": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "fingers"
+  },
+  {
+   "name": "finger-3",
+   "shape": "box",
+   "size": [
+    0.07,
+    0.05,
+    1.3
+   ],
+   "at": [
+    1.2,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "fingers"
+  },
+  {
+   "name": "circuit",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -0.2,
+     -0.66,
+     2.3
+    ],
+    [
+     -0.2,
+     -0.21,
+     2.3
+    ],
+    [
+     0.8,
+     -0.11,
+     2.3
+    ],
+    [
+     1.75,
+     -0.21,
+     2.3
+    ],
+    [
+     1.75,
+     -1.35,
+     2.3
+    ],
+    [
+     1.75,
+     -1.45,
+     2.3
+    ],
+    [
+     1.4,
+     -1.45,
+     2.3
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Electron flow",
+   "aliases": [
+    "electrons",
+    "current",
+    "electric current",
+    "circuit",
+    "external circuit",
+    "electricity"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "load",
+   "shape": "sphere",
+   "size": [
+    0.14
+   ],
+   "at": [
+    0.8,
+    -0.11,
+    2.3
+   ],
+   "material": "glow-orange",
+   "parent": "circuit"
+  },
+  {
+   "name": "cell-sun-0",
+   "shape": "arrow",
+   "size": [
+    0.7
+   ],
+   "at": [
+    1.8,
+    -0.366,
+    -3.352
+   ],
+   "rotate": [
+    -40.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "sunlight"
+  },
+  {
+   "name": "cell-sun-1",
+   "shape": "arrow",
+   "size": [
+    0.7
+   ],
+   "at": [
+    2.6,
+    -0.366,
+    -3.352
+   ],
+   "rotate": [
+    -40.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "sunlight"
+  }
+ ]
+}

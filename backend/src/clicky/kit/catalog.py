@@ -1,4 +1,5 @@
-"""The models the companion can show at once: hand-built prefabs drawn by the extension's kit.
+"""The models the companion can show at once: hand-built prefabs drawn by the extension's kit, and the ready-made
+library models (kit/library.py) whose parts travel with the directive.
 
 The brain names a prefab (`<show model="jet-engine"/>`), then its parts (`<part name="fan"/>`) and stages
 (`<step name="power"/>`) as it talks. Ids, part names and steps here must match the extension's prefabs exactly
@@ -13,7 +14,7 @@ from dataclasses import dataclass, field
 from functools import cache
 from typing import get_args
 
-from clicky.protocol.kit import Material, Shape
+from clicky.protocol.kit import Material, PartSpec, Shape
 
 
 @dataclass(frozen=True)
@@ -209,6 +210,75 @@ def find_prefab(name: str | None) -> PrefabInfo | None:
     return PREFABS[prefab_id] if prefab_id else None
 
 
+_ARTICLES = frozenset({"a", "an", "the"})
+_WORDS = re.compile(r"[a-z0-9]+")
+MIN_TAIL_KEY = 6               # "simple pendulum" -> pendulum, but "fuel cell" never -> a model called "cell"
+
+
+def model_key(text: str) -> str:
+    """Like _key, without a leading article ("the human heart" == "human heart")."""
+    words = _WORDS.findall(text.lower())
+    while words and words[0] in _ARTICLES:
+        words = words[1:]
+    return "".join(words)
+
+
+@cache
+def _library_infos() -> dict[str, PrefabInfo]:
+    from clicky.kit.library import library
+
+    return {
+        model.id: PrefabInfo(
+            model.id, model.title, "",
+            tuple(PartInfo(part.name, part.label, tuple(part.aliases)) for part in model.parts if part.label),
+            aliases=tuple(model.aliases))
+        for model in library().values() if model.id not in PREFABS
+    }
+
+
+@cache
+def _model_index() -> dict[str, str]:
+    index = {key: prefab_id for key, prefab_id in _BY_KEY.items()}
+    for info in _library_infos().values():
+        for name in (info.id, info.title, *info.aliases):
+            index.setdefault(model_key(name), info.id)
+    return index
+
+
+def model_info(model_id: str | None) -> PrefabInfo | None:
+    """A prefab or a library model by id."""
+    if not model_id:
+        return None
+    return PREFABS.get(model_id) or _library_infos().get(model_id)
+
+
+def find_model(name: str | None) -> PrefabInfo | None:
+    """A prefab or library model by id, title or alias: exactly (ignoring case, punctuation, a leading article and a
+    plural), else by the longest known name the words end with ("old tungsten light bulb" -> the light bulb)."""
+    index = _model_index()
+    words = _WORDS.findall((name or "").lower())
+    while words and words[0] in _ARTICLES:
+        words = words[1:]
+    for start in range(len(words)):
+        key = "".join(words[start:])
+        if start and len(key) < MIN_TAIL_KEY:
+            break
+        for variant in (key, key[:-2] if key.endswith("es") else "", key[:-1] if key.endswith("s") else ""):
+            if variant and variant in index:
+                return model_info(index[variant])
+    return None
+
+
+def library_parts(model_id: str) -> list[PartSpec] | None:
+    """A library model's parts, to send with its directive (None for a prefab, which the extension draws itself)."""
+    if model_id in PREFABS:
+        return None
+    from clicky.kit.library import library
+
+    model = library().get(model_id)
+    return model.specs() if model is not None else None
+
+
 def find_part(prefab: PrefabInfo, name: str | None) -> PartInfo | None:
     """A part of `prefab` by name or label, ignoring case and punctuation ("outer core" -> outer-core)."""
     key = _key(name or "")
@@ -241,7 +311,7 @@ def spot_terms(prefab_id: str) -> tuple[re.Pattern[str], dict[str, str], frozens
     """What lights a part up when the speech says it: its label, its name and its synonyms (plurals too), longest
     first. Returns the pattern, term -> part name, and the leading words of multi-word terms ("split" of "split
     ring"), so speech that ends in them can wait for the rest."""
-    prefab = PREFABS.get(prefab_id)
+    prefab = model_info(prefab_id)
     if prefab is None:
         return None
     terms: dict[str, str] = {}

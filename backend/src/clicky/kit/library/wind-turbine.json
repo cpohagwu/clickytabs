@@ -1,0 +1,752 @@
+{
+ "id": "wind-turbine",
+ "title": "Wind turbine",
+ "aliases": [
+  "wind turbine",
+  "wind generator",
+  "wind mill turbine",
+  "wind power turbine",
+  "windmill generator"
+ ],
+ "parts": [
+  {
+   "name": "foundation",
+   "shape": "cylinder",
+   "size": [
+    1.0,
+    0.4
+   ],
+   "at": [
+    0,
+    -4.2,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Foundation",
+   "aliases": [
+    "concrete foundation",
+    "base",
+    "footing",
+    "concrete base"
+   ]
+  },
+  {
+   "name": "tower",
+   "shape": "lathe",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.3,
+     -4.0,
+     0
+    ],
+    [
+     0.24,
+     -1.5,
+     0
+    ],
+    [
+     0.17,
+     1.25,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    -1.375,
+    0
+   ],
+   "material": "steel",
+   "label": "Tower",
+   "aliases": [
+    "mast",
+    "steel tower",
+    "pole"
+   ]
+  },
+  {
+   "name": "power-cable",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.05,
+     1.2,
+     0.05
+    ],
+    [
+     0.08,
+     -1.4,
+     0.08
+    ],
+    [
+     0.1,
+     -3.9,
+     0.1
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Power cable",
+   "aliases": [
+    "cable",
+    "electricity",
+    "power line",
+    "output cable",
+    "transmission cable"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "yaw-drive",
+   "shape": "gear",
+   "size": [
+    0.3,
+    0.12,
+    22
+   ],
+   "at": [
+    0,
+    1.3,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Yaw drive",
+   "aliases": [
+    "yaw system",
+    "yaw bearing",
+    "yaw motor",
+    "turntable"
+   ]
+  },
+  {
+   "name": "nacelle",
+   "shape": "box",
+   "size": [
+    0.85,
+    0.85,
+    2.3
+   ],
+   "at": [
+    0,
+    1.65,
+    -0.15
+   ],
+   "rotate": [
+    0,
+    12,
+    0
+   ],
+   "material": "glass",
+   "label": "Nacelle",
+   "aliases": [
+    "housing",
+    "nacelle housing",
+    "cover",
+    "machine housing"
+   ]
+  },
+  {
+   "name": "nacelle-floor",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.16,
+    2.35
+   ],
+   "at": [
+    0,
+    -0.45,
+    0
+   ],
+   "material": "plastic-white",
+   "parent": "nacelle"
+  },
+  {
+   "name": "bedplate",
+   "shape": "box",
+   "size": [
+    0.75,
+    0.05,
+    2.2
+   ],
+   "at": [
+    0,
+    -0.4,
+    0
+   ],
+   "material": "dark-steel",
+   "parent": "nacelle"
+  },
+  {
+   "name": "main-shaft",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.85
+   ],
+   "at": [
+    0,
+    -0.15,
+    0.85
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Main shaft",
+   "aliases": [
+    "low-speed shaft",
+    "low speed shaft",
+    "rotor shaft",
+    "shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "nacelle"
+  },
+  {
+   "name": "gearbox",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.8,
+    0.05
+   ],
+   "at": [
+    0,
+    0.02,
+    0.1
+   ],
+   "material": "dark-steel",
+   "label": "Gearbox",
+   "aliases": [
+    "gears",
+    "gear box",
+    "speed-up gears",
+    "gear train"
+   ],
+   "parent": "nacelle"
+  },
+  {
+   "name": "gear-big",
+   "shape": "gear",
+   "size": [
+    0.25,
+    0.35,
+    16
+   ],
+   "at": [
+    0,
+    -0.17,
+    0.2
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "gearbox"
+  },
+  {
+   "name": "gear-small",
+   "shape": "gear",
+   "size": [
+    0.12,
+    0.33,
+    9
+   ],
+   "at": [
+    0,
+    0.18,
+    0.2
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.65
+   },
+   "parent": "gearbox"
+  },
+  {
+   "name": "fast-shaft",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    0.6
+   ],
+   "at": [
+    0,
+    0.2,
+    -0.15
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.65
+   },
+   "parent": "nacelle"
+  },
+  {
+   "name": "generator",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.6
+   ],
+   "at": [
+    0,
+    0.2,
+    -0.7
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "copper",
+   "label": "Generator",
+   "aliases": [
+    "dynamo",
+    "alternator",
+    "electric generator"
+   ],
+   "parent": "nacelle"
+  },
+  {
+   "name": "generator-core",
+   "shape": "cylinder",
+   "size": [
+    0.11,
+    0.66
+   ],
+   "at": [
+    0,
+    0.2,
+    -0.7
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.65
+   },
+   "parent": "nacelle"
+  },
+  {
+   "name": "anemometer",
+   "shape": "cylinder",
+   "size": [
+    0.025,
+    0.3
+   ],
+   "at": [
+    0,
+    0.58,
+    -0.85
+   ],
+   "material": "steel",
+   "label": "Anemometer",
+   "aliases": [
+    "wind vane",
+    "wind sensor",
+    "weather vane",
+    "wind speed sensor"
+   ],
+   "parent": "nacelle"
+  },
+  {
+   "name": "anemometer-cups",
+   "shape": "blades",
+   "size": [
+    0.18,
+    3
+   ],
+   "at": [
+    0,
+    0.17,
+    0
+   ],
+   "material": "plastic-white",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   },
+   "parent": "anemometer"
+  },
+  {
+   "name": "hub",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.4
+   ],
+   "at": [
+    0,
+    0,
+    1.3
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Hub",
+   "aliases": [
+    "rotor hub",
+    "nose cone",
+    "spinner",
+    "rotor"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "nacelle"
+  },
+  {
+   "name": "nose",
+   "shape": "cone",
+   "size": [
+    0.3,
+    0.45
+   ],
+   "at": [
+    0,
+    0.42,
+    0
+   ],
+   "material": "plastic-white",
+   "parent": "hub"
+  },
+  {
+   "name": "blades",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.1,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0,
+    -0.8
+   ],
+   "rotate": [
+    0,
+    90,
+    0
+   ],
+   "material": "steel",
+   "label": "Blades",
+   "aliases": [
+    "blade",
+    "rotor blades",
+    "turbine blades",
+    "sails"
+   ],
+   "parent": "hub"
+  },
+  {
+   "name": "blade-tip-1",
+   "shape": "box",
+   "size": [
+    1.55,
+    0.08,
+    0.32
+   ],
+   "at": [
+    1.3,
+    0,
+    0
+   ],
+   "material": "steel",
+   "parent": "blades"
+  },
+  {
+   "name": "blade-band-1",
+   "shape": "box",
+   "size": [
+    0.35,
+    0.095,
+    0.34
+   ],
+   "at": [
+    2.0,
+    0,
+    0
+   ],
+   "material": "plastic-red",
+   "parent": "blades"
+  },
+  {
+   "name": "blade-2",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.1,
+    0.5
+   ],
+   "at": [
+    0.693,
+    0,
+    0.4
+   ],
+   "rotate": [
+    0,
+    -30,
+    0
+   ],
+   "material": "steel",
+   "parent": "hub"
+  },
+  {
+   "name": "blade-tip-2",
+   "shape": "box",
+   "size": [
+    1.55,
+    0.08,
+    0.32
+   ],
+   "at": [
+    1.3,
+    0,
+    0
+   ],
+   "material": "steel",
+   "parent": "blade-2"
+  },
+  {
+   "name": "blade-band-2",
+   "shape": "box",
+   "size": [
+    0.35,
+    0.095,
+    0.34
+   ],
+   "at": [
+    2.0,
+    0,
+    0
+   ],
+   "material": "plastic-red",
+   "parent": "blade-2"
+  },
+  {
+   "name": "blade-3",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.1,
+    0.5
+   ],
+   "at": [
+    -0.693,
+    0,
+    0.4
+   ],
+   "rotate": [
+    0,
+    -150,
+    0
+   ],
+   "material": "steel",
+   "parent": "hub"
+  },
+  {
+   "name": "blade-tip-3",
+   "shape": "box",
+   "size": [
+    1.55,
+    0.08,
+    0.32
+   ],
+   "at": [
+    1.3,
+    0,
+    0
+   ],
+   "material": "steel",
+   "parent": "blade-3"
+  },
+  {
+   "name": "blade-band-3",
+   "shape": "box",
+   "size": [
+    0.35,
+    0.095,
+    0.34
+   ],
+   "at": [
+    2.0,
+    0,
+    0
+   ],
+   "material": "plastic-red",
+   "parent": "blade-3"
+  },
+  {
+   "name": "wind",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     2.02,
+     2.55,
+     3.251
+    ],
+    [
+     1.771,
+     2.55,
+     2.077
+    ],
+    [
+     1.563,
+     2.55,
+     1.099
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Wind",
+   "aliases": [
+    "air flow",
+    "airflow",
+    "moving air",
+    "breeze"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.9
+   }
+  },
+  {
+   "name": "wind-2",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -0.425,
+     1.15,
+     3.771
+    ],
+    [
+     -0.675,
+     1.15,
+     2.597
+    ],
+    [
+     -0.883,
+     1.15,
+     1.619
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.9
+   },
+   "parent": "wind"
+  },
+  {
+   "name": "wind-3",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     1.14,
+     3.55,
+     3.438
+    ],
+    [
+     0.89,
+     3.55,
+     2.264
+    ],
+    [
+     0.682,
+     3.55,
+     1.286
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.9
+   },
+   "parent": "wind"
+  },
+  {
+   "name": "wind-4",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.553,
+     0.05,
+     3.563
+    ],
+    [
+     0.303,
+     0.05,
+     2.389
+    ],
+    [
+     0.095,
+     0.05,
+     1.411
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.9
+   },
+   "parent": "wind"
+  }
+ ]
+}

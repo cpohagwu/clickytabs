@@ -1,0 +1,840 @@
+{
+ "id": "spine",
+ "title": "Spine segment",
+ "aliases": [
+  "backbone",
+  "spine",
+  "vertebral column",
+  "spinal column",
+  "vertebrae",
+  "human spine"
+ ],
+ "parts": [
+  {
+   "name": "vertebra-0",
+   "shape": "lathe",
+   "size": [
+    0.039
+   ],
+   "points": [
+    [
+     0.0,
+     -0.455,
+     0
+    ],
+    [
+     1.04,
+     -0.455,
+     0
+    ],
+    [
+     0.894,
+     -0.227,
+     0
+    ],
+    [
+     0.832,
+     0.0,
+     0
+    ],
+    [
+     0.894,
+     0.227,
+     0
+    ],
+    [
+     1.04,
+     0.455,
+     0
+    ],
+    [
+     0.0,
+     0.455,
+     0
+    ]
+   ],
+   "at": [
+    -0.648,
+    1.989,
+    0.302
+   ],
+   "rotate": [
+    0.0,
+    -65.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Vertebrae",
+   "aliases": [
+    "vertebra",
+    "vertebral body",
+    "vertebral bodies",
+    "spine bones"
+   ]
+  },
+  {
+   "name": "arch-0",
+   "shape": "torus",
+   "size": [
+    0.442,
+    0.247
+   ],
+   "at": [
+    0.73,
+    1.989,
+    -0.341
+   ],
+   "rotate": [
+    0.0,
+    -65.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Vertebral arch",
+   "aliases": [
+    "lamina",
+    "pedicle",
+    "spinal canal",
+    "vertebral foramen"
+   ]
+  },
+  {
+   "name": "spinous-0",
+   "shape": "capsule",
+   "size": [
+    0.169,
+    0.888
+   ],
+   "at": [
+    1.673,
+    1.599,
+    -0.78
+   ],
+   "rotate": [
+    -104.796,
+    28.708,
+    -61.194
+   ],
+   "material": "plastic-white",
+   "label": "Spinous processes",
+   "aliases": [
+    "spinous process",
+    "spines",
+    "bumps of the back"
+   ]
+  },
+  {
+   "name": "transverse-0",
+   "shape": "capsule",
+   "size": [
+    0.117,
+    0.613
+   ],
+   "at": [
+    1.321,
+    2.087,
+    0.388
+   ],
+   "rotate": [
+    -85.169,
+    -10.238,
+    -131.545
+   ],
+   "material": "plastic-white",
+   "label": "Transverse processes",
+   "aliases": [
+    "transverse process",
+    "side wings"
+   ]
+  },
+  {
+   "name": "transverse-0-far",
+   "shape": "capsule",
+   "size": [
+    0.117,
+    0.613
+   ],
+   "at": [
+    0.552,
+    2.087,
+    -1.262
+   ],
+   "rotate": [
+    -85.169,
+    -10.238,
+    2.412
+   ],
+   "material": "plastic-white"
+  },
+  {
+   "name": "vertebra-1",
+   "shape": "lathe",
+   "size": [
+    0.039
+   ],
+   "points": [
+    [
+     0.0,
+     -0.455,
+     0
+    ],
+    [
+     1.04,
+     -0.455,
+     0
+    ],
+    [
+     0.894,
+     -0.227,
+     0
+    ],
+    [
+     0.832,
+     0.0,
+     0
+    ],
+    [
+     0.894,
+     0.227,
+     0
+    ],
+    [
+     1.04,
+     0.455,
+     0
+    ],
+    [
+     0.0,
+     0.455,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -1.326,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "vertebra-0"
+  },
+  {
+   "name": "arch-1",
+   "shape": "torus",
+   "size": [
+    0.442,
+    0.247
+   ],
+   "at": [
+    0.0,
+    -1.326,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "arch-0"
+  },
+  {
+   "name": "spinous-1",
+   "shape": "capsule",
+   "size": [
+    0.169,
+    0.888
+   ],
+   "at": [
+    0.0,
+    0.703,
+    -1.124
+   ],
+   "material": "plastic-white",
+   "parent": "spinous-0"
+  },
+  {
+   "name": "transverse-1",
+   "shape": "capsule",
+   "size": [
+    0.117,
+    0.613
+   ],
+   "at": [
+    0.239,
+    -0.102,
+    -1.3
+   ],
+   "material": "plastic-white",
+   "parent": "transverse-0"
+  },
+  {
+   "name": "transverse-1-far",
+   "shape": "capsule",
+   "size": [
+    0.117,
+    0.613
+   ],
+   "at": [
+    0.552,
+    0.76,
+    -1.262
+   ],
+   "rotate": [
+    -85.169,
+    -10.238,
+    2.412
+   ],
+   "material": "plastic-white"
+  },
+  {
+   "name": "vertebra-2",
+   "shape": "lathe",
+   "size": [
+    0.039
+   ],
+   "points": [
+    [
+     0.0,
+     -0.455,
+     0
+    ],
+    [
+     1.04,
+     -0.455,
+     0
+    ],
+    [
+     0.894,
+     -0.227,
+     0
+    ],
+    [
+     0.832,
+     0.0,
+     0
+    ],
+    [
+     0.894,
+     0.227,
+     0
+    ],
+    [
+     1.04,
+     0.455,
+     0
+    ],
+    [
+     0.0,
+     0.455,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -2.652,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "vertebra-0"
+  },
+  {
+   "name": "arch-2",
+   "shape": "torus",
+   "size": [
+    0.442,
+    0.247
+   ],
+   "at": [
+    0.0,
+    -2.652,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "arch-0"
+  },
+  {
+   "name": "spinous-2",
+   "shape": "capsule",
+   "size": [
+    0.169,
+    0.888
+   ],
+   "at": [
+    0.0,
+    1.406,
+    -2.249
+   ],
+   "material": "plastic-white",
+   "parent": "spinous-0"
+  },
+  {
+   "name": "transverse-2",
+   "shape": "capsule",
+   "size": [
+    0.117,
+    0.613
+   ],
+   "at": [
+    0.479,
+    -0.203,
+    -2.6
+   ],
+   "material": "plastic-white",
+   "parent": "transverse-0"
+  },
+  {
+   "name": "transverse-2-far",
+   "shape": "capsule",
+   "size": [
+    0.117,
+    0.613
+   ],
+   "at": [
+    0.552,
+    -0.566,
+    -1.262
+   ],
+   "rotate": [
+    -85.169,
+    -10.238,
+    2.412
+   ],
+   "material": "plastic-white"
+  },
+  {
+   "name": "vertebra-3",
+   "shape": "lathe",
+   "size": [
+    0.039
+   ],
+   "points": [
+    [
+     0.0,
+     -0.455,
+     0
+    ],
+    [
+     1.04,
+     -0.455,
+     0
+    ],
+    [
+     0.894,
+     -0.227,
+     0
+    ],
+    [
+     0.832,
+     0.0,
+     0
+    ],
+    [
+     0.894,
+     0.227,
+     0
+    ],
+    [
+     1.04,
+     0.455,
+     0
+    ],
+    [
+     0.0,
+     0.455,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -3.978,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "vertebra-0"
+  },
+  {
+   "name": "arch-3",
+   "shape": "torus",
+   "size": [
+    0.442,
+    0.247
+   ],
+   "at": [
+    0.0,
+    -3.978,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "arch-0"
+  },
+  {
+   "name": "spinous-3",
+   "shape": "capsule",
+   "size": [
+    0.169,
+    0.888
+   ],
+   "at": [
+    0.0,
+    2.108,
+    -3.373
+   ],
+   "material": "plastic-white",
+   "parent": "spinous-0"
+  },
+  {
+   "name": "transverse-3",
+   "shape": "capsule",
+   "size": [
+    0.117,
+    0.613
+   ],
+   "at": [
+    0.718,
+    -0.305,
+    -3.901
+   ],
+   "material": "plastic-white",
+   "parent": "transverse-0"
+  },
+  {
+   "name": "transverse-3-far",
+   "shape": "capsule",
+   "size": [
+    0.117,
+    0.613
+   ],
+   "at": [
+    0.552,
+    -1.892,
+    -1.262
+   ],
+   "rotate": [
+    -85.169,
+    -10.238,
+    2.412
+   ],
+   "material": "plastic-white"
+  },
+  {
+   "name": "disc-0",
+   "shape": "cylinder",
+   "size": [
+    0.884,
+    0.351
+   ],
+   "at": [
+    -0.648,
+    1.326,
+    0.302
+   ],
+   "rotate": [
+    0.0,
+    -65.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Intervertebral discs",
+   "aliases": [
+    "disc",
+    "discs",
+    "spinal disc",
+    "intervertebral disc",
+    "nucleus pulposus",
+    "cushion"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.1
+   }
+  },
+  {
+   "name": "disc-1",
+   "shape": "cylinder",
+   "size": [
+    0.884,
+    0.351
+   ],
+   "at": [
+    0.0,
+    -1.326,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.1
+   },
+   "parent": "disc-0"
+  },
+  {
+   "name": "disc-2",
+   "shape": "cylinder",
+   "size": [
+    0.884,
+    0.351
+   ],
+   "at": [
+    0.0,
+    -2.652,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.1
+   },
+   "parent": "disc-0"
+  },
+  {
+   "name": "spinal-cord",
+   "shape": "tube",
+   "size": [
+    0.169
+   ],
+   "points": [
+    [
+     0.73,
+     2.99,
+     -0.341
+    ],
+    [
+     0.73,
+     1.04,
+     -0.341
+    ],
+    [
+     0.73,
+     -1.04,
+     -0.341
+    ],
+    [
+     0.73,
+     -2.99,
+     -0.341
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Spinal cord",
+   "aliases": [
+    "cord",
+    "nerve cord"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "spinal-nerves",
+   "shape": "tube",
+   "size": [
+    0.078
+   ],
+   "points": [
+    [
+     0.813,
+     1.326,
+     -0.164
+    ],
+    [
+     0.856,
+     1.261,
+     0.39
+    ],
+    [
+     0.922,
+     1.001,
+     1.148
+    ],
+    [
+     1.071,
+     0.676,
+     2.082
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Spinal nerves",
+   "aliases": [
+    "spinal nerve",
+    "nerves",
+    "nerve",
+    "nerve roots"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "nerve-0-far",
+   "shape": "tube",
+   "size": [
+    0.078
+   ],
+   "points": [
+    [
+     0.648,
+     1.326,
+     -0.517
+    ],
+    [
+     0.252,
+     1.261,
+     -0.906
+    ],
+    [
+     -0.286,
+     1.001,
+     -1.444
+    ],
+    [
+     -0.906,
+     0.676,
+     -2.159
+    ]
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "nerve-1-near",
+   "shape": "tube",
+   "size": [
+    0.078
+   ],
+   "points": [
+    [
+     0.813,
+     0.0,
+     -0.164
+    ],
+    [
+     0.856,
+     -0.065,
+     0.39
+    ],
+    [
+     0.922,
+     -0.325,
+     1.148
+    ],
+    [
+     1.071,
+     -0.65,
+     2.082
+    ]
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "spinal-nerves"
+  },
+  {
+   "name": "nerve-1-far",
+   "shape": "tube",
+   "size": [
+    0.078
+   ],
+   "points": [
+    [
+     0.648,
+     0.0,
+     -0.517
+    ],
+    [
+     0.252,
+     -0.065,
+     -0.906
+    ],
+    [
+     -0.286,
+     -0.325,
+     -1.444
+    ],
+    [
+     -0.906,
+     -0.65,
+     -2.159
+    ]
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "nerve-2-near",
+   "shape": "tube",
+   "size": [
+    0.078
+   ],
+   "points": [
+    [
+     0.813,
+     -1.326,
+     -0.164
+    ],
+    [
+     0.856,
+     -1.391,
+     0.39
+    ],
+    [
+     0.922,
+     -1.651,
+     1.148
+    ],
+    [
+     1.071,
+     -1.976,
+     2.082
+    ]
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "spinal-nerves"
+  },
+  {
+   "name": "nerve-2-far",
+   "shape": "tube",
+   "size": [
+    0.078
+   ],
+   "points": [
+    [
+     0.648,
+     -1.326,
+     -0.517
+    ],
+    [
+     0.252,
+     -1.391,
+     -0.906
+    ],
+    [
+     -0.286,
+     -1.651,
+     -1.444
+    ],
+    [
+     -0.906,
+     -1.976,
+     -2.159
+    ]
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  }
+ ]
+}

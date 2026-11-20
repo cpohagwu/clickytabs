@@ -1,0 +1,440 @@
+{
+ "id": "geyser",
+ "title": "Geyser",
+ "aliases": [
+  "hot spring geyser",
+  "erupting geyser",
+  "old faithful"
+ ],
+ "parts": [
+  {
+   "name": "rock-left",
+   "shape": "box",
+   "size": [
+    3.0,
+    3.2,
+    3.0
+   ],
+   "at": [
+    -2.8,
+    -1.4,
+    0
+   ],
+   "material": "steel",
+   "label": "Rock",
+   "aliases": [
+    "bedrock",
+    "ground",
+    "crust"
+   ]
+  },
+  {
+   "name": "rock-right",
+   "shape": "box",
+   "size": [
+    3.0,
+    3.2,
+    3.0
+   ],
+   "at": [
+    5.6,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "rock-left"
+  },
+  {
+   "name": "wall-left",
+   "shape": "box",
+   "size": [
+    0.9,
+    1.6,
+    3.0
+   ],
+   "at": [
+    1.85,
+    1.2,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rock-left"
+  },
+  {
+   "name": "wall-right",
+   "shape": "box",
+   "size": [
+    0.9,
+    1.6,
+    3.0
+   ],
+   "at": [
+    3.75,
+    1.2,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rock-left"
+  },
+  {
+   "name": "rim-left",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.2,
+    3.0
+   ],
+   "at": [
+    0.2,
+    1.7,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "rock-left"
+  },
+  {
+   "name": "rim-right",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.2,
+    3.0
+   ],
+   "at": [
+    5.4,
+    1.7,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "rock-left"
+  },
+  {
+   "name": "magma",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.7,
+    3.0
+   ],
+   "at": [
+    0,
+    -2.65,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Hot rock",
+   "aliases": [
+    "magma",
+    "heat source",
+    "hot magma",
+    "volcanic heat"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.04
+   }
+  },
+  {
+   "name": "reservoir",
+   "shape": "box",
+   "size": [
+    2.6,
+    1.3,
+    3.0
+   ],
+   "at": [
+    0,
+    -1.65,
+    0
+   ],
+   "material": "water",
+   "label": "Water reservoir",
+   "aliases": [
+    "reservoir",
+    "underground water",
+    "water chamber",
+    "groundwater",
+    "boiling water"
+   ]
+  },
+  {
+   "name": "conduit",
+   "shape": "box",
+   "size": [
+    0.9,
+    1.4,
+    3.0
+   ],
+   "at": [
+    0,
+    -0.2,
+    0
+   ],
+   "material": "water",
+   "label": "Conduit",
+   "aliases": [
+    "vent",
+    "pipe",
+    "channel",
+    "geyser vent",
+    "narrow channel"
+   ]
+  },
+  {
+   "name": "bubble-0",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    -0.7,
+    -1.9,
+    1.6
+   ],
+   "material": "plastic-white",
+   "label": "Steam bubbles",
+   "aliases": [
+    "bubbles",
+    "steam",
+    "boiling"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.5
+   }
+  },
+  {
+   "name": "bubble-1",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    1.2,
+    0.2,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "bubble-0"
+  },
+  {
+   "name": "bubble-2",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    0.7,
+    0.6,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "bubble-0"
+  },
+  {
+   "name": "bubble-3",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    0.4,
+    1.6,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "bubble-0"
+  },
+  {
+   "name": "heat-0",
+   "shape": "arrow",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -0.8,
+    0.4,
+    1.65
+   ],
+   "material": "glow-orange",
+   "parent": "magma"
+  },
+  {
+   "name": "heat-1",
+   "shape": "arrow",
+   "size": [
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.4,
+    1.65
+   ],
+   "material": "glow-orange",
+   "parent": "magma"
+  },
+  {
+   "name": "heat-2",
+   "shape": "arrow",
+   "size": [
+    0.5
+   ],
+   "at": [
+    0.8,
+    0.4,
+    1.65
+   ],
+   "material": "glow-orange",
+   "parent": "magma"
+  },
+  {
+   "name": "column",
+   "shape": "lathe",
+   "size": [
+    1
+   ],
+   "points": [
+    [
+     0.4,
+     0.4,
+     0
+    ],
+    [
+     0.55,
+     1.5,
+     0
+    ],
+    [
+     1.0,
+     3.0,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    1.8,
+    0
+   ],
+   "material": "glass",
+   "label": "Eruption column",
+   "aliases": [
+    "eruption",
+    "water jet",
+    "jet",
+    "spout",
+    "plume",
+    "water column"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "jet",
+   "shape": "tube",
+   "size": [
+    0.22
+   ],
+   "points": [
+    [
+     0,
+     0.4,
+     0
+    ],
+    [
+     0,
+     1.6,
+     0
+    ],
+    [
+     0,
+     2.6,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -1.8,
+    0.0
+   ],
+   "material": "water",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "column"
+  },
+  {
+   "name": "steam",
+   "shape": "sphere",
+   "size": [
+    0.9
+   ],
+   "at": [
+    0,
+    3.4,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Steam cloud",
+   "aliases": [
+    "steam",
+    "water vapor",
+    "vapour",
+    "mist"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.1
+   }
+  },
+  {
+   "name": "steam-0",
+   "shape": "sphere",
+   "size": [
+    0.6
+   ],
+   "at": [
+    -0.9,
+    -0.2,
+    0.1
+   ],
+   "material": "plastic-white",
+   "parent": "steam"
+  },
+  {
+   "name": "steam-1",
+   "shape": "sphere",
+   "size": [
+    0.6
+   ],
+   "at": [
+    0.9,
+    0.0,
+    0.1
+   ],
+   "material": "plastic-white",
+   "parent": "steam"
+  },
+  {
+   "name": "steam-2",
+   "shape": "sphere",
+   "size": [
+    0.6
+   ],
+   "at": [
+    0.0,
+    0.6,
+    0.1
+   ],
+   "material": "plastic-white",
+   "parent": "steam"
+  }
+ ]
+}

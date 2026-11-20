@@ -1,0 +1,589 @@
+{
+ "id": "honeybee",
+ "title": "Honeybee",
+ "aliases": [
+  "bee",
+  "honey bee",
+  "bee anatomy",
+  "bees",
+  "worker bee"
+ ],
+ "parts": [
+  {
+   "name": "abdomen",
+   "shape": "capsule",
+   "size": [
+    0.95,
+    1.4
+   ],
+   "at": [
+    -2.0,
+    -0.1,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-yellow",
+   "label": "Striped abdomen",
+   "aliases": [
+    "abdomen",
+    "stripes",
+    "striped body",
+    "tail section",
+    "rear"
+   ]
+  },
+  {
+   "name": "stripe-0",
+   "shape": "torus",
+   "size": [
+    0.96,
+    0.11
+   ],
+   "at": [
+    0.0,
+    -0.55,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "abdomen"
+  },
+  {
+   "name": "stripe-1",
+   "shape": "torus",
+   "size": [
+    0.96,
+    0.11
+   ],
+   "material": "plastic-black",
+   "parent": "abdomen"
+  },
+  {
+   "name": "stripe-2",
+   "shape": "torus",
+   "size": [
+    0.96,
+    0.11
+   ],
+   "at": [
+    0.0,
+    0.55,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "abdomen"
+  },
+  {
+   "name": "stinger",
+   "shape": "cone",
+   "size": [
+    0.2,
+    0.9
+   ],
+   "at": [
+    -4.0,
+    -0.2,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "dark-steel",
+   "label": "Stinger",
+   "aliases": [
+    "sting"
+   ]
+  },
+  {
+   "name": "thorax",
+   "shape": "sphere",
+   "size": [
+    1.0
+   ],
+   "at": [
+    0.0,
+    0.1,
+    0
+   ],
+   "material": "brass",
+   "label": "Thorax",
+   "aliases": [
+    "middle section",
+    "fuzzy chest",
+    "chest",
+    "fur"
+   ]
+  },
+  {
+   "name": "head",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    1.45,
+    0.25,
+    0
+   ],
+   "material": "brass",
+   "label": "Head",
+   "aliases": [
+    "bee head"
+   ]
+  },
+  {
+   "name": "eye-near",
+   "shape": "sphere",
+   "size": [
+    0.32
+   ],
+   "at": [
+    1.7,
+    0.45,
+    0.48
+   ],
+   "material": "plastic-black",
+   "label": "Compound eyes",
+   "aliases": [
+    "eyes",
+    "eye",
+    "compound eye"
+   ]
+  },
+  {
+   "name": "eye-far",
+   "shape": "sphere",
+   "size": [
+    0.32
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.96
+   ],
+   "material": "plastic-black",
+   "parent": "eye-near"
+  },
+  {
+   "name": "mouthparts",
+   "shape": "cone",
+   "size": [
+    0.18,
+    0.6
+   ],
+   "at": [
+    2.2,
+    -0.1,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "dark-steel",
+   "label": "Mouthparts",
+   "aliases": [
+    "proboscis",
+    "tongue",
+    "mandibles",
+    "mouth"
+   ]
+  },
+  {
+   "name": "antennae",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.9,
+     0.7,
+     0.2
+    ],
+    [
+     2.4,
+     1.3,
+     0.35
+    ],
+    [
+     3.0,
+     1.55,
+     0.6
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Antennae",
+   "aliases": [
+    "antenna",
+    "feelers",
+    "sensors"
+   ]
+  },
+  {
+   "name": "antenna-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.9,
+     0.7,
+     -0.2
+    ],
+    [
+     2.4,
+     1.3,
+     -0.35
+    ],
+    [
+     3.0,
+     1.55,
+     -0.6
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "antennae"
+  },
+  {
+   "name": "legs",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.55,
+     -0.6,
+     0.35
+    ],
+    [
+     0.7,
+     -1.1,
+     0.95
+    ],
+    [
+     0.5,
+     -1.9,
+     1.3
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Six legs",
+   "aliases": [
+    "legs",
+    "leg",
+    "six legs",
+    "feet"
+   ]
+  },
+  {
+   "name": "leg-0-b",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.55,
+     -0.6,
+     -0.35
+    ],
+    [
+     0.7,
+     -1.1,
+     -0.95
+    ],
+    [
+     0.5,
+     -1.9,
+     -1.3
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-1-a",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.0,
+     -0.6,
+     0.35
+    ],
+    [
+     0.0,
+     -1.1,
+     0.95
+    ],
+    [
+     -0.4,
+     -1.9,
+     1.3
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-1-b",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.0,
+     -0.6,
+     -0.35
+    ],
+    [
+     0.0,
+     -1.1,
+     -0.95
+    ],
+    [
+     -0.4,
+     -1.9,
+     -1.3
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-2-a",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -0.6,
+     -0.6,
+     0.35
+    ],
+    [
+     -0.75,
+     -1.1,
+     0.95
+    ],
+    [
+     -1.35,
+     -1.9,
+     1.3
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-2-b",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -0.6,
+     -0.6,
+     -0.35
+    ],
+    [
+     -0.75,
+     -1.1,
+     -0.95
+    ],
+    [
+     -1.35,
+     -1.9,
+     -1.3
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "legs"
+  },
+  {
+   "name": "pollen-basket",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "at": [
+    -0.55,
+    -1.2,
+    1.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Pollen basket",
+   "aliases": [
+    "pollen",
+    "pollen sac"
+   ],
+   "parent": "legs"
+  },
+  {
+   "name": "pollen-basket-2",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "at": [
+    -0.55,
+    -1.2,
+    -1.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "legs"
+  },
+  {
+   "name": "wing-pivot",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    0.25,
+    0.95,
+    0.3
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "swing",
+    "axis": "x",
+    "speed": 1.4,
+    "amount": 0.5
+   }
+  },
+  {
+   "name": "forewing",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.04,
+    1.0
+   ],
+   "at": [
+    -0.3,
+    0.4,
+    0.75
+   ],
+   "rotate": [
+    -35.0,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Forewings",
+   "aliases": [
+    "front wings",
+    "wings",
+    "wing",
+    "forewing",
+    "large wings"
+   ],
+   "parent": "wing-pivot"
+  },
+  {
+   "name": "hindwing",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.04,
+    0.75
+   ],
+   "at": [
+    -0.8,
+    0.35,
+    0.65
+   ],
+   "rotate": [
+    -35.0,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Hindwings",
+   "aliases": [
+    "back wings",
+    "hind wings",
+    "small wings",
+    "hindwing"
+   ],
+   "parent": "wing-pivot"
+  },
+  {
+   "name": "wing-pivot-b",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    0.25,
+    0.85,
+    -0.3
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "swing",
+    "axis": "x",
+    "speed": 1.4,
+    "amount": 0.5
+   },
+   "parent": "thorax"
+  },
+  {
+   "name": "forewing-b",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.04,
+    1.0
+   ],
+   "at": [
+    -0.3,
+    0.4,
+    -0.75
+   ],
+   "rotate": [
+    35.0,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "wing-pivot-b"
+  },
+  {
+   "name": "hindwing-b",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.04,
+    0.75
+   ],
+   "at": [
+    -0.8,
+    0.35,
+    -0.65
+   ],
+   "rotate": [
+    35.0,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "wing-pivot-b"
+  }
+ ]
+}

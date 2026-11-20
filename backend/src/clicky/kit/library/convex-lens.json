@@ -1,0 +1,335 @@
+{
+ "id": "convex-lens",
+ "title": "Convex lens",
+ "aliases": [
+  "lens",
+  "converging lens",
+  "magnifying lens",
+  "biconvex lens",
+  "focusing lens"
+ ],
+ "parts": [
+  {
+   "name": "lens",
+   "shape": "lathe",
+   "size": [
+    1
+   ],
+   "points": [
+    [
+     0,
+     0.5,
+     0
+    ],
+    [
+     0.5,
+     0.46,
+     0
+    ],
+    [
+     1.0,
+     0.37,
+     0
+    ],
+    [
+     1.5,
+     0.22,
+     0
+    ],
+    [
+     2.0,
+     0.02,
+     0
+    ],
+    [
+     1.5,
+     -0.22,
+     0
+    ],
+    [
+     1.0,
+     -0.37,
+     0
+    ],
+    [
+     0.5,
+     -0.46,
+     0
+    ],
+    [
+     0,
+     -0.5,
+     0
+    ]
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Convex lens",
+   "aliases": [
+    "lens",
+    "glass lens",
+    "converging lens"
+   ]
+  },
+  {
+   "name": "axis",
+   "shape": "box",
+   "size": [
+    9.2,
+    0.03,
+    0.03
+   ],
+   "material": "plastic-black",
+   "label": "Principal axis",
+   "aliases": [
+    "optical axis",
+    "axis",
+    "central axis"
+   ]
+  },
+  {
+   "name": "object",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    -3.6,
+    0.6,
+    0.0
+   ],
+   "material": "plastic-green",
+   "label": "Object",
+   "aliases": [
+    "arrow object",
+    "candle",
+    "thing"
+   ]
+  },
+  {
+   "name": "image",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    3.6,
+    -0.6,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Real image",
+   "aliases": [
+    "image",
+    "inverted image",
+    "upside down image"
+   ]
+  },
+  {
+   "name": "focus-right",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    1.8,
+    0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Focal point",
+   "aliases": [
+    "focus",
+    "focal",
+    "focal length",
+    "focus point",
+    "f"
+   ]
+  },
+  {
+   "name": "focus-left",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -3.6,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "focus-right"
+  },
+  {
+   "name": "ray-parallel",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -3.6,
+     1.2,
+     0
+    ],
+    [
+     0,
+     1.2,
+     0
+    ],
+    [
+     1.8,
+     0,
+     0
+    ],
+    [
+     3.6,
+     -1.2,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Parallel ray",
+   "aliases": [
+    "ray",
+    "light ray",
+    "rays",
+    "parallel rays",
+    "refracted ray",
+    "incoming ray"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "ray-centre",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -3.6,
+     1.2,
+     0
+    ],
+    [
+     3.6,
+     -1.2,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7,
+    "phase": 0.3
+   },
+   "parent": "ray-parallel"
+  },
+  {
+   "name": "ray-focus",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -3.6,
+     1.2,
+     0
+    ],
+    [
+     -1.8,
+     0,
+     0
+    ],
+    [
+     0,
+     -1.2,
+     0
+    ],
+    [
+     3.6,
+     -1.2,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7,
+    "phase": 0.6
+   },
+   "parent": "ray-parallel"
+  },
+  {
+   "name": "holder-stem",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.5,
+    0.3
+   ],
+   "at": [
+    0,
+    -2.2,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Lens holder",
+   "aliases": [
+    "holder",
+    "stand",
+    "mount"
+   ]
+  },
+  {
+   "name": "holder-base",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.12,
+    0.9
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "holder-stem"
+  },
+  {
+   "name": "holder-ring",
+   "shape": "torus",
+   "size": [
+    2.05,
+    0.06
+   ],
+   "at": [
+    0.0,
+    2.2,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "parent": "holder-stem"
+  }
+ ]
+}

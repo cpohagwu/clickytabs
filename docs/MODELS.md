@@ -416,9 +416,10 @@ repair. *Rendered*: the code ran, 20 frames went by without an error, and someth
 Small local models manage simple scenes; for complex 3D scenes, a cloud codegen model or a bigger local one makes the
 difference. Setup: [backend/evals/scenes](../backend/evals/scenes/README.md).
 
-Notes and the eleven catalog models don't depend on the codegen model at all: they are drawn by the extension from
-the brain's tags, the same on every machine, which is why the prompts prefer them to scenes. Only models outside the
-catalog (`<build>`) use the codegen model, and they ask it for a short list of parts rather than a program.
+Notes, the eleven prefabs and the library of 245 ready-made models ([LIBRARY.md](LIBRARY.md)) don't depend on
+the codegen model at all. The extension draws them from the brain's tags, the same on every machine, which is why the
+prompts prefer them to scenes. Only things outside the catalog and the library (`<build>`) use the codegen model, and
+they ask it for a short list of parts rather than a program.
 
 Builds measured (November 2026, reference laptop):
 
@@ -430,7 +431,8 @@ Builds measured (November 2026, reference laptop):
 | `qwen3.5:4b` (4 GB GPU) | Suspension bridge | 10 | - | 92 s |
 
 Claude's builds are recognizable, labelled models; the small local model's are rough sketches (a bulb as a glass
-sphere on a block). For good models of things outside the catalog on a local setup, send codegen to Claude
+sphere on a block). That is why common things are ready-made: a light bulb now comes from the library, at once, on
+any setup. For good models of rarer things on a local setup, send codegen to Claude
 ([Mix local and cloud](#mix-local-and-cloud)).
 
 ### Browser tasks

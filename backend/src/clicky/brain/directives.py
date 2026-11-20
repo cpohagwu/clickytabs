@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
 from clicky.capabilities.base import CoordSpace
-from clicky.kit.catalog import PREFABS, find_part, find_prefab, find_step, spoken_term, spot_terms
+from clicky.kit.catalog import find_model, find_part, find_step, library_parts, model_info, spoken_term, spot_terms
 from clicky.protocol.events import (
     MAX_FLOW_BOXES,
     MAX_NOTE_TEXT_CHARS,
@@ -522,17 +522,16 @@ class DirectiveValidator:
                 self._reject(name, "missing model")
                 return None
             model_id = self._mint("m")
-            prefab = find_prefab(wanted)
-            if prefab is None:                        # not in the catalog: the codegen model describes it
+            prefab = find_model(wanted)
+            if prefab is None:                        # neither a prefab nor in the library: the codegen model builds it
                 self.model = (model_id, None)
                 return BuildRequest(model_id=model_id, title=title or wanted[:1].upper() + wanted[1:], brief=wanted)
-            self.model = (model_id, prefab.id)
-            return ModelDirective(model_id=model_id, prefab=prefab.id, title=title or prefab.title)
+            return self._show(model_id, prefab.id, title or prefab.title)
         if self.model is None:
             self._reject(name, "no model is showing")
             return None
         model_id, prefab_id = self.model
-        prefab = PREFABS.get(prefab_id) if prefab_id else None
+        prefab = model_info(prefab_id)
         if prefab is None:
             self._reject(name, "only catalog models have named parts and steps")
             return None
@@ -548,11 +547,16 @@ class DirectiveValidator:
             return None
         return StepDirective(model_id=model_id, name=step)
 
+    def _show(self, model_id: str, prefab_id: str, title: str) -> ModelDirective:
+        """A prefab, or a library model with its parts."""
+        self.model = (model_id, prefab_id)
+        return ModelDirective(model_id=model_id, prefab=prefab_id, title=title[:80], parts=library_parts(prefab_id))
+
     def spot(self, name: str) -> PartDirective | None:
         """A part of the showing catalog model that the speech named without a tag: lit up all the same."""
         if self.model is None or self.model[1] is None or self._used["model"] >= self._limits["model"]:
             return None
-        prefab = PREFABS.get(self.model[1])
+        prefab = model_info(self.model[1])
         part = find_part(prefab, name) if prefab is not None else None
         if part is None:
             return None
@@ -613,7 +617,7 @@ class DirectiveValidator:
 
     # --------------------------------------------------------------------------------------------- blocks
 
-    def block(self, block: RawBlock) -> TaskRequest | SceneRequest | BuildRequest | None:
+    def block(self, block: RawBlock) -> TaskRequest | SceneRequest | BuildRequest | ModelDirective | None:
         if block.name == "task":
             return self.task(block)
         if block.name == "build":
@@ -629,7 +633,7 @@ class DirectiveValidator:
             return None
         return SceneRequest(kind, title, brief)
 
-    def build(self, block: RawBlock) -> BuildRequest | None:
+    def build(self, block: RawBlock) -> BuildRequest | ModelDirective | None:
         self.stats.total += 1
         title = _line_text(block.attrs.get("title"), 80)
         brief = block.body.strip()[:MAX_BLOCK_CHARS["build"]]
@@ -639,8 +643,11 @@ class DirectiveValidator:
         if not self._admit("build"):
             return None
         model_id = self._mint("m")
-        self.model = (model_id, None)
         self._accept("build")
+        ready = find_model(title) if title else None
+        if ready is not None:                         # a prefab or library model: shown at once, nothing to build
+            return self._show(model_id, ready.id, title)
+        self.model = (model_id, None)
         return BuildRequest(model_id=model_id, title=title or "Model", brief=brief or title)
 
     def task(self, block: RawBlock) -> TaskRequest | None:
@@ -779,7 +786,9 @@ class ReplyParser:
                 request = self.validator.block(event)
                 self._settle(out)
                 self._squeeze = True      # "Sure. <scene>…</scene> It's coming." -> "Sure. It's coming."
-                if request is not None:
+                if isinstance(request, ModelDirective):          # a <build> of a ready-made model: timed like <show>
+                    self._push(DirectiveAt(event.at_char + self._shift, request), out)
+                elif request is not None:
                     self._push(request, out)
         if final:
             self._flush_line(out, final=True)

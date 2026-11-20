@@ -1,0 +1,193 @@
+{
+ "id": "chromosome",
+ "title": "Chromosome",
+ "aliases": [
+  "chromatid",
+  "sister chromatids",
+  "duplicated chromosome"
+ ],
+ "parts": [
+  {
+   "name": "chromatid-a",
+   "shape": "capsule",
+   "size": [
+    0.5,
+    3.6
+   ],
+   "rotate": [
+    0,
+    0,
+    26
+   ],
+   "material": "plastic-red",
+   "label": "Sister chromatids",
+   "aliases": [
+    "chromatid",
+    "chromatids",
+    "sister chromatid",
+    "arms",
+    "copies"
+   ]
+  },
+  {
+   "name": "chromatid-b",
+   "shape": "capsule",
+   "size": [
+    0.5,
+    3.6
+   ],
+   "rotate": [
+    0,
+    0,
+    -26
+   ],
+   "material": "plastic-yellow"
+  },
+  {
+   "name": "coil-a",
+   "shape": "helix",
+   "size": [
+    0.6,
+    4.5,
+    8
+   ],
+   "material": "plastic-blue",
+   "label": "Coiled DNA",
+   "aliases": [
+    "dna",
+    "coil",
+    "coiled dna",
+    "chromatin",
+    "tightly packed dna",
+    "histones",
+    "gene"
+   ],
+   "parent": "chromatid-a"
+  },
+  {
+   "name": "coil-b",
+   "shape": "helix",
+   "size": [
+    0.6,
+    4.5,
+    8
+   ],
+   "material": "plastic-blue",
+   "parent": "chromatid-b"
+  },
+  {
+   "name": "centromere",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "material": "plastic-black",
+   "label": "Centromere",
+   "aliases": [
+    "constriction",
+    "pinch point",
+    "kinetochore",
+    "waist"
+   ]
+  },
+  {
+   "name": "kinetochore",
+   "shape": "torus",
+   "size": [
+    0.62,
+    0.14
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "centromere"
+  },
+  {
+   "name": "telomere-0",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    -2.25,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -26.0
+   ],
+   "material": "plastic-white",
+   "label": "Telomeres",
+   "aliases": [
+    "telomere",
+    "chromosome ends",
+    "end caps",
+    "caps",
+    "tips"
+   ],
+   "parent": "chromatid-a"
+  },
+  {
+   "name": "telomere-1",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    2.25,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -26.0
+   ],
+   "material": "plastic-white",
+   "parent": "chromatid-a"
+  },
+  {
+   "name": "telomere-2",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    -2.25,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    26.0
+   ],
+   "material": "plastic-white",
+   "parent": "chromatid-b"
+  },
+  {
+   "name": "telomere-3",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    2.25,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    26.0
+   ],
+   "material": "plastic-white",
+   "parent": "chromatid-b"
+  }
+ ]
+}

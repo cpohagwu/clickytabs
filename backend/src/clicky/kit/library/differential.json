@@ -1,0 +1,409 @@
+{
+ "id": "differential",
+ "title": "Car differential",
+ "aliases": [
+  "differential",
+  "diff",
+  "open differential",
+  "axle differential",
+  "rear differential",
+  "differential gear"
+ ],
+ "parts": [
+  {
+   "name": "carrier",
+   "shape": "sphere",
+   "size": [
+    1.25
+   ],
+   "at": [
+    0.516,
+    0.0,
+    -0.737
+   ],
+   "rotate": [
+    0.0,
+    -35.0,
+    -90.0
+   ],
+   "material": "glass",
+   "label": "Differential case",
+   "aliases": [
+    "carrier",
+    "case",
+    "diff case",
+    "differential carrier",
+    "cage"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.25
+   }
+  },
+  {
+   "name": "cross-pin",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Cross pin",
+   "aliases": [
+    "pin",
+    "spider shaft",
+    "pinion shaft pin"
+   ],
+   "parent": "carrier"
+  },
+  {
+   "name": "spider-gears",
+   "shape": "gear",
+   "size": [
+    0.55,
+    0.25,
+    11
+   ],
+   "at": [
+    0.0,
+    0.7,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Spider gears",
+   "aliases": [
+    "spider gear",
+    "spiders",
+    "planet gears",
+    "differential pinions"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.4
+   },
+   "parent": "cross-pin"
+  },
+  {
+   "name": "spider-gear-2",
+   "shape": "gear",
+   "size": [
+    0.55,
+    0.25,
+    11
+   ],
+   "at": [
+    0.0,
+    -1.4,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.8
+   },
+   "parent": "spider-gears"
+  },
+  {
+   "name": "ring-gear",
+   "shape": "gear",
+   "size": [
+    1.9,
+    0.3,
+    41
+   ],
+   "at": [
+    -0.549,
+    0.0,
+    -1.483
+   ],
+   "rotate": [
+    0.0,
+    -35.0,
+    -90.0
+   ],
+   "material": "brass",
+   "label": "Ring gear",
+   "aliases": [
+    "crown wheel",
+    "crown gear",
+    "ring"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.25
+   }
+  },
+  {
+   "name": "pinion-shaft",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    1.9
+   ],
+   "at": [
+    -1.565,
+    0.0,
+    1.102
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    35.0
+   ],
+   "material": "steel",
+   "label": "Drive shaft",
+   "aliases": [
+    "driveshaft",
+    "propeller shaft",
+    "prop shaft",
+    "input shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.9
+   }
+  },
+  {
+   "name": "pinion",
+   "shape": "gear",
+   "size": [
+    0.5,
+    0.3,
+    11
+   ],
+   "at": [
+    0.0,
+    -1.1,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Pinion gear",
+   "aliases": [
+    "pinion",
+    "drive pinion",
+    "pinion gear"
+   ],
+   "parent": "pinion-shaft"
+  },
+  {
+   "name": "yoke",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.14
+   ],
+   "at": [
+    0.0,
+    0.98,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "pinion-shaft"
+  },
+  {
+   "name": "axle-left",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    2.2
+   ],
+   "at": [
+    -0.958,
+    0.0,
+    -1.77
+   ],
+   "rotate": [
+    0.0,
+    -35.0,
+    -90.0
+   ],
+   "material": "steel",
+   "label": "Axle shafts",
+   "aliases": [
+    "axles",
+    "axle",
+    "half shafts",
+    "left axle",
+    "right axle"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.15
+   }
+  },
+  {
+   "name": "axle-right",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    2.2
+   ],
+   "at": [
+    0.0,
+    3.6,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.2
+   },
+   "parent": "axle-left"
+  },
+  {
+   "name": "side-gears",
+   "shape": "gear",
+   "size": [
+    0.55,
+    0.22,
+    12
+   ],
+   "at": [
+    0.0,
+    1.12,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Side gears",
+   "aliases": [
+    "side gear",
+    "axle gears",
+    "sun gears"
+   ],
+   "parent": "axle-left"
+  },
+  {
+   "name": "side-gear-right",
+   "shape": "gear",
+   "size": [
+    0.55,
+    0.22,
+    12
+   ],
+   "at": [
+    0.0,
+    1.36,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.2
+   },
+   "parent": "side-gears"
+  },
+  {
+   "name": "wheels",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    0.4
+   ],
+   "at": [
+    0.0,
+    -1.2,
+    0.0
+   ],
+   "material": "rubber",
+   "label": "Wheels",
+   "aliases": [
+    "wheel",
+    "tyres",
+    "tires",
+    "inner wheel",
+    "outer wheel"
+   ],
+   "parent": "axle-left"
+  },
+  {
+   "name": "tyre-right",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    0.4
+   ],
+   "at": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "material": "rubber",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.2
+   },
+   "parent": "wheels"
+  },
+  {
+   "name": "rim-left",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.42
+   ],
+   "material": "steel",
+   "parent": "wheels"
+  },
+  {
+   "name": "spoke-left",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.7,
+    0.12
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "parent": "wheels"
+  },
+  {
+   "name": "rim-right",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.42
+   ],
+   "material": "steel",
+   "parent": "tyre-right"
+  },
+  {
+   "name": "spoke-right",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.7,
+    0.12
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "parent": "tyre-right"
+  }
+ ]
+}

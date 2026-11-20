@@ -10,7 +10,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
 
-from clicky.protocol.kit import PartSpec
+from clicky.protocol.kit import MAX_PARTS, PartSpec
 from clicky.protocol.page import PageBudget, PageContext
 
 
@@ -102,12 +102,21 @@ class EraseDirective(Event):
 
 
 class ModelDirective(Event):
-    """Show a model from the catalog (`prefab`), floating in front of the page."""
+    """Show a model from the catalog (`prefab`), floating in front of the page. A ready-made library model comes with
+    its `parts` (kit parts, as in a build), drawn all at once; a prefab has none (the extension draws it)."""
 
     kind: Literal["model"] = "model"
     model_id: str = Field(pattern=NOTE_ID_PATTERN)
     prefab: str = Field(max_length=40)
     title: str | None = Field(default=None, max_length=80)
+    parts: list[PartSpec] | None = None
+
+    @field_validator("parts")
+    @classmethod
+    def _few_parts(cls, value: list[PartSpec] | None) -> list[PartSpec] | None:
+        if value is not None and not 1 <= len(value) <= MAX_PARTS:
+            raise ValueError(f"1 to {MAX_PARTS} parts")
+        return value
 
 
 class PartDirective(Event):

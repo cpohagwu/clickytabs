@@ -225,6 +225,12 @@ export function startKit(init: { canvas: OffscreenCanvas | HTMLCanvasElement; wi
     handle(op) {
       switch (op.op) {
         case 'show': {
+          if (op.parts) {                      // a library model: its parts, all at once, labelled as they are named
+            const assembly = new BuildAssembly();
+            for (const part of op.parts) assembly.add(part);
+            begin(op.modelId, assembly.model, assembly);
+            return;
+          }
           const def = prefabDef(op.prefab);
           if (!def) post({ type: 'kit.error', modelId: op.modelId, message: `unknown model ${op.prefab}` });
           begin(op.modelId, def ? def.build() : placeholderModel(), null);

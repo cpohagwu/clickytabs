@@ -1,0 +1,1002 @@
+{
+ "id": "roman-aqueduct",
+ "title": "Roman aqueduct",
+ "aliases": [
+  "aqueduct",
+  "pont du gard",
+  "ancient aqueduct"
+ ],
+ "parts": [
+  {
+   "name": "ground",
+   "shape": "box",
+   "size": [
+    9.4,
+    0.2,
+    2.4
+   ],
+   "at": [
+    0,
+    -2.2,
+    0
+   ],
+   "material": "leaf",
+   "label": "Valley",
+   "aliases": [
+    "ground",
+    "land",
+    "hillside",
+    "terrain"
+   ]
+  },
+  {
+   "name": "pier-lower-0",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.8,
+    0.9
+   ],
+   "at": [
+    -4,
+    -1.2,
+    0
+   ],
+   "material": "steel",
+   "label": "Piers",
+   "aliases": [
+    "pier",
+    "pillars",
+    "pillar",
+    "columns",
+    "supports"
+   ]
+  },
+  {
+   "name": "pier-lower-1",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.8,
+    0.9
+   ],
+   "at": [
+    2.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-lower-2",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.8,
+    0.9
+   ],
+   "at": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-lower-3",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.8,
+    0.9
+   ],
+   "at": [
+    6.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-lower-4",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.8,
+    0.9
+   ],
+   "at": [
+    8.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "arches-lower",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     -3.75,
+     -1.05,
+     0.5
+    ],
+    [
+     -3.53,
+     -0.52,
+     0.5
+    ],
+    [
+     -3.0,
+     -0.3,
+     0.5
+    ],
+    [
+     -2.47,
+     -0.52,
+     0.5
+    ],
+    [
+     -2.25,
+     -1.05,
+     0.5
+    ],
+    [
+     -2.25,
+     -2.08,
+     0.5
+    ],
+    [
+     -1.75,
+     -2.08,
+     0.5
+    ],
+    [
+     -1.75,
+     -1.05,
+     0.5
+    ],
+    [
+     -1.53,
+     -0.52,
+     0.5
+    ],
+    [
+     -1.0,
+     -0.3,
+     0.5
+    ],
+    [
+     -0.47,
+     -0.52,
+     0.5
+    ],
+    [
+     -0.25,
+     -1.05,
+     0.5
+    ],
+    [
+     -0.25,
+     -2.08,
+     0.5
+    ],
+    [
+     0.25,
+     -2.08,
+     0.5
+    ],
+    [
+     0.25,
+     -1.05,
+     0.5
+    ],
+    [
+     0.47,
+     -0.52,
+     0.5
+    ],
+    [
+     1.0,
+     -0.3,
+     0.5
+    ],
+    [
+     1.53,
+     -0.52,
+     0.5
+    ],
+    [
+     1.75,
+     -1.05,
+     0.5
+    ],
+    [
+     1.75,
+     -2.08,
+     0.5
+    ],
+    [
+     2.25,
+     -2.08,
+     0.5
+    ],
+    [
+     2.25,
+     -1.05,
+     0.5
+    ],
+    [
+     2.47,
+     -0.52,
+     0.5
+    ],
+    [
+     3.0,
+     -0.3,
+     0.5
+    ],
+    [
+     3.53,
+     -0.52,
+     0.5
+    ],
+    [
+     3.75,
+     -1.05,
+     0.5
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Arches",
+   "aliases": [
+    "arch",
+    "round arches",
+    "tiers of arches",
+    "arcade",
+    "semicircular arches",
+    "roman arches",
+    "tiers"
+   ]
+  },
+  {
+   "name": "pier-middle-0",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.2,
+    0.9
+   ],
+   "at": [
+    0.0,
+    1.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-middle-1",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.2,
+    0.9
+   ],
+   "at": [
+    2.0,
+    1.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-middle-2",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.2,
+    0.9
+   ],
+   "at": [
+    4.0,
+    1.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-middle-3",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.2,
+    0.9
+   ],
+   "at": [
+    6.0,
+    1.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-middle-4",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.2,
+    0.9
+   ],
+   "at": [
+    8.0,
+    1.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "arches-middle",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     -3.75,
+     0.15,
+     0.5
+    ],
+    [
+     -3.53,
+     0.68,
+     0.5
+    ],
+    [
+     -3.0,
+     0.9,
+     0.5
+    ],
+    [
+     -2.47,
+     0.68,
+     0.5
+    ],
+    [
+     -2.25,
+     0.15,
+     0.5
+    ],
+    [
+     -2.25,
+     -0.28,
+     0.5
+    ],
+    [
+     -1.75,
+     -0.28,
+     0.5
+    ],
+    [
+     -1.75,
+     0.15,
+     0.5
+    ],
+    [
+     -1.53,
+     0.68,
+     0.5
+    ],
+    [
+     -1.0,
+     0.9,
+     0.5
+    ],
+    [
+     -0.47,
+     0.68,
+     0.5
+    ],
+    [
+     -0.25,
+     0.15,
+     0.5
+    ],
+    [
+     -0.25,
+     -0.28,
+     0.5
+    ],
+    [
+     0.25,
+     -0.28,
+     0.5
+    ],
+    [
+     0.25,
+     0.15,
+     0.5
+    ],
+    [
+     0.47,
+     0.68,
+     0.5
+    ],
+    [
+     1.0,
+     0.9,
+     0.5
+    ],
+    [
+     1.53,
+     0.68,
+     0.5
+    ],
+    [
+     1.75,
+     0.15,
+     0.5
+    ],
+    [
+     1.75,
+     -0.28,
+     0.5
+    ],
+    [
+     2.25,
+     -0.28,
+     0.5
+    ],
+    [
+     2.25,
+     0.15,
+     0.5
+    ],
+    [
+     2.47,
+     0.68,
+     0.5
+    ],
+    [
+     3.0,
+     0.9,
+     0.5
+    ],
+    [
+     3.53,
+     0.68,
+     0.5
+    ],
+    [
+     3.75,
+     0.15,
+     0.5
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "arches-lower"
+  },
+  {
+   "name": "pier-upper-0",
+   "shape": "box",
+   "size": [
+    0.24,
+    0.8,
+    0.9
+   ],
+   "at": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-upper-1",
+   "shape": "box",
+   "size": [
+    0.24,
+    0.8,
+    0.9
+   ],
+   "at": [
+    1.0,
+    2.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-upper-2",
+   "shape": "box",
+   "size": [
+    0.24,
+    0.8,
+    0.9
+   ],
+   "at": [
+    2.0,
+    2.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-upper-3",
+   "shape": "box",
+   "size": [
+    0.24,
+    0.8,
+    0.9
+   ],
+   "at": [
+    3.0,
+    2.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-upper-4",
+   "shape": "box",
+   "size": [
+    0.24,
+    0.8,
+    0.9
+   ],
+   "at": [
+    4.0,
+    2.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-upper-5",
+   "shape": "box",
+   "size": [
+    0.24,
+    0.8,
+    0.9
+   ],
+   "at": [
+    5.0,
+    2.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-upper-6",
+   "shape": "box",
+   "size": [
+    0.24,
+    0.8,
+    0.9
+   ],
+   "at": [
+    6.0,
+    2.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-upper-7",
+   "shape": "box",
+   "size": [
+    0.24,
+    0.8,
+    0.9
+   ],
+   "at": [
+    7.0,
+    2.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "pier-upper-8",
+   "shape": "box",
+   "size": [
+    0.24,
+    0.8,
+    0.9
+   ],
+   "at": [
+    8.0,
+    2.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "arches-upper",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     -3.88,
+     1.32,
+     0.5
+    ],
+    [
+     -3.69,
+     1.649,
+     0.5
+    ],
+    [
+     -3.31,
+     1.649,
+     0.5
+    ],
+    [
+     -3.12,
+     1.32,
+     0.5
+    ],
+    [
+     -3.12,
+     0.92,
+     0.5
+    ],
+    [
+     -2.88,
+     0.92,
+     0.5
+    ],
+    [
+     -2.88,
+     1.32,
+     0.5
+    ],
+    [
+     -2.69,
+     1.649,
+     0.5
+    ],
+    [
+     -2.31,
+     1.649,
+     0.5
+    ],
+    [
+     -2.12,
+     1.32,
+     0.5
+    ],
+    [
+     -2.12,
+     0.92,
+     0.5
+    ],
+    [
+     -1.88,
+     0.92,
+     0.5
+    ],
+    [
+     -1.88,
+     1.32,
+     0.5
+    ],
+    [
+     -1.69,
+     1.649,
+     0.5
+    ],
+    [
+     -1.31,
+     1.649,
+     0.5
+    ],
+    [
+     -1.12,
+     1.32,
+     0.5
+    ],
+    [
+     -1.12,
+     0.92,
+     0.5
+    ],
+    [
+     -0.88,
+     0.92,
+     0.5
+    ],
+    [
+     -0.88,
+     1.32,
+     0.5
+    ],
+    [
+     -0.69,
+     1.649,
+     0.5
+    ],
+    [
+     -0.31,
+     1.649,
+     0.5
+    ],
+    [
+     -0.12,
+     1.32,
+     0.5
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "arches-lower"
+  },
+  {
+   "name": "arches-upper-1",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     0.12,
+     1.32,
+     0.5
+    ],
+    [
+     0.31,
+     1.649,
+     0.5
+    ],
+    [
+     0.69,
+     1.649,
+     0.5
+    ],
+    [
+     0.88,
+     1.32,
+     0.5
+    ],
+    [
+     0.88,
+     0.92,
+     0.5
+    ],
+    [
+     1.12,
+     0.92,
+     0.5
+    ],
+    [
+     1.12,
+     1.32,
+     0.5
+    ],
+    [
+     1.31,
+     1.649,
+     0.5
+    ],
+    [
+     1.69,
+     1.649,
+     0.5
+    ],
+    [
+     1.88,
+     1.32,
+     0.5
+    ],
+    [
+     1.88,
+     0.92,
+     0.5
+    ],
+    [
+     2.12,
+     0.92,
+     0.5
+    ],
+    [
+     2.12,
+     1.32,
+     0.5
+    ],
+    [
+     2.31,
+     1.649,
+     0.5
+    ],
+    [
+     2.69,
+     1.649,
+     0.5
+    ],
+    [
+     2.88,
+     1.32,
+     0.5
+    ],
+    [
+     2.88,
+     0.92,
+     0.5
+    ],
+    [
+     3.12,
+     0.92,
+     0.5
+    ],
+    [
+     3.12,
+     1.32,
+     0.5
+    ],
+    [
+     3.31,
+     1.649,
+     0.5
+    ],
+    [
+     3.69,
+     1.649,
+     0.5
+    ],
+    [
+     3.88,
+     1.32,
+     0.5
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "arches-lower"
+  },
+  {
+   "name": "slab-lower",
+   "shape": "box",
+   "size": [
+    8.6,
+    0.16,
+    1.0
+   ],
+   "at": [
+    4.0,
+    0.9,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "slab-middle",
+   "shape": "box",
+   "size": [
+    8.6,
+    0.16,
+    1.0
+   ],
+   "at": [
+    4.0,
+    2.1,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "pier-lower-0"
+  },
+  {
+   "name": "channel",
+   "shape": "box",
+   "size": [
+    8.8,
+    0.12,
+    1.1
+   ],
+   "at": [
+    0,
+    1.76,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Water channel",
+   "aliases": [
+    "channel",
+    "conduit",
+    "specus",
+    "water conduit",
+    "trough",
+    "duct"
+   ]
+  },
+  {
+   "name": "channel-wall--0p5",
+   "shape": "box",
+   "size": [
+    8.8,
+    0.34,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.23,
+    -0.5
+   ],
+   "material": "plastic-white",
+   "parent": "channel"
+  },
+  {
+   "name": "channel-wall-0p5",
+   "shape": "box",
+   "size": [
+    8.8,
+    0.34,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.23,
+    0.5
+   ],
+   "material": "plastic-white",
+   "parent": "channel"
+  },
+  {
+   "name": "water",
+   "shape": "tube",
+   "size": [
+    0.34
+   ],
+   "points": [
+    [
+     -4.35,
+     2.04,
+     0
+    ],
+    [
+     0,
+     2.0,
+     0
+    ],
+    [
+     4.35,
+     1.96,
+     0
+    ]
+   ],
+   "material": "water",
+   "label": "Water flow",
+   "aliases": [
+    "water",
+    "flowing water",
+    "flow",
+    "stream",
+    "gravity flow"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  }
+ ]
+}

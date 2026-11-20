@@ -1,0 +1,417 @@
+{
+ "id": "distillation-apparatus",
+ "title": "Distillation apparatus",
+ "aliases": [
+  "distillation",
+  "simple distillation",
+  "still"
+ ],
+ "parts": [
+  {
+   "name": "table",
+   "shape": "box",
+   "size": [
+    8.4,
+    0.2,
+    3.0
+   ],
+   "at": [
+    0,
+    -3.3,
+    0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "burner",
+   "shape": "cylinder",
+   "size": [
+    0.45,
+    1.0
+   ],
+   "at": [
+    -2.5,
+    -2.65,
+    0
+   ],
+   "material": "steel",
+   "label": "Heat source",
+   "aliases": [
+    "burner",
+    "bunsen burner",
+    "heater",
+    "flame",
+    "hot plate"
+   ]
+  },
+  {
+   "name": "flame",
+   "shape": "cone",
+   "size": [
+    0.3,
+    0.7
+   ],
+   "at": [
+    0.0,
+    0.7,
+    0.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.5,
+    "amount": 0.15
+   },
+   "parent": "burner"
+  },
+  {
+   "name": "flask",
+   "shape": "sphere",
+   "size": [
+    1.1
+   ],
+   "at": [
+    -2.5,
+    -0.6,
+    0
+   ],
+   "material": "glass",
+   "label": "Round-bottom flask",
+   "aliases": [
+    "flask",
+    "boiling flask",
+    "distilling flask"
+   ]
+  },
+  {
+   "name": "neck",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    1.5
+   ],
+   "at": [
+    0.0,
+    1.75,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "flask"
+  },
+  {
+   "name": "liquid",
+   "shape": "sphere",
+   "size": [
+    0.85
+   ],
+   "at": [
+    0.0,
+    -0.25,
+    0.0
+   ],
+   "material": "water",
+   "label": "Liquid mixture",
+   "aliases": [
+    "mixture",
+    "solution",
+    "liquid",
+    "boiling liquid"
+   ],
+   "parent": "flask"
+  },
+  {
+   "name": "thermometer",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    2.4
+   ],
+   "at": [
+    -2.5,
+    1.7,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Thermometer",
+   "aliases": [
+    "temperature probe"
+   ]
+  },
+  {
+   "name": "thermo-tip",
+   "shape": "capsule",
+   "size": [
+    0.1,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -1.05,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "thermometer"
+  },
+  {
+   "name": "condenser",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    4.0
+   ],
+   "at": [
+    1.0,
+    1.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    105
+   ],
+   "material": "glass",
+   "label": "Condenser",
+   "aliases": [
+    "liebig condenser",
+    "cooling jacket",
+    "water jacket",
+    "condenser tube"
+   ]
+  },
+  {
+   "name": "vapour",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -2.5,
+     1.9,
+     0
+    ],
+    [
+     -1.8,
+     1.9,
+     0
+    ],
+    [
+     -0.9,
+     1.6,
+     0
+    ],
+    [
+     2.95,
+     0.45,
+     0
+    ],
+    [
+     3.0,
+     -0.4,
+     0
+    ],
+    [
+     3.0,
+     -1.3,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Vapour path",
+   "aliases": [
+    "vapour",
+    "vapor",
+    "steam",
+    "gas",
+    "vapor path"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "water-in",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     3.5,
+     -1.0,
+     1.5
+    ],
+    [
+     2.5,
+     0.4,
+     0.95
+    ],
+    [
+     2.45,
+     0.6,
+     0.4
+    ]
+   ],
+   "material": "water",
+   "label": "Cold water in",
+   "aliases": [
+    "water in",
+    "water inlet",
+    "cold water",
+    "inlet"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "water-out",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     -0.45,
+     1.4,
+     0.4
+    ],
+    [
+     -0.5,
+     1.9,
+     0.95
+    ],
+    [
+     -0.9,
+     3.1,
+     1.5
+    ]
+   ],
+   "material": "water",
+   "label": "Warm water out",
+   "aliases": [
+    "water out",
+    "water outlet",
+    "outlet",
+    "warm water"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "receiver",
+   "shape": "sphere",
+   "size": [
+    0.85
+   ],
+   "at": [
+    3.0,
+    -2.2,
+    0
+   ],
+   "material": "glass",
+   "label": "Receiving flask",
+   "aliases": [
+    "receiver",
+    "collecting flask",
+    "beaker",
+    "collection flask"
+   ]
+  },
+  {
+   "name": "receiver-neck",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.7
+   ],
+   "at": [
+    0.0,
+    0.95,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "receiver"
+  },
+  {
+   "name": "distillate",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "material": "water",
+   "label": "Distillate",
+   "aliases": [
+    "pure liquid",
+    "condensate",
+    "distilled water",
+    "product"
+   ],
+   "parent": "receiver"
+  },
+  {
+   "name": "drop",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "material": "water",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.8,
+    "amount": 0.3
+   },
+   "parent": "receiver"
+  },
+  {
+   "name": "stand-rod",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    5.6
+   ],
+   "at": [
+    0.4,
+    -0.4,
+    -1.0
+   ],
+   "material": "steel",
+   "aliases": [
+    "clamp stand",
+    "retort stand",
+    "clamp"
+   ]
+  },
+  {
+   "name": "clamp",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    1.0
+   ],
+   "at": [
+    0.3,
+    1.2,
+    0.5
+   ],
+   "material": "dark-steel",
+   "parent": "stand-rod"
+  }
+ ]
+}

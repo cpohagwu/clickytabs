@@ -1,0 +1,488 @@
+{
+ "id": "light-switch",
+ "title": "Light switch",
+ "aliases": [
+  "switch",
+  "wall switch",
+  "toggle switch",
+  "rocker switch",
+  "lamp switch"
+ ],
+ "parts": [
+  {
+   "name": "plate",
+   "shape": "box",
+   "size": [
+    2.5,
+    4.0,
+    0.14
+   ],
+   "at": [
+    -1.9,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Wall plate",
+   "aliases": [
+    "faceplate",
+    "cover plate",
+    "plate",
+    "switch plate"
+   ]
+  },
+  {
+   "name": "plate-edge-top",
+   "shape": "box",
+   "size": [
+    2.62,
+    0.1,
+    0.2
+   ],
+   "at": [
+    0.0,
+    2.05,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "plate"
+  },
+  {
+   "name": "plate-edge-bottom",
+   "shape": "box",
+   "size": [
+    2.62,
+    0.1,
+    0.2
+   ],
+   "at": [
+    0.0,
+    -2.05,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "plate"
+  },
+  {
+   "name": "plate-edge-left",
+   "shape": "box",
+   "size": [
+    0.1,
+    4.2,
+    0.2
+   ],
+   "at": [
+    -1.28,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "plate"
+  },
+  {
+   "name": "plate-edge-right",
+   "shape": "box",
+   "size": [
+    0.1,
+    4.2,
+    0.2
+   ],
+   "at": [
+    1.28,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "plate"
+  },
+  {
+   "name": "plate-screw-a",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    0.06
+   ],
+   "at": [
+    0.0,
+    1.55,
+    0.1
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "plate"
+  },
+  {
+   "name": "plate-screw-b",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    0.06
+   ],
+   "at": [
+    0.0,
+    -1.55,
+    0.1
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "plate"
+  },
+  {
+   "name": "rocker",
+   "shape": "box",
+   "size": [
+    1.25,
+    2.4,
+    0.3
+   ],
+   "at": [
+    -1.9,
+    0,
+    0.2
+   ],
+   "material": "plastic-red",
+   "label": "Rocker",
+   "aliases": [
+    "toggle",
+    "paddle",
+    "lever",
+    "button",
+    "switch rocker",
+    "rocker button"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "x",
+    "speed": 0.4,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "rocker-ridge",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.07,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "material": "plastic-white",
+   "parent": "rocker"
+  },
+  {
+   "name": "housing",
+   "shape": "box",
+   "size": [
+    2.9,
+    3.8,
+    1.2
+   ],
+   "at": [
+    1.9,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Switch housing",
+   "aliases": [
+    "casing",
+    "box",
+    "enclosure",
+    "switch body",
+    "back box"
+   ]
+  },
+  {
+   "name": "pivot",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.9
+   ],
+   "at": [
+    1.05,
+    0,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Pivot",
+   "aliases": [
+    "pin",
+    "hinge",
+    "axle"
+   ]
+  },
+  {
+   "name": "rocker-side",
+   "shape": "box",
+   "size": [
+    0.32,
+    2.5,
+    0.7
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.4,
+    "amount": 0.2
+   },
+   "parent": "pivot"
+  },
+  {
+   "name": "plunger",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.22,
+    0.34
+   ],
+   "at": [
+    0.55,
+    0.5,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Plunger",
+   "aliases": [
+    "actuator",
+    "push rod",
+    "cam"
+   ],
+   "parent": "rocker-side"
+  },
+  {
+   "name": "spring",
+   "shape": "helix",
+   "size": [
+    0.2,
+    0.9,
+    7
+   ],
+   "at": [
+    2.2,
+    0.5,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Spring",
+   "aliases": [
+    "toggle spring",
+    "return spring",
+    "coil"
+   ]
+  },
+  {
+   "name": "blade",
+   "shape": "box",
+   "size": [
+    0.16,
+    2.2,
+    0.3
+   ],
+   "at": [
+    2.75,
+    0,
+    0
+   ],
+   "material": "copper",
+   "label": "Moving contact",
+   "aliases": [
+    "blade",
+    "contact arm",
+    "contact blade",
+    "moving blade",
+    "armature",
+    "arm"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.4,
+    "amount": 0.14
+   }
+  },
+  {
+   "name": "contact-top",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.16,
+    0.3
+   ],
+   "at": [
+    2.55,
+    1.2,
+    0
+   ],
+   "material": "brass",
+   "label": "Fixed contacts",
+   "aliases": [
+    "contacts",
+    "contact",
+    "fixed contact",
+    "contact points"
+   ]
+  },
+  {
+   "name": "contact-bottom",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.16,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -2.4,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "contact-top"
+  },
+  {
+   "name": "terminal-top",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.34
+   ],
+   "at": [
+    3.1,
+    1.2,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Terminal screws",
+   "aliases": [
+    "terminals",
+    "terminal",
+    "screws",
+    "screw terminals",
+    "connectors"
+   ]
+  },
+  {
+   "name": "terminal-bottom",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.34
+   ],
+   "at": [
+    0.0,
+    0.0,
+    2.4
+   ],
+   "material": "brass",
+   "parent": "terminal-top"
+  },
+  {
+   "name": "live-wire",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     3.1,
+     -1.2,
+     0
+    ],
+    [
+     3.1,
+     -2.0,
+     0
+    ],
+    [
+     3.1,
+     -2.5,
+     0.1
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Live wire",
+   "aliases": [
+    "wire",
+    "wires",
+    "hot wire",
+    "cable",
+    "mains wire",
+    "live"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "load-wire",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     3.1,
+     1.2,
+     0
+    ],
+    [
+     3.1,
+     2.0,
+     0
+    ],
+    [
+     3.1,
+     2.5,
+     0.1
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Wire to lamp",
+   "aliases": [
+    "load wire",
+    "switched wire",
+    "lamp wire",
+    "return wire"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6,
+    "phase": 0.5
+   }
+  }
+ ]
+}

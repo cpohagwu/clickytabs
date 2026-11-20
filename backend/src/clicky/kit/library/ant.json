@@ -1,0 +1,465 @@
+{
+ "id": "ant",
+ "title": "Ant",
+ "aliases": [
+  "ant anatomy",
+  "ants",
+  "worker ant",
+  "black ant",
+  "insect"
+ ],
+ "parts": [
+  {
+   "name": "gaster",
+   "shape": "capsule",
+   "size": [
+    1.15,
+    0.9
+   ],
+   "at": [
+    -2.7,
+    0.1,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-red",
+   "label": "Gaster",
+   "aliases": [
+    "abdomen",
+    "rear body",
+    "back section",
+    "tail section"
+   ]
+  },
+  {
+   "name": "petiole",
+   "shape": "sphere",
+   "size": [
+    0.32
+   ],
+   "at": [
+    -1.35,
+    0.15,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Petiole",
+   "aliases": [
+    "waist",
+    "node",
+    "narrow waist",
+    "pedicel"
+   ]
+  },
+  {
+   "name": "petiole-node",
+   "shape": "sphere",
+   "size": [
+    0.22
+   ],
+   "at": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "petiole"
+  },
+  {
+   "name": "thorax",
+   "shape": "capsule",
+   "size": [
+    0.6,
+    1.0
+   ],
+   "at": [
+    -0.1,
+    0.25,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-red",
+   "label": "Thorax",
+   "aliases": [
+    "middle section",
+    "chest",
+    "mesosoma"
+   ]
+  },
+  {
+   "name": "head",
+   "shape": "sphere",
+   "size": [
+    0.85
+   ],
+   "at": [
+    1.7,
+    0.3,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Head",
+   "aliases": [
+    "ant head"
+   ]
+  },
+  {
+   "name": "eye-near",
+   "shape": "sphere",
+   "size": [
+    0.22
+   ],
+   "at": [
+    1.7,
+    0.6,
+    0.65
+   ],
+   "material": "plastic-black",
+   "label": "Eyes",
+   "aliases": [
+    "eye",
+    "compound eyes"
+   ]
+  },
+  {
+   "name": "eye-far",
+   "shape": "sphere",
+   "size": [
+    0.22
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.3
+   ],
+   "material": "plastic-black",
+   "parent": "eye-near"
+  },
+  {
+   "name": "mandibles",
+   "shape": "cone",
+   "size": [
+    0.2,
+    0.95
+   ],
+   "at": [
+    2.55,
+    -0.1,
+    0.4
+   ],
+   "rotate": [
+    0,
+    0,
+    -65
+   ],
+   "material": "plastic-black",
+   "label": "Mandibles",
+   "aliases": [
+    "jaws",
+    "mandible",
+    "pincers",
+    "mouth",
+    "jaw"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.25
+   }
+  },
+  {
+   "name": "mandible-b",
+   "shape": "cone",
+   "size": [
+    0.2,
+    0.95
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.8
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -50.0
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": -0.6,
+    "amount": 0.25
+   },
+   "parent": "mandibles"
+  },
+  {
+   "name": "antennae",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     2.2,
+     0.85,
+     0.3
+    ],
+    [
+     2.7,
+     1.5,
+     0.5
+    ],
+    [
+     3.3,
+     1.25,
+     0.9
+    ],
+    [
+     3.6,
+     0.75,
+     1.15
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Antennae",
+   "aliases": [
+    "antenna",
+    "feelers",
+    "sensors"
+   ]
+  },
+  {
+   "name": "antenna-b",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     2.2,
+     0.85,
+     -0.3
+    ],
+    [
+     2.7,
+     1.5,
+     -0.5
+    ],
+    [
+     3.3,
+     1.25,
+     -0.9
+    ],
+    [
+     3.6,
+     0.75,
+     -1.15
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "antennae"
+  },
+  {
+   "name": "legs",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     0.5,
+     0.0,
+     0.45
+    ],
+    [
+     0.8,
+     0.7,
+     1.5
+    ],
+    [
+     0.9,
+     -0.5,
+     2.3
+    ],
+    [
+     1.14,
+     -1.5,
+     2.5
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Six legs",
+   "aliases": [
+    "legs",
+    "leg",
+    "six legs",
+    "feet"
+   ]
+  },
+  {
+   "name": "leg-0-b",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     0.5,
+     0.0,
+     -0.45
+    ],
+    [
+     0.8,
+     0.7,
+     -1.5
+    ],
+    [
+     0.9,
+     -0.5,
+     -2.3
+    ],
+    [
+     1.14,
+     -1.5,
+     -2.5
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-1-a",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -0.1,
+     0.0,
+     0.45
+    ],
+    [
+     -0.1,
+     0.7,
+     1.5
+    ],
+    [
+     -0.1,
+     -0.5,
+     2.3
+    ],
+    [
+     -0.1,
+     -1.5,
+     2.5
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-1-b",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -0.1,
+     0.0,
+     -0.45
+    ],
+    [
+     -0.1,
+     0.7,
+     -1.5
+    ],
+    [
+     -0.1,
+     -0.5,
+     -2.3
+    ],
+    [
+     -0.1,
+     -1.5,
+     -2.5
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-2-a",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -0.7,
+     0.0,
+     0.45
+    ],
+    [
+     -1.0,
+     0.7,
+     1.5
+    ],
+    [
+     -1.1,
+     -0.5,
+     2.3
+    ],
+    [
+     -1.34,
+     -1.5,
+     2.5
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-2-b",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -0.7,
+     0.0,
+     -0.45
+    ],
+    [
+     -1.0,
+     0.7,
+     -1.5
+    ],
+    [
+     -1.1,
+     -0.5,
+     -2.3
+    ],
+    [
+     -1.34,
+     -1.5,
+     -2.5
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "legs"
+  }
+ ]
+}

@@ -1,0 +1,574 @@
+{
+ "id": "space-shuttle",
+ "title": "Space Shuttle",
+ "aliases": [
+  "shuttle",
+  "space shuttle orbiter",
+  "shuttle stack",
+  "space transportation system",
+  "sts"
+ ],
+ "parts": [
+  {
+   "name": "external-tank",
+   "shape": "cylinder",
+   "size": [
+    0.85,
+    5.5
+   ],
+   "at": [
+    0,
+    0.15,
+    0
+   ],
+   "material": "copper",
+   "label": "External tank",
+   "aliases": [
+    "fuel tank",
+    "orange tank",
+    "et",
+    "tank",
+    "liquid hydrogen tank",
+    "liquid oxygen tank"
+   ]
+  },
+  {
+   "name": "tank-nose",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.85,
+     0,
+     0
+    ],
+    [
+     0.8,
+     0.35,
+     0
+    ],
+    [
+     0.62,
+     0.75,
+     0
+    ],
+    [
+     0.35,
+     1.1,
+     0
+    ],
+    [
+     0.08,
+     1.32,
+     0
+    ],
+    [
+     0.0,
+     1.35,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    3.425,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "external-tank"
+  },
+  {
+   "name": "boosters",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    5.5
+   ],
+   "at": [
+    1.28,
+    0.05,
+    -0.1
+   ],
+   "material": "plastic-white",
+   "label": "Solid rocket boosters",
+   "aliases": [
+    "boosters",
+    "srb",
+    "srbs",
+    "solid rockets",
+    "rocket boosters"
+   ]
+  },
+  {
+   "name": "boosters-nose",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.8
+   ],
+   "at": [
+    0.0,
+    3.15,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "boosters"
+  },
+  {
+   "name": "boosters-nozzle",
+   "shape": "cone",
+   "size": [
+    0.46,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -2.95,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "boosters"
+  },
+  {
+   "name": "exhaust",
+   "shape": "cone",
+   "size": [
+    0.5,
+    1.15
+   ],
+   "at": [
+    1.28,
+    -3.7,
+    -0.1
+   ],
+   "material": "glow-orange",
+   "label": "Booster exhaust",
+   "aliases": [
+    "flame",
+    "exhaust",
+    "rocket exhaust",
+    "thrust",
+    "fire"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.4
+   }
+  },
+  {
+   "name": "booster-2",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    5.5
+   ],
+   "at": [
+    -2.56,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "boosters"
+  },
+  {
+   "name": "booster-2-nose",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.8
+   ],
+   "at": [
+    0.0,
+    3.15,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "booster-2"
+  },
+  {
+   "name": "booster-2-nozzle",
+   "shape": "cone",
+   "size": [
+    0.46,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -2.95,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "booster-2"
+  },
+  {
+   "name": "exhaust-2",
+   "shape": "cone",
+   "size": [
+    0.5,
+    1.15
+   ],
+   "at": [
+    -2.56,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.4
+   },
+   "parent": "exhaust"
+  },
+  {
+   "name": "orbiter",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    3.6
+   ],
+   "at": [
+    0,
+    0.0,
+    1.42
+   ],
+   "material": "plastic-white",
+   "label": "Orbiter",
+   "aliases": [
+    "space plane",
+    "spaceplane",
+    "fuselage"
+   ]
+  },
+  {
+   "name": "orbiter-nose",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.55,
+     0,
+     0
+    ],
+    [
+     0.5,
+     0.3,
+     0
+    ],
+    [
+     0.38,
+     0.6,
+     0
+    ],
+    [
+     0.18,
+     0.85,
+     0
+    ],
+    [
+     0.0,
+     0.95,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.275,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "orbiter"
+  },
+  {
+   "name": "nose-cap",
+   "shape": "sphere",
+   "size": [
+    0.14
+   ],
+   "at": [
+    0.0,
+    2.7,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "orbiter"
+  },
+  {
+   "name": "cockpit",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.14,
+    0.05
+   ],
+   "at": [
+    -0.16,
+    2.12,
+    1.84
+   ],
+   "rotate": [
+    -35,
+    0,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Cockpit",
+   "aliases": [
+    "flight deck",
+    "windows",
+    "crew cabin"
+   ]
+  },
+  {
+   "name": "cockpit-2",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.14,
+    0.05
+   ],
+   "at": [
+    0.32,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "cockpit"
+  },
+  {
+   "name": "cargo-bay",
+   "shape": "box",
+   "size": [
+    0.9,
+    2.3,
+    0.06
+   ],
+   "at": [
+    0,
+    0.05,
+    1.95
+   ],
+   "material": "plastic-white",
+   "label": "Cargo bay",
+   "aliases": [
+    "payload bay",
+    "cargo bay doors",
+    "payload bay doors",
+    "payload"
+   ]
+  },
+  {
+   "name": "cargo-seam",
+   "shape": "box",
+   "size": [
+    0.03,
+    2.3,
+    0.07
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.01
+   ],
+   "material": "dark-steel",
+   "parent": "cargo-bay"
+  },
+  {
+   "name": "payload",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    1.2
+   ],
+   "at": [
+    0.0,
+    0.05,
+    -0.53
+   ],
+   "material": "brass",
+   "parent": "cargo-bay"
+  },
+  {
+   "name": "wings",
+   "shape": "box",
+   "size": [
+    2.5,
+    0.85,
+    0.08
+   ],
+   "at": [
+    0.941,
+    -0.795,
+    1.32
+   ],
+   "rotate": [
+    0,
+    0,
+    -51.698
+   ],
+   "material": "plastic-white",
+   "label": "Wings",
+   "aliases": [
+    "delta wings",
+    "wing"
+   ]
+  },
+  {
+   "name": "wing-2",
+   "shape": "box",
+   "size": [
+    2.5,
+    0.85,
+    0.08
+   ],
+   "at": [
+    -1.167,
+    -1.477,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -76.604
+   ],
+   "material": "plastic-white",
+   "parent": "wings"
+  },
+  {
+   "name": "tail-fin",
+   "shape": "box",
+   "size": [
+    0.08,
+    1.15,
+    0.8
+   ],
+   "at": [
+    0,
+    -1.2,
+    2.27
+   ],
+   "rotate": [
+    28,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Tail fin",
+   "aliases": [
+    "vertical stabilizer",
+    "rudder",
+    "tail"
+   ]
+  },
+  {
+   "name": "oms-pods",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.5
+   ],
+   "at": [
+    0.36,
+    -1.45,
+    1.84
+   ],
+   "material": "plastic-white",
+   "label": "OMS pods",
+   "aliases": [
+    "orbital maneuvering system",
+    "oms engines",
+    "maneuvering engines"
+   ]
+  },
+  {
+   "name": "oms-pod-2",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.5
+   ],
+   "at": [
+    -0.72,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "oms-pods"
+  },
+  {
+   "name": "main-engines",
+   "shape": "cone",
+   "size": [
+    0.21,
+    0.5
+   ],
+   "at": [
+    0,
+    -2.05,
+    1.64
+   ],
+   "material": "dark-steel",
+   "label": "Main engines",
+   "aliases": [
+    "ssme",
+    "rs-25",
+    "engines",
+    "space shuttle main engines"
+   ]
+  },
+  {
+   "name": "main-engine-1",
+   "shape": "cone",
+   "size": [
+    0.21,
+    0.5
+   ],
+   "at": [
+    -0.27,
+    0.0,
+    -0.42
+   ],
+   "material": "dark-steel",
+   "parent": "main-engines"
+  },
+  {
+   "name": "main-engine-2",
+   "shape": "cone",
+   "size": [
+    0.21,
+    0.5
+   ],
+   "at": [
+    0.27,
+    0.0,
+    -0.42
+   ],
+   "material": "dark-steel",
+   "parent": "main-engines"
+  },
+  {
+   "name": "engine-exhaust",
+   "shape": "cone",
+   "size": [
+    0.45,
+    1.1
+   ],
+   "at": [
+    0.0,
+    -0.8,
+    -0.22
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.2,
+    "amount": 0.4
+   },
+   "parent": "main-engines"
+  }
+ ]
+}

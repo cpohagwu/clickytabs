@@ -1,0 +1,667 @@
+{
+ "id": "hand",
+ "title": "Hand bones",
+ "aliases": [
+  "human hand",
+  "hand skeleton",
+  "hand anatomy",
+  "finger bones",
+  "wrist bones"
+ ],
+ "parts": [
+  {
+   "name": "radius",
+   "shape": "capsule",
+   "size": [
+    0.28,
+    1.5
+   ],
+   "at": [
+    -0.55,
+    -3.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Radius",
+   "aliases": [
+    "radius bone",
+    "thumb side forearm bone"
+   ]
+  },
+  {
+   "name": "radius-end",
+   "shape": "sphere",
+   "size": [
+    0.38
+   ],
+   "at": [
+    -0.05,
+    1.03,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "radius"
+  },
+  {
+   "name": "ulna",
+   "shape": "capsule",
+   "size": [
+    0.23,
+    1.5
+   ],
+   "at": [
+    0.6,
+    -3.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Ulna",
+   "aliases": [
+    "ulna bone",
+    "little finger side forearm bone"
+   ]
+  },
+  {
+   "name": "ulna-end",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0.02,
+    1.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "ulna"
+  },
+  {
+   "name": "carpals",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    -0.92,
+    -1.37,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Carpals",
+   "aliases": [
+    "carpal bones",
+    "wrist",
+    "carpal"
+   ]
+  },
+  {
+   "name": "carpal-1",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0.61,
+    -0.08,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "carpals"
+  },
+  {
+   "name": "carpal-2",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    1.23,
+    -0.08,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "carpals"
+  },
+  {
+   "name": "carpal-3",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    1.84,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "carpals"
+  },
+  {
+   "name": "carpal-4",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    -0.04,
+    0.55,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "carpals"
+  },
+  {
+   "name": "carpal-5",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0.59,
+    0.6,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "carpals"
+  },
+  {
+   "name": "carpal-6",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    1.22,
+    0.6,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "carpals"
+  },
+  {
+   "name": "carpal-7",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    1.84,
+    0.55,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "carpals"
+  },
+  {
+   "name": "metacarpal-index",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    1.336
+   ],
+   "at": [
+    -1.029,
+    0.475,
+    0.0
+   ],
+   "rotate": [
+    0,
+    0,
+    4.635
+   ],
+   "material": "plastic-white",
+   "label": "Metacarpals",
+   "aliases": [
+    "metacarpal",
+    "palm bones",
+    "palm",
+    "metacarpal bones"
+   ]
+  },
+  {
+   "name": "metacarpal-middle",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    1.381
+   ],
+   "at": [
+    0.706,
+    0.018,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -3.128
+   ],
+   "material": "plastic-white",
+   "parent": "metacarpal-index"
+  },
+  {
+   "name": "metacarpal-ring",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    1.283
+   ],
+   "at": [
+    1.379,
+    -0.087,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -7.815
+   ],
+   "material": "plastic-white",
+   "parent": "metacarpal-index"
+  },
+  {
+   "name": "metacarpal-little",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    1.069
+   ],
+   "at": [
+    2.096,
+    -0.322,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -17.36
+   ],
+   "material": "plastic-white",
+   "parent": "metacarpal-index"
+  },
+  {
+   "name": "knuckles",
+   "shape": "sphere",
+   "size": [
+    0.18
+   ],
+   "at": [
+    -0.35,
+    1.45,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Knuckles",
+   "aliases": [
+    "knuckle",
+    "knuckle joints",
+    "finger joints",
+    "joints"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "x",
+    "speed": 0.4,
+    "amount": 0.22
+   }
+  },
+  {
+   "name": "knuckle-index",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    -0.75,
+    -0.1,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "knuckles"
+  },
+  {
+   "name": "knuckle-ring",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    0.75,
+    -0.1,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "knuckles"
+  },
+  {
+   "name": "knuckle-little",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    1.6,
+    -0.4,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "knuckles"
+  },
+  {
+   "name": "phalanx-index-0",
+   "shape": "capsule",
+   "size": [
+    0.15,
+    0.7
+   ],
+   "at": [
+    -0.8,
+    0.518,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    4.635
+   ],
+   "material": "plastic-white",
+   "label": "Phalanges",
+   "aliases": [
+    "phalanx",
+    "fingers",
+    "finger",
+    "digits"
+   ],
+   "parent": "knuckles"
+  },
+  {
+   "name": "phalanx-index-1",
+   "shape": "capsule",
+   "size": [
+    0.133,
+    0.354
+   ],
+   "at": [
+    0.0,
+    0.79,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "phalanx-index-2",
+   "shape": "capsule",
+   "size": [
+    0.116,
+    0.248
+   ],
+   "at": [
+    0.0,
+    1.32,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "phalanx-middle-0",
+   "shape": "capsule",
+   "size": [
+    0.15,
+    0.8
+   ],
+   "at": [
+    0.792,
+    0.088,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -3.128
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "phalanx-middle-1",
+   "shape": "capsule",
+   "size": [
+    0.133,
+    0.454
+   ],
+   "at": [
+    0.841,
+    0.977,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -3.128
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "phalanx-middle-2",
+   "shape": "capsule",
+   "size": [
+    0.116,
+    0.288
+   ],
+   "at": [
+    0.873,
+    1.576,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -3.128
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "phalanx-ring-0",
+   "shape": "capsule",
+   "size": [
+    0.15,
+    0.7
+   ],
+   "at": [
+    1.579,
+    -0.127,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -7.815
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "phalanx-ring-1",
+   "shape": "capsule",
+   "size": [
+    0.133,
+    0.414
+   ],
+   "at": [
+    1.691,
+    0.685,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -7.815
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "phalanx-ring-2",
+   "shape": "capsule",
+   "size": [
+    0.116,
+    0.248
+   ],
+   "at": [
+    1.767,
+    1.24,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -7.815
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "phalanx-little-0",
+   "shape": "capsule",
+   "size": [
+    0.15,
+    0.48
+   ],
+   "at": [
+    2.47,
+    -0.622,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -17.36
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "phalanx-little-1",
+   "shape": "capsule",
+   "size": [
+    0.133,
+    0.234
+   ],
+   "at": [
+    2.655,
+    -0.03,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -17.36
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "phalanx-little-2",
+   "shape": "capsule",
+   "size": [
+    0.116,
+    0.188
+   ],
+   "at": [
+    2.787,
+    0.39,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -17.36
+   ],
+   "material": "plastic-white",
+   "parent": "phalanx-index-0"
+  },
+  {
+   "name": "metacarpal-thumb",
+   "shape": "capsule",
+   "size": [
+    0.18,
+    1.1
+   ],
+   "at": [
+    -0.5,
+    -0.963,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    33.412
+   ],
+   "material": "plastic-white",
+   "parent": "metacarpal-index"
+  },
+  {
+   "name": "thumb-joint",
+   "shape": "sphere",
+   "size": [
+    0.18
+   ],
+   "at": [
+    -1.937,
+    0.097,
+    0.0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "swing",
+    "axis": "x",
+    "speed": 0.4,
+    "amount": 0.2,
+    "phase": 0.3
+   }
+  },
+  {
+   "name": "phalanx-thumb-0",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.53
+   ],
+   "at": [
+    -0.336,
+    0.429,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    38.047
+   ],
+   "material": "plastic-white",
+   "parent": "thumb-joint"
+  },
+  {
+   "name": "phalanx-thumb-1",
+   "shape": "capsule",
+   "size": [
+    0.145,
+    0.33
+   ],
+   "at": [
+    -0.777,
+    0.992,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    38.047
+   ],
+   "material": "plastic-white",
+   "parent": "thumb-joint"
+  }
+ ]
+}

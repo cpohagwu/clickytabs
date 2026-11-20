@@ -1,0 +1,1421 @@
+{
+ "id": "dishwasher",
+ "title": "Dishwasher",
+ "aliases": [
+  "dish washer",
+  "dishwashing machine",
+  "automatic dishwasher"
+ ],
+ "parts": [
+  {
+   "name": "tub",
+   "shape": "box",
+   "size": [
+    0.08,
+    5.6,
+    4.0
+   ],
+   "at": [
+    -2.0,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Tub",
+   "aliases": [
+    "inner tub",
+    "wash tub",
+    "cabinet",
+    "stainless steel tub",
+    "wash chamber"
+   ]
+  },
+  {
+   "name": "tub-back",
+   "shape": "box",
+   "size": [
+    4.0,
+    5.6,
+    0.08
+   ],
+   "at": [
+    2.0,
+    0.0,
+    -2.0
+   ],
+   "material": "steel",
+   "parent": "tub"
+  },
+  {
+   "name": "tub-right",
+   "shape": "box",
+   "size": [
+    0.04,
+    5.6,
+    4.0
+   ],
+   "at": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "tub"
+  },
+  {
+   "name": "tub-top",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.04,
+    4.0
+   ],
+   "at": [
+    2.0,
+    2.8,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "tub"
+  },
+  {
+   "name": "tub-floor",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.08,
+    4.0
+   ],
+   "at": [
+    2.0,
+    -2.15,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "tub"
+  },
+  {
+   "name": "kick-plate",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.2,
+    0.08
+   ],
+   "at": [
+    2.0,
+    -2.7,
+    2.0
+   ],
+   "material": "plastic-black",
+   "parent": "tub"
+  },
+  {
+   "name": "door",
+   "shape": "box",
+   "size": [
+    4.0,
+    4.45,
+    0.08
+   ],
+   "at": [
+    0,
+    0.075,
+    2.04
+   ],
+   "material": "glass",
+   "label": "Door",
+   "aliases": [
+    "front door",
+    "dishwasher door"
+   ]
+  },
+  {
+   "name": "door-handle",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.12,
+    0.14
+   ],
+   "at": [
+    0.0,
+    1.975,
+    0.14
+   ],
+   "material": "plastic-black",
+   "parent": "door"
+  },
+  {
+   "name": "controls",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.5,
+    0.16
+   ],
+   "at": [
+    0,
+    2.55,
+    2.04
+   ],
+   "material": "steel",
+   "label": "Control panel",
+   "aliases": [
+    "controls",
+    "buttons",
+    "program buttons",
+    "timer",
+    "display",
+    "control board"
+   ]
+  },
+  {
+   "name": "display",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.2,
+    0.04
+   ],
+   "at": [
+    0.9,
+    0.0,
+    0.09
+   ],
+   "material": "glow-blue",
+   "parent": "controls"
+  },
+  {
+   "name": "dispenser",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.55,
+    0.14
+   ],
+   "at": [
+    0.9,
+    0.0,
+    1.93
+   ],
+   "material": "plastic-white",
+   "label": "Detergent dispenser",
+   "aliases": [
+    "detergent cup",
+    "soap dispenser",
+    "detergent",
+    "dispenser",
+    "rinse aid",
+    "tablet compartment"
+   ]
+  },
+  {
+   "name": "lower-rack",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.75,
+     -1.75,
+     -1.7
+    ],
+    [
+     -1.67,
+     -1.75,
+     -1.7
+    ],
+    [
+     1.67,
+     -1.75,
+     -1.7
+    ],
+    [
+     1.75,
+     -1.75,
+     -1.7
+    ],
+    [
+     1.75,
+     -1.75,
+     -1.133
+    ],
+    [
+     1.67,
+     -1.75,
+     -1.133
+    ],
+    [
+     -1.67,
+     -1.75,
+     -1.133
+    ],
+    [
+     -1.75,
+     -1.75,
+     -1.133
+    ],
+    [
+     -1.75,
+     -1.75,
+     -0.567
+    ],
+    [
+     -1.67,
+     -1.75,
+     -0.567
+    ],
+    [
+     1.67,
+     -1.75,
+     -0.567
+    ],
+    [
+     1.75,
+     -1.75,
+     -0.567
+    ],
+    [
+     1.75,
+     -1.75,
+     0.0
+    ],
+    [
+     1.67,
+     -1.75,
+     0.0
+    ],
+    [
+     -1.67,
+     -1.75,
+     0.0
+    ],
+    [
+     -1.75,
+     -1.75,
+     0.0
+    ],
+    [
+     -1.75,
+     -1.75,
+     0.567
+    ],
+    [
+     -1.67,
+     -1.75,
+     0.567
+    ],
+    [
+     1.67,
+     -1.75,
+     0.567
+    ],
+    [
+     1.75,
+     -1.75,
+     0.567
+    ],
+    [
+     1.75,
+     -1.75,
+     1.133
+    ],
+    [
+     1.67,
+     -1.75,
+     1.133
+    ],
+    [
+     -1.67,
+     -1.75,
+     1.133
+    ],
+    [
+     -1.75,
+     -1.75,
+     1.133
+    ],
+    [
+     -1.75,
+     -1.75,
+     1.7
+    ],
+    [
+     -1.67,
+     -1.75,
+     1.7
+    ],
+    [
+     1.67,
+     -1.75,
+     1.7
+    ],
+    [
+     1.75,
+     -1.75,
+     1.7
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Lower rack",
+   "aliases": [
+    "bottom rack",
+    "bottom basket",
+    "lower basket"
+   ]
+  },
+  {
+   "name": "lower-rack-sides",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.75,
+     -1.75,
+     1.7
+    ],
+    [
+     -1.25,
+     -1.2,
+     1.7
+    ],
+    [
+     -0.75,
+     -1.75,
+     1.7
+    ],
+    [
+     -0.25,
+     -1.2,
+     1.7
+    ],
+    [
+     0.25,
+     -1.75,
+     1.7
+    ],
+    [
+     0.75,
+     -1.2,
+     1.7
+    ],
+    [
+     1.25,
+     -1.75,
+     1.7
+    ],
+    [
+     1.75,
+     -1.2,
+     1.7
+    ],
+    [
+     1.75,
+     -1.75,
+     1.214
+    ],
+    [
+     1.75,
+     -1.2,
+     0.729
+    ],
+    [
+     1.75,
+     -1.75,
+     0.243
+    ],
+    [
+     1.75,
+     -1.2,
+     -0.243
+    ],
+    [
+     1.75,
+     -1.75,
+     -0.729
+    ],
+    [
+     1.75,
+     -1.2,
+     -1.214
+    ],
+    [
+     1.75,
+     -1.75,
+     -1.7
+    ],
+    [
+     1.25,
+     -1.2,
+     -1.7
+    ],
+    [
+     0.75,
+     -1.75,
+     -1.7
+    ],
+    [
+     0.25,
+     -1.2,
+     -1.7
+    ],
+    [
+     -0.25,
+     -1.75,
+     -1.7
+    ],
+    [
+     -0.75,
+     -1.2,
+     -1.7
+    ],
+    [
+     -1.25,
+     -1.75,
+     -1.7
+    ],
+    [
+     -1.75,
+     -1.2,
+     -1.7
+    ],
+    [
+     -1.75,
+     -1.75,
+     -1.214
+    ],
+    [
+     -1.75,
+     -1.2,
+     -0.729
+    ],
+    [
+     -1.75,
+     -1.75,
+     -0.243
+    ],
+    [
+     -1.75,
+     -1.2,
+     0.243
+    ],
+    [
+     -1.75,
+     -1.75,
+     0.729
+    ],
+    [
+     -1.75,
+     -1.2,
+     1.214
+    ],
+    [
+     -1.75,
+     -1.75,
+     1.7
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "lower-rack"
+  },
+  {
+   "name": "upper-rack",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.75,
+     0.55,
+     -1.7
+    ],
+    [
+     -1.67,
+     0.55,
+     -1.7
+    ],
+    [
+     1.67,
+     0.55,
+     -1.7
+    ],
+    [
+     1.75,
+     0.55,
+     -1.7
+    ],
+    [
+     1.75,
+     0.55,
+     -1.133
+    ],
+    [
+     1.67,
+     0.55,
+     -1.133
+    ],
+    [
+     -1.67,
+     0.55,
+     -1.133
+    ],
+    [
+     -1.75,
+     0.55,
+     -1.133
+    ],
+    [
+     -1.75,
+     0.55,
+     -0.567
+    ],
+    [
+     -1.67,
+     0.55,
+     -0.567
+    ],
+    [
+     1.67,
+     0.55,
+     -0.567
+    ],
+    [
+     1.75,
+     0.55,
+     -0.567
+    ],
+    [
+     1.75,
+     0.55,
+     0.0
+    ],
+    [
+     1.67,
+     0.55,
+     0.0
+    ],
+    [
+     -1.67,
+     0.55,
+     0.0
+    ],
+    [
+     -1.75,
+     0.55,
+     0.0
+    ],
+    [
+     -1.75,
+     0.55,
+     0.567
+    ],
+    [
+     -1.67,
+     0.55,
+     0.567
+    ],
+    [
+     1.67,
+     0.55,
+     0.567
+    ],
+    [
+     1.75,
+     0.55,
+     0.567
+    ],
+    [
+     1.75,
+     0.55,
+     1.133
+    ],
+    [
+     1.67,
+     0.55,
+     1.133
+    ],
+    [
+     -1.67,
+     0.55,
+     1.133
+    ],
+    [
+     -1.75,
+     0.55,
+     1.133
+    ],
+    [
+     -1.75,
+     0.55,
+     1.7
+    ],
+    [
+     -1.67,
+     0.55,
+     1.7
+    ],
+    [
+     1.67,
+     0.55,
+     1.7
+    ],
+    [
+     1.75,
+     0.55,
+     1.7
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Upper rack",
+   "aliases": [
+    "top rack",
+    "top basket",
+    "upper basket",
+    "cup rack"
+   ]
+  },
+  {
+   "name": "upper-rack-sides",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.75,
+     0.55,
+     1.7
+    ],
+    [
+     -1.25,
+     1.05,
+     1.7
+    ],
+    [
+     -0.75,
+     0.55,
+     1.7
+    ],
+    [
+     -0.25,
+     1.05,
+     1.7
+    ],
+    [
+     0.25,
+     0.55,
+     1.7
+    ],
+    [
+     0.75,
+     1.05,
+     1.7
+    ],
+    [
+     1.25,
+     0.55,
+     1.7
+    ],
+    [
+     1.75,
+     1.05,
+     1.7
+    ],
+    [
+     1.75,
+     0.55,
+     1.214
+    ],
+    [
+     1.75,
+     1.05,
+     0.729
+    ],
+    [
+     1.75,
+     0.55,
+     0.243
+    ],
+    [
+     1.75,
+     1.05,
+     -0.243
+    ],
+    [
+     1.75,
+     0.55,
+     -0.729
+    ],
+    [
+     1.75,
+     1.05,
+     -1.214
+    ],
+    [
+     1.75,
+     0.55,
+     -1.7
+    ],
+    [
+     1.25,
+     1.05,
+     -1.7
+    ],
+    [
+     0.75,
+     0.55,
+     -1.7
+    ],
+    [
+     0.25,
+     1.05,
+     -1.7
+    ],
+    [
+     -0.25,
+     0.55,
+     -1.7
+    ],
+    [
+     -0.75,
+     1.05,
+     -1.7
+    ],
+    [
+     -1.25,
+     0.55,
+     -1.7
+    ],
+    [
+     -1.75,
+     1.05,
+     -1.7
+    ],
+    [
+     -1.75,
+     0.55,
+     -1.214
+    ],
+    [
+     -1.75,
+     1.05,
+     -0.729
+    ],
+    [
+     -1.75,
+     0.55,
+     -0.243
+    ],
+    [
+     -1.75,
+     1.05,
+     0.243
+    ],
+    [
+     -1.75,
+     0.55,
+     0.729
+    ],
+    [
+     -1.75,
+     1.05,
+     1.214
+    ],
+    [
+     -1.75,
+     0.55,
+     1.7
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "upper-rack"
+  },
+  {
+   "name": "upper-rack-rim",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.75,
+     1.05,
+     1.7
+    ],
+    [
+     1.65,
+     1.05,
+     1.7
+    ],
+    [
+     1.75,
+     1.05,
+     1.6
+    ],
+    [
+     1.75,
+     1.05,
+     -1.6
+    ],
+    [
+     1.65,
+     1.05,
+     -1.7
+    ],
+    [
+     -1.65,
+     1.05,
+     -1.7
+    ],
+    [
+     -1.75,
+     1.05,
+     -1.6
+    ],
+    [
+     -1.75,
+     1.05,
+     1.6
+    ],
+    [
+     -1.65,
+     1.05,
+     1.7
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "upper-rack"
+  },
+  {
+   "name": "dishes",
+   "shape": "cylinder",
+   "size": [
+    0.75,
+    0.06
+   ],
+   "at": [
+    -1.1,
+    -0.95,
+    0.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "material": "plastic-white",
+   "label": "Dishes",
+   "aliases": [
+    "plates",
+    "plate",
+    "dish",
+    "cups",
+    "cutlery"
+   ],
+   "parent": "lower-rack"
+  },
+  {
+   "name": "plate-1",
+   "shape": "cylinder",
+   "size": [
+    0.75,
+    0.06
+   ],
+   "at": [
+    0.113,
+    -0.64,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "dishes"
+  },
+  {
+   "name": "plate-2",
+   "shape": "cylinder",
+   "size": [
+    0.75,
+    0.06
+   ],
+   "at": [
+    0.226,
+    -1.28,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "dishes"
+  },
+  {
+   "name": "plate-3",
+   "shape": "cylinder",
+   "size": [
+    0.75,
+    0.06
+   ],
+   "at": [
+    0.339,
+    -1.92,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "dishes"
+  },
+  {
+   "name": "cup-0",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.6
+   ],
+   "at": [
+    1.822,
+    0.321,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -80.0
+   ],
+   "material": "plastic-blue",
+   "parent": "dishes"
+  },
+  {
+   "name": "cup-1",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.6
+   ],
+   "at": [
+    1.996,
+    -0.664,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -80.0
+   ],
+   "material": "plastic-red",
+   "parent": "dishes"
+  },
+  {
+   "name": "cup-2",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.6
+   ],
+   "at": [
+    2.169,
+    -1.648,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -80.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "dishes"
+  },
+  {
+   "name": "lower-arm",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.1,
+    0.32
+   ],
+   "at": [
+    0,
+    -1.97,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Lower spray arm",
+   "aliases": [
+    "spray arm",
+    "bottom spray arm",
+    "rotating arm",
+    "sprayer"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "upper-arm",
+   "shape": "box",
+   "size": [
+    2.8,
+    0.1,
+    0.28
+   ],
+   "at": [
+    0,
+    0.3,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Upper spray arm",
+   "aliases": [
+    "top spray arm",
+    "middle spray arm"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "jets",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    1.45,
+    0.52,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -12.0
+   ],
+   "material": "water",
+   "label": "Water jets",
+   "aliases": [
+    "jets",
+    "spray",
+    "water spray",
+    "nozzles",
+    "spray nozzles"
+   ],
+   "parent": "lower-arm"
+  },
+  {
+   "name": "jet-1",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    -2.837,
+    -0.603,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    24.0
+   ],
+   "material": "water",
+   "parent": "jets"
+  },
+  {
+   "name": "jet-2",
+   "shape": "arrow",
+   "size": [
+    0.6
+   ],
+   "at": [
+    -0.681,
+    2.002,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "material": "water",
+   "parent": "jets"
+  },
+  {
+   "name": "jet-3",
+   "shape": "arrow",
+   "size": [
+    0.6
+   ],
+   "at": [
+    -3.029,
+    1.503,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    22.0
+   ],
+   "material": "water",
+   "parent": "jets"
+  },
+  {
+   "name": "pump",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.45
+   ],
+   "at": [
+    0,
+    -2.45,
+    -0.3
+   ],
+   "material": "dark-steel",
+   "label": "Pump",
+   "aliases": [
+    "circulation pump",
+    "wash pump",
+    "pump motor",
+    "motor"
+   ]
+  },
+  {
+   "name": "feed-tube",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     0,
+     -2.4,
+     -0.7
+    ],
+    [
+     0,
+     -2.4,
+     -1.6
+    ],
+    [
+     0,
+     -2.2,
+     -1.8
+    ],
+    [
+     0,
+     -1.9,
+     -1.8
+    ],
+    [
+     0,
+     0.0,
+     -1.8
+    ],
+    [
+     0,
+     0.2,
+     -1.7
+    ],
+    [
+     0,
+     0.27,
+     -1.4
+    ],
+    [
+     0,
+     0.27,
+     -0.3
+    ]
+   ],
+   "at": [
+    0.0,
+    2.45,
+    0.3
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   },
+   "parent": "pump"
+  },
+  {
+   "name": "filter",
+   "shape": "cylinder",
+   "size": [
+    0.45,
+    0.25
+   ],
+   "at": [
+    0,
+    -2.1,
+    1.0
+   ],
+   "material": "plastic-black",
+   "label": "Filter",
+   "aliases": [
+    "sump",
+    "drain filter",
+    "mesh filter",
+    "food trap"
+   ]
+  },
+  {
+   "name": "heater",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.0,
+     -2.06,
+     1.65
+    ],
+    [
+     -1.6,
+     -2.06,
+     1.4
+    ],
+    [
+     -1.65,
+     -2.06,
+     -1.4
+    ],
+    [
+     1.65,
+     -2.06,
+     -1.4
+    ],
+    [
+     1.6,
+     -2.06,
+     1.4
+    ],
+    [
+     1.0,
+     -2.06,
+     1.65
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Heating element",
+   "aliases": [
+    "heater",
+    "element",
+    "heating coil"
+   ]
+  },
+  {
+   "name": "drain-hose",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     -0.4,
+     -2.5,
+     -0.3
+    ],
+    [
+     -1.0,
+     -2.55,
+     -0.8
+    ],
+    [
+     -1.3,
+     -2.55,
+     -1.6
+    ],
+    [
+     -1.35,
+     -2.5,
+     -2.5
+    ],
+    [
+     -1.35,
+     -2.1,
+     -2.8
+    ]
+   ],
+   "material": "rubber",
+   "label": "Drain hose",
+   "aliases": [
+    "drain",
+    "drain pump",
+    "waste hose",
+    "outlet hose"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "inlet-valve",
+   "shape": "box",
+   "size": [
+    0.36,
+    0.3,
+    0.36
+   ],
+   "at": [
+    1.5,
+    -2.5,
+    -1.5
+   ],
+   "material": "brass",
+   "label": "Water inlet",
+   "aliases": [
+    "inlet valve",
+    "water supply",
+    "fill valve",
+    "solenoid valve",
+    "inlet hose"
+   ]
+  },
+  {
+   "name": "inlet-hose",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.5,
+     -2.5,
+     -2.7
+    ],
+    [
+     1.5,
+     -2.5,
+     -1.7
+    ],
+    [
+     1.5,
+     -2.45,
+     -1.2
+    ],
+    [
+     1.3,
+     -2.2,
+     -0.9
+    ]
+   ],
+   "at": [
+    -1.5,
+    2.5,
+    1.5
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "inlet-valve"
+  }
+ ]
+}

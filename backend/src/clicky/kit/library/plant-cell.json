@@ -1,0 +1,544 @@
+{
+ "id": "plant-cell",
+ "title": "Plant cell",
+ "aliases": [
+  "plant cell structure",
+  "leaf cell"
+ ],
+ "parts": [
+  {
+   "name": "wall",
+   "shape": "box",
+   "size": [
+    7.0,
+    4.6,
+    3.6
+   ],
+   "material": "glass",
+   "label": "Cell wall",
+   "aliases": [
+    "wall",
+    "rigid wall",
+    "cellulose",
+    "cellulose wall",
+    "outer wall"
+   ]
+  },
+  {
+   "name": "membrane",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -3.03,
+     -2.08,
+     1.58
+    ],
+    [
+     3.03,
+     -2.08,
+     1.58
+    ],
+    [
+     3.28,
+     -1.83,
+     1.58
+    ],
+    [
+     3.28,
+     1.83,
+     1.58
+    ],
+    [
+     3.03,
+     2.08,
+     1.58
+    ],
+    [
+     -3.03,
+     2.08,
+     1.58
+    ],
+    [
+     -3.28,
+     1.83,
+     1.58
+    ],
+    [
+     -3.28,
+     -1.83,
+     1.58
+    ],
+    [
+     -3.03,
+     -2.08,
+     1.58
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Cell membrane",
+   "aliases": [
+    "membrane",
+    "plasma membrane",
+    "cell surface"
+   ]
+  },
+  {
+   "name": "membrane-back",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -3.03,
+     -2.08,
+     -1.58
+    ],
+    [
+     3.03,
+     -2.08,
+     -1.58
+    ],
+    [
+     3.28,
+     -1.83,
+     -1.58
+    ],
+    [
+     3.28,
+     1.83,
+     -1.58
+    ],
+    [
+     3.03,
+     2.08,
+     -1.58
+    ],
+    [
+     -3.03,
+     2.08,
+     -1.58
+    ],
+    [
+     -3.28,
+     1.83,
+     -1.58
+    ],
+    [
+     -3.28,
+     -1.83,
+     -1.58
+    ],
+    [
+     -3.03,
+     -2.08,
+     -1.58
+    ]
+   ],
+   "material": "plastic-yellow",
+   "parent": "membrane"
+  },
+  {
+   "name": "membrane-edge-0",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    3.16
+   ],
+   "at": [
+    -3.28,
+    -2.08,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "membrane"
+  },
+  {
+   "name": "membrane-edge-1",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    3.16
+   ],
+   "at": [
+    3.28,
+    -2.08,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "membrane"
+  },
+  {
+   "name": "membrane-edge-2",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    3.16
+   ],
+   "at": [
+    3.28,
+    2.08,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "membrane"
+  },
+  {
+   "name": "membrane-edge-3",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    3.16
+   ],
+   "at": [
+    -3.28,
+    2.08,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "membrane"
+  },
+  {
+   "name": "vacuole",
+   "shape": "sphere",
+   "size": [
+    1.55
+   ],
+   "at": [
+    -1.0,
+    -0.1,
+    0
+   ],
+   "material": "water",
+   "label": "Large vacuole",
+   "aliases": [
+    "vacuole",
+    "central vacuole",
+    "sap",
+    "cell sap",
+    "water store",
+    "storage"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.03
+   }
+  },
+  {
+   "name": "nucleus",
+   "shape": "sphere",
+   "size": [
+    0.8
+   ],
+   "at": [
+    2.0,
+    0.55,
+    0.2
+   ],
+   "material": "plastic-blue",
+   "label": "Nucleus",
+   "aliases": [
+    "nuclear",
+    "control centre",
+    "control center",
+    "dna",
+    "genetic material"
+   ]
+  },
+  {
+   "name": "nucleolus",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "at": [
+    0.2,
+    0.2,
+    0.7
+   ],
+   "material": "plastic-black",
+   "parent": "nucleus"
+  },
+  {
+   "name": "chloroplast-0",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    0.55
+   ],
+   "at": [
+    -0.4,
+    1.7,
+    0.9
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "leaf",
+   "label": "Chloroplasts",
+   "aliases": [
+    "chloroplast",
+    "green organelles",
+    "chlorophyll",
+    "photosynthesis"
+   ]
+  },
+  {
+   "name": "chloroplast-1",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    0.55
+   ],
+   "at": [
+    -0.1,
+    2.0,
+    -1.5
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    25.0
+   ],
+   "material": "leaf",
+   "parent": "chloroplast-0"
+  },
+  {
+   "name": "chloroplast-2",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    0.55
+   ],
+   "at": [
+    -3.5,
+    -1.0,
+    -0.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "material": "leaf",
+   "parent": "chloroplast-0"
+  },
+  {
+   "name": "chloroplast-3",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    0.55
+   ],
+   "at": [
+    -3.1,
+    -2.8,
+    -0.2
+   ],
+   "material": "leaf",
+   "parent": "chloroplast-0"
+  },
+  {
+   "name": "chloroplast-4",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    0.55
+   ],
+   "at": [
+    -2.9,
+    2.1,
+    -0.4
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "material": "leaf",
+   "parent": "chloroplast-0"
+  },
+  {
+   "name": "mitochondrion-0",
+   "shape": "capsule",
+   "size": [
+    0.22,
+    0.45
+   ],
+   "at": [
+    1.1,
+    -1.2,
+    -0.5
+   ],
+   "rotate": [
+    0,
+    0,
+    40
+   ],
+   "material": "plastic-red",
+   "label": "Mitochondria",
+   "aliases": [
+    "mitochondrion",
+    "powerhouse",
+    "energy makers"
+   ]
+  },
+  {
+   "name": "mitochondrion-1",
+   "shape": "capsule",
+   "size": [
+    0.22,
+    0.45
+   ],
+   "at": [
+    2.707,
+    1.514,
+    -0.1
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "material": "plastic-red",
+   "parent": "mitochondrion-0"
+  },
+  {
+   "name": "gel-0",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.8,
+    0.2,
+    0.9
+   ],
+   "material": "plastic-yellow",
+   "label": "Cytoplasm",
+   "aliases": [
+    "cytosol",
+    "jelly",
+    "gel",
+    "cell fluid",
+    "fluid"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.1
+   }
+  },
+  {
+   "name": "gel-1",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -1.4,
+    1.6,
+    -1.3
+   ],
+   "material": "plastic-yellow",
+   "parent": "gel-0"
+  },
+  {
+   "name": "gel-2",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    1.7,
+    -0.5,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "gel-0"
+  },
+  {
+   "name": "gel-3",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -0.6,
+    -0.8,
+    -1.9
+   ],
+   "material": "plastic-yellow",
+   "parent": "gel-0"
+  },
+  {
+   "name": "gel-4",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.6,
+    1.7,
+    -0.3
+   ],
+   "material": "plastic-yellow",
+   "parent": "gel-0"
+  },
+  {
+   "name": "gel-5",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -3.4,
+    -0.1,
+    -0.6
+   ],
+   "material": "plastic-yellow",
+   "parent": "gel-0"
+  },
+  {
+   "name": "gel-6",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -1.8,
+    -2.1,
+    -0.9
+   ],
+   "material": "plastic-yellow",
+   "parent": "gel-0"
+  }
+ ]
+}

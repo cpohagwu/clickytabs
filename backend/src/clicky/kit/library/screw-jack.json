@@ -1,0 +1,260 @@
+{
+ "id": "screw-jack",
+ "title": "Screw jack",
+ "aliases": [
+  "jack screw",
+  "mechanical jack",
+  "screw jack lift",
+  "bottle screw jack"
+ ],
+ "parts": [
+  {
+   "name": "base",
+   "shape": "box",
+   "size": [
+    4.4,
+    0.5,
+    4.4
+   ],
+   "at": [
+    0,
+    -3.4,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Base",
+   "aliases": [
+    "foot",
+    "base plate",
+    "baseplate"
+   ]
+  },
+  {
+   "name": "nut",
+   "shape": "cylinder",
+   "size": [
+    1.0,
+    1.8
+   ],
+   "at": [
+    0,
+    -2.25,
+    0
+   ],
+   "material": "brass",
+   "label": "Nut",
+   "aliases": [
+    "threaded nut",
+    "body",
+    "housing",
+    "fixed nut"
+   ]
+  },
+  {
+   "name": "nut-flange",
+   "shape": "cylinder",
+   "size": [
+    1.5,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -0.75,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "nut"
+  },
+  {
+   "name": "screw",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    4.8
+   ],
+   "at": [
+    0,
+    -0.6,
+    0
+   ],
+   "material": "steel",
+   "label": "Screw",
+   "aliases": [
+    "lead screw",
+    "threaded rod",
+    "threaded shaft",
+    "spindle",
+    "power screw"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.2,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "thread",
+   "shape": "helix",
+   "size": [
+    0.62,
+    4.6,
+    12
+   ],
+   "material": "dark-steel",
+   "label": "Thread",
+   "aliases": [
+    "threads",
+    "screw thread",
+    "helical thread"
+   ],
+   "parent": "screw"
+  },
+  {
+   "name": "head",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    0.6
+   ],
+   "at": [
+    0.0,
+    1.7,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "screw"
+  },
+  {
+   "name": "handle",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    4.4
+   ],
+   "at": [
+    0.0,
+    1.7,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "label": "Handle",
+   "aliases": [
+    "lever",
+    "crank",
+    "tommy bar",
+    "turning bar",
+    "bar"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "screw"
+  },
+  {
+   "name": "knob-l",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0.0,
+    2.2,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-red",
+   "parent": "handle"
+  },
+  {
+   "name": "knob-r",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0.0,
+    -2.2,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-red",
+   "parent": "handle"
+  },
+  {
+   "name": "platform",
+   "shape": "cylinder",
+   "size": [
+    1.8,
+    0.3
+   ],
+   "at": [
+    0.0,
+    2.15,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Platform",
+   "aliases": [
+    "saddle",
+    "lifting platform",
+    "plate",
+    "table",
+    "top plate"
+   ],
+   "parent": "screw"
+  },
+  {
+   "name": "load",
+   "shape": "box",
+   "size": [
+    2.6,
+    1.6,
+    2.6
+   ],
+   "at": [
+    0.0,
+    3.1,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Load",
+   "aliases": [
+    "weight",
+    "heavy load",
+    "car",
+    "object being lifted"
+   ],
+   "parent": "screw"
+  },
+  {
+   "name": "arrow-up",
+   "shape": "arrow",
+   "size": [
+    1.3
+   ],
+   "at": [
+    2.4,
+    3.0,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "screw"
+  }
+ ]
+}

@@ -1,0 +1,624 @@
+{
+ "id": "tunnel-boring-machine",
+ "title": "Tunnel boring machine",
+ "aliases": [
+  "tbm",
+  "tunnel borer",
+  "boring machine"
+ ],
+ "parts": [
+  {
+   "name": "rock",
+   "shape": "box",
+   "size": [
+    0.3,
+    3.4,
+    3.2
+   ],
+   "at": [
+    4.3,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Rock face",
+   "aliases": [
+    "rock",
+    "ground",
+    "earth",
+    "soil",
+    "face",
+    "tunnel face"
+   ]
+  },
+  {
+   "name": "ring-0",
+   "shape": "torus",
+   "size": [
+    1.42,
+    0.15
+   ],
+   "at": [
+    -4.15,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-white",
+   "label": "Tunnel lining",
+   "aliases": [
+    "lining",
+    "segments",
+    "concrete segments",
+    "segmental lining",
+    "concrete rings",
+    "rings",
+    "precast segments"
+   ]
+  },
+  {
+   "name": "ring-1",
+   "shape": "torus",
+   "size": [
+    1.42,
+    0.15
+   ],
+   "at": [
+    0.0,
+    -0.7,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "ring-0"
+  },
+  {
+   "name": "ring-2",
+   "shape": "torus",
+   "size": [
+    1.42,
+    0.15
+   ],
+   "at": [
+    0.0,
+    -1.4,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "ring-0"
+  },
+  {
+   "name": "ring-3",
+   "shape": "torus",
+   "size": [
+    1.42,
+    0.15
+   ],
+   "at": [
+    0.0,
+    -2.1,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "ring-0"
+  },
+  {
+   "name": "ring-4",
+   "shape": "torus",
+   "size": [
+    1.42,
+    0.15
+   ],
+   "at": [
+    0.0,
+    -2.8,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "ring-0"
+  },
+  {
+   "name": "ring-5",
+   "shape": "torus",
+   "size": [
+    1.42,
+    0.15
+   ],
+   "at": [
+    0.0,
+    -3.5,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "ring-0"
+  },
+  {
+   "name": "cutterhead",
+   "shape": "gear",
+   "size": [
+    1.45,
+    0.3,
+    20
+   ],
+   "at": [
+    3.6,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Cutterhead",
+   "aliases": [
+    "cutter head",
+    "cutting wheel",
+    "rotating head",
+    "head",
+    "drill head",
+    "face"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": -0.2
+   }
+  },
+  {
+   "name": "cutter-0",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.12
+   ],
+   "at": [
+    0.0,
+    -0.2,
+    1.15
+   ],
+   "material": "brass",
+   "label": "Disc cutters",
+   "aliases": [
+    "cutters",
+    "cutter",
+    "disc cutter",
+    "cutting discs",
+    "discs",
+    "teeth"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   },
+   "parent": "cutterhead"
+  },
+  {
+   "name": "cutter-1",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.12
+   ],
+   "at": [
+    0.996,
+    -0.2,
+    -0.575
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   },
+   "parent": "cutterhead"
+  },
+  {
+   "name": "cutter-2",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.12
+   ],
+   "at": [
+    -0.996,
+    -0.2,
+    -0.575
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   },
+   "parent": "cutterhead"
+  },
+  {
+   "name": "cutter-3",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.12
+   ],
+   "at": [
+    0.476,
+    -0.2,
+    0.275
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   },
+   "parent": "cutterhead"
+  },
+  {
+   "name": "cutter-4",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.12
+   ],
+   "at": [
+    0.0,
+    -0.2,
+    -0.55
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   },
+   "parent": "cutterhead"
+  },
+  {
+   "name": "cutter-5",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.12
+   ],
+   "at": [
+    -0.476,
+    -0.2,
+    0.275
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   },
+   "parent": "cutterhead"
+  },
+  {
+   "name": "shield",
+   "shape": "cylinder",
+   "size": [
+    1.3,
+    3.2
+   ],
+   "at": [
+    1.55,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Shield",
+   "aliases": [
+    "tunnel shield",
+    "shield body",
+    "steel shield",
+    "casing",
+    "cylinder",
+    "skin"
+   ]
+  },
+  {
+   "name": "thrust-0",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.5
+   ],
+   "at": [
+    1.45,
+    0.475,
+    0.823
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-blue",
+   "label": "Thrust cylinders",
+   "aliases": [
+    "thrust jacks",
+    "hydraulic cylinders",
+    "jacks",
+    "rams",
+    "hydraulic rams",
+    "thrust rams",
+    "pistons"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.18
+   }
+  },
+  {
+   "name": "thrust-1",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.5
+   ],
+   "at": [
+    0.475,
+    0.0,
+    -0.823
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.18,
+    "phase": 0.16666666666666666
+   },
+   "parent": "thrust-0"
+  },
+  {
+   "name": "thrust-2",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.5
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.645
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.18,
+    "phase": 0.3333333333333333
+   },
+   "parent": "thrust-0"
+  },
+  {
+   "name": "thrust-3",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.5
+   ],
+   "at": [
+    -0.95,
+    0.0,
+    -1.645
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.18,
+    "phase": 0.5
+   },
+   "parent": "thrust-0"
+  },
+  {
+   "name": "thrust-4",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.5
+   ],
+   "at": [
+    -1.425,
+    0.0,
+    -0.823
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.18,
+    "phase": 0.6666666666666666
+   },
+   "parent": "thrust-0"
+  },
+  {
+   "name": "thrust-5",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.5
+   ],
+   "at": [
+    -0.95,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.18,
+    "phase": 0.8333333333333334
+   },
+   "parent": "thrust-0"
+  },
+  {
+   "name": "erector",
+   "shape": "torus",
+   "size": [
+    0.85,
+    0.07
+   ],
+   "at": [
+    0.15,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-red",
+   "label": "Segment erector",
+   "aliases": [
+    "erector",
+    "erector arm",
+    "segment arm",
+    "ring builder",
+    "robot arm",
+    "arm"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "erector-arm",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.8,
+    0.12
+   ],
+   "at": [
+    0.42,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-red",
+   "parent": "erector"
+  },
+  {
+   "name": "segment",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.2,
+    0.55
+   ],
+   "at": [
+    0.95,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-white",
+   "label": "Lining segment",
+   "aliases": [
+    "segment",
+    "concrete segment",
+    "precast segment",
+    "tunnel segment"
+   ],
+   "parent": "erector"
+  },
+  {
+   "name": "conveyor",
+   "shape": "box",
+   "size": [
+    8.0,
+    0.08,
+    0.5
+   ],
+   "at": [
+    -0.45,
+    -1.02,
+    0
+   ],
+   "material": "rubber",
+   "label": "Conveyor",
+   "aliases": [
+    "conveyor belt",
+    "belt",
+    "belt conveyor",
+    "spoil conveyor",
+    "muck conveyor"
+   ]
+  },
+  {
+   "name": "spoil",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     3.25,
+     -0.88,
+     0
+    ],
+    [
+     0.55,
+     -0.88,
+     0
+    ],
+    [
+     -1.95,
+     -0.88,
+     0
+    ],
+    [
+     -4.25,
+     -0.88,
+     0
+    ]
+   ],
+   "material": "brass",
+   "label": "Spoil",
+   "aliases": [
+    "muck",
+    "excavated rock",
+    "rubble",
+    "debris",
+    "excavated material",
+    "dirt",
+    "spoil flow"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  }
+ ]
+}

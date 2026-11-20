@@ -1112,7 +1112,7 @@
     },
     "ModelDirective": {
       "additionalProperties": false,
-      "description": "Show a model from the catalog (`prefab`), floating in front of the page.",
+      "description": "Show a model from the catalog (`prefab`), floating in front of the page. A ready-made library model comes with\nits `parts` (kit parts, as in a build), drawn all at once; a prefab has none (the extension draws it).",
       "properties": {
         "kind": {
           "const": "model",
@@ -1124,6 +1124,21 @@
           "pattern": "^[A-Za-z0-9_-]{1,40}$",
           "title": "Model Id",
           "type": "string"
+        },
+        "parts": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/PartSpec"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parts"
         },
         "prefab": {
           "maxLength": 40,
@@ -1632,10 +1647,17 @@
           "title": "Axis",
           "type": "string"
         },
+        "phase": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Phase",
+          "type": "number"
+        },
         "speed": {
           "default": 1.0,
           "maximum": 5.0,
-          "minimum": 0.1,
+          "minimum": -5.0,
           "title": "Speed",
           "type": "number"
         },
@@ -1645,7 +1667,8 @@
             "oscillate",
             "orbit",
             "pulse",
-            "flow"
+            "flow",
+            "swing"
           ],
           "title": "Type",
           "type": "string"

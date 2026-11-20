@@ -15,7 +15,7 @@ Fields:
 - at: [x, y, z] position of the part's center. rotate: [x, y, z] in degrees (optional).
 - material: steel, dark-steel, copper, brass, glass, rubber, plastic-red, plastic-blue, plastic-green, plastic-yellow, plastic-white, plastic-black, glow-blue, glow-orange, water, leaf. The two glow materials are translucent and light up: use them for light, heat, flames, current and signals.
 - label: two or three words naming the part (optional; label the four to eight parts that matter most).
-- motion (optional): {"type": "spin" | "oscillate" | "orbit" | "pulse" | "flow", "axis": "x" | "y" | "z", "speed": 0.1-5, "amount": 0-3}. The axis is the part's own (after rotate). spin turns the part in place; oscillate moves it back and forth by amount; orbit circles the parent (or the center) at radius amount; pulse grows and shrinks; flow sends glowing dots along a tube.
+- motion (optional): {"type": "spin" | "oscillate" | "swing" | "orbit" | "pulse" | "flow", "axis": "x" | "y" | "z", "speed": 0.1-5 (negative turns the other way), "amount": 0-3}. The axis is the part's own (after rotate). spin turns the part in place; oscillate moves it back and forth by amount; swing rocks it about its axis by amount radians (a pendulum, a wing); orbit circles the parent (or the center) at radius amount; pulse grows and shrinks; flow sends glowing dots along a tube. An optional "phase" (0-1) gives a motion a head start, so pistons move in turn.
 - parent (optional): the name of an earlier part; this part then moves and spins with it, and its "at" is relative to it.
 
 Rules:

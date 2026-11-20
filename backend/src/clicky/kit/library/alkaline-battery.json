@@ -1,0 +1,623 @@
+{
+ "id": "alkaline-battery",
+ "title": "Alkaline AA battery",
+ "aliases": [
+  "alkaline battery",
+  "aa battery",
+  "alkaline cell",
+  "dry cell",
+  "double a battery",
+  "aa cell",
+  "aaa battery"
+ ],
+ "parts": [
+  {
+   "name": "steel-can",
+   "shape": "box",
+   "size": [
+    0.627,
+    6.2,
+    0.08
+   ],
+   "at": [
+    0.865,
+    -0.1,
+    -0.281
+   ],
+   "rotate": [
+    0,
+    108.0,
+    0
+   ],
+   "material": "steel",
+   "label": "Steel can",
+   "aliases": [
+    "can",
+    "steel case",
+    "casing",
+    "case",
+    "metal can",
+    "outer can"
+   ]
+  },
+  {
+   "name": "steel-can-2",
+   "shape": "box",
+   "size": [
+    0.627,
+    6.2,
+    0.08
+   ],
+   "at": [
+    0.535,
+    0.0,
+    -0.174
+   ],
+   "rotate": [
+    0.0,
+    36.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "steel-can"
+  },
+  {
+   "name": "steel-can-3",
+   "shape": "box",
+   "size": [
+    0.627,
+    6.2,
+    0.08
+   ],
+   "at": [
+    0.865,
+    0.0,
+    -0.629
+   ],
+   "rotate": [
+    0.0,
+    72.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "steel-can"
+  },
+  {
+   "name": "steel-can-4",
+   "shape": "box",
+   "size": [
+    0.627,
+    6.2,
+    0.08
+   ],
+   "at": [
+    0.865,
+    0.0,
+    -1.191
+   ],
+   "rotate": [
+    -180.0,
+    72.0,
+    -180.0
+   ],
+   "material": "steel",
+   "parent": "steel-can"
+  },
+  {
+   "name": "steel-can-5",
+   "shape": "box",
+   "size": [
+    0.627,
+    6.2,
+    0.08
+   ],
+   "at": [
+    0.535,
+    0.0,
+    -1.646
+   ],
+   "rotate": [
+    -180.0,
+    36.0,
+    -180.0
+   ],
+   "material": "steel",
+   "parent": "steel-can"
+  },
+  {
+   "name": "cathode",
+   "shape": "box",
+   "size": [
+    0.575,
+    5.7,
+    0.32
+   ],
+   "at": [
+    0.675,
+    -0.15,
+    -0.219
+   ],
+   "rotate": [
+    0,
+    108.0,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Manganese dioxide cathode",
+   "aliases": [
+    "cathode",
+    "manganese dioxide",
+    "mno2",
+    "positive electrode",
+    "cathode mix"
+   ]
+  },
+  {
+   "name": "cathode-2",
+   "shape": "box",
+   "size": [
+    0.575,
+    5.7,
+    0.32
+   ],
+   "at": [
+    0.417,
+    0.0,
+    -0.136
+   ],
+   "rotate": [
+    0.0,
+    36.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "cathode"
+  },
+  {
+   "name": "cathode-3",
+   "shape": "box",
+   "size": [
+    0.575,
+    5.7,
+    0.32
+   ],
+   "at": [
+    0.675,
+    0.0,
+    -0.491
+   ],
+   "rotate": [
+    0.0,
+    72.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "cathode"
+  },
+  {
+   "name": "cathode-4",
+   "shape": "box",
+   "size": [
+    0.575,
+    5.7,
+    0.32
+   ],
+   "at": [
+    0.675,
+    0.0,
+    -0.929
+   ],
+   "rotate": [
+    -180.0,
+    72.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "cathode"
+  },
+  {
+   "name": "cathode-5",
+   "shape": "box",
+   "size": [
+    0.575,
+    5.7,
+    0.32
+   ],
+   "at": [
+    0.417,
+    0.0,
+    -1.284
+   ],
+   "rotate": [
+    -180.0,
+    36.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "cathode"
+  },
+  {
+   "name": "separator",
+   "shape": "box",
+   "size": [
+    0.367,
+    5.7,
+    0.04
+   ],
+   "at": [
+    0.504,
+    -0.15,
+    -0.164
+   ],
+   "rotate": [
+    0,
+    108.0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Separator",
+   "aliases": [
+    "paper separator",
+    "barrier",
+    "separator paper"
+   ]
+  },
+  {
+   "name": "separator-2",
+   "shape": "box",
+   "size": [
+    0.367,
+    5.7,
+    0.04
+   ],
+   "at": [
+    0.312,
+    0.0,
+    -0.101
+   ],
+   "rotate": [
+    0.0,
+    36.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "separator"
+  },
+  {
+   "name": "separator-3",
+   "shape": "box",
+   "size": [
+    0.367,
+    5.7,
+    0.04
+   ],
+   "at": [
+    0.504,
+    0.0,
+    -0.366
+   ],
+   "rotate": [
+    0.0,
+    72.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "separator"
+  },
+  {
+   "name": "separator-4",
+   "shape": "box",
+   "size": [
+    0.367,
+    5.7,
+    0.04
+   ],
+   "at": [
+    0.504,
+    0.0,
+    -0.694
+   ],
+   "rotate": [
+    -180.0,
+    72.0,
+    -180.0
+   ],
+   "material": "plastic-white",
+   "parent": "separator"
+  },
+  {
+   "name": "separator-5",
+   "shape": "box",
+   "size": [
+    0.367,
+    5.7,
+    0.04
+   ],
+   "at": [
+    0.312,
+    0.0,
+    -0.959
+   ],
+   "rotate": [
+    -180.0,
+    36.0,
+    -180.0
+   ],
+   "material": "plastic-white",
+   "parent": "separator"
+  },
+  {
+   "name": "zinc-anode",
+   "shape": "box",
+   "size": [
+    1.0,
+    5.2,
+    0.48
+   ],
+   "at": [
+    0,
+    -0.3,
+    -0.24
+   ],
+   "material": "dark-steel",
+   "label": "Zinc anode",
+   "aliases": [
+    "zinc",
+    "zinc powder",
+    "zinc gel",
+    "anode",
+    "negative electrode",
+    "electrolyte gel",
+    "potassium hydroxide"
+   ]
+  },
+  {
+   "name": "current-collector",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    4.6
+   ],
+   "at": [
+    0,
+    -0.75,
+    0.02
+   ],
+   "material": "brass",
+   "label": "Current collector",
+   "aliases": [
+    "brass nail",
+    "brass pin",
+    "collector",
+    "nail",
+    "collector pin"
+   ]
+  },
+  {
+   "name": "collector-head",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.06
+   ],
+   "at": [
+    0.0,
+    -2.33,
+    -0.02
+   ],
+   "material": "brass",
+   "parent": "current-collector"
+  },
+  {
+   "name": "positive-cap",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.28
+   ],
+   "at": [
+    0,
+    3.22,
+    0
+   ],
+   "material": "steel",
+   "label": "Positive cap",
+   "aliases": [
+    "positive terminal",
+    "plus end",
+    "positive end",
+    "top cap",
+    "nub",
+    "plus terminal"
+   ]
+  },
+  {
+   "name": "top-plate",
+   "shape": "cylinder",
+   "size": [
+    0.95,
+    0.06
+   ],
+   "at": [
+    0.0,
+    -0.17,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "positive-cap"
+  },
+  {
+   "name": "negative-base",
+   "shape": "cylinder",
+   "size": [
+    0.95,
+    0.08
+   ],
+   "at": [
+    0,
+    -3.24,
+    0
+   ],
+   "material": "steel",
+   "label": "Negative base",
+   "aliases": [
+    "negative terminal",
+    "minus end",
+    "negative end",
+    "bottom cap",
+    "base plate",
+    "minus terminal"
+   ]
+  },
+  {
+   "name": "seal",
+   "shape": "torus",
+   "size": [
+    0.75,
+    0.1
+   ],
+   "at": [
+    0,
+    -3.05,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Seal",
+   "aliases": [
+    "gasket",
+    "plastic seal",
+    "nylon seal",
+    "vent"
+   ]
+  },
+  {
+   "name": "ion-flow",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.8,
+     1.4,
+     0.04
+    ],
+    [
+     0.53,
+     1.35,
+     0.06
+    ],
+    [
+     0.25,
+     1.3,
+     0.04
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Ion flow",
+   "aliases": [
+    "ions",
+    "hydroxide ions",
+    "electrolyte",
+    "ion movement"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "ion-flow-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.8,
+     -0.2,
+     0.04
+    ],
+    [
+     0.53,
+     -0.25,
+     0.06
+    ],
+    [
+     0.25,
+     -0.3,
+     0.04
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6,
+    "phase": 0.25
+   },
+   "parent": "ion-flow"
+  },
+  {
+   "name": "ion-flow-3",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -0.8,
+     0.6,
+     0.04
+    ],
+    [
+     -0.53,
+     0.55,
+     0.06
+    ],
+    [
+     -0.25,
+     0.5,
+     0.04
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6,
+    "phase": 0.5
+   },
+   "parent": "ion-flow"
+  },
+  {
+   "name": "ion-flow-4",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -0.8,
+     -1.6,
+     0.04
+    ],
+    [
+     -0.53,
+     -1.65,
+     0.06
+    ],
+    [
+     -0.25,
+     -1.7,
+     0.04
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6,
+    "phase": 0.75
+   },
+   "parent": "ion-flow"
+  }
+ ]
+}

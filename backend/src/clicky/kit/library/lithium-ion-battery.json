@@ -1,0 +1,576 @@
+{
+ "id": "lithium-ion-battery",
+ "title": "Lithium-ion battery",
+ "aliases": [
+  "lithium-ion battery",
+  "lithium ion battery",
+  "li-ion battery",
+  "lithium battery",
+  "battery",
+  "lithium-ion cell",
+  "lithium ion cell",
+  "rechargeable battery",
+  "li-ion cell"
+ ],
+ "parts": [
+  {
+   "name": "casing",
+   "shape": "box",
+   "size": [
+    5.2,
+    3.6,
+    2.2
+   ],
+   "at": [
+    0,
+    -0.6,
+    0
+   ],
+   "material": "glass",
+   "label": "Casing",
+   "aliases": [
+    "case",
+    "cell casing",
+    "pouch",
+    "can",
+    "housing"
+   ]
+  },
+  {
+   "name": "copper-foil",
+   "shape": "box",
+   "size": [
+    0.08,
+    3.0,
+    1.8
+   ],
+   "at": [
+    -2.25,
+    -0.6,
+    0
+   ],
+   "material": "copper",
+   "label": "Copper current collector",
+   "aliases": [
+    "copper foil",
+    "negative current collector",
+    "current collector"
+   ]
+  },
+  {
+   "name": "anode",
+   "shape": "box",
+   "size": [
+    0.85,
+    3.0,
+    1.8
+   ],
+   "at": [
+    -1.78,
+    -0.6,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Anode",
+   "aliases": [
+    "graphite",
+    "graphite anode",
+    "negative electrode",
+    "carbon anode",
+    "graphite layers"
+   ]
+  },
+  {
+   "name": "graphite-layers",
+   "shape": "tube",
+   "size": [
+    0.014
+   ],
+   "points": [
+    [
+     -2.15,
+     -1.8,
+     0.91
+    ],
+    [
+     -2.05,
+     -1.8,
+     0.91
+    ],
+    [
+     -1.5,
+     -1.8,
+     0.91
+    ],
+    [
+     -1.4,
+     -1.8,
+     0.91
+    ],
+    [
+     -1.4,
+     -1.4,
+     0.91
+    ],
+    [
+     -1.5,
+     -1.4,
+     0.91
+    ],
+    [
+     -2.05,
+     -1.4,
+     0.91
+    ],
+    [
+     -2.15,
+     -1.4,
+     0.91
+    ],
+    [
+     -2.15,
+     -1.0,
+     0.91
+    ],
+    [
+     -2.05,
+     -1.0,
+     0.91
+    ],
+    [
+     -1.5,
+     -1.0,
+     0.91
+    ],
+    [
+     -1.4,
+     -1.0,
+     0.91
+    ],
+    [
+     -1.4,
+     -0.6,
+     0.91
+    ],
+    [
+     -1.5,
+     -0.6,
+     0.91
+    ],
+    [
+     -2.05,
+     -0.6,
+     0.91
+    ],
+    [
+     -2.15,
+     -0.6,
+     0.91
+    ],
+    [
+     -2.15,
+     -0.2,
+     0.91
+    ],
+    [
+     -2.05,
+     -0.2,
+     0.91
+    ],
+    [
+     -1.5,
+     -0.2,
+     0.91
+    ],
+    [
+     -1.4,
+     -0.2,
+     0.91
+    ],
+    [
+     -1.4,
+     0.2,
+     0.91
+    ],
+    [
+     -1.5,
+     0.2,
+     0.91
+    ],
+    [
+     -2.05,
+     0.2,
+     0.91
+    ],
+    [
+     -2.15,
+     0.2,
+     0.91
+    ],
+    [
+     -2.15,
+     0.6,
+     0.91
+    ],
+    [
+     -2.05,
+     0.6,
+     0.91
+    ],
+    [
+     -1.5,
+     0.6,
+     0.91
+    ],
+    [
+     -1.4,
+     0.6,
+     0.91
+    ]
+   ],
+   "at": [
+    1.78,
+    0.6,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "anode"
+  },
+  {
+   "name": "electrolyte",
+   "shape": "box",
+   "size": [
+    2.6,
+    3.0,
+    1.8
+   ],
+   "at": [
+    0,
+    -0.6,
+    0
+   ],
+   "material": "water",
+   "label": "Electrolyte",
+   "aliases": [
+    "liquid electrolyte",
+    "lithium salt",
+    "electrolyte solution",
+    "solvent"
+   ]
+  },
+  {
+   "name": "separator",
+   "shape": "box",
+   "size": [
+    0.1,
+    3.2,
+    2.0
+   ],
+   "at": [
+    0,
+    -0.6,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Separator",
+   "aliases": [
+    "porous membrane",
+    "membrane",
+    "separator film",
+    "plastic separator"
+   ]
+  },
+  {
+   "name": "cathode",
+   "shape": "box",
+   "size": [
+    0.85,
+    3.0,
+    1.8
+   ],
+   "at": [
+    1.78,
+    -0.6,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Cathode",
+   "aliases": [
+    "metal oxide",
+    "lithium cobalt oxide",
+    "positive electrode",
+    "lithium metal oxide",
+    "oxide"
+   ]
+  },
+  {
+   "name": "aluminium-foil",
+   "shape": "box",
+   "size": [
+    0.08,
+    3.0,
+    1.8
+   ],
+   "at": [
+    2.25,
+    -0.6,
+    0
+   ],
+   "material": "steel",
+   "label": "Aluminium current collector",
+   "aliases": [
+    "aluminium foil",
+    "aluminum foil",
+    "aluminum current collector",
+    "positive current collector"
+   ]
+  },
+  {
+   "name": "lithium-ions",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.4,
+     0.15,
+     0.55
+    ],
+    [
+     -0.5,
+     0.25,
+     0.55
+    ],
+    [
+     0.5,
+     0.05,
+     0.55
+    ],
+    [
+     1.4,
+     0.15,
+     0.55
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Lithium ions",
+   "aliases": [
+    "ions",
+    "li ions",
+    "lithium ion",
+    "li+",
+    "ion flow",
+    "lithium"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "ions-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.4,
+     -0.6,
+     0.7
+    ],
+    [
+     -0.5,
+     -0.5,
+     0.7
+    ],
+    [
+     0.5,
+     -0.7,
+     0.7
+    ],
+    [
+     1.4,
+     -0.6,
+     0.7
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6,
+    "phase": 0.3
+   },
+   "parent": "lithium-ions"
+  },
+  {
+   "name": "ions-3",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.4,
+     -1.4,
+     0.45
+    ],
+    [
+     -0.5,
+     -1.3,
+     0.45
+    ],
+    [
+     0.5,
+     -1.5,
+     0.45
+    ],
+    [
+     1.4,
+     -1.4,
+     0.45
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6,
+    "phase": 0.6
+   },
+   "parent": "lithium-ions"
+  },
+  {
+   "name": "negative-terminal",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.8,
+    0.12
+   ],
+   "at": [
+    -2.25,
+    1.3,
+    0
+   ],
+   "material": "copper",
+   "label": "Negative terminal",
+   "aliases": [
+    "negative tab",
+    "minus terminal",
+    "negative",
+    "minus"
+   ]
+  },
+  {
+   "name": "positive-terminal",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.8,
+    0.12
+   ],
+   "at": [
+    2.25,
+    1.3,
+    0
+   ],
+   "material": "steel",
+   "label": "Positive terminal",
+   "aliases": [
+    "positive tab",
+    "plus terminal",
+    "positive",
+    "plus"
+   ]
+  },
+  {
+   "name": "electron-flow",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     -2.25,
+     1.7,
+     0
+    ],
+    [
+     -2.25,
+     2.25,
+     0
+    ],
+    [
+     -2.0,
+     2.5,
+     0
+    ],
+    [
+     -0.35,
+     2.55,
+     0
+    ],
+    [
+     0.35,
+     2.55,
+     0
+    ],
+    [
+     2.0,
+     2.5,
+     0
+    ],
+    [
+     2.25,
+     2.25,
+     0
+    ],
+    [
+     2.25,
+     1.7,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Electron flow",
+   "aliases": [
+    "electrons",
+    "external circuit",
+    "current",
+    "electric current",
+    "wire",
+    "circuit"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "load",
+   "shape": "sphere",
+   "size": [
+    0.32
+   ],
+   "at": [
+    0,
+    2.6,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Load",
+   "aliases": [
+    "lamp",
+    "bulb",
+    "device",
+    "light"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.2
+   }
+  }
+ ]
+}

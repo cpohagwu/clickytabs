@@ -1,0 +1,1022 @@
+{
+ "id": "communication-satellite",
+ "title": "Communication satellite",
+ "aliases": [
+  "satellite",
+  "comsat",
+  "communications satellite",
+  "geostationary satellite",
+  "tv satellite"
+ ],
+ "parts": [
+  {
+   "name": "earth",
+   "shape": "sphere",
+   "size": [
+    1.5
+   ],
+   "at": [
+    0,
+    -1.8,
+    0
+   ],
+   "material": "plastic-blue",
+   "label": "Earth",
+   "aliases": [
+    "ground",
+    "planet"
+   ]
+  },
+  {
+   "name": "land-0",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.566,
+     1.402,
+     0
+    ],
+    [
+     0.457,
+     1.441,
+     0
+    ],
+    [
+     0.345,
+     1.472,
+     0
+    ],
+    [
+     0.231,
+     1.494,
+     0
+    ],
+    [
+     0.116,
+     1.508,
+     0
+    ],
+    [
+     0.0,
+     1.512,
+     0
+    ]
+   ],
+   "at": [
+    -0.442,
+    1.177,
+    0.736
+   ],
+   "rotate": [
+    30.457,
+    4.856,
+    17.706
+   ],
+   "material": "leaf",
+   "parent": "earth"
+  },
+  {
+   "name": "land-1",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.566,
+     1.402,
+     0
+    ],
+    [
+     0.457,
+     1.441,
+     0
+    ],
+    [
+     0.345,
+     1.472,
+     0
+    ],
+    [
+     0.231,
+     1.494,
+     0
+    ],
+    [
+     0.116,
+     1.508,
+     0
+    ],
+    [
+     0.0,
+     1.512,
+     0
+    ]
+   ],
+   "at": [
+    0.869,
+    0.434,
+    1.086
+   ],
+   "rotate": [
+    52.495,
+    -20.021,
+    -39.393
+   ],
+   "material": "leaf",
+   "parent": "earth"
+  },
+  {
+   "name": "land-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.566,
+     1.402,
+     0
+    ],
+    [
+     0.457,
+     1.441,
+     0
+    ],
+    [
+     0.345,
+     1.472,
+     0
+    ],
+    [
+     0.231,
+     1.494,
+     0
+    ],
+    [
+     0.116,
+     1.508,
+     0
+    ],
+    [
+     0.0,
+     1.512,
+     0
+    ]
+   ],
+   "at": [
+    -1.194,
+    0.149,
+    0.821
+   ],
+   "rotate": [
+    38.364,
+    24.772,
+    64.525
+   ],
+   "material": "leaf",
+   "parent": "earth"
+  },
+  {
+   "name": "coverage",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.42,
+     1.464,
+     0
+    ],
+    [
+     0.337,
+     1.485,
+     0
+    ],
+    [
+     0.254,
+     1.501,
+     0
+    ],
+    [
+     0.17,
+     1.513,
+     0
+    ],
+    [
+     0.085,
+     1.52,
+     0
+    ],
+    [
+     0.0,
+     1.522,
+     0
+    ]
+   ],
+   "at": [
+    0.627,
+    -0.532,
+    0.477
+   ],
+   "rotate": [
+    18.701,
+    -4.162,
+    -24.887
+   ],
+   "material": "glow-blue",
+   "label": "Coverage area",
+   "aliases": [
+    "footprint",
+    "service area",
+    "beam footprint"
+   ]
+  },
+  {
+   "name": "bus",
+   "shape": "box",
+   "size": [
+    1.0,
+    1.1,
+    1.0
+   ],
+   "at": [
+    0,
+    2.4,
+    0
+   ],
+   "material": "brass",
+   "label": "Satellite bus",
+   "aliases": [
+    "bus",
+    "body",
+    "transponders",
+    "electronics",
+    "satellite body"
+   ]
+  },
+  {
+   "name": "thruster",
+   "shape": "cone",
+   "size": [
+    0.2,
+    0.35
+   ],
+   "at": [
+    0,
+    3.12,
+    0
+   ],
+   "rotate": [
+    180,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Thruster",
+   "aliases": [
+    "apogee engine",
+    "engine",
+    "station-keeping thruster",
+    "rocket motor"
+   ]
+  },
+  {
+   "name": "yoke-north",
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    0.6
+   ],
+   "at": [
+    0.8,
+    2.4,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "solar-panels",
+   "shape": "box",
+   "size": [
+    0.95,
+    1.05,
+    0.04
+   ],
+   "at": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-blue",
+   "label": "Solar panels",
+   "aliases": [
+    "solar arrays",
+    "solar wings",
+    "panels"
+   ],
+   "parent": "yoke-north"
+  },
+  {
+   "name": "panel-north-1",
+   "shape": "box",
+   "size": [
+    0.95,
+    1.05,
+    0.04
+   ],
+   "at": [
+    0.0,
+    -1.8,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "yoke-north"
+  },
+  {
+   "name": "panel-north-2",
+   "shape": "box",
+   "size": [
+    0.95,
+    1.05,
+    0.04
+   ],
+   "at": [
+    0.0,
+    -2.8,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "yoke-north"
+  },
+  {
+   "name": "yoke-south",
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    0.6
+   ],
+   "at": [
+    -0.8,
+    2.4,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "panel-south-0",
+   "shape": "box",
+   "size": [
+    0.95,
+    1.05,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.8,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "yoke-south"
+  },
+  {
+   "name": "panel-south-1",
+   "shape": "box",
+   "size": [
+    0.95,
+    1.05,
+    0.04
+   ],
+   "at": [
+    0.0,
+    1.8,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "yoke-south"
+  },
+  {
+   "name": "panel-south-2",
+   "shape": "box",
+   "size": [
+    0.95,
+    1.05,
+    0.04
+   ],
+   "at": [
+    0.0,
+    2.8,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "yoke-south"
+  },
+  {
+   "name": "dish-antennas",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.0,
+     0.0,
+     0
+    ],
+    [
+     0.165,
+     0.014,
+     0
+    ],
+    [
+     0.33,
+     0.058,
+     0
+    ],
+    [
+     0.495,
+     0.129,
+     0
+    ],
+    [
+     0.66,
+     0.23,
+     0
+    ],
+    [
+     0.643,
+     0.255,
+     0
+    ],
+    [
+     0.477,
+     0.154,
+     0
+    ],
+    [
+     0.312,
+     0.083,
+     0
+    ],
+    [
+     0.148,
+     0.039,
+     0
+    ],
+    [
+     0.0,
+     0.025,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.237,
+    1.146
+   ],
+   "rotate": [
+    123.215,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Dish antennas",
+   "aliases": [
+    "dish",
+    "reflector",
+    "reflectors",
+    "antenna",
+    "antennas"
+   ]
+  },
+  {
+   "name": "feed-horns",
+   "shape": "cone",
+   "size": [
+    0.11,
+    0.28
+   ],
+   "at": [
+    0,
+    1.72,
+    0.25
+   ],
+   "rotate": [
+    -126.87,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Feed horns",
+   "aliases": [
+    "feed horn",
+    "feed",
+    "transmitter",
+    "receiver"
+   ]
+  },
+  {
+   "name": "dish-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.0,
+     0.0,
+     0
+    ],
+    [
+     0.165,
+     0.014,
+     0
+    ],
+    [
+     0.33,
+     0.058,
+     0
+    ],
+    [
+     0.495,
+     0.129,
+     0
+    ],
+    [
+     0.66,
+     0.23,
+     0
+    ],
+    [
+     0.643,
+     0.255,
+     0
+    ],
+    [
+     0.477,
+     0.154,
+     0
+    ],
+    [
+     0.312,
+     0.083,
+     0
+    ],
+    [
+     0.148,
+     0.039,
+     0
+    ],
+    [
+     0.0,
+     0.025,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -1.918,
+    1.256
+   ],
+   "rotate": [
+    113.569,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "dish-antennas"
+  },
+  {
+   "name": "feed-horn-2",
+   "shape": "cone",
+   "size": [
+    0.11,
+    0.28
+   ],
+   "at": [
+    0.0,
+    0.4,
+    0.3
+   ],
+   "rotate": [
+    -106.26,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "feed-horns"
+  },
+  {
+   "name": "ground-station",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.0,
+     0.0,
+     0
+    ],
+    [
+     0.06,
+     0.006,
+     0
+    ],
+    [
+     0.12,
+     0.022,
+     0
+    ],
+    [
+     0.18,
+     0.051,
+     0
+    ],
+    [
+     0.24,
+     0.09,
+     0
+    ],
+    [
+     0.223,
+     0.115,
+     0
+    ],
+    [
+     0.163,
+     0.076,
+     0
+    ],
+    [
+     0.102,
+     0.048,
+     0
+    ],
+    [
+     0.042,
+     0.031,
+     0
+    ],
+    [
+     0.0,
+     0.025,
+     0
+    ]
+   ],
+   "at": [
+    -0.852,
+    -0.53,
+    0.31
+   ],
+   "rotate": [
+    5.542,
+    -0.679,
+    -13.97
+   ],
+   "material": "steel",
+   "label": "Ground station",
+   "aliases": [
+    "uplink station",
+    "teleport",
+    "earth station",
+    "satellite dish on the ground"
+   ]
+  },
+  {
+   "name": "uplink",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -0.884,
+     -0.481,
+     0.322
+    ],
+    [
+     -0.752,
+     -0.318,
+     0.341
+    ],
+    [
+     -0.86,
+     -0.155,
+     0.361
+    ],
+    [
+     -0.647,
+     0.007,
+     0.381
+    ],
+    [
+     -0.755,
+     0.17,
+     0.401
+    ],
+    [
+     -0.542,
+     0.333,
+     0.421
+    ],
+    [
+     -0.65,
+     0.496,
+     0.441
+    ],
+    [
+     -0.437,
+     0.659,
+     0.461
+    ],
+    [
+     -0.545,
+     0.822,
+     0.481
+    ],
+    [
+     -0.332,
+     0.985,
+     0.501
+    ],
+    [
+     -0.44,
+     1.148,
+     0.52
+    ],
+    [
+     -0.227,
+     1.311,
+     0.54
+    ],
+    [
+     -0.335,
+     1.474,
+     0.56
+    ],
+    [
+     -0.122,
+     1.637,
+     0.58
+    ],
+    [
+     -0.15,
+     1.8,
+     0.6
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Uplink",
+   "aliases": [
+    "signal up",
+    "upward signal",
+    "uplink beam"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "downlink",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.05,
+     2.1,
+     1.0
+    ],
+    [
+     0.159,
+     1.923,
+     0.953
+    ],
+    [
+     0.029,
+     1.745,
+     0.906
+    ],
+    [
+     0.218,
+     1.568,
+     0.858
+    ],
+    [
+     0.088,
+     1.391,
+     0.811
+    ],
+    [
+     0.277,
+     1.214,
+     0.764
+    ],
+    [
+     0.147,
+     1.036,
+     0.717
+    ],
+    [
+     0.336,
+     0.859,
+     0.67
+    ],
+    [
+     0.206,
+     0.682,
+     0.622
+    ],
+    [
+     0.395,
+     0.505,
+     0.575
+    ],
+    [
+     0.265,
+     0.327,
+     0.528
+    ],
+    [
+     0.454,
+     0.15,
+     0.481
+    ],
+    [
+     0.324,
+     -0.027,
+     0.434
+    ],
+    [
+     0.513,
+     -0.204,
+     0.386
+    ],
+    [
+     0.463,
+     -0.382,
+     0.339
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Downlink",
+   "aliases": [
+    "signal down",
+    "broadcast",
+    "downward signal",
+    "tv signal"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "downlink-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.05,
+     2.1,
+     1.0
+    ],
+    [
+     0.194,
+     1.898,
+     0.968
+    ],
+    [
+     0.098,
+     1.696,
+     0.936
+    ],
+    [
+     0.322,
+     1.493,
+     0.904
+    ],
+    [
+     0.226,
+     1.291,
+     0.871
+    ],
+    [
+     0.45,
+     1.089,
+     0.839
+    ],
+    [
+     0.354,
+     0.887,
+     0.807
+    ],
+    [
+     0.578,
+     0.684,
+     0.775
+    ],
+    [
+     0.482,
+     0.482,
+     0.743
+    ],
+    [
+     0.706,
+     0.28,
+     0.711
+    ],
+    [
+     0.611,
+     0.078,
+     0.678
+    ],
+    [
+     0.835,
+     -0.124,
+     0.646
+    ],
+    [
+     0.739,
+     -0.327,
+     0.614
+    ],
+    [
+     0.963,
+     -0.529,
+     0.582
+    ],
+    [
+     0.947,
+     -0.731,
+     0.55
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "downlink"
+  }
+ ]
+}

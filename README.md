@@ -25,9 +25,10 @@ self-hosted Python backend.
 - **Write it down.** "Explain the chain rule": it writes on sticky notes in front of the page while it talks, line
   by line as the voice gets there: short lines, formulas, small tables, and steps joined by arrows.
 - **Show how things work.** "How does a jet engine work?": a 3D model floats beside the page at once, and each part
-  lights up with a numbered label as the voice names it. Eleven hand-built models (engines, motors, gears, the solar
-  system, the Earth, atoms, DNA, cells, neurons, neural networks); anything else is assembled from simple parts while
-  it talks.
+  lights up with a numbered label as the voice names it. 256 models are ready at once, in local and cloud
+  mode alike: machines, appliances, vehicles, buildings, the body, cells and molecules, animals and plants, weather,
+  space and lab equipment (see [docs/LIBRARY.md](docs/LIBRARY.md)). Anything else is assembled from simple parts
+  while it talks.
 - **Draw diagrams.** "Draw the TCP handshake", "simulate a bouncing ball", "compare these plans in a table": a
   separate code model writes a canvas, SVG or HTML scene that runs in a sandbox, on a paper card in front of the page.
   Follow-ups edit it ("make it slower"). Anything physical is shown as a 3D model instead.

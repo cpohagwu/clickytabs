@@ -1,0 +1,624 @@
+{
+ "id": "red-blood-cell",
+ "title": "Red blood cells",
+ "aliases": [
+  "red blood cells",
+  "rbc",
+  "erythrocyte",
+  "blood cell",
+  "haemoglobin",
+  "hemoglobin"
+ ],
+ "parts": [
+  {
+   "name": "capillary",
+   "shape": "tube",
+   "size": [
+    1.35
+   ],
+   "points": [
+    [
+     -4.4,
+     -2.2,
+     0
+    ],
+    [
+     -1.5,
+     -2.0,
+     0
+    ],
+    [
+     1.5,
+     -2.4,
+     0
+    ],
+    [
+     4.4,
+     -2.2,
+     0
+    ]
+   ],
+   "material": "glass",
+   "label": "Capillary",
+   "aliases": [
+    "blood vessel",
+    "vessel",
+    "tiny blood vessel",
+    "capillaries",
+    "blood stream",
+    "bloodstream"
+   ]
+  },
+  {
+   "name": "plasma",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -4.2,
+     -2.2,
+     0
+    ],
+    [
+     -1.5,
+     -2.0,
+     0
+    ],
+    [
+     1.5,
+     -2.4,
+     0
+    ],
+    [
+     4.2,
+     -2.2,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "flowing-cell-0",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -0.198,
+     0
+    ],
+    [
+     0.175,
+     -0.223,
+     0
+    ],
+    [
+     0.385,
+     -0.324,
+     0
+    ],
+    [
+     0.56,
+     -0.342,
+     0
+    ],
+    [
+     0.665,
+     -0.18,
+     0
+    ],
+    [
+     0.7,
+     0.0,
+     0
+    ],
+    [
+     0.665,
+     0.18,
+     0
+    ],
+    [
+     0.56,
+     0.342,
+     0
+    ],
+    [
+     0.385,
+     0.324,
+     0
+    ],
+    [
+     0.175,
+     0.223,
+     0
+    ],
+    [
+     0.0,
+     0.198,
+     0
+    ]
+   ],
+   "at": [
+    -2.6,
+    -2.15,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    78
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "flowing-cell-1",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -0.198,
+     0
+    ],
+    [
+     0.175,
+     -0.223,
+     0
+    ],
+    [
+     0.385,
+     -0.324,
+     0
+    ],
+    [
+     0.56,
+     -0.342,
+     0
+    ],
+    [
+     0.665,
+     -0.18,
+     0
+    ],
+    [
+     0.7,
+     0.0,
+     0
+    ],
+    [
+     0.665,
+     0.18,
+     0
+    ],
+    [
+     0.56,
+     0.342,
+     0
+    ],
+    [
+     0.385,
+     0.324,
+     0
+    ],
+    [
+     0.175,
+     0.223,
+     0
+    ],
+    [
+     0.0,
+     0.198,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -2.15,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-red",
+   "label": "Red blood cells",
+   "aliases": [
+    "red cells",
+    "rbcs",
+    "erythrocytes",
+    "blood cells",
+    "cells",
+    "red blood cell"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.35,
+    "phase": 0.33
+   }
+  },
+  {
+   "name": "flowing-cell-2",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -0.198,
+     0
+    ],
+    [
+     0.175,
+     -0.223,
+     0
+    ],
+    [
+     0.385,
+     -0.324,
+     0
+    ],
+    [
+     0.56,
+     -0.342,
+     0
+    ],
+    [
+     0.665,
+     -0.18,
+     0
+    ],
+    [
+     0.7,
+     0.0,
+     0
+    ],
+    [
+     0.665,
+     0.18,
+     0
+    ],
+    [
+     0.56,
+     0.342,
+     0
+    ],
+    [
+     0.385,
+     0.324,
+     0
+    ],
+    [
+     0.175,
+     0.223,
+     0
+    ],
+    [
+     0.0,
+     0.198,
+     0
+    ]
+   ],
+   "at": [
+    2.6,
+    -2.15,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    102
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.35,
+    "phase": 0.66
+   }
+  },
+  {
+   "name": "big-cell",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -0.275,
+     0
+    ],
+    [
+     0.475,
+     -0.31,
+     0
+    ],
+    [
+     1.045,
+     -0.45,
+     0
+    ],
+    [
+     1.52,
+     -0.475,
+     0
+    ],
+    [
+     1.805,
+     -0.25,
+     0
+    ],
+    [
+     1.9,
+     0.0,
+     0
+    ],
+    [
+     1.805,
+     0.25,
+     0
+    ],
+    [
+     1.52,
+     0.475,
+     0
+    ],
+    [
+     1.045,
+     0.45,
+     0
+    ],
+    [
+     0.475,
+     0.31,
+     0
+    ],
+    [
+     0.0,
+     0.275,
+     0
+    ]
+   ],
+   "at": [
+    -1.6,
+    0.9,
+    0
+   ],
+   "rotate": [
+    -55,
+    0,
+    8
+   ],
+   "material": "plastic-red",
+   "label": "Biconcave disc",
+   "aliases": [
+    "biconcave",
+    "disc shape",
+    "dimple",
+    "donut shape",
+    "flexible shape",
+    "no nucleus",
+    "doughnut shape"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "globin-0",
+   "shape": "sphere",
+   "size": [
+    0.62
+   ],
+   "at": [
+    2.35,
+    1.65,
+    0
+   ],
+   "material": "plastic-blue",
+   "label": "Haemoglobin",
+   "aliases": [
+    "hemoglobin",
+    "globin",
+    "protein",
+    "iron",
+    "heme",
+    "haem"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "heme-0",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -0.082,
+    0.067,
+    0.55
+   ],
+   "material": "plastic-red",
+   "parent": "globin-0"
+  },
+  {
+   "name": "globin-1",
+   "shape": "sphere",
+   "size": [
+    0.62
+   ],
+   "at": [
+    1.1,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "globin-0"
+  },
+  {
+   "name": "heme-1",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    1.183,
+    0.067,
+    0.55
+   ],
+   "material": "plastic-red",
+   "parent": "globin-0"
+  },
+  {
+   "name": "globin-2",
+   "shape": "sphere",
+   "size": [
+    0.62
+   ],
+   "at": [
+    0.0,
+    -1.0,
+    0.2
+   ],
+   "material": "plastic-green",
+   "parent": "globin-0"
+  },
+  {
+   "name": "heme-2",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -0.082,
+    -1.083,
+    0.75
+   ],
+   "material": "plastic-red",
+   "parent": "globin-0"
+  },
+  {
+   "name": "globin-3",
+   "shape": "sphere",
+   "size": [
+    0.62
+   ],
+   "at": [
+    1.1,
+    -1.0,
+    0.2
+   ],
+   "material": "plastic-blue",
+   "parent": "globin-0"
+  },
+  {
+   "name": "heme-3",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    1.183,
+    -1.083,
+    0.75
+   ],
+   "material": "plastic-red",
+   "parent": "globin-0"
+  },
+  {
+   "name": "o2-0-a",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    4.86,
+    2.85,
+    0.9
+   ],
+   "material": "plastic-white",
+   "label": "Oxygen",
+   "aliases": [
+    "oxygen molecule",
+    "o2",
+    "oxygen molecules"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.5,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "o2-0-b",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    0.3,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "o2-0-a"
+  },
+  {
+   "name": "o2-1-a",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -0.16,
+    -1.8,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "o2-0-a"
+  },
+  {
+   "name": "o2-1-b",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    0.14,
+    -1.8,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "o2-0-a"
+  }
+ ]
+}

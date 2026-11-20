@@ -1,0 +1,908 @@
+{
+ "id": "muscle",
+ "title": "Skeletal muscle",
+ "aliases": [
+  "skeletal muscle",
+  "muscle fibre",
+  "muscle fiber",
+  "muscle structure",
+  "sarcomere",
+  "biceps",
+  "muscle contraction"
+ ],
+ "parts": [
+  {
+   "name": "bone-left",
+   "shape": "capsule",
+   "size": [
+    0.4,
+    2.2
+   ],
+   "at": [
+    -4.0,
+    1.9,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Bone",
+   "aliases": [
+    "bones",
+    "skeleton",
+    "joint"
+   ]
+  },
+  {
+   "name": "bone-right",
+   "shape": "capsule",
+   "size": [
+    0.4,
+    2.2
+   ],
+   "at": [
+    8.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "bone-left"
+  },
+  {
+   "name": "tendon-left",
+   "shape": "tube",
+   "size": [
+    0.28
+   ],
+   "points": [
+    [
+     -3.6,
+     1.9,
+     0
+    ],
+    [
+     -2.8,
+     1.9,
+     0
+    ],
+    [
+     -2.0,
+     1.9,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Tendon",
+   "aliases": [
+    "tendons",
+    "connects muscle to bone"
+   ]
+  },
+  {
+   "name": "tendon-right",
+   "shape": "tube",
+   "size": [
+    0.28
+   ],
+   "points": [
+    [
+     2.0,
+     1.9,
+     0
+    ],
+    [
+     2.8,
+     1.9,
+     0
+    ],
+    [
+     3.6,
+     1.9,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tendon-left"
+  },
+  {
+   "name": "belly",
+   "shape": "lathe",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     0.0,
+     -2.0,
+     0
+    ],
+    [
+     0.5,
+     -1.8,
+     0
+    ],
+    [
+     0.95,
+     -1.0,
+     0
+    ],
+    [
+     1.1,
+     0.0,
+     0
+    ],
+    [
+     0.95,
+     1.0,
+     0
+    ],
+    [
+     0.5,
+     1.8,
+     0
+    ],
+    [
+     0.0,
+     2.0,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    1.9,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Muscle",
+   "aliases": [
+    "muscle belly",
+    "whole muscle",
+    "biceps",
+    "epimysium",
+    "muscle tissue"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.04
+   }
+  },
+  {
+   "name": "fascicles",
+   "shape": "tube",
+   "size": [
+    0.26
+   ],
+   "points": [
+    [
+     -2.0,
+     1.9,
+     0.062
+    ],
+    [
+     -1.0,
+     1.9,
+     0.465
+    ],
+    [
+     0.0,
+     1.9,
+     0.62
+    ],
+    [
+     1.0,
+     1.9,
+     0.465
+    ],
+    [
+     2.0,
+     1.9,
+     0.062
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Fascicles",
+   "aliases": [
+    "fascicle",
+    "muscle bundles",
+    "bundles of fibres",
+    "bundles"
+   ]
+  },
+  {
+   "name": "fascicle-1",
+   "shape": "tube",
+   "size": [
+    0.26
+   ],
+   "points": [
+    [
+     -2.0,
+     1.954,
+     0.031
+    ],
+    [
+     -1.0,
+     2.303,
+     0.233
+    ],
+    [
+     0.0,
+     2.437,
+     0.31
+    ],
+    [
+     1.0,
+     2.303,
+     0.233
+    ],
+    [
+     2.0,
+     1.954,
+     0.031
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "fascicles"
+  },
+  {
+   "name": "fascicle-2",
+   "shape": "tube",
+   "size": [
+    0.26
+   ],
+   "points": [
+    [
+     -2.0,
+     1.954,
+     -0.031
+    ],
+    [
+     -1.0,
+     2.303,
+     -0.232
+    ],
+    [
+     0.0,
+     2.437,
+     -0.31
+    ],
+    [
+     1.0,
+     2.303,
+     -0.232
+    ],
+    [
+     2.0,
+     1.954,
+     -0.031
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "fascicles"
+  },
+  {
+   "name": "fascicle-3",
+   "shape": "tube",
+   "size": [
+    0.26
+   ],
+   "points": [
+    [
+     -2.0,
+     1.9,
+     -0.062
+    ],
+    [
+     -1.0,
+     1.9,
+     -0.465
+    ],
+    [
+     0.0,
+     1.9,
+     -0.62
+    ],
+    [
+     1.0,
+     1.9,
+     -0.465
+    ],
+    [
+     2.0,
+     1.9,
+     -0.062
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "fascicles"
+  },
+  {
+   "name": "fascicle-4",
+   "shape": "tube",
+   "size": [
+    0.26
+   ],
+   "points": [
+    [
+     -2.0,
+     1.846,
+     -0.031
+    ],
+    [
+     -1.0,
+     1.497,
+     -0.233
+    ],
+    [
+     0.0,
+     1.363,
+     -0.31
+    ],
+    [
+     1.0,
+     1.497,
+     -0.233
+    ],
+    [
+     2.0,
+     1.846,
+     -0.031
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "fascicles"
+  },
+  {
+   "name": "fascicle-5",
+   "shape": "tube",
+   "size": [
+    0.26
+   ],
+   "points": [
+    [
+     -2.0,
+     1.846,
+     0.031
+    ],
+    [
+     -1.0,
+     1.497,
+     0.233
+    ],
+    [
+     0.0,
+     1.363,
+     0.31
+    ],
+    [
+     1.0,
+     1.497,
+     0.233
+    ],
+    [
+     2.0,
+     1.846,
+     0.031
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "fascicles"
+  },
+  {
+   "name": "muscle-fibre",
+   "shape": "cylinder",
+   "size": [
+    0.34,
+    5.0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Muscle fibre",
+   "aliases": [
+    "muscle fiber",
+    "muscle cell",
+    "fibre",
+    "fibres",
+    "fiber"
+   ]
+  },
+  {
+   "name": "myofibrils",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    4.8
+   ],
+   "at": [
+    0,
+    0.12,
+    0.0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-red",
+   "label": "Myofibrils",
+   "aliases": [
+    "myofibril",
+    "myofibrils inside the fibre",
+    "contractile threads"
+   ]
+  },
+  {
+   "name": "myofibril-1",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    4.8
+   ],
+   "at": [
+    -0.22,
+    0.0,
+    0.1
+   ],
+   "material": "plastic-red",
+   "parent": "myofibrils"
+  },
+  {
+   "name": "myofibril-2",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    4.8
+   ],
+   "at": [
+    -0.22,
+    0.0,
+    -0.1
+   ],
+   "material": "plastic-red",
+   "parent": "myofibrils"
+  },
+  {
+   "name": "stripe-0",
+   "shape": "torus",
+   "size": [
+    0.1,
+    0.03
+   ],
+   "at": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "myofibrils"
+  },
+  {
+   "name": "stripe-1",
+   "shape": "torus",
+   "size": [
+    0.1,
+    0.03
+   ],
+   "at": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "myofibrils"
+  },
+  {
+   "name": "stripe-2",
+   "shape": "torus",
+   "size": [
+    0.1,
+    0.03
+   ],
+   "material": "plastic-white",
+   "parent": "myofibrils"
+  },
+  {
+   "name": "stripe-3",
+   "shape": "torus",
+   "size": [
+    0.1,
+    0.03
+   ],
+   "at": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "myofibrils"
+  },
+  {
+   "name": "stripe-4",
+   "shape": "torus",
+   "size": [
+    0.1,
+    0.03
+   ],
+   "at": [
+    0.0,
+    -2.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "myofibrils"
+  },
+  {
+   "name": "z-line-left",
+   "shape": "box",
+   "size": [
+    0.1,
+    1.5,
+    1.2
+   ],
+   "at": [
+    -2.4,
+    -2.1,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Z line",
+   "aliases": [
+    "z disc",
+    "z lines",
+    "z-disc",
+    "sarcomere ends"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.4,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "z-line-right",
+   "shape": "box",
+   "size": [
+    0.1,
+    1.5,
+    1.2
+   ],
+   "at": [
+    4.8,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.4,
+    "amount": 0.3,
+    "phase": 0.5
+   },
+   "parent": "z-line-left"
+  },
+  {
+   "name": "myosin",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    2.6
+   ],
+   "at": [
+    0,
+    -2.1,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-red",
+   "label": "Myosin",
+   "aliases": [
+    "thick filament",
+    "thick filaments",
+    "myosin heads",
+    "motor protein"
+   ]
+  },
+  {
+   "name": "myosin-0",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    2.6
+   ],
+   "at": [
+    0.45,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "myosin"
+  },
+  {
+   "name": "myosin-1",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    2.6
+   ],
+   "at": [
+    -0.45,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "myosin"
+  },
+  {
+   "name": "myosin-2",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    2.6
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.4
+   ],
+   "material": "plastic-red",
+   "parent": "myosin"
+  },
+  {
+   "name": "myosin-3",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    2.6
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.4
+   ],
+   "material": "plastic-red",
+   "parent": "myosin"
+  },
+  {
+   "name": "actin",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    1.8
+   ],
+   "at": [
+    0.95,
+    0.22,
+    0.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-blue",
+   "label": "Actin",
+   "aliases": [
+    "thin filament",
+    "thin filaments",
+    "actin filaments"
+   ],
+   "parent": "z-line-left"
+  },
+  {
+   "name": "actin-01",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    1.8
+   ],
+   "at": [
+    0.95,
+    -0.22,
+    0.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "z-line-left"
+  },
+  {
+   "name": "actin-02",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    1.8
+   ],
+   "at": [
+    0.95,
+    0.22,
+    -0.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "z-line-left"
+  },
+  {
+   "name": "actin-03",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    1.8
+   ],
+   "at": [
+    0.95,
+    -0.22,
+    -0.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "z-line-left"
+  },
+  {
+   "name": "actin-04",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    1.8
+   ],
+   "at": [
+    0.95,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "z-line-left"
+  },
+  {
+   "name": "actin-10",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    1.8
+   ],
+   "at": [
+    -0.95,
+    0.22,
+    0.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "z-line-right"
+  },
+  {
+   "name": "actin-11",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    1.8
+   ],
+   "at": [
+    -0.95,
+    -0.22,
+    0.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "z-line-right"
+  },
+  {
+   "name": "actin-12",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    1.8
+   ],
+   "at": [
+    -0.95,
+    0.22,
+    -0.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "z-line-right"
+  },
+  {
+   "name": "actin-13",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    1.8
+   ],
+   "at": [
+    -0.95,
+    -0.22,
+    -0.2
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "z-line-right"
+  },
+  {
+   "name": "actin-14",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    1.8
+   ],
+   "at": [
+    -0.95,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "z-line-right"
+  },
+  {
+   "name": "sarcomere",
+   "shape": "box",
+   "size": [
+    5.2,
+    1.7,
+    1.5
+   ],
+   "at": [
+    0,
+    -2.1,
+    0
+   ],
+   "material": "glass",
+   "label": "Sarcomere",
+   "aliases": [
+    "sarcomeres",
+    "contractile unit",
+    "muscle unit",
+    "sliding filaments"
+   ]
+  }
+ ]
+}

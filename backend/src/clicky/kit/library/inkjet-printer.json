@@ -1,0 +1,574 @@
+{
+ "id": "inkjet-printer",
+ "title": "Inkjet printer",
+ "aliases": [
+  "printer",
+  "ink printer",
+  "inkjet",
+  "home printer"
+ ],
+ "parts": [
+  {
+   "name": "base",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.5,
+    4.2
+   ],
+   "at": [
+    0,
+    -1.25,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Printer body",
+   "aliases": [
+    "case",
+    "housing",
+    "chassis"
+   ]
+  },
+  {
+   "name": "wall-left",
+   "shape": "box",
+   "size": [
+    0.2,
+    2.5,
+    4.2
+   ],
+   "at": [
+    -3.1,
+    1.25,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "base"
+  },
+  {
+   "name": "wall-right",
+   "shape": "box",
+   "size": [
+    0.2,
+    2.5,
+    4.2
+   ],
+   "at": [
+    3.1,
+    1.25,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "base"
+  },
+  {
+   "name": "wall-back",
+   "shape": "box",
+   "size": [
+    6.4,
+    2.5,
+    0.2
+   ],
+   "at": [
+    0.0,
+    1.25,
+    -2.0
+   ],
+   "material": "plastic-white",
+   "parent": "base"
+  },
+  {
+   "name": "cover",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.06,
+    4.2
+   ],
+   "at": [
+    0.0,
+    2.53,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "base"
+  },
+  {
+   "name": "front-lip",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.5,
+    0.2
+   ],
+   "at": [
+    0.0,
+    2.25,
+    2.0
+   ],
+   "material": "plastic-white",
+   "parent": "base"
+  },
+  {
+   "name": "paper-tray",
+   "shape": "box",
+   "size": [
+    3.8,
+    0.06,
+    1.7
+   ],
+   "at": [
+    0,
+    0.0,
+    -1.5
+   ],
+   "rotate": [
+    -62,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Paper tray",
+   "aliases": [
+    "input tray",
+    "tray",
+    "paper input",
+    "sheet feeder"
+   ]
+  },
+  {
+   "name": "stack",
+   "shape": "box",
+   "size": [
+    3.6,
+    0.2,
+    1.6
+   ],
+   "at": [
+    0.0,
+    -0.041,
+    0.135
+   ],
+   "material": "plastic-yellow",
+   "parent": "paper-tray"
+  },
+  {
+   "name": "paper",
+   "shape": "box",
+   "size": [
+    3.6,
+    0.04,
+    3.0
+   ],
+   "at": [
+    0,
+    -0.95,
+    0.5
+   ],
+   "material": "plastic-white",
+   "label": "Paper",
+   "aliases": [
+    "sheet",
+    "page",
+    "paper sheet"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.25,
+    "amount": 0.6
+   }
+  },
+  {
+   "name": "lines",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.02,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.03,
+    -0.2
+   ],
+   "material": "plastic-black",
+   "parent": "paper"
+  },
+  {
+   "name": "lines-2",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.02,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.03,
+    0.1
+   ],
+   "material": "plastic-black",
+   "parent": "paper"
+  },
+  {
+   "name": "feed-rollers",
+   "shape": "cylinder",
+   "size": [
+    0.26,
+    4.6
+   ],
+   "at": [
+    0,
+    -0.62,
+    -0.6
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "rubber",
+   "label": "Paper feed rollers",
+   "aliases": [
+    "feed rollers",
+    "rollers",
+    "roller",
+    "paper rollers",
+    "feed roller"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "output-roller",
+   "shape": "cylinder",
+   "size": [
+    0.26,
+    4.6
+   ],
+   "at": [
+    0.0,
+    0.0,
+    2.3
+   ],
+   "material": "rubber",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.5
+   },
+   "parent": "feed-rollers"
+  },
+  {
+   "name": "stabilizer-bar",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    6.0
+   ],
+   "at": [
+    0,
+    0.55,
+    -0.75
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Stabilizer bar",
+   "aliases": [
+    "guide rail",
+    "rail",
+    "carriage rod",
+    "rod",
+    "bar"
+   ]
+  },
+  {
+   "name": "carriage",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.5,
+    1.4
+   ],
+   "at": [
+    0,
+    0.35,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Print head carriage",
+   "aliases": [
+    "carriage",
+    "print head",
+    "printhead"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 1.7
+   }
+  },
+  {
+   "name": "bracket",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.15,
+    -0.65
+   ],
+   "material": "dark-steel",
+   "parent": "carriage"
+  },
+  {
+   "name": "nozzle-plate",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.1,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Nozzles",
+   "aliases": [
+    "nozzle",
+    "ink nozzles",
+    "jets"
+   ],
+   "parent": "carriage"
+  },
+  {
+   "name": "spray",
+   "shape": "cone",
+   "size": [
+    0.18,
+    0.6
+   ],
+   "at": [
+    0.0,
+    -0.65,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "carriage"
+  },
+  {
+   "name": "cartridges",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.55,
+    0.9
+   ],
+   "at": [
+    -0.52,
+    0.53,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Ink cartridges",
+   "aliases": [
+    "cartridge",
+    "ink",
+    "ink tanks",
+    "ink cartridge",
+    "ink tank"
+   ],
+   "parent": "carriage"
+  },
+  {
+   "name": "cartridge-1",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.55,
+    0.9
+   ],
+   "at": [
+    -0.17,
+    0.53,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "carriage"
+  },
+  {
+   "name": "cartridge-2",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.55,
+    0.9
+   ],
+   "at": [
+    0.18,
+    0.53,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "carriage"
+  },
+  {
+   "name": "cartridge-3",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.55,
+    0.9
+   ],
+   "at": [
+    0.53,
+    0.53,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "carriage"
+  },
+  {
+   "name": "pulley-left",
+   "shape": "cylinder",
+   "size": [
+    0.28,
+    0.25
+   ],
+   "at": [
+    -2.7,
+    0.45,
+    -0.45
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "pulley-right",
+   "shape": "cylinder",
+   "size": [
+    0.28,
+    0.25
+   ],
+   "at": [
+    2.7,
+    0.45,
+    -0.45
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "belt",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -2.7,
+     0.73,
+     -0.45
+    ],
+    [
+     2.7,
+     0.73,
+     -0.45
+    ]
+   ],
+   "material": "rubber",
+   "label": "Drive belt",
+   "aliases": [
+    "belt",
+    "timing belt",
+    "carriage belt"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "belt-lower",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     2.7,
+     0.17,
+     -0.45
+    ],
+    [
+     -2.7,
+     0.17,
+     -0.45
+    ]
+   ],
+   "material": "rubber",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "belt"
+  },
+  {
+   "name": "motor",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "at": [
+    2.6,
+    0.45,
+    -1.4
+   ],
+   "material": "plastic-black",
+   "label": "Carriage motor",
+   "aliases": [
+    "motor",
+    "stepper motor"
+   ]
+  }
+ ]
+}

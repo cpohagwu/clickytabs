@@ -1,7 +1,8 @@
 /**
  * Prefab preview for development (scripts/render-prefabs.mjs): the real kit runtime on a page canvas, so a prefab
  * can be looked at without building the extension. Query: ?id=<prefab>&parts=a,b&step=<name>&size=560&wait=1800;
- * a page that sets window.kitBuild (a list of build parts) replays that build instead.
+ * a page that sets window.kitBuild (a list of build parts) replays that build instead, and one that sets
+ * window.kitLibrary shows those parts at once, as a library model (&labels=1 labels them).
  */
 import type { PartSpec } from '../protocol.gen';
 import { PREFABS } from './catalog.gen';
@@ -43,7 +44,11 @@ const runtime = startKit({ canvas, width: size, height: size, dpr: 1 }, (message
 addEventListener('error', (event) => errors.push(String(event.message)));
 // A build to replay instead of a prefab (scripts write window.kitBuild before this script): parts arrive one by one.
 const build = (window as unknown as { kitBuild?: PartSpec[] }).kitBuild;
-if (build) {
+const ready = (window as unknown as { kitLibrary?: PartSpec[] }).kitLibrary;
+if (ready) {
+  runtime.handle({ op: 'show', modelId: 'preview', prefab: id, parts: ready });
+  if (params.get('labels') === '1') setTimeout(() => runtime.handle({ op: 'labels', modelId: 'preview' }), 100);
+} else if (build) {
   runtime.handle({ op: 'build', modelId: 'preview' });
   build.forEach((part, i) => setTimeout(() => runtime.handle({ op: 'add', modelId: 'preview', part }), 60 * i));
   setTimeout(() => runtime.handle({ op: 'labels', modelId: 'preview' }), 60 * build.length + 100);   // model.done

@@ -1,0 +1,423 @@
+{
+ "id": "microscope",
+ "title": "Compound light microscope",
+ "aliases": [
+  "compound microscope",
+  "light microscope",
+  "optical microscope"
+ ],
+ "parts": [
+  {
+   "name": "base",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.5,
+    2.8
+   ],
+   "at": [
+    0,
+    -3.0,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Base",
+   "aliases": [
+    "foot",
+    "microscope base"
+   ]
+  },
+  {
+   "name": "arm",
+   "shape": "tube",
+   "size": [
+    0.4
+   ],
+   "points": [
+    [
+     0,
+     -2.7,
+     -1.0
+    ],
+    [
+     0,
+     -1.2,
+     -1.45
+    ],
+    [
+     0,
+     1.0,
+     -1.35
+    ],
+    [
+     0,
+     2.3,
+     -0.5
+    ],
+    [
+     0,
+     2.5,
+     0
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Arm",
+   "aliases": [
+    "microscope arm",
+    "handle",
+    "frame"
+   ]
+  },
+  {
+   "name": "body-tube",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    2.4
+   ],
+   "at": [
+    0,
+    1.9,
+    0
+   ],
+   "material": "steel",
+   "aliases": [
+    "tube",
+    "barrel",
+    "optical tube"
+   ]
+  },
+  {
+   "name": "eyepiece",
+   "shape": "cylinder",
+   "size": [
+    0.26,
+    1.3
+   ],
+   "at": [
+    0,
+    3.5,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Eyepiece",
+   "aliases": [
+    "ocular",
+    "eyepiece lens",
+    "ocular lens",
+    "eye piece"
+   ]
+  },
+  {
+   "name": "eyepiece-lens",
+   "shape": "disc",
+   "size": [
+    0.22
+   ],
+   "at": [
+    0.0,
+    0.66,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "eyepiece"
+  },
+  {
+   "name": "turret",
+   "shape": "cylinder",
+   "size": [
+    0.7,
+    0.25
+   ],
+   "at": [
+    0,
+    0.55,
+    0
+   ],
+   "material": "steel",
+   "label": "Revolving nosepiece",
+   "aliases": [
+    "turret",
+    "nosepiece",
+    "revolving turret",
+    "lens turret"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.06
+   }
+  },
+  {
+   "name": "obj-high",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.95
+   ],
+   "material": "brass",
+   "label": "Objective lens",
+   "aliases": [
+    "objective",
+    "objective lenses",
+    "high power objective",
+    "lens"
+   ]
+  },
+  {
+   "name": "obj-mid",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.7
+   ],
+   "at": [
+    0.5,
+    -0.45,
+    0.35
+   ],
+   "material": "dark-steel",
+   "parent": "turret"
+  },
+  {
+   "name": "obj-low",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.5
+   ],
+   "at": [
+    -0.5,
+    -0.35,
+    0.35
+   ],
+   "material": "dark-steel",
+   "parent": "turret"
+  },
+  {
+   "name": "stage",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.12,
+    2.1
+   ],
+   "at": [
+    0,
+    -0.95,
+    0.05
+   ],
+   "material": "dark-steel",
+   "label": "Stage",
+   "aliases": [
+    "mechanical stage",
+    "specimen stage",
+    "platform"
+   ]
+  },
+  {
+   "name": "slide",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.05,
+    0.45
+   ],
+   "at": [
+    0,
+    -0.86,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Slide",
+   "aliases": [
+    "glass slide",
+    "specimen",
+    "sample",
+    "microscope slide"
+   ]
+  },
+  {
+   "name": "specimen",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    0.0,
+    0.04,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "slide"
+  },
+  {
+   "name": "clip-l",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.05,
+    0.08
+   ],
+   "at": [
+    -0.9,
+    0.12,
+    0.25
+   ],
+   "material": "steel",
+   "parent": "stage"
+  },
+  {
+   "name": "clip-r",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.05,
+    0.08
+   ],
+   "at": [
+    0.9,
+    0.12,
+    0.25
+   ],
+   "material": "steel",
+   "parent": "stage"
+  },
+  {
+   "name": "light-housing",
+   "shape": "cylinder",
+   "size": [
+    0.45,
+    0.6
+   ],
+   "at": [
+    0.0,
+    0.6,
+    0.15
+   ],
+   "material": "steel",
+   "parent": "base"
+  },
+  {
+   "name": "lamp",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "at": [
+    0,
+    -1.95,
+    0.15
+   ],
+   "material": "glow-orange",
+   "label": "Light source",
+   "aliases": [
+    "lamp",
+    "light",
+    "illuminator",
+    "bulb",
+    "mirror"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "light-ray",
+   "shape": "arrow",
+   "size": [
+    1.5
+   ],
+   "at": [
+    0,
+    -1.5,
+    0.1
+   ],
+   "material": "glow-orange"
+  },
+  {
+   "name": "coarse-knob",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    0.3
+   ],
+   "at": [
+    0.85,
+    -0.3,
+    -1.35
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-black",
+   "label": "Coarse focus knob",
+   "aliases": [
+    "coarse focus",
+    "coarse adjustment",
+    "coarse knob",
+    "focus knob"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "fine-knob",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.3
+   ],
+   "at": [
+    -0.85,
+    -0.3,
+    -1.35
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-blue",
+   "label": "Fine focus knob",
+   "aliases": [
+    "fine focus",
+    "fine adjustment",
+    "fine knob"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "knob-mark-a",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.08,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.55
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-white",
+   "parent": "coarse-knob"
+  }
+ ]
+}

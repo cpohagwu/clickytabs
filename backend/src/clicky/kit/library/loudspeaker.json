@@ -1,0 +1,630 @@
+{
+ "id": "loudspeaker",
+ "title": "Loudspeaker",
+ "aliases": [
+  "speaker",
+  "speaker driver",
+  "loudspeaker driver",
+  "woofer",
+  "subwoofer",
+  "speaker cone"
+ ],
+ "parts": [
+  {
+   "name": "magnet",
+   "shape": "cylinder",
+   "size": [
+    1.25,
+    0.6
+   ],
+   "at": [
+    -1.41,
+    0.2,
+    -0.513
+   ],
+   "rotate": [
+    0.0,
+    -20.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "label": "Magnet",
+   "aliases": [
+    "permanent magnet",
+    "ferrite magnet",
+    "ring magnet"
+   ]
+  },
+  {
+   "name": "back-plate",
+   "shape": "cylinder",
+   "size": [
+    1.25,
+    0.12
+   ],
+   "at": [
+    0.0,
+    -0.36,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "magnet"
+  },
+  {
+   "name": "top-plate",
+   "shape": "cylinder",
+   "size": [
+    1.25,
+    0.12
+   ],
+   "at": [
+    0.0,
+    0.36,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "magnet"
+  },
+  {
+   "name": "pole-piece",
+   "shape": "cylinder",
+   "size": [
+    0.4,
+    0.9
+   ],
+   "at": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "magnet"
+  },
+  {
+   "name": "spider",
+   "shape": "lathe",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.5,
+     -0.6,
+     0
+    ],
+    [
+     0.65,
+     -0.54,
+     0
+    ],
+    [
+     0.8,
+     -0.66,
+     0
+    ],
+    [
+     0.95,
+     -0.54,
+     0
+    ],
+    [
+     1.1,
+     -0.66,
+     0
+    ],
+    [
+     1.25,
+     -0.54,
+     0
+    ],
+    [
+     1.4,
+     -0.66,
+     0
+    ],
+    [
+     1.55,
+     -0.6,
+     0
+    ]
+   ],
+   "at": [
+    -0.564,
+    0.2,
+    -0.205
+   ],
+   "rotate": [
+    0.0,
+    -20.0,
+    -90.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Spider",
+   "aliases": [
+    "suspension",
+    "damper",
+    "centering spider"
+   ]
+  },
+  {
+   "name": "cone",
+   "shape": "lathe",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.5,
+     -0.55,
+     0
+    ],
+    [
+     1.0,
+     -0.22,
+     0
+    ],
+    [
+     1.6,
+     0.33,
+     0
+    ],
+    [
+     2.2,
+     0.9,
+     0
+    ]
+   ],
+   "at": [
+    0.164,
+    0.2,
+    0.06
+   ],
+   "rotate": [
+    0.0,
+    -20.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "label": "Cone",
+   "aliases": [
+    "diaphragm",
+    "speaker cone",
+    "paper cone",
+    "membrane"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 1.0,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "dust-cap",
+   "shape": "lathe",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.52,
+     -0.5,
+     0
+    ],
+    [
+     0.42,
+     -0.32,
+     0
+    ],
+    [
+     0.25,
+     -0.21,
+     0
+    ],
+    [
+     0.0,
+     -0.17,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.51,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Dust cap",
+   "aliases": [
+    "dust dome",
+    "cap"
+   ],
+   "parent": "cone"
+  },
+  {
+   "name": "coil",
+   "shape": "helix",
+   "size": [
+    0.47,
+    0.55,
+    8
+   ],
+   "at": [
+    0.0,
+    -1.025,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Voice coil",
+   "aliases": [
+    "coil",
+    "copper coil",
+    "winding"
+   ],
+   "parent": "cone"
+  },
+  {
+   "name": "surround",
+   "shape": "torus",
+   "size": [
+    2.3,
+    0.13
+   ],
+   "at": [
+    0.865,
+    0.2,
+    0.315
+   ],
+   "rotate": [
+    0.0,
+    -20.0,
+    -90.0
+   ],
+   "material": "rubber",
+   "label": "Surround",
+   "aliases": [
+    "rubber surround",
+    "edge",
+    "foam surround",
+    "rim"
+   ]
+  },
+  {
+   "name": "basket",
+   "shape": "ring",
+   "size": [
+    2.4,
+    2.75
+   ],
+   "at": [
+    0.827,
+    0.2,
+    0.301
+   ],
+   "rotate": [
+    0.0,
+    -20.0,
+    -90.0
+   ],
+   "material": "steel",
+   "label": "Basket",
+   "aliases": [
+    "frame",
+    "chassis",
+    "speaker frame"
+   ]
+  },
+  {
+   "name": "strut-0",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.838,
+     0.88,
+     1.838
+    ],
+    [
+     1.344,
+     0.0,
+     1.344
+    ],
+    [
+     0.849,
+     -1.08,
+     0.849
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.88,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "basket"
+  },
+  {
+   "name": "strut-1",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.838,
+     0.88,
+     1.838
+    ],
+    [
+     -1.344,
+     0.0,
+     1.344
+    ],
+    [
+     -0.849,
+     -1.08,
+     0.849
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.88,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "basket"
+  },
+  {
+   "name": "strut-2",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.838,
+     0.88,
+     -1.838
+    ],
+    [
+     -1.344,
+     0.0,
+     -1.344
+    ],
+    [
+     -0.849,
+     -1.08,
+     -0.849
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.88,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "basket"
+  },
+  {
+   "name": "strut-3",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.838,
+     0.88,
+     -1.838
+    ],
+    [
+     1.344,
+     0.0,
+     -1.344
+    ],
+    [
+     0.849,
+     -1.08,
+     -0.849
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.88,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "basket"
+  },
+  {
+   "name": "terminals",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.45,
+    0.55
+   ],
+   "at": [
+    -0.188,
+    -1.9,
+    -0.068
+   ],
+   "rotate": [
+    0.0,
+    -20.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "label": "Terminals",
+   "aliases": [
+    "connectors",
+    "speaker terminals",
+    "wire terminals"
+   ]
+  },
+  {
+   "name": "tab-0",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.1,
+    0.12
+   ],
+   "at": [
+    0.15,
+    -0.05,
+    0.16
+   ],
+   "material": "brass",
+   "parent": "terminals"
+  },
+  {
+   "name": "tab-1",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.1,
+    0.12
+   ],
+   "at": [
+    0.15,
+    -0.05,
+    -0.16
+   ],
+   "material": "brass",
+   "parent": "terminals"
+  },
+  {
+   "name": "signal",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     3.4,
+     -1.1,
+     0.16
+    ],
+    [
+     2.7,
+     -0.55,
+     0.16
+    ],
+    [
+     2.2,
+     -0.25,
+     0.16
+    ],
+    [
+     1.3,
+     -0.5,
+     0.3
+    ],
+    [
+     0.55,
+     -0.8,
+     0.25
+    ]
+   ],
+   "at": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -20.0,
+    -90.0
+   ],
+   "material": "glow-orange",
+   "label": "Audio signal",
+   "aliases": [
+    "signal",
+    "current",
+    "electrical signal",
+    "lead wires",
+    "wires"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "waves",
+   "shape": "torus",
+   "size": [
+    1.3,
+    0.03
+   ],
+   "at": [
+    1.504,
+    0.2,
+    0.547
+   ],
+   "rotate": [
+    0.0,
+    -20.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "label": "Sound waves",
+   "aliases": [
+    "sound",
+    "waves",
+    "vibration",
+    "pressure waves",
+    "sound wave"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "wave-1",
+   "shape": "torus",
+   "size": [
+    1.7,
+    0.03
+   ],
+   "at": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.12,
+    "phase": 0.3333333333333333
+   },
+   "parent": "waves"
+  },
+  {
+   "name": "wave-2",
+   "shape": "torus",
+   "size": [
+    2.1,
+    0.03
+   ],
+   "at": [
+    0.0,
+    1.2,
+    0.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.12,
+    "phase": 0.6666666666666666
+   },
+   "parent": "waves"
+  }
+ ]
+}

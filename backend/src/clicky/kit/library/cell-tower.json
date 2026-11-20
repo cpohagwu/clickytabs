@@ -1,0 +1,849 @@
+{
+ "id": "cell-tower",
+ "title": "Cell tower",
+ "aliases": [
+  "mobile phone mast",
+  "phone mast",
+  "cell phone tower",
+  "mobile tower",
+  "cell site",
+  "base station"
+ ],
+ "parts": [
+  {
+   "name": "ground",
+   "shape": "box",
+   "size": [
+    4.6,
+    0.2,
+    4.6
+   ],
+   "at": [
+    0,
+    -4.1,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Concrete base",
+   "aliases": [
+    "base",
+    "foundation",
+    "ground",
+    "concrete pad"
+   ]
+  },
+  {
+   "name": "mast",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     1.3,
+     -3.9,
+     0.0
+    ],
+    [
+     0.55,
+     3.6,
+     0.0
+    ]
+   ],
+   "material": "steel",
+   "label": "Steel mast",
+   "aliases": [
+    "mast",
+    "tower",
+    "lattice",
+    "legs",
+    "steel tower",
+    "pole",
+    "lattice tower"
+   ]
+  },
+  {
+   "name": "leg-1",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -0.65,
+     -3.9,
+     -1.126
+    ],
+    [
+     -0.275,
+     3.6,
+     -0.476
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "leg-2",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -0.65,
+     -3.9,
+     1.126
+    ],
+    [
+     -0.275,
+     3.6,
+     0.476
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "braces-0",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.3,
+     -3.9,
+     0.0
+    ],
+    [
+     -0.603,
+     -2.962,
+     -1.045
+    ],
+    [
+     1.113,
+     -2.025,
+     0.0
+    ],
+    [
+     -0.509,
+     -1.087,
+     -0.882
+    ],
+    [
+     0.925,
+     -0.15,
+     0.0
+    ],
+    [
+     -0.416,
+     0.788,
+     -0.72
+    ],
+    [
+     0.738,
+     1.725,
+     0.0
+    ],
+    [
+     -0.322,
+     2.663,
+     -0.558
+    ],
+    [
+     0.55,
+     3.6,
+     0.0
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "braces-1",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.65,
+     -3.9,
+     -1.126
+    ],
+    [
+     -0.603,
+     -2.962,
+     1.045
+    ],
+    [
+     -0.556,
+     -2.025,
+     -0.963
+    ],
+    [
+     -0.509,
+     -1.087,
+     0.882
+    ],
+    [
+     -0.463,
+     -0.15,
+     -0.801
+    ],
+    [
+     -0.416,
+     0.788,
+     0.72
+    ],
+    [
+     -0.369,
+     1.725,
+     -0.639
+    ],
+    [
+     -0.322,
+     2.663,
+     0.558
+    ],
+    [
+     -0.275,
+     3.6,
+     -0.476
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "braces-2",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.65,
+     -3.9,
+     1.126
+    ],
+    [
+     1.206,
+     -2.962,
+     0.0
+    ],
+    [
+     -0.556,
+     -2.025,
+     0.963
+    ],
+    [
+     1.019,
+     -1.087,
+     0.0
+    ],
+    [
+     -0.463,
+     -0.15,
+     0.801
+    ],
+    [
+     0.831,
+     0.788,
+     0.0
+    ],
+    [
+     -0.369,
+     1.725,
+     0.639
+    ],
+    [
+     0.644,
+     2.663,
+     0.0
+    ],
+    [
+     -0.275,
+     3.6,
+     0.476
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "ring-0",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.3,
+     -3.9,
+     0.0
+    ],
+    [
+     -0.65,
+     -3.9,
+     -1.126
+    ],
+    [
+     -0.65,
+     -3.9,
+     1.126
+    ],
+    [
+     1.3,
+     -3.9,
+     0.0
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "ring-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.113,
+     -2.025,
+     0.0
+    ],
+    [
+     -0.556,
+     -2.025,
+     -0.963
+    ],
+    [
+     -0.556,
+     -2.025,
+     0.963
+    ],
+    [
+     1.113,
+     -2.025,
+     0.0
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "ring-4",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.925,
+     -0.15,
+     0.0
+    ],
+    [
+     -0.463,
+     -0.15,
+     -0.801
+    ],
+    [
+     -0.463,
+     -0.15,
+     0.801
+    ],
+    [
+     0.925,
+     -0.15,
+     0.0
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "ring-6",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.738,
+     1.725,
+     0.0
+    ],
+    [
+     -0.369,
+     1.725,
+     -0.639
+    ],
+    [
+     -0.369,
+     1.725,
+     0.639
+    ],
+    [
+     0.738,
+     1.725,
+     0.0
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "ring-8",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.55,
+     3.6,
+     0.0
+    ],
+    [
+     -0.275,
+     3.6,
+     -0.476
+    ],
+    [
+     -0.275,
+     3.6,
+     0.476
+    ],
+    [
+     0.55,
+     3.6,
+     0.0
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "panel-antennas",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.7,
+    0.14
+   ],
+   "at": [
+    0.0,
+    3.0,
+    1.05
+   ],
+   "material": "plastic-white",
+   "label": "Panel antennas",
+   "aliases": [
+    "panel antenna",
+    "antennas",
+    "antenna",
+    "sector antennas",
+    "sector antenna",
+    "panels"
+   ]
+  },
+  {
+   "name": "panel-mount-0",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.0,
+     3.0,
+     0.5
+    ],
+    [
+     0.0,
+     3.0,
+     1.0
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "panel-1",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.7,
+    0.14
+   ],
+   "at": [
+    0.909,
+    0.0,
+    -1.575
+   ],
+   "rotate": [
+    -180.0,
+    60.0,
+    -180.0
+   ],
+   "material": "plastic-white",
+   "parent": "panel-antennas"
+  },
+  {
+   "name": "panel-mount-1",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.433,
+     3.0,
+     -0.25
+    ],
+    [
+     0.866,
+     3.0,
+     -0.5
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "panel-2",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.7,
+    0.14
+   ],
+   "at": [
+    -0.909,
+    0.0,
+    -1.575
+   ],
+   "rotate": [
+    -180.0,
+    -60.0,
+    -180.0
+   ],
+   "material": "plastic-white",
+   "parent": "panel-antennas"
+  },
+  {
+   "name": "panel-mount-2",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.433,
+     3.0,
+     -0.25
+    ],
+    [
+     -0.866,
+     3.0,
+     -0.5
+    ]
+   ],
+   "material": "steel",
+   "parent": "mast"
+  },
+  {
+   "name": "microwave-dishes",
+   "shape": "lathe",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.0,
+     0.0,
+     0
+    ],
+    [
+     0.2,
+     0.033,
+     0
+    ],
+    [
+     0.4,
+     0.133,
+     0
+    ],
+    [
+     0.6,
+     0.3,
+     0
+    ],
+    [
+     0.8,
+     0.533,
+     0
+    ]
+   ],
+   "at": [
+    0.771,
+    0.9,
+    0.919
+   ],
+   "rotate": [
+    90,
+    0,
+    -40
+   ],
+   "material": "plastic-white",
+   "label": "Microwave dishes",
+   "aliases": [
+    "microwave dish",
+    "dishes",
+    "dish",
+    "backhaul dish",
+    "backhaul",
+    "link dish"
+   ]
+  },
+  {
+   "name": "microwave-dish-2",
+   "shape": "lathe",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.0,
+     0.0,
+     0
+    ],
+    [
+     0.2,
+     0.033,
+     0
+    ],
+    [
+     0.4,
+     0.133,
+     0
+    ],
+    [
+     0.6,
+     0.3,
+     0
+    ],
+    [
+     0.8,
+     0.533,
+     0
+    ]
+   ],
+   "at": [
+    0.41,
+    -2.328,
+    0.8
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -160.0
+   ],
+   "material": "plastic-white",
+   "parent": "microwave-dishes"
+  },
+  {
+   "name": "cabinet",
+   "shape": "box",
+   "size": [
+    1.5,
+    1.2,
+    1.0
+   ],
+   "at": [
+    2.1,
+    -3.4,
+    1.0
+   ],
+   "material": "plastic-white",
+   "label": "Equipment cabinet",
+   "aliases": [
+    "cabinet",
+    "base station",
+    "equipment",
+    "equipment shelter",
+    "radio equipment",
+    "transceiver"
+   ]
+  },
+  {
+   "name": "cabinet-door",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.8,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.53
+   ],
+   "material": "steel",
+   "parent": "cabinet"
+  },
+  {
+   "name": "cables",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.7,
+     -3.2,
+     0.8
+    ],
+    [
+     1.0,
+     -3.6,
+     0.0
+    ],
+    [
+     0.5,
+     -2.0,
+     0.3
+    ],
+    [
+     0.0,
+     0.0,
+     0.95
+    ],
+    [
+     0.0,
+     2.5,
+     0.95
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Feeder cables",
+   "aliases": [
+    "cable",
+    "cables",
+    "feeder",
+    "coax",
+    "fibre",
+    "wires"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "signal-waves",
+   "shape": "torus",
+   "size": [
+    1.8,
+    0.035
+   ],
+   "at": [
+    0,
+    3.0,
+    0
+   ],
+   "material": "glow-blue",
+   "label": "Radio signal",
+   "aliases": [
+    "signal",
+    "radio waves",
+    "waves",
+    "signals",
+    "coverage",
+    "radio signals",
+    "network signal"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "wave-1",
+   "shape": "torus",
+   "size": [
+    2.5,
+    0.035
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.12,
+    "phase": 0.3
+   },
+   "parent": "signal-waves"
+  },
+  {
+   "name": "wave-2",
+   "shape": "torus",
+   "size": [
+    3.2,
+    0.035
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.12,
+    "phase": 0.6
+   },
+   "parent": "signal-waves"
+  },
+  {
+   "name": "lightning-rod",
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    1.0
+   ],
+   "at": [
+    0.0,
+    4.1,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Lightning rod",
+   "aliases": [
+    "rod",
+    "lightning conductor",
+    "aerial"
+   ],
+   "parent": "mast"
+  },
+  {
+   "name": "beacon",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    0.0,
+    0.55,
+    0.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.3
+   },
+   "parent": "lightning-rod"
+  }
+ ]
+}

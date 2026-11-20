@@ -1,0 +1,790 @@
+{
+ "id": "cell-membrane",
+ "title": "Cell membrane",
+ "aliases": [
+  "plasma membrane",
+  "phospholipid bilayer",
+  "lipid bilayer",
+  "membrane"
+ ],
+ "parts": [
+  {
+   "name": "head-out-0",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    -2.7,
+    1.25,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Phospholipid heads",
+   "aliases": [
+    "heads",
+    "head",
+    "hydrophilic heads",
+    "phosphate heads",
+    "water loving heads",
+    "phospholipid"
+   ]
+  },
+  {
+   "name": "tails-out-0",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -2.9,
+     0.05,
+     0
+    ],
+    [
+     -2.85,
+     0.75,
+     0
+    ],
+    [
+     -2.7,
+     0.9,
+     0
+    ],
+    [
+     -2.55,
+     0.75,
+     0
+    ],
+    [
+     -2.5,
+     0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Fatty acid tails",
+   "aliases": [
+    "tails",
+    "tail",
+    "hydrophobic tails",
+    "fatty acids",
+    "water hating tails",
+    "lipid tails"
+   ]
+  },
+  {
+   "name": "head-out-1",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    0.9,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "head-out-0"
+  },
+  {
+   "name": "tails-out-1",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -2.0,
+     0.05,
+     0
+    ],
+    [
+     -1.95,
+     0.75,
+     0
+    ],
+    [
+     -1.8,
+     0.9,
+     0
+    ],
+    [
+     -1.65,
+     0.75,
+     0
+    ],
+    [
+     -1.6,
+     0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tails-out-0"
+  },
+  {
+   "name": "head-out-2",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    1.8,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "head-out-0"
+  },
+  {
+   "name": "tails-out-2",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -1.1,
+     0.05,
+     0
+    ],
+    [
+     -1.05,
+     0.75,
+     0
+    ],
+    [
+     -0.9,
+     0.9,
+     0
+    ],
+    [
+     -0.75,
+     0.75,
+     0
+    ],
+    [
+     -0.7,
+     0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tails-out-0"
+  },
+  {
+   "name": "head-out-4",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    3.6,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "head-out-0"
+  },
+  {
+   "name": "tails-out-4",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.7,
+     0.05,
+     0
+    ],
+    [
+     0.75,
+     0.75,
+     0
+    ],
+    [
+     0.9,
+     0.9,
+     0
+    ],
+    [
+     1.05,
+     0.75,
+     0
+    ],
+    [
+     1.1,
+     0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tails-out-0"
+  },
+  {
+   "name": "head-out-5",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    4.5,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "head-out-0"
+  },
+  {
+   "name": "tails-out-5",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     1.6,
+     0.05,
+     0
+    ],
+    [
+     1.65,
+     0.75,
+     0
+    ],
+    [
+     1.8,
+     0.9,
+     0
+    ],
+    [
+     1.95,
+     0.75,
+     0
+    ],
+    [
+     2.0,
+     0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tails-out-0"
+  },
+  {
+   "name": "head-out-6",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    5.4,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "head-out-0"
+  },
+  {
+   "name": "tails-out-6",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     2.5,
+     0.05,
+     0
+    ],
+    [
+     2.55,
+     0.75,
+     0
+    ],
+    [
+     2.7,
+     0.9,
+     0
+    ],
+    [
+     2.85,
+     0.75,
+     0
+    ],
+    [
+     2.9,
+     0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tails-out-0"
+  },
+  {
+   "name": "head-in-0",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    -2.7,
+    -1.25,
+    0
+   ],
+   "material": "plastic-yellow"
+  },
+  {
+   "name": "tails-in-0",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -2.9,
+     -0.05,
+     0
+    ],
+    [
+     -2.85,
+     -0.75,
+     0
+    ],
+    [
+     -2.7,
+     -1.6,
+     0
+    ],
+    [
+     -2.55,
+     -0.75,
+     0
+    ],
+    [
+     -2.5,
+     -0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white"
+  },
+  {
+   "name": "head-in-1",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    0.9,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "head-in-0"
+  },
+  {
+   "name": "tails-in-1",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -2.0,
+     -0.05,
+     0
+    ],
+    [
+     -1.95,
+     -0.75,
+     0
+    ],
+    [
+     -1.8,
+     -1.6,
+     0
+    ],
+    [
+     -1.65,
+     -0.75,
+     0
+    ],
+    [
+     -1.6,
+     -0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tails-in-0"
+  },
+  {
+   "name": "head-in-2",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    1.8,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "head-in-0"
+  },
+  {
+   "name": "tails-in-2",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -1.1,
+     -0.05,
+     0
+    ],
+    [
+     -1.05,
+     -0.75,
+     0
+    ],
+    [
+     -0.9,
+     -1.6,
+     0
+    ],
+    [
+     -0.75,
+     -0.75,
+     0
+    ],
+    [
+     -0.7,
+     -0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tails-in-0"
+  },
+  {
+   "name": "head-in-4",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    3.6,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "head-in-0"
+  },
+  {
+   "name": "tails-in-4",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.7,
+     -0.05,
+     0
+    ],
+    [
+     0.75,
+     -0.75,
+     0
+    ],
+    [
+     0.9,
+     -1.6,
+     0
+    ],
+    [
+     1.05,
+     -0.75,
+     0
+    ],
+    [
+     1.1,
+     -0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tails-in-0"
+  },
+  {
+   "name": "head-in-5",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    4.5,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "head-in-0"
+  },
+  {
+   "name": "tails-in-5",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     1.6,
+     -0.05,
+     0
+    ],
+    [
+     1.65,
+     -0.75,
+     0
+    ],
+    [
+     1.8,
+     -1.6,
+     0
+    ],
+    [
+     1.95,
+     -0.75,
+     0
+    ],
+    [
+     2.0,
+     -0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tails-in-0"
+  },
+  {
+   "name": "head-in-6",
+   "shape": "sphere",
+   "size": [
+    0.44
+   ],
+   "at": [
+    5.4,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "head-in-0"
+  },
+  {
+   "name": "tails-in-6",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     2.5,
+     -0.05,
+     0
+    ],
+    [
+     2.55,
+     -0.75,
+     0
+    ],
+    [
+     2.7,
+     -1.6,
+     0
+    ],
+    [
+     2.85,
+     -0.75,
+     0
+    ],
+    [
+     2.9,
+     -0.05,
+     0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "tails-in-0"
+  },
+  {
+   "name": "channel",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    3.3
+   ],
+   "material": "plastic-blue",
+   "label": "Channel protein",
+   "aliases": [
+    "channel",
+    "protein channel",
+    "transport protein",
+    "membrane protein",
+    "pore",
+    "carrier protein"
+   ]
+  },
+  {
+   "name": "pore-flow",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.0,
+     2.6,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -2.6,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Molecules passing",
+   "aliases": [
+    "diffusion",
+    "ions",
+    "passing through",
+    "transport"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "cholesterol-0",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.75
+   ],
+   "at": [
+    -1.35,
+    0.55,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Cholesterol",
+   "aliases": [
+    "sterol",
+    "cholesterol molecule"
+   ]
+  },
+  {
+   "name": "cholesterol-1",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.75
+   ],
+   "at": [
+    2.7,
+    -1.1,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "cholesterol-0"
+  },
+  {
+   "name": "glyco-stalk",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -2.25,
+     1.2,
+     0
+    ],
+    [
+     -2.25,
+     1.9,
+     0
+    ],
+    [
+     -2.15,
+     2.5,
+     0
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Glycoprotein",
+   "aliases": [
+    "glycoproteins",
+    "sugar chain",
+    "carbohydrate chain",
+    "sugars",
+    "recognition marker",
+    "marker"
+   ]
+  },
+  {
+   "name": "sugar-0",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -2.15,
+    2.7,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "glyco-stalk"
+  },
+  {
+   "name": "sugar-1",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -1.7,
+    2.95,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "glyco-stalk"
+  },
+  {
+   "name": "sugar-2",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -2.55,
+    3.0,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "glyco-stalk"
+  }
+ ]
+}

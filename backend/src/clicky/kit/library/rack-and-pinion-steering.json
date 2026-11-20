@@ -1,0 +1,556 @@
+{
+ "id": "rack-and-pinion-steering",
+ "title": "Rack-and-pinion steering",
+ "aliases": [
+  "rack and pinion",
+  "rack and pinion steering",
+  "steering",
+  "car steering",
+  "steering system",
+  "steering rack"
+ ],
+ "parts": [
+  {
+   "name": "front-wheels",
+   "shape": "cylinder",
+   "size": [
+    1.1,
+    0.7
+   ],
+   "at": [
+    3.2,
+    -1.0,
+    1.1
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "rubber",
+   "label": "Front wheels",
+   "aliases": [
+    "wheels",
+    "wheel",
+    "tyres",
+    "tires",
+    "front tyres"
+   ]
+  },
+  {
+   "name": "rim-right",
+   "shape": "cylinder",
+   "size": [
+    0.68,
+    0.72
+   ],
+   "material": "steel",
+   "parent": "front-wheels"
+  },
+  {
+   "name": "wheel-left",
+   "shape": "cylinder",
+   "size": [
+    1.1,
+    0.7
+   ],
+   "at": [
+    0.0,
+    6.4,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "front-wheels"
+  },
+  {
+   "name": "rim-left",
+   "shape": "cylinder",
+   "size": [
+    0.68,
+    0.72
+   ],
+   "material": "steel",
+   "parent": "wheel-left"
+  },
+  {
+   "name": "crossmember",
+   "shape": "box",
+   "size": [
+    5.0,
+    0.18,
+    0.4
+   ],
+   "at": [
+    0,
+    -1.55,
+    1.1
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "steering-arms",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.9,
+    0.5
+   ],
+   "at": [
+    2.6,
+    -1.0,
+    1.1
+   ],
+   "material": "dark-steel",
+   "label": "Steering arms",
+   "aliases": [
+    "steering arm",
+    "knuckle",
+    "knuckles",
+    "steering knuckle",
+    "stub axle",
+    "upright"
+   ]
+  },
+  {
+   "name": "arm-right",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.16,
+    0.95
+   ],
+   "at": [
+    -0.05,
+    0.0,
+    -0.45
+   ],
+   "material": "dark-steel",
+   "parent": "steering-arms"
+  },
+  {
+   "name": "knuckle-left",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.9,
+    0.5
+   ],
+   "at": [
+    -5.2,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "steering-arms"
+  },
+  {
+   "name": "arm-left",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.16,
+    0.95
+   ],
+   "at": [
+    0.05,
+    0.0,
+    -0.45
+   ],
+   "material": "dark-steel",
+   "parent": "knuckle-left"
+  },
+  {
+   "name": "rack-housing",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    2.4
+   ],
+   "at": [
+    0,
+    -1.0,
+    0.3
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Rack housing",
+   "aliases": [
+    "housing",
+    "steering rack housing",
+    "boots",
+    "gaiters",
+    "bellows"
+   ]
+  },
+  {
+   "name": "boot-1",
+   "shape": "cylinder",
+   "size": [
+    0.27,
+    0.4
+   ],
+   "at": [
+    0.0,
+    -1.35,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "rack-housing"
+  },
+  {
+   "name": "boot--1",
+   "shape": "cylinder",
+   "size": [
+    0.27,
+    0.4
+   ],
+   "at": [
+    0.0,
+    1.35,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "rack-housing"
+  },
+  {
+   "name": "rack",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.15,
+    0.15
+   ],
+   "at": [
+    0,
+    -1.0,
+    0.3
+   ],
+   "material": "steel",
+   "label": "Rack",
+   "aliases": [
+    "steering rack",
+    "toothed rack",
+    "rack bar",
+    "gear rack"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "rack-teeth",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.35,
+     -0.9,
+     0.3
+    ],
+    [
+     0.406,
+     -0.85,
+     0.3
+    ],
+    [
+     0.461,
+     -0.95,
+     0.3
+    ],
+    [
+     0.517,
+     -0.85,
+     0.3
+    ],
+    [
+     0.572,
+     -0.95,
+     0.3
+    ],
+    [
+     0.628,
+     -0.85,
+     0.3
+    ],
+    [
+     0.683,
+     -0.95,
+     0.3
+    ],
+    [
+     0.739,
+     -0.85,
+     0.3
+    ],
+    [
+     0.794,
+     -0.95,
+     0.3
+    ],
+    [
+     0.85,
+     -0.85,
+     0.3
+    ],
+    [
+     0.906,
+     -0.95,
+     0.3
+    ],
+    [
+     0.961,
+     -0.85,
+     0.3
+    ],
+    [
+     1.017,
+     -0.95,
+     0.3
+    ],
+    [
+     1.072,
+     -0.85,
+     0.3
+    ],
+    [
+     1.128,
+     -0.95,
+     0.3
+    ],
+    [
+     1.183,
+     -0.85,
+     0.3
+    ],
+    [
+     1.239,
+     -0.95,
+     0.3
+    ],
+    [
+     1.294,
+     -0.85,
+     0.3
+    ],
+    [
+     1.35,
+     -0.9,
+     0.3
+    ]
+   ],
+   "at": [
+    0.0,
+    1.0,
+    -0.3
+   ],
+   "material": "steel",
+   "parent": "rack"
+  },
+  {
+   "name": "tie-rods",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    1.05
+   ],
+   "at": [
+    1.975,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Tie rods",
+   "aliases": [
+    "tie rod",
+    "track rods",
+    "track rod",
+    "tie rod ends",
+    "ball joints"
+   ],
+   "parent": "rack"
+  },
+  {
+   "name": "tie-rod-left",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    1.05
+   ],
+   "at": [
+    0.0,
+    3.95,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "tie-rods"
+  },
+  {
+   "name": "rod-end-right",
+   "shape": "sphere",
+   "size": [
+    0.13
+   ],
+   "at": [
+    0.0,
+    -0.525,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "tie-rods"
+  },
+  {
+   "name": "rod-end-left",
+   "shape": "sphere",
+   "size": [
+    0.13
+   ],
+   "at": [
+    0.0,
+    0.525,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "tie-rod-left"
+  },
+  {
+   "name": "pinion",
+   "shape": "gear",
+   "size": [
+    0.24,
+    0.2,
+    10
+   ],
+   "at": [
+    0.8,
+    -0.62,
+    0.3
+   ],
+   "rotate": [
+    -44,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Pinion gear",
+   "aliases": [
+    "pinion",
+    "steering pinion",
+    "gear"
+   ]
+  },
+  {
+   "name": "steering-column",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.8,
+     -0.55,
+     0.25
+    ],
+    [
+     0.8,
+     0.2,
+     -0.3
+    ],
+    [
+     0.8,
+     1.6,
+     -1.65
+    ]
+   ],
+   "material": "steel",
+   "label": "Steering column",
+   "aliases": [
+    "column",
+    "steering shaft",
+    "shaft",
+    "universal joint"
+   ]
+  },
+  {
+   "name": "u-joint",
+   "shape": "sphere",
+   "size": [
+    0.13
+   ],
+   "at": [
+    0.8,
+    0.2,
+    -0.3
+   ],
+   "material": "dark-steel",
+   "parent": "steering-column"
+  },
+  {
+   "name": "steering-wheel",
+   "shape": "torus",
+   "size": [
+    0.75,
+    0.07
+   ],
+   "at": [
+    0.8,
+    1.6,
+    -1.65
+   ],
+   "rotate": [
+    -44,
+    0,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Steering wheel",
+   "aliases": [
+    "steering"
+   ]
+  },
+  {
+   "name": "wheel-spoke",
+   "shape": "box",
+   "size": [
+    1.45,
+    0.1,
+    0.14
+   ],
+   "material": "plastic-black",
+   "parent": "steering-wheel"
+  },
+  {
+   "name": "wheel-hub",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.14
+   ],
+   "material": "dark-steel",
+   "parent": "steering-wheel"
+  }
+ ]
+}

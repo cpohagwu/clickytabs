@@ -1,0 +1,621 @@
+{
+ "id": "flute",
+ "title": "Concert flute",
+ "aliases": [
+  "concert flute",
+  "transverse flute",
+  "western flute",
+  "silver flute"
+ ],
+ "parts": [
+  {
+   "name": "headjoint",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    2.4
+   ],
+   "at": [
+    -2.8,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Headjoint",
+   "aliases": [
+    "head joint",
+    "head"
+   ]
+  },
+  {
+   "name": "crown",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.16
+   ],
+   "at": [
+    -4.07,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Crown",
+   "aliases": [
+    "end cap",
+    "cap"
+   ]
+  },
+  {
+   "name": "lip-plate",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.04,
+    0.4
+   ],
+   "at": [
+    -3.1,
+    0.135,
+    0.06
+   ],
+   "material": "steel",
+   "label": "Lip plate",
+   "aliases": [
+    "lip-plate",
+    "embouchure plate",
+    "mouthpiece"
+   ]
+  },
+  {
+   "name": "embouchure-hole",
+   "shape": "cylinder",
+   "size": [
+    0.075,
+    0.02
+   ],
+   "at": [
+    -3.1,
+    0.16,
+    0.04
+   ],
+   "material": "plastic-black",
+   "label": "Embouchure hole",
+   "aliases": [
+    "mouth hole",
+    "blow hole",
+    "embouchure"
+   ]
+  },
+  {
+   "name": "body",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    4.4
+   ],
+   "at": [
+    0.6,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Body",
+   "aliases": [
+    "main body",
+    "body joint",
+    "middle joint",
+    "tube"
+   ]
+  },
+  {
+   "name": "footjoint",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    1.2
+   ],
+   "at": [
+    3.4,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Footjoint",
+   "aliases": [
+    "foot joint",
+    "foot"
+   ]
+  },
+  {
+   "name": "tenon-0",
+   "shape": "torus",
+   "size": [
+    0.14,
+    0.025
+   ],
+   "at": [
+    0.0,
+    2.2,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "tenon-1",
+   "shape": "torus",
+   "size": [
+    0.14,
+    0.025
+   ],
+   "at": [
+    0.0,
+    -2.2,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "keys",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    -1.0,
+    0.17,
+    0.02
+   ],
+   "material": "steel",
+   "label": "Keys",
+   "aliases": [
+    "key",
+    "key cups",
+    "ring keys",
+    "pads",
+    "key pads"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.03
+   }
+  },
+  {
+   "name": "tone-holes",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Tone holes",
+   "aliases": [
+    "tone hole",
+    "holes",
+    "open holes",
+    "finger holes"
+   ],
+   "parent": "keys"
+  },
+  {
+   "name": "key-1",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    -0.6,
+    0.17,
+    0.02
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.03,
+    "phase": 0.25
+   }
+  },
+  {
+   "name": "hole-1",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "key-1"
+  },
+  {
+   "name": "key-2",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    -0.2,
+    0.17,
+    0.02
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.03,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "hole-2",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "key-2"
+  },
+  {
+   "name": "key-3",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    0.25,
+    0.17,
+    0.02
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.03,
+    "phase": 0.75
+   }
+  },
+  {
+   "name": "hole-3",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "key-3"
+  },
+  {
+   "name": "key-4",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    0.75,
+    0.17,
+    0.02
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.03
+   }
+  },
+  {
+   "name": "hole-4",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "key-4"
+  },
+  {
+   "name": "key-5",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    1.15,
+    0.17,
+    0.02
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.03,
+    "phase": 0.25
+   }
+  },
+  {
+   "name": "hole-5",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "key-5"
+  },
+  {
+   "name": "key-6",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    1.55,
+    0.17,
+    0.02
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.03,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "hole-6",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "key-6"
+  },
+  {
+   "name": "key-7",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    2.2,
+    0.17,
+    0.02
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.03,
+    "phase": 0.75
+   }
+  },
+  {
+   "name": "hole-7",
+   "shape": "cylinder",
+   "size": [
+    0.045,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "key-7"
+  },
+  {
+   "name": "foot-key-0",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    0.15,
+    0.25,
+    0.05
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    -90.0
+   ],
+   "material": "steel",
+   "parent": "footjoint"
+  },
+  {
+   "name": "foot-key-1",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    0.15,
+    -0.2,
+    0.05
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    -90.0
+   ],
+   "material": "steel",
+   "parent": "footjoint"
+  },
+  {
+   "name": "key-rod",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -1.2,
+     0.07,
+     0.17
+    ],
+    [
+     0.6,
+     0.07,
+     0.17
+    ],
+    [
+     3.8,
+     0.07,
+     0.17
+    ]
+   ],
+   "material": "steel",
+   "label": "Key mechanism",
+   "aliases": [
+    "rods",
+    "key rod",
+    "mechanism",
+    "axle"
+   ]
+  },
+  {
+   "name": "air-jet",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -3.1,
+     0.75,
+     0.75
+    ],
+    [
+     -3.1,
+     0.45,
+     0.4
+    ],
+    [
+     -3.12,
+     0.2,
+     0.1
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Air jet",
+   "aliases": [
+    "air",
+    "breath",
+    "air stream",
+    "airstream"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "sound",
+   "shape": "torus",
+   "size": [
+    0.45,
+    0.025
+   ],
+   "at": [
+    4.35,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glow-blue",
+   "label": "Sound waves",
+   "aliases": [
+    "sound",
+    "sound wave",
+    "vibrations",
+    "air column"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.35
+   }
+  }
+ ]
+}

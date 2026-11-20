@@ -1,0 +1,509 @@
+{
+ "id": "multistage-rocket",
+ "title": "Multistage rocket",
+ "aliases": [
+  "rocket",
+  "multi-stage rocket",
+  "multistage rocket",
+  "space rocket",
+  "launch vehicle",
+  "staged rocket",
+  "two-stage rocket",
+  "two stage rocket",
+  "carrier rocket"
+ ],
+ "parts": [
+  {
+   "name": "first-stage",
+   "shape": "cylinder",
+   "size": [
+    0.45,
+    3.4
+   ],
+   "at": [
+    0.0,
+    -1.6,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "First stage",
+   "aliases": [
+    "booster",
+    "booster stage",
+    "stage one",
+    "first-stage",
+    "lower stage",
+    "core stage"
+   ]
+  },
+  {
+   "name": "band-1",
+   "shape": "cylinder",
+   "size": [
+    0.46,
+    0.22
+   ],
+   "at": [
+    0.0,
+    1.3,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "first-stage"
+  },
+  {
+   "name": "band-2",
+   "shape": "cylinder",
+   "size": [
+    0.46,
+    0.22
+   ],
+   "at": [
+    0.0,
+    -1.35,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "first-stage"
+  },
+  {
+   "name": "fuel-tank",
+   "shape": "cylinder",
+   "size": [
+    0.39,
+    1.3
+   ],
+   "at": [
+    0.0,
+    -2.55,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Fuel tank",
+   "aliases": [
+    "fuel",
+    "kerosene tank",
+    "propellant tanks",
+    "propellant"
+   ]
+  },
+  {
+   "name": "ox-tank",
+   "shape": "cylinder",
+   "size": [
+    0.39,
+    1.6
+   ],
+   "at": [
+    0.0,
+    -0.95,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Oxidizer tank",
+   "aliases": [
+    "liquid oxygen tank",
+    "lox tank",
+    "oxygen tank",
+    "oxidizer",
+    "lox"
+   ]
+  },
+  {
+   "name": "engines",
+   "shape": "cone",
+   "size": [
+    0.15,
+    0.32
+   ],
+   "at": [
+    0.0,
+    -3.46,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Engines",
+   "aliases": [
+    "rocket engines",
+    "engine",
+    "first stage engines",
+    "booster engines",
+    "nozzles",
+    "engine nozzles"
+   ]
+  },
+  {
+   "name": "engine-0",
+   "shape": "cone",
+   "size": [
+    0.13,
+    0.3
+   ],
+   "at": [
+    0.198,
+    0.01,
+    0.198
+   ],
+   "material": "dark-steel",
+   "parent": "engines"
+  },
+  {
+   "name": "engine-1",
+   "shape": "cone",
+   "size": [
+    0.13,
+    0.3
+   ],
+   "at": [
+    -0.198,
+    0.01,
+    0.198
+   ],
+   "material": "dark-steel",
+   "parent": "engines"
+  },
+  {
+   "name": "engine-2",
+   "shape": "cone",
+   "size": [
+    0.13,
+    0.3
+   ],
+   "at": [
+    -0.198,
+    0.01,
+    -0.198
+   ],
+   "material": "dark-steel",
+   "parent": "engines"
+  },
+  {
+   "name": "engine-3",
+   "shape": "cone",
+   "size": [
+    0.13,
+    0.3
+   ],
+   "at": [
+    0.198,
+    0.01,
+    -0.198
+   ],
+   "material": "dark-steel",
+   "parent": "engines"
+  },
+  {
+   "name": "flame",
+   "shape": "cone",
+   "size": [
+    0.5,
+    0.75
+   ],
+   "at": [
+    0.0,
+    -3.98,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Exhaust flame",
+   "aliases": [
+    "flame",
+    "exhaust",
+    "plume",
+    "thrust",
+    "exhaust plume"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.2,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "fins",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.75,
+    0.05
+   ],
+   "at": [
+    0.46,
+    -2.9,
+    0.46
+   ],
+   "rotate": [
+    0.0,
+    -45.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Fins",
+   "aliases": [
+    "fin",
+    "tail fins",
+    "stabilizing fins"
+   ]
+  },
+  {
+   "name": "fin-1",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.75,
+    0.05
+   ],
+   "at": [
+    -0.65,
+    0.0,
+    0.65
+   ],
+   "rotate": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "fins"
+  },
+  {
+   "name": "fin-2",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.75,
+    0.05
+   ],
+   "at": [
+    -1.3,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "fins"
+  },
+  {
+   "name": "fin-3",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.75,
+    0.05
+   ],
+   "at": [
+    -0.65,
+    0.0,
+    -0.65
+   ],
+   "rotate": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "fins"
+  },
+  {
+   "name": "interstage",
+   "shape": "cylinder",
+   "size": [
+    0.45,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Interstage",
+   "aliases": [
+    "interstage adapter",
+    "stage separation",
+    "separation",
+    "separation ring",
+    "stage adapter"
+   ]
+  },
+  {
+   "name": "second-stage",
+   "shape": "cylinder",
+   "size": [
+    0.45,
+    1.5
+   ],
+   "at": [
+    0.0,
+    1.6,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Second stage",
+   "aliases": [
+    "upper stage",
+    "stage two",
+    "second-stage"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.25
+   }
+  },
+  {
+   "name": "band-3",
+   "shape": "cylinder",
+   "size": [
+    0.46,
+    0.18
+   ],
+   "at": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "second-stage"
+  },
+  {
+   "name": "upper-engine",
+   "shape": "cone",
+   "size": [
+    0.3,
+    0.55
+   ],
+   "at": [
+    0.0,
+    -1.02,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Second stage engine",
+   "aliases": [
+    "upper stage engine",
+    "vacuum engine",
+    "upper engine"
+   ],
+   "parent": "second-stage"
+  },
+  {
+   "name": "fairing",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.47,
+     6.55,
+     0
+    ],
+    [
+     0.5,
+     6.7,
+     0
+    ],
+    [
+     0.5,
+     7.3,
+     0
+    ],
+    [
+     0.44,
+     7.6,
+     0
+    ],
+    [
+     0.33,
+     7.9,
+     0
+    ],
+    [
+     0.18,
+     8.15,
+     0
+    ],
+    [
+     0.02,
+     8.3,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    1.625,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Payload fairing",
+   "aliases": [
+    "fairing",
+    "nose cone",
+    "nosecone",
+    "payload shroud",
+    "shroud"
+   ],
+   "parent": "second-stage"
+  },
+  {
+   "name": "payload",
+   "shape": "box",
+   "size": [
+    0.36,
+    0.5,
+    0.36
+   ],
+   "at": [
+    0.0,
+    1.25,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Payload",
+   "aliases": [
+    "satellite",
+    "spacecraft",
+    "cargo",
+    "probe"
+   ],
+   "parent": "second-stage"
+  },
+  {
+   "name": "solar-panels",
+   "shape": "box",
+   "size": [
+    0.04,
+    0.46,
+    0.78
+   ],
+   "material": "plastic-blue",
+   "parent": "payload"
+  },
+  {
+   "name": "payload-adapter",
+   "shape": "cone",
+   "size": [
+    0.3,
+    0.2
+   ],
+   "at": [
+    0.0,
+    0.9,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "second-stage"
+  }
+ ]
+}

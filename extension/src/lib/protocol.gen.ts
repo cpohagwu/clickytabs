@@ -450,13 +450,78 @@ export interface EraseDirective {
   kind: 'erase';
 }
 /**
- * Show a model from the catalog (`prefab`), floating in front of the page.
+ * Show a model from the catalog (`prefab`), floating in front of the page. A ready-made library model comes with
+ * its `parts` (kit parts, as in a build), drawn all at once; a prefab has none (the extension draws it).
  */
 export interface ModelDirective {
   kind: 'model';
   model_id: string;
+  parts?: PartSpec[] | null;
   prefab: string;
   title?: string | null;
+}
+/**
+ * One part. `size` depends on the shape: box [w, h, d]; sphere [r]; cylinder, cone, capsule [r, h]; torus
+ * [radius, tube]; ring [inner, outer]; disc [r]; gear [radius, thickness, teeth]; blades [radius, count];
+ * helix [radius, height, turns]; arrow [length]; tube [thickness] along `points`; lathe [thickness] around the
+ * profile `points` (x = radius, y = height).
+ */
+export interface PartSpec {
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  at?: [number, number, number];
+  label?: string | null;
+  material?:
+    | 'steel'
+    | 'dark-steel'
+    | 'copper'
+    | 'brass'
+    | 'glass'
+    | 'rubber'
+    | 'plastic-red'
+    | 'plastic-blue'
+    | 'plastic-green'
+    | 'plastic-yellow'
+    | 'plastic-white'
+    | 'plastic-black'
+    | 'glow-blue'
+    | 'glow-orange'
+    | 'water'
+    | 'leaf';
+  motion?: PartMotion | null;
+  name: string;
+  parent?: string | null;
+  points?: [number, number, number][] | null;
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  rotate?: [number, number, number];
+  shape:
+    | 'box'
+    | 'sphere'
+    | 'cylinder'
+    | 'cone'
+    | 'torus'
+    | 'ring'
+    | 'disc'
+    | 'capsule'
+    | 'tube'
+    | 'lathe'
+    | 'gear'
+    | 'blades'
+    | 'helix'
+    | 'arrow';
+  size?: number[];
+}
+export interface PartMotion {
+  amount?: number;
+  axis?: 'x' | 'y' | 'z';
+  phase?: number;
+  speed?: number;
+  type: 'spin' | 'oscillate' | 'orbit' | 'pulse' | 'flow' | 'swing';
 }
 /**
  * Light up and label one part of the current model.
@@ -555,68 +620,6 @@ export interface ModelPart {
   part: PartSpec;
   turn_id: string;
   type: 'model.part';
-}
-/**
- * One part. `size` depends on the shape: box [w, h, d]; sphere [r]; cylinder, cone, capsule [r, h]; torus
- * [radius, tube]; ring [inner, outer]; disc [r]; gear [radius, thickness, teeth]; blades [radius, count];
- * helix [radius, height, turns]; arrow [length]; tube [thickness] along `points`; lathe [thickness] around the
- * profile `points` (x = radius, y = height).
- */
-export interface PartSpec {
-  /**
-   * @minItems 3
-   * @maxItems 3
-   */
-  at?: [number, number, number];
-  label?: string | null;
-  material?:
-    | 'steel'
-    | 'dark-steel'
-    | 'copper'
-    | 'brass'
-    | 'glass'
-    | 'rubber'
-    | 'plastic-red'
-    | 'plastic-blue'
-    | 'plastic-green'
-    | 'plastic-yellow'
-    | 'plastic-white'
-    | 'plastic-black'
-    | 'glow-blue'
-    | 'glow-orange'
-    | 'water'
-    | 'leaf';
-  motion?: PartMotion | null;
-  name: string;
-  parent?: string | null;
-  points?: [number, number, number][] | null;
-  /**
-   * @minItems 3
-   * @maxItems 3
-   */
-  rotate?: [number, number, number];
-  shape:
-    | 'box'
-    | 'sphere'
-    | 'cylinder'
-    | 'cone'
-    | 'torus'
-    | 'ring'
-    | 'disc'
-    | 'capsule'
-    | 'tube'
-    | 'lathe'
-    | 'gear'
-    | 'blades'
-    | 'helix'
-    | 'arrow';
-  size?: number[];
-}
-export interface PartMotion {
-  amount?: number;
-  axis?: 'x' | 'y' | 'z';
-  speed?: number;
-  type: 'spin' | 'oscillate' | 'orbit' | 'pulse' | 'flow';
 }
 export interface ModelDone {
   model_id: string;

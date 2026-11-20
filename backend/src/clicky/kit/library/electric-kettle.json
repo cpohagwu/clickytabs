@@ -1,0 +1,584 @@
+{
+ "id": "electric-kettle",
+ "title": "Electric kettle",
+ "aliases": [
+  "kettle",
+  "electric jug",
+  "jug kettle",
+  "cordless kettle",
+  "water kettle"
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -2.38,
+     0
+    ],
+    [
+     1.72,
+     -2.38,
+     0
+    ],
+    [
+     1.84,
+     -1.8,
+     0
+    ],
+    [
+     1.8,
+     -0.5,
+     0
+    ],
+    [
+     1.62,
+     1.0,
+     0
+    ],
+    [
+     1.42,
+     2.2,
+     0
+    ],
+    [
+     1.36,
+     2.5,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    0.06,
+    0
+   ],
+   "material": "glass",
+   "label": "Kettle body",
+   "aliases": [
+    "jug",
+    "glass jug",
+    "vessel",
+    "water chamber"
+   ]
+  },
+  {
+   "name": "water",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -2.28,
+     0
+    ],
+    [
+     1.7,
+     -2.28,
+     0
+    ],
+    [
+     1.76,
+     -1.8,
+     0
+    ],
+    [
+     1.72,
+     -0.5,
+     0
+    ],
+    [
+     1.62,
+     0.55,
+     0
+    ],
+    [
+     0.0,
+     0.55,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    -0.865,
+    0
+   ],
+   "material": "water",
+   "label": "Water",
+   "aliases": [
+    "boiling water",
+    "hot water"
+   ]
+  },
+  {
+   "name": "convection",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0,
+     -1.95,
+     0.35
+    ],
+    [
+     0.05,
+     -0.9,
+     0.4
+    ],
+    [
+     0.2,
+     0.2,
+     0.45
+    ],
+    [
+     0.9,
+     0.35,
+     0.45
+    ],
+    [
+     1.35,
+     -0.6,
+     0.4
+    ],
+    [
+     1.2,
+     -1.7,
+     0.35
+    ],
+    [
+     0.5,
+     -2.0,
+     0.35
+    ],
+    [
+     0.05,
+     -1.95,
+     0.35
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Convection currents",
+   "aliases": [
+    "convection",
+    "convection current",
+    "hot water rising",
+    "currents"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "floor-plate",
+   "shape": "cylinder",
+   "size": [
+    1.72,
+    0.06
+   ],
+   "at": [
+    0.0,
+    -2.39,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "element",
+   "shape": "torus",
+   "size": [
+    1.05,
+    0.13
+   ],
+   "at": [
+    0,
+    -2.13,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Heating element",
+   "aliases": [
+    "element",
+    "heating coil",
+    "coil",
+    "heater"
+   ]
+  },
+  {
+   "name": "element-leg",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.05,
+     -2.13,
+     0
+    ],
+    [
+     1.45,
+     -2.2,
+     0
+    ],
+    [
+     1.6,
+     -2.32,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.13,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "element"
+  },
+  {
+   "name": "collar",
+   "shape": "cylinder",
+   "size": [
+    1.8,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -2.72,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "body"
+  },
+  {
+   "name": "power-base",
+   "shape": "cylinder",
+   "size": [
+    2.1,
+    0.32
+   ],
+   "at": [
+    0,
+    -2.99,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Power base",
+   "aliases": [
+    "base",
+    "cordless base",
+    "base station",
+    "connector",
+    "power connector"
+   ]
+  },
+  {
+   "name": "base-ring",
+   "shape": "torus",
+   "size": [
+    2.0,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.16,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "power-base"
+  },
+  {
+   "name": "cord",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.6,
+     -3.05,
+     -1.2
+    ],
+    [
+     -2.3,
+     -3.1,
+     -1.6
+    ],
+    [
+     -3.0,
+     -3.12,
+     -1.4
+    ]
+   ],
+   "at": [
+    0.0,
+    2.99,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "power-base"
+  },
+  {
+   "name": "spout",
+   "shape": "cone",
+   "size": [
+    0.42,
+    1.1
+   ],
+   "at": [
+    -1.62,
+    2.12,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    50
+   ],
+   "material": "plastic-black",
+   "label": "Spout",
+   "aliases": [
+    "pouring spout",
+    "lip",
+    "filter"
+   ]
+  },
+  {
+   "name": "lid",
+   "shape": "cylinder",
+   "size": [
+    1.42,
+    0.22
+   ],
+   "at": [
+    0,
+    2.62,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Lid",
+   "aliases": [
+    "cap",
+    "kettle lid",
+    "flip lid"
+   ]
+  },
+  {
+   "name": "lid-knob",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.18,
+    0.35
+   ],
+   "at": [
+    0.4,
+    0.18,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "lid"
+  },
+  {
+   "name": "handle",
+   "shape": "tube",
+   "size": [
+    0.22
+   ],
+   "points": [
+    [
+     1.35,
+     2.45,
+     0
+    ],
+    [
+     2.2,
+     2.3,
+     0
+    ],
+    [
+     2.6,
+     1.0,
+     0
+    ],
+    [
+     2.5,
+     -1.0,
+     0
+    ],
+    [
+     1.8,
+     -2.0,
+     0
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Handle",
+   "aliases": [
+    "grip",
+    "kettle handle"
+   ]
+  },
+  {
+   "name": "switch",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.22,
+    0.34
+   ],
+   "at": [
+    2.62,
+    -1.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    8
+   ],
+   "material": "glow-blue",
+   "label": "On/off switch",
+   "aliases": [
+    "switch",
+    "power switch",
+    "on switch",
+    "button",
+    "light"
+   ]
+  },
+  {
+   "name": "thermostat",
+   "shape": "cylinder",
+   "size": [
+    0.26,
+    0.12
+   ],
+   "at": [
+    2.0,
+    -2.1,
+    0.0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "brass",
+   "label": "Thermostat",
+   "aliases": [
+    "bimetallic disc",
+    "bimetallic strip",
+    "steam switch",
+    "cut-out",
+    "cutout"
+   ]
+  },
+  {
+   "name": "steam-tube",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.0,
+     2.2,
+     -0.6
+    ],
+    [
+     1.45,
+     1.0,
+     -0.55
+    ],
+    [
+     1.62,
+     -1.0,
+     -0.4
+    ],
+    [
+     1.9,
+     -2.05,
+     0.0
+    ]
+   ],
+   "at": [
+    2.1,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "steel",
+   "parent": "thermostat"
+  },
+  {
+   "name": "steam",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -2.15,
+     2.75,
+     0.0
+    ],
+    [
+     -2.003,
+     2.992,
+     0.0
+    ],
+    [
+     -2.397,
+     3.233,
+     0.0
+    ],
+    [
+     -2.07,
+     3.475,
+     0.0
+    ],
+    [
+     -2.463,
+     3.717,
+     0.0
+    ],
+    [
+     -2.137,
+     3.958,
+     0.0
+    ],
+    [
+     -2.35,
+     4.2,
+     0.0
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Steam",
+   "aliases": [
+    "water vapour",
+    "water vapor",
+    "vapor",
+    "vapour"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  }
+ ]
+}

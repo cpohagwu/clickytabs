@@ -1,0 +1,433 @@
+{
+ "id": "seasons",
+ "title": "Seasons",
+ "aliases": [
+  "four seasons",
+  "earth's tilt",
+  "axial tilt",
+  "summer and winter",
+  "equinox",
+  "solstice"
+ ],
+ "parts": [
+  {
+   "name": "sun",
+   "shape": "sphere",
+   "size": [
+    1.2
+   ],
+   "material": "glow-orange",
+   "label": "Sun",
+   "aliases": [
+    "sunlight",
+    "star"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.06
+   }
+  },
+  {
+   "name": "orbit",
+   "shape": "torus",
+   "size": [
+    3.6,
+    0.035
+   ],
+   "at": [
+    0,
+    -0.3,
+    0
+   ],
+   "material": "steel",
+   "label": "Orbit",
+   "aliases": [
+    "earth's orbit",
+    "orbital path",
+    "path around the sun",
+    "revolution"
+   ]
+  },
+  {
+   "name": "earth-june",
+   "shape": "sphere",
+   "size": [
+    0.8
+   ],
+   "at": [
+    -3.6,
+    -0.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -23.5
+   ],
+   "material": "plastic-blue",
+   "label": "Summer",
+   "aliases": [
+    "northern summer",
+    "june solstice",
+    "summer solstice",
+    "summer"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "land-june",
+   "shape": "sphere",
+   "size": [
+    0.42
+   ],
+   "at": [
+    0.55,
+    0.15,
+    0.4
+   ],
+   "material": "leaf",
+   "parent": "earth-june"
+  },
+  {
+   "name": "cap-june",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0,
+    0.7,
+    0
+   ],
+   "material": "plastic-white",
+   "parent": "earth-june"
+  },
+  {
+   "name": "axis",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    2.6
+   ],
+   "at": [
+    -3.6,
+    -0.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -23.5
+   ],
+   "material": "plastic-red",
+   "label": "Axis tilt",
+   "aliases": [
+    "tilt",
+    "earth's axis",
+    "axis",
+    "23.5 degrees",
+    "tilted axis"
+   ]
+  },
+  {
+   "name": "ray-june",
+   "shape": "arrow",
+   "size": [
+    0.612
+   ],
+   "at": [
+    -2.286,
+    -0.3,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-orange",
+   "parent": "sun"
+  },
+  {
+   "name": "earth-december",
+   "shape": "sphere",
+   "size": [
+    0.8
+   ],
+   "at": [
+    3.6,
+    -0.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -23.5
+   ],
+   "material": "plastic-blue",
+   "label": "Winter",
+   "aliases": [
+    "northern winter",
+    "december solstice",
+    "winter solstice",
+    "winter"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "land-december",
+   "shape": "sphere",
+   "size": [
+    0.42
+   ],
+   "at": [
+    0.55,
+    0.15,
+    0.4
+   ],
+   "material": "leaf",
+   "parent": "earth-december"
+  },
+  {
+   "name": "cap-december",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0,
+    0.7,
+    0
+   ],
+   "material": "plastic-white",
+   "parent": "earth-december"
+  },
+  {
+   "name": "axis-december",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    2.6
+   ],
+   "at": [
+    6.603,
+    2.871,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "axis"
+  },
+  {
+   "name": "ray-december",
+   "shape": "arrow",
+   "size": [
+    0.612
+   ],
+   "at": [
+    2.286,
+    -0.3,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-orange",
+   "parent": "sun"
+  },
+  {
+   "name": "earth-march",
+   "shape": "sphere",
+   "size": [
+    0.8
+   ],
+   "at": [
+    0,
+    -0.3,
+    3.6
+   ],
+   "rotate": [
+    0,
+    0,
+    -23.5
+   ],
+   "material": "plastic-blue",
+   "label": "Spring",
+   "aliases": [
+    "spring equinox",
+    "march equinox",
+    "vernal equinox",
+    "spring"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "land-march",
+   "shape": "sphere",
+   "size": [
+    0.42
+   ],
+   "at": [
+    0.55,
+    0.15,
+    0.4
+   ],
+   "material": "leaf",
+   "parent": "earth-march"
+  },
+  {
+   "name": "cap-march",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0,
+    0.7,
+    0
+   ],
+   "material": "plastic-white",
+   "parent": "earth-march"
+  },
+  {
+   "name": "axis-march",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    2.6
+   ],
+   "at": [
+    3.301,
+    1.435,
+    3.6
+   ],
+   "material": "plastic-red",
+   "parent": "axis"
+  },
+  {
+   "name": "ray-march",
+   "shape": "arrow",
+   "size": [
+    0.612
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    2.286
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "sun"
+  },
+  {
+   "name": "earth-september",
+   "shape": "sphere",
+   "size": [
+    0.8
+   ],
+   "at": [
+    0,
+    -0.3,
+    -3.6
+   ],
+   "rotate": [
+    0,
+    0,
+    -23.5
+   ],
+   "material": "plastic-blue",
+   "label": "Autumn",
+   "aliases": [
+    "autumn equinox",
+    "fall",
+    "september equinox",
+    "fall equinox"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "land-september",
+   "shape": "sphere",
+   "size": [
+    0.42
+   ],
+   "at": [
+    0.55,
+    0.15,
+    0.4
+   ],
+   "material": "leaf",
+   "parent": "earth-september"
+  },
+  {
+   "name": "cap-september",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0,
+    0.7,
+    0
+   ],
+   "material": "plastic-white",
+   "parent": "earth-september"
+  },
+  {
+   "name": "axis-september",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    2.6
+   ],
+   "at": [
+    3.301,
+    1.435,
+    -3.6
+   ],
+   "material": "plastic-red",
+   "parent": "axis"
+  },
+  {
+   "name": "ray-september",
+   "shape": "arrow",
+   "size": [
+    0.612
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    -2.286
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "sun"
+  }
+ ]
+}

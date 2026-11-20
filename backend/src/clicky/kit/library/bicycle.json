@@ -1,0 +1,670 @@
+{
+ "id": "bicycle",
+ "title": "Bicycle",
+ "aliases": [
+  "bike",
+  "push bike",
+  "pushbike",
+  "road bike",
+  "cycle",
+  "pedal bike"
+ ],
+ "parts": [
+  {
+   "name": "frame",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -0.62,
+     0.62,
+     0
+    ],
+    [
+     1.38,
+     0.72,
+     0
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Frame",
+   "aliases": [
+    "top tube",
+    "bike frame",
+    "diamond frame"
+   ]
+  },
+  {
+   "name": "down-tube",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     1.38,
+     0.48,
+     0
+    ],
+    [
+     -0.2,
+     -1.0,
+     0
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "frame"
+  },
+  {
+   "name": "seat-tube",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -0.2,
+     -1.0,
+     0
+    ],
+    [
+     -0.7,
+     0.95,
+     0
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "frame"
+  },
+  {
+   "name": "chain-stays",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.2,
+     -1.0,
+     0
+    ],
+    [
+     -2.0,
+     -1.0,
+     0
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "frame"
+  },
+  {
+   "name": "seat-stays",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.64,
+     0.55,
+     0
+    ],
+    [
+     -2.0,
+     -1.0,
+     0
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "frame"
+  },
+  {
+   "name": "fork",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     1.5,
+     0.95,
+     0
+    ],
+    [
+     1.62,
+     0.2,
+     0
+    ],
+    [
+     2.0,
+     -1.0,
+     0
+    ]
+   ],
+   "material": "steel",
+   "label": "Fork",
+   "aliases": [
+    "front fork",
+    "forks"
+   ]
+  },
+  {
+   "name": "stem",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     1.42,
+     0.75,
+     0
+    ],
+    [
+     1.32,
+     1.45,
+     0
+    ]
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "handlebars",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.25,
+     1.5,
+     -0.55
+    ],
+    [
+     1.35,
+     1.5,
+     0
+    ],
+    [
+     1.25,
+     1.5,
+     0.55
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Handlebars",
+   "aliases": [
+    "handlebar",
+    "handle bars",
+    "bars"
+   ]
+  },
+  {
+   "name": "seat-post",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    0.5
+   ],
+   "at": [
+    -0.73,
+    1.05,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    14
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "saddle",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.55
+   ],
+   "at": [
+    -0.8,
+    1.32,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-black",
+   "label": "Saddle",
+   "aliases": [
+    "seat",
+    "bike seat"
+   ]
+  },
+  {
+   "name": "rear-wheel",
+   "shape": "torus",
+   "size": [
+    1.3,
+    0.08
+   ],
+   "at": [
+    -2.0,
+    -1.0,
+    0
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "rubber",
+   "label": "Rear wheel",
+   "aliases": [
+    "rear tyre",
+    "rear tire",
+    "back wheel",
+    "wheel",
+    "wheels",
+    "tyre",
+    "tire",
+    "tyres",
+    "tires"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.45
+   }
+  },
+  {
+   "name": "rear-rim",
+   "shape": "torus",
+   "size": [
+    1.2,
+    0.035
+   ],
+   "material": "steel",
+   "parent": "rear-wheel"
+  },
+  {
+   "name": "rear-spokes-1",
+   "shape": "cylinder",
+   "size": [
+    0.012,
+    2.36
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "parent": "rear-wheel"
+  },
+  {
+   "name": "rear-spokes-2",
+   "shape": "cylinder",
+   "size": [
+    0.012,
+    2.36
+   ],
+   "rotate": [
+    0,
+    60,
+    90
+   ],
+   "material": "steel",
+   "parent": "rear-wheel"
+  },
+  {
+   "name": "rear-spokes-3",
+   "shape": "cylinder",
+   "size": [
+    0.012,
+    2.36
+   ],
+   "rotate": [
+    0,
+    120,
+    90
+   ],
+   "material": "steel",
+   "parent": "rear-wheel"
+  },
+  {
+   "name": "rear-hub",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.22
+   ],
+   "material": "dark-steel",
+   "parent": "rear-wheel"
+  },
+  {
+   "name": "front-wheel",
+   "shape": "torus",
+   "size": [
+    1.3,
+    0.08
+   ],
+   "at": [
+    2.0,
+    -1.0,
+    0
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "rubber",
+   "label": "Front wheel",
+   "aliases": [
+    "front tyre",
+    "front tire"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.45
+   }
+  },
+  {
+   "name": "front-rim",
+   "shape": "torus",
+   "size": [
+    1.2,
+    0.035
+   ],
+   "material": "steel",
+   "parent": "front-wheel"
+  },
+  {
+   "name": "front-spokes-1",
+   "shape": "cylinder",
+   "size": [
+    0.012,
+    2.36
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "parent": "front-wheel",
+   "label": "Spokes",
+   "aliases": [
+    "spoke"
+   ]
+  },
+  {
+   "name": "front-spokes-2",
+   "shape": "cylinder",
+   "size": [
+    0.012,
+    2.36
+   ],
+   "rotate": [
+    0,
+    60,
+    90
+   ],
+   "material": "steel",
+   "parent": "front-wheel"
+  },
+  {
+   "name": "front-spokes-3",
+   "shape": "cylinder",
+   "size": [
+    0.012,
+    2.36
+   ],
+   "rotate": [
+    0,
+    120,
+    90
+   ],
+   "material": "steel",
+   "parent": "front-wheel"
+  },
+  {
+   "name": "front-hub",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.22
+   ],
+   "material": "dark-steel",
+   "parent": "front-wheel"
+  },
+  {
+   "name": "rear-sprocket",
+   "shape": "gear",
+   "size": [
+    0.24,
+    0.05,
+    16
+   ],
+   "at": [
+    0,
+    -0.14,
+    0
+   ],
+   "material": "dark-steel",
+   "parent": "rear-wheel",
+   "label": "Rear sprocket",
+   "aliases": [
+    "cassette",
+    "rear cog",
+    "cog",
+    "sprocket",
+    "gears"
+   ]
+  },
+  {
+   "name": "chainring",
+   "shape": "gear",
+   "size": [
+    0.48,
+    0.05,
+    36
+   ],
+   "at": [
+    -0.2,
+    -1.0,
+    0.14
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Chainring",
+   "aliases": [
+    "chain ring",
+    "front sprocket",
+    "chainwheel",
+    "chain wheel",
+    "front gear"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.2
+   }
+  },
+  {
+   "name": "crank",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.06,
+    0.09
+   ],
+   "at": [
+    0.47,
+    -0.06,
+    0
+   ],
+   "material": "dark-steel",
+   "parent": "chainring",
+   "label": "Crank",
+   "aliases": [
+    "crank arm",
+    "cranks",
+    "crank arms"
+   ]
+  },
+  {
+   "name": "crank-back",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.06,
+    0.09
+   ],
+   "at": [
+    -0.47,
+    0.3,
+    0
+   ],
+   "material": "dark-steel",
+   "parent": "chainring"
+  },
+  {
+   "name": "pedals",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.36,
+    0.1
+   ],
+   "at": [
+    0.92,
+    -0.22,
+    0
+   ],
+   "material": "plastic-black",
+   "parent": "chainring",
+   "label": "Pedals",
+   "aliases": [
+    "pedal"
+   ]
+  },
+  {
+   "name": "pedal-back",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.36,
+    0.1
+   ],
+   "at": [
+    -0.92,
+    0.46,
+    0
+   ],
+   "material": "plastic-black",
+   "parent": "chainring"
+  },
+  {
+   "name": "chain",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -2.0,
+     -0.76,
+     0.14
+    ],
+    [
+     -0.2,
+     -0.52,
+     0.14
+    ],
+    [
+     0.28,
+     -1.0,
+     0.14
+    ],
+    [
+     -0.2,
+     -1.48,
+     0.14
+    ],
+    [
+     -2.0,
+     -1.24,
+     0.14
+    ],
+    [
+     -2.24,
+     -1.0,
+     0.14
+    ],
+    [
+     -2.0,
+     -0.76,
+     0.14
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Chain",
+   "aliases": [
+    "bike chain",
+    "chain drive"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "brakes",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.16,
+    0.34
+   ],
+   "at": [
+    -2.0,
+    0.38,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Brakes",
+   "aliases": [
+    "brake",
+    "rim brake",
+    "brake pads",
+    "brake calipers"
+   ]
+  },
+  {
+   "name": "front-brake",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.16,
+    0.34
+   ],
+   "at": [
+    3.66,
+    -0.02,
+    0
+   ],
+   "material": "plastic-black",
+   "parent": "brakes"
+  }
+ ]
+}

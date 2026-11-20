@@ -1,0 +1,439 @@
+{
+ "id": "relay",
+ "title": "Electromagnetic relay",
+ "aliases": [
+  "electromagnetic relay",
+  "electric relay",
+  "switching relay",
+  "relay switch"
+ ],
+ "parts": [
+  {
+   "name": "base",
+   "shape": "box",
+   "size": [
+    4.2,
+    0.3,
+    3.0
+   ],
+   "at": [
+    0,
+    -1.55,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Base",
+   "aliases": [
+    "relay base",
+    "plastic base",
+    "bottom"
+   ]
+  },
+  {
+   "name": "cover",
+   "shape": "box",
+   "size": [
+    4.0,
+    3.2,
+    2.8
+   ],
+   "at": [
+    0,
+    0.2,
+    0
+   ],
+   "material": "glass",
+   "label": "Cover",
+   "aliases": [
+    "case",
+    "housing",
+    "plastic cover",
+    "relay case"
+   ]
+  },
+  {
+   "name": "yoke-bottom",
+   "shape": "box",
+   "size": [
+    3.3,
+    0.3,
+    0.7
+   ],
+   "at": [
+    0.3,
+    -1.1,
+    0
+   ],
+   "material": "steel",
+   "label": "Iron yoke",
+   "aliases": [
+    "yoke",
+    "frame",
+    "iron frame"
+   ]
+  },
+  {
+   "name": "yoke-post",
+   "shape": "box",
+   "size": [
+    0.3,
+    2.3,
+    0.7
+   ],
+   "at": [
+    1.5,
+    1.1,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "yoke-bottom"
+  },
+  {
+   "name": "core",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    1.7
+   ],
+   "at": [
+    -1.1,
+    -0.15,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Iron core",
+   "aliases": [
+    "core",
+    "soft iron core",
+    "electromagnet core",
+    "magnet"
+   ]
+  },
+  {
+   "name": "coil",
+   "shape": "helix",
+   "size": [
+    0.55,
+    1.5,
+    9
+   ],
+   "at": [
+    -1.1,
+    -0.2,
+    0
+   ],
+   "material": "copper",
+   "label": "Coil",
+   "aliases": [
+    "electromagnet",
+    "winding",
+    "wire coil",
+    "coil of wire",
+    "solenoid"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.04
+   }
+  },
+  {
+   "name": "coil-current",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.6,
+     -1.35,
+     0.4
+    ],
+    [
+     -1.6,
+     -0.6,
+     0.55
+    ],
+    [
+     -1.1,
+     0.7,
+     0.55
+    ],
+    [
+     -0.6,
+     -0.6,
+     0.55
+    ],
+    [
+     -0.6,
+     -1.35,
+     0.4
+    ]
+   ],
+   "at": [
+    1.1,
+    0.2,
+    0.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "coil"
+  },
+  {
+   "name": "pivot",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.8
+   ],
+   "at": [
+    1.5,
+    1.0,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Hinge",
+   "aliases": [
+    "pivot",
+    "hinge pin"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.5,
+    "amount": 0.09
+   }
+  },
+  {
+   "name": "armature",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.12,
+    0.8
+   ],
+   "at": [
+    -1.55,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Armature",
+   "aliases": [
+    "moving plate",
+    "lever",
+    "iron armature",
+    "flap",
+    "arm"
+   ],
+   "parent": "pivot"
+  },
+  {
+   "name": "movable-contact",
+   "shape": "sphere",
+   "size": [
+    0.11
+   ],
+   "at": [
+    -1.4,
+    0.0,
+    -0.15
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Moving contact",
+   "aliases": [
+    "movable contact",
+    "contact point",
+    "common contact"
+   ],
+   "parent": "pivot"
+  },
+  {
+   "name": "fixed-arm",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.1,
+    0.4
+   ],
+   "at": [
+    0.85,
+    3.1,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Fixed contact",
+   "aliases": [
+    "contacts",
+    "contact",
+    "normally open contact",
+    "switch contacts"
+   ],
+   "parent": "base"
+  },
+  {
+   "name": "fixed-contact",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -0.75,
+    -0.1,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "fixed-arm"
+  },
+  {
+   "name": "spring",
+   "shape": "helix",
+   "size": [
+    0.14,
+    1.9,
+    8
+   ],
+   "at": [
+    0.3,
+    1.55,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Return spring",
+   "aliases": [
+    "spring",
+    "armature spring",
+    "return spring"
+   ],
+   "parent": "base"
+  },
+  {
+   "name": "coil-terminals",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.9,
+    0.3
+   ],
+   "at": [
+    -1.6,
+    -0.65,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Coil terminals",
+   "aliases": [
+    "coil pins",
+    "control pins",
+    "control terminals",
+    "terminals",
+    "pins"
+   ],
+   "parent": "base"
+  },
+  {
+   "name": "coil-terminal-2",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.9,
+    0.3
+   ],
+   "at": [
+    -0.6,
+    -0.65,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "base"
+  },
+  {
+   "name": "load-terminals",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.9,
+    0.3
+   ],
+   "at": [
+    1.2,
+    -0.65,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Load terminals",
+   "aliases": [
+    "switch terminals",
+    "contact pins",
+    "load pins",
+    "output pins"
+   ],
+   "parent": "base"
+  },
+  {
+   "name": "load-terminal-2",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.9,
+    0.3
+   ],
+   "at": [
+    1.7,
+    -0.65,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "base"
+  },
+  {
+   "name": "load-wire",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.7,
+     -1.7,
+     0
+    ],
+    [
+     1.9,
+     0.5,
+     0
+    ],
+    [
+     1.5,
+     1.45,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    1.55,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "base"
+  }
+ ]
+}

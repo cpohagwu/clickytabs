@@ -1,0 +1,1229 @@
+{
+ "id": "pipe-organ",
+ "title": "Pipe organ",
+ "aliases": [
+  "organ",
+  "church organ",
+  "cathedral organ",
+  "pipe organs"
+ ],
+ "parts": [
+  {
+   "name": "case",
+   "shape": "box",
+   "size": [
+    5.2,
+    1.3,
+    1.5
+   ],
+   "at": [
+    -0.55,
+    -2.15,
+    -0.8
+   ],
+   "material": "copper",
+   "label": "Organ case",
+   "aliases": [
+    "case",
+    "cabinet"
+   ]
+  },
+  {
+   "name": "wind-chest",
+   "shape": "box",
+   "size": [
+    5.0,
+    0.3,
+    1.4
+   ],
+   "at": [
+    -0.55,
+    -1.35,
+    -0.8
+   ],
+   "material": "brass",
+   "label": "Wind chest",
+   "aliases": [
+    "windchest",
+    "wind box",
+    "pallets",
+    "air chest"
+   ]
+  },
+  {
+   "name": "pipes",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.072,
+     0.28,
+     0
+    ],
+    [
+     0.13,
+     0.55,
+     0
+    ],
+    [
+     0.13,
+     1.6,
+     0
+    ]
+   ],
+   "at": [
+    -2.75,
+    -0.4,
+    -0.35
+   ],
+   "material": "steel",
+   "label": "Pipes",
+   "aliases": [
+    "pipe",
+    "organ pipes",
+    "flue pipes",
+    "ranks",
+    "rank of pipes"
+   ]
+  },
+  {
+   "name": "pipe-1",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.079,
+     0.28,
+     0
+    ],
+    [
+     0.144,
+     0.55,
+     0
+    ],
+    [
+     0.144,
+     1.948,
+     0
+    ]
+   ],
+   "at": [
+    0.44,
+    0.174,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pipes"
+  },
+  {
+   "name": "pipe-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.087,
+     0.28,
+     0
+    ],
+    [
+     0.158,
+     0.55,
+     0
+    ],
+    [
+     0.158,
+     2.399,
+     0
+    ]
+   ],
+   "at": [
+    0.88,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pipes"
+  },
+  {
+   "name": "pipe-3",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.095,
+     0.28,
+     0
+    ],
+    [
+     0.172,
+     0.55,
+     0
+    ],
+    [
+     0.172,
+     2.9,
+     0
+    ]
+   ],
+   "at": [
+    1.32,
+    0.65,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pipes"
+  },
+  {
+   "name": "pipe-4",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.102,
+     0.28,
+     0
+    ],
+    [
+     0.186,
+     0.55,
+     0
+    ],
+    [
+     0.186,
+     3.436,
+     0
+    ]
+   ],
+   "at": [
+    1.76,
+    0.918,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pipes"
+  },
+  {
+   "name": "pipe-5",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.11,
+     0.28,
+     0
+    ],
+    [
+     0.2,
+     0.55,
+     0
+    ],
+    [
+     0.2,
+     4.0,
+     0
+    ]
+   ],
+   "at": [
+    2.2,
+    1.2,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pipes"
+  },
+  {
+   "name": "pipe-6",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.102,
+     0.28,
+     0
+    ],
+    [
+     0.186,
+     0.55,
+     0
+    ],
+    [
+     0.186,
+     3.436,
+     0
+    ]
+   ],
+   "at": [
+    2.64,
+    0.918,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pipes"
+  },
+  {
+   "name": "pipe-7",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.095,
+     0.28,
+     0
+    ],
+    [
+     0.172,
+     0.55,
+     0
+    ],
+    [
+     0.172,
+     2.9,
+     0
+    ]
+   ],
+   "at": [
+    3.08,
+    0.65,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pipes"
+  },
+  {
+   "name": "pipe-8",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.087,
+     0.28,
+     0
+    ],
+    [
+     0.158,
+     0.55,
+     0
+    ],
+    [
+     0.158,
+     2.399,
+     0
+    ]
+   ],
+   "at": [
+    3.52,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pipes"
+  },
+  {
+   "name": "pipe-9",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.079,
+     0.28,
+     0
+    ],
+    [
+     0.144,
+     0.55,
+     0
+    ],
+    [
+     0.144,
+     1.948,
+     0
+    ]
+   ],
+   "at": [
+    3.96,
+    0.174,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pipes"
+  },
+  {
+   "name": "pipe-10",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.072,
+     0.28,
+     0
+    ],
+    [
+     0.13,
+     0.55,
+     0
+    ],
+    [
+     0.13,
+     1.6,
+     0
+    ]
+   ],
+   "at": [
+    4.4,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pipes"
+  },
+  {
+   "name": "back-pipe-0",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.083,
+     0.28,
+     0
+    ],
+    [
+     0.15,
+     0.55,
+     0
+    ],
+    [
+     0.15,
+     2.5,
+     0
+    ]
+   ],
+   "at": [
+    0.25,
+    0.45,
+    -0.8
+   ],
+   "material": "brass",
+   "parent": "pipes"
+  },
+  {
+   "name": "back-pipe-1",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.077,
+     0.28,
+     0
+    ],
+    [
+     0.14,
+     0.55,
+     0
+    ],
+    [
+     0.14,
+     2.067,
+     0
+    ]
+   ],
+   "at": [
+    0.9,
+    0.233,
+    -0.8
+   ],
+   "material": "brass",
+   "parent": "pipes"
+  },
+  {
+   "name": "back-pipe-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.072,
+     0.28,
+     0
+    ],
+    [
+     0.13,
+     0.55,
+     0
+    ],
+    [
+     0.13,
+     1.633,
+     0
+    ]
+   ],
+   "at": [
+    1.55,
+    0.017,
+    -0.8
+   ],
+   "material": "brass",
+   "parent": "pipes"
+  },
+  {
+   "name": "back-pipe-3",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.066,
+     0.28,
+     0
+    ],
+    [
+     0.12,
+     0.55,
+     0
+    ],
+    [
+     0.12,
+     1.2,
+     0
+    ]
+   ],
+   "at": [
+    2.2,
+    -0.2,
+    -0.8
+   ],
+   "material": "brass",
+   "parent": "pipes"
+  },
+  {
+   "name": "back-pipe-4",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.072,
+     0.28,
+     0
+    ],
+    [
+     0.13,
+     0.55,
+     0
+    ],
+    [
+     0.13,
+     1.633,
+     0
+    ]
+   ],
+   "at": [
+    2.85,
+    0.017,
+    -0.8
+   ],
+   "material": "brass",
+   "parent": "pipes"
+  },
+  {
+   "name": "back-pipe-5",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.077,
+     0.28,
+     0
+    ],
+    [
+     0.14,
+     0.55,
+     0
+    ],
+    [
+     0.14,
+     2.067,
+     0
+    ]
+   ],
+   "at": [
+    3.5,
+    0.233,
+    -0.8
+   ],
+   "material": "brass",
+   "parent": "pipes"
+  },
+  {
+   "name": "back-pipe-6",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0.083,
+     0.28,
+     0
+    ],
+    [
+     0.15,
+     0.55,
+     0
+    ],
+    [
+     0.15,
+     2.5,
+     0
+    ]
+   ],
+   "at": [
+    4.15,
+    0.45,
+    -0.8
+   ],
+   "material": "brass",
+   "parent": "pipes"
+  },
+  {
+   "name": "pipe-mouth",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.14,
+    0.04
+   ],
+   "at": [
+    -0.55,
+    -0.48,
+    -0.16
+   ],
+   "material": "plastic-black",
+   "label": "Pipe mouth",
+   "aliases": [
+    "mouth",
+    "lip",
+    "languid"
+   ]
+  },
+  {
+   "name": "sound",
+   "shape": "torus",
+   "size": [
+    0.5,
+    0.03
+   ],
+   "at": [
+    -0.55,
+    3.05,
+    -0.35
+   ],
+   "material": "glow-blue",
+   "label": "Sound",
+   "aliases": [
+    "sound waves",
+    "sound wave",
+    "note",
+    "vibrations"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "bellows",
+   "shape": "helix",
+   "size": [
+    0.55,
+    0.55,
+    4
+   ],
+   "at": [
+    2.8,
+    -2.42,
+    -0.8
+   ],
+   "material": "rubber",
+   "label": "Bellows",
+   "aliases": [
+    "bellow",
+    "wind supply",
+    "reservoir",
+    "blower"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.06
+   }
+  },
+  {
+   "name": "bellows-base",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.1,
+    1.3
+   ],
+   "at": [
+    0.0,
+    -0.33,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "bellows"
+  },
+  {
+   "name": "bellows-top",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.1,
+    1.3
+   ],
+   "at": [
+    0.0,
+    0.34,
+    0.0
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.04
+   },
+   "parent": "bellows"
+  },
+  {
+   "name": "bellows-weight",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.25,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.18,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "bellows-top"
+  },
+  {
+   "name": "wind-trunk",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     3.35,
+     -2.05,
+     -1.25
+    ],
+    [
+     3.15,
+     -1.7,
+     -1.25
+    ],
+    [
+     2.75,
+     -1.55,
+     -1.1
+    ],
+    [
+     2.45,
+     -1.55,
+     -0.8
+    ]
+   ],
+   "material": "brass",
+   "label": "Wind trunk",
+   "aliases": [
+    "air duct",
+    "wind duct",
+    "air supply",
+    "windway",
+    "air"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "at": [
+    -0.55,
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "console",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.9,
+    0.8
+   ],
+   "at": [
+    -0.55,
+    -2.35,
+    0.75
+   ],
+   "material": "copper",
+   "label": "Console",
+   "aliases": [
+    "organ console",
+    "keydesk"
+   ]
+  },
+  {
+   "name": "music-desk",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.55,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.73,
+    -0.33
+   ],
+   "material": "copper",
+   "parent": "console"
+  },
+  {
+   "name": "manuals",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.08,
+    0.3
+   ],
+   "at": [
+    -0.55,
+    -1.85,
+    1.03
+   ],
+   "material": "plastic-white",
+   "label": "Keyboards",
+   "aliases": [
+    "manuals",
+    "manual",
+    "keyboard",
+    "keys"
+   ]
+  },
+  {
+   "name": "manuals-sharps",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.04,
+    0.13
+   ],
+   "at": [
+    0.0,
+    0.055,
+    -0.07
+   ],
+   "material": "plastic-black",
+   "parent": "manuals"
+  },
+  {
+   "name": "manual-upper",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.08,
+    0.3
+   ],
+   "at": [
+    0.0,
+    0.13,
+    -0.23
+   ],
+   "material": "plastic-white",
+   "parent": "manuals"
+  },
+  {
+   "name": "manual-upper-sharps",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.04,
+    0.13
+   ],
+   "at": [
+    0.0,
+    0.185,
+    -0.3
+   ],
+   "material": "plastic-black",
+   "parent": "manuals"
+  },
+  {
+   "name": "stops",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    0.16
+   ],
+   "at": [
+    -1.7,
+    -1.6,
+    0.52
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Stops",
+   "aliases": [
+    "stop knobs",
+    "stop",
+    "drawknobs",
+    "registers"
+   ]
+  },
+  {
+   "name": "stops-right",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    0.16
+   ],
+   "at": [
+    2.3,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "stops"
+  },
+  {
+   "name": "pedalboard",
+   "shape": "box",
+   "size": [
+    2.5,
+    0.05,
+    0.9
+   ],
+   "at": [
+    -0.55,
+    -2.775,
+    1.6
+   ],
+   "material": "dark-steel",
+   "label": "Pedals",
+   "aliases": [
+    "pedalboard",
+    "pedal board",
+    "pedal keys",
+    "foot pedals"
+   ]
+  },
+  {
+   "name": "pedal-keys",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     -1.05,
+     -2.985,
+     1.22
+    ],
+    [
+     -1.05,
+     -2.9,
+     1.28
+    ],
+    [
+     -1.05,
+     -2.9,
+     1.92
+    ],
+    [
+     -1.05,
+     -2.985,
+     1.98
+    ],
+    [
+     -0.75,
+     -2.985,
+     1.98
+    ],
+    [
+     -0.75,
+     -2.9,
+     1.92
+    ],
+    [
+     -0.75,
+     -2.9,
+     1.28
+    ],
+    [
+     -0.75,
+     -2.985,
+     1.22
+    ],
+    [
+     -0.45,
+     -2.985,
+     1.22
+    ],
+    [
+     -0.45,
+     -2.9,
+     1.28
+    ],
+    [
+     -0.45,
+     -2.9,
+     1.92
+    ],
+    [
+     -0.45,
+     -2.985,
+     1.98
+    ],
+    [
+     -0.15,
+     -2.985,
+     1.98
+    ],
+    [
+     -0.15,
+     -2.9,
+     1.92
+    ],
+    [
+     -0.15,
+     -2.9,
+     1.28
+    ],
+    [
+     -0.15,
+     -2.985,
+     1.22
+    ],
+    [
+     0.15,
+     -2.985,
+     1.22
+    ],
+    [
+     0.15,
+     -2.9,
+     1.28
+    ],
+    [
+     0.15,
+     -2.9,
+     1.92
+    ],
+    [
+     0.15,
+     -2.985,
+     1.98
+    ],
+    [
+     0.45,
+     -2.985,
+     1.98
+    ],
+    [
+     0.45,
+     -2.9,
+     1.92
+    ],
+    [
+     0.45,
+     -2.9,
+     1.28
+    ],
+    [
+     0.45,
+     -2.985,
+     1.22
+    ],
+    [
+     0.75,
+     -2.985,
+     1.22
+    ],
+    [
+     0.75,
+     -2.9,
+     1.28
+    ],
+    [
+     0.75,
+     -2.9,
+     1.92
+    ],
+    [
+     0.75,
+     -2.985,
+     1.98
+    ],
+    [
+     1.05,
+     -2.985,
+     1.98
+    ],
+    [
+     1.05,
+     -2.9,
+     1.92
+    ],
+    [
+     1.05,
+     -2.9,
+     1.28
+    ],
+    [
+     1.05,
+     -2.985,
+     1.22
+    ]
+   ],
+   "at": [
+    0.0,
+    2.975,
+    -1.6
+   ],
+   "material": "brass",
+   "parent": "pedalboard"
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "id": "ballpoint-pen",
+ "title": "Ballpoint pen",
+ "aliases": [
+  "pen",
+  "biro",
+  "click pen",
+  "retractable pen"
+ ],
+ "parts": [
+  {
+   "name": "barrel",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    6.0
+   ],
+   "at": [
+    -0.2,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Barrel",
+   "aliases": [
+    "body",
+    "casing",
+    "outer tube",
+    "shell"
+   ]
+  },
+  {
+   "name": "nose-cone",
+   "shape": "cone",
+   "size": [
+    0.62,
+    1.2
+   ],
+   "at": [
+    3.4,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "plastic-blue",
+   "label": "Nose cone",
+   "aliases": [
+    "cone",
+    "front cone",
+    "point",
+    "nib holder"
+   ]
+  },
+  {
+   "name": "tip",
+   "shape": "cone",
+   "size": [
+    0.17,
+    0.4
+   ],
+   "at": [
+    4.2,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "steel",
+   "label": "Tip",
+   "aliases": [
+    "socket",
+    "metal tip",
+    "point"
+   ]
+  },
+  {
+   "name": "ball",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    4.38,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Ball point",
+   "aliases": [
+    "ball",
+    "ball bearing",
+    "rolling ball",
+    "tiny ball"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "z",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "refill",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    6.3
+   ],
+   "at": [
+    0.8,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-white",
+   "label": "Ink tube",
+   "aliases": [
+    "refill",
+    "ink cartridge",
+    "ink reservoir",
+    "cartridge",
+    "tube"
+   ]
+  },
+  {
+   "name": "ink",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    5.9
+   ],
+   "at": [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Ink",
+   "aliases": [
+    "blue ink",
+    "ink supply"
+   ],
+   "parent": "refill"
+  },
+  {
+   "name": "ink-flow",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.2,
+     0,
+     0
+    ],
+    [
+     2.5,
+     0,
+     0
+    ],
+    [
+     4.0,
+     0,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.8,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "refill"
+  },
+  {
+   "name": "spring",
+   "shape": "helix",
+   "size": [
+    0.38,
+    2.2,
+    9
+   ],
+   "at": [
+    2.0,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Spring",
+   "aliases": [
+    "coil spring",
+    "return spring",
+    "coil"
+   ]
+  },
+  {
+   "name": "stop",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    0.15
+   ],
+   "at": [
+    0.9,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "brass",
+   "label": "Spring stop",
+   "aliases": [
+    "shoulder",
+    "ledge",
+    "collar"
+   ]
+  },
+  {
+   "name": "button",
+   "shape": "cylinder",
+   "size": [
+    0.28,
+    0.9
+   ],
+   "at": [
+    -3.7,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-red",
+   "label": "Click button",
+   "aliases": [
+    "button",
+    "plunger",
+    "push button",
+    "clicker",
+    "top button",
+    "knock"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.18
+   }
+  },
+  {
+   "name": "button-cap",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.35
+   ],
+   "at": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "button"
+  },
+  {
+   "name": "clip",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.08,
+    0.3
+   ],
+   "at": [
+    -2.4,
+    0.82,
+    0
+   ],
+   "material": "steel",
+   "label": "Clip",
+   "aliases": [
+    "pocket clip",
+    "metal clip"
+   ]
+  },
+  {
+   "name": "clip-knob",
+   "shape": "sphere",
+   "size": [
+    0.16
+   ],
+   "at": [
+    -1.2,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "clip"
+  },
+  {
+   "name": "clip-root",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.5,
+    0.3
+   ],
+   "at": [
+    -1.1,
+    -0.24,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "clip"
+  },
+  {
+   "name": "grip",
+   "shape": "torus",
+   "size": [
+    0.64,
+    0.07
+   ],
+   "at": [
+    1.2,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "rubber",
+   "label": "Grip",
+   "aliases": [
+    "rubber grip",
+    "finger grip",
+    "grip rings"
+   ]
+  },
+  {
+   "name": "grip-1",
+   "shape": "torus",
+   "size": [
+    0.64,
+    0.07
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "grip"
+  },
+  {
+   "name": "grip-2",
+   "shape": "torus",
+   "size": [
+    0.64,
+    0.07
+   ],
+   "at": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "grip"
+  },
+  {
+   "name": "grip-3",
+   "shape": "torus",
+   "size": [
+    0.64,
+    0.07
+   ],
+   "at": [
+    0.0,
+    -1.2,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "grip"
+  }
+ ]
+}

@@ -1,0 +1,731 @@
+{
+ "id": "drum-brake",
+ "title": "Drum brake",
+ "aliases": [
+  "drum brakes",
+  "brake drum",
+  "shoe brake",
+  "rear drum brake"
+ ],
+ "parts": [
+  {
+   "name": "backing-plate",
+   "shape": "cylinder",
+   "size": [
+    2.5,
+    0.1
+   ],
+   "at": [
+    0,
+    0,
+    -0.6
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Backing plate",
+   "aliases": [
+    "back plate",
+    "plate",
+    "mounting plate"
+   ]
+  },
+  {
+   "name": "drum",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     2.62,
+     -0.6,
+     0
+    ],
+    [
+     2.85,
+     -0.6,
+     0
+    ],
+    [
+     2.85,
+     0.6,
+     0
+    ],
+    [
+     2.4,
+     0.6,
+     0
+    ],
+    [
+     2.4,
+     0.5,
+     0
+    ],
+    [
+     2.62,
+     0.5,
+     0
+    ],
+    [
+     2.62,
+     -0.6,
+     0
+    ]
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Brake drum",
+   "aliases": [
+    "drum",
+    "rotating drum"
+   ]
+  },
+  {
+   "name": "wheel-hub",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    0.9
+   ],
+   "at": [
+    0,
+    0,
+    -0.1
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Wheel hub",
+   "aliases": [
+    "hub",
+    "axle",
+    "wheel studs",
+    "studs",
+    "lug nuts"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "stud-0",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.4
+   ],
+   "at": [
+    0.0,
+    -0.6,
+    0.42
+   ],
+   "material": "brass",
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "stud-1",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.4
+   ],
+   "at": [
+    -0.399,
+    -0.6,
+    0.13
+   ],
+   "material": "brass",
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "stud-2",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.4
+   ],
+   "at": [
+    -0.247,
+    -0.6,
+    -0.34
+   ],
+   "material": "brass",
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "stud-3",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.4
+   ],
+   "at": [
+    0.247,
+    -0.6,
+    -0.34
+   ],
+   "material": "brass",
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "stud-4",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.4
+   ],
+   "at": [
+    0.399,
+    -0.6,
+    0.13
+   ],
+   "material": "brass",
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "brake-shoes",
+   "shape": "tube",
+   "size": [
+    0.15
+   ],
+   "points": [
+    [
+     0.603,
+     -1.855,
+     0
+    ],
+    [
+     0.975,
+     -1.689,
+     0
+    ],
+    [
+     1.305,
+     -1.449,
+     0
+    ],
+    [
+     1.578,
+     -1.146,
+     0
+    ],
+    [
+     1.781,
+     -0.793,
+     0
+    ],
+    [
+     1.907,
+     -0.405,
+     0
+    ],
+    [
+     1.95,
+     0.0,
+     0
+    ],
+    [
+     1.907,
+     0.405,
+     0
+    ],
+    [
+     1.781,
+     0.793,
+     0
+    ],
+    [
+     1.578,
+     1.146,
+     0
+    ],
+    [
+     1.305,
+     1.449,
+     0
+    ],
+    [
+     0.975,
+     1.689,
+     0
+    ],
+    [
+     0.603,
+     1.855,
+     0
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Brake shoes",
+   "aliases": [
+    "shoes",
+    "shoe",
+    "brake shoe",
+    "linings",
+    "lining",
+    "friction lining"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.4,
+    "amount": 0.06
+   }
+  },
+  {
+   "name": "lining-right",
+   "shape": "tube",
+   "size": [
+    0.13
+   ],
+   "points": [
+    [
+     0.948,
+     -2.129,
+     0
+    ],
+    [
+     1.336,
+     -1.909,
+     0
+    ],
+    [
+     1.676,
+     -1.619,
+     0
+    ],
+    [
+     1.954,
+     -1.269,
+     0
+    ],
+    [
+     2.16,
+     -0.873,
+     0
+    ],
+    [
+     2.287,
+     -0.445,
+     0
+    ],
+    [
+     2.33,
+     0.0,
+     0
+    ],
+    [
+     2.287,
+     0.445,
+     0
+    ],
+    [
+     2.16,
+     0.873,
+     0
+    ],
+    [
+     1.954,
+     1.269,
+     0
+    ],
+    [
+     1.676,
+     1.619,
+     0
+    ],
+    [
+     1.336,
+     1.909,
+     0
+    ],
+    [
+     0.948,
+     2.129,
+     0
+    ]
+   ],
+   "material": "rubber",
+   "parent": "brake-shoes"
+  },
+  {
+   "name": "shoe-left",
+   "shape": "tube",
+   "size": [
+    0.15
+   ],
+   "points": [
+    [
+     0.603,
+     -1.855,
+     0
+    ],
+    [
+     0.975,
+     -1.689,
+     0
+    ],
+    [
+     1.305,
+     -1.449,
+     0
+    ],
+    [
+     1.578,
+     -1.146,
+     0
+    ],
+    [
+     1.781,
+     -0.793,
+     0
+    ],
+    [
+     1.907,
+     -0.405,
+     0
+    ],
+    [
+     1.95,
+     0.0,
+     0
+    ],
+    [
+     1.907,
+     0.405,
+     0
+    ],
+    [
+     1.781,
+     0.793,
+     0
+    ],
+    [
+     1.578,
+     1.146,
+     0
+    ],
+    [
+     1.305,
+     1.449,
+     0
+    ],
+    [
+     0.975,
+     1.689,
+     0
+    ],
+    [
+     0.603,
+     1.855,
+     0
+    ]
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -180.0
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.4,
+    "amount": 0.12
+   },
+   "parent": "brake-shoes"
+  },
+  {
+   "name": "lining-left",
+   "shape": "tube",
+   "size": [
+    0.13
+   ],
+   "points": [
+    [
+     0.948,
+     -2.129,
+     0
+    ],
+    [
+     1.336,
+     -1.909,
+     0
+    ],
+    [
+     1.676,
+     -1.619,
+     0
+    ],
+    [
+     1.954,
+     -1.269,
+     0
+    ],
+    [
+     2.16,
+     -0.873,
+     0
+    ],
+    [
+     2.287,
+     -0.445,
+     0
+    ],
+    [
+     2.33,
+     0.0,
+     0
+    ],
+    [
+     2.287,
+     0.445,
+     0
+    ],
+    [
+     2.16,
+     0.873,
+     0
+    ],
+    [
+     1.954,
+     1.269,
+     0
+    ],
+    [
+     1.676,
+     1.619,
+     0
+    ],
+    [
+     1.336,
+     1.909,
+     0
+    ],
+    [
+     0.948,
+     2.129,
+     0
+    ]
+   ],
+   "material": "rubber",
+   "parent": "shoe-left"
+  },
+  {
+   "name": "wheel-cylinder",
+   "shape": "cylinder",
+   "size": [
+    0.24,
+    1.0
+   ],
+   "at": [
+    0,
+    1.9,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "plastic-red",
+   "label": "Wheel cylinder",
+   "aliases": [
+    "slave cylinder",
+    "pistons",
+    "piston",
+    "hydraulic cylinder"
+   ]
+  },
+  {
+   "name": "piston-right",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.16
+   ],
+   "at": [
+    0.0,
+    0.56,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.06
+   },
+   "parent": "wheel-cylinder"
+  },
+  {
+   "name": "piston-left",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.16
+   ],
+   "at": [
+    0.0,
+    -0.56,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.06
+   },
+   "parent": "wheel-cylinder"
+  },
+  {
+   "name": "brake-pipe",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0,
+     2.1,
+     -0.1
+    ],
+    [
+     0,
+     2.25,
+     -0.5
+    ],
+    [
+     0.3,
+     2.3,
+     -1.0
+    ],
+    [
+     0.9,
+     2.4,
+     -1.3
+    ]
+   ],
+   "at": [
+    1.9,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "wheel-cylinder"
+  },
+  {
+   "name": "adjuster",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    1.1
+   ],
+   "at": [
+    0,
+    -1.9,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "steel",
+   "label": "Adjuster",
+   "aliases": [
+    "self adjuster",
+    "star wheel",
+    "adjusting screw",
+    "anchor"
+   ]
+  },
+  {
+   "name": "star-wheel",
+   "shape": "gear",
+   "size": [
+    0.26,
+    0.12,
+    12
+   ],
+   "at": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "adjuster"
+  },
+  {
+   "name": "return-springs",
+   "shape": "helix",
+   "size": [
+    0.08,
+    2.4,
+    12
+   ],
+   "at": [
+    0,
+    1.35,
+    0.05
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-yellow",
+   "label": "Return springs",
+   "aliases": [
+    "springs",
+    "spring",
+    "return spring",
+    "shoe springs"
+   ]
+  },
+  {
+   "name": "spring-lower",
+   "shape": "helix",
+   "size": [
+    0.08,
+    2.4,
+    12
+   ],
+   "at": [
+    -2.7,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "return-springs"
+  }
+ ]
+}

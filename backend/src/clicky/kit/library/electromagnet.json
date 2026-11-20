@@ -1,0 +1,662 @@
+{
+ "id": "electromagnet",
+ "title": "Electromagnet",
+ "aliases": [
+  "electro magnet",
+  "solenoid",
+  "magnet coil",
+  "coil magnet"
+ ],
+ "parts": [
+  {
+   "name": "core",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    3.8
+   ],
+   "at": [
+    0,
+    1.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Iron core",
+   "aliases": [
+    "core",
+    "iron",
+    "nail",
+    "soft iron"
+   ]
+  },
+  {
+   "name": "coil",
+   "shape": "helix",
+   "size": [
+    0.66,
+    3.0,
+    9
+   ],
+   "at": [
+    0,
+    1.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "copper",
+   "label": "Wire coil",
+   "aliases": [
+    "coil",
+    "windings",
+    "turns",
+    "solenoid",
+    "copper coil",
+    "wire"
+   ]
+  },
+  {
+   "name": "wire-left",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -1.5,
+     1.66,
+     0
+    ],
+    [
+     -3.7,
+     1.66,
+     0
+    ],
+    [
+     -3.7,
+     -2.3,
+     0
+    ],
+    [
+     -2.9,
+     -2.3,
+     0
+    ]
+   ],
+   "material": "copper",
+   "label": "Wires",
+   "aliases": [
+    "wire",
+    "connecting wire",
+    "lead",
+    "cable"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "wire-right",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     1.5,
+     1.66,
+     0
+    ],
+    [
+     3.7,
+     1.66,
+     0
+    ],
+    [
+     3.7,
+     -2.3,
+     0
+    ],
+    [
+     2.4,
+     -2.3,
+     0
+    ]
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "wire-left"
+  },
+  {
+   "name": "wire-mid",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -0.3,
+     -2.3,
+     0
+    ],
+    [
+     0.8,
+     -2.3,
+     0
+    ]
+   ],
+   "material": "copper",
+   "parent": "wire-left"
+  },
+  {
+   "name": "battery",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    1.9
+   ],
+   "at": [
+    -1.9,
+    -2.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-white",
+   "label": "Battery",
+   "aliases": [
+    "cell",
+    "power source",
+    "dc supply",
+    "power supply"
+   ]
+  },
+  {
+   "name": "battery-plus",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.25
+   ],
+   "at": [
+    0.0,
+    -1.05,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "battery"
+  },
+  {
+   "name": "battery-band",
+   "shape": "cylinder",
+   "size": [
+    0.52,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "battery"
+  },
+  {
+   "name": "switch-base",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.14,
+    0.6
+   ],
+   "at": [
+    1.6,
+    -2.55,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Switch",
+   "aliases": [
+    "on off switch",
+    "key",
+    "button",
+    "circuit breaker"
+   ]
+  },
+  {
+   "name": "switch-post-a",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    -0.7,
+    0.25,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "switch-base"
+  },
+  {
+   "name": "switch-post-b",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    0.7,
+    0.25,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "switch-base"
+  },
+  {
+   "name": "switch-blade",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.07,
+    0.15
+   ],
+   "at": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "switch-base"
+  },
+  {
+   "name": "field-0u",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.9,
+     1.0,
+     0
+    ],
+    [
+     2.45,
+     1.15,
+     0
+    ],
+    [
+     2.31,
+     1.497,
+     0
+    ],
+    [
+     1.768,
+     1.919,
+     0
+    ],
+    [
+     0.957,
+     2.201,
+     0
+    ],
+    [
+     0.0,
+     2.3,
+     0
+    ],
+    [
+     -0.957,
+     2.201,
+     0
+    ],
+    [
+     -1.768,
+     1.919,
+     0
+    ],
+    [
+     -2.31,
+     1.497,
+     0
+    ],
+    [
+     -2.45,
+     1.15,
+     0
+    ],
+    [
+     -1.9,
+     1.0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Magnetic field",
+   "aliases": [
+    "field lines",
+    "field",
+    "magnetic field lines",
+    "flux"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "field-0d",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.9,
+     1.0,
+     0
+    ],
+    [
+     2.45,
+     0.85,
+     0
+    ],
+    [
+     2.31,
+     0.503,
+     0
+    ],
+    [
+     1.768,
+     0.081,
+     0
+    ],
+    [
+     0.957,
+     -0.201,
+     0
+    ],
+    [
+     0.0,
+     -0.3,
+     0
+    ],
+    [
+     -0.957,
+     -0.201,
+     0
+    ],
+    [
+     -1.768,
+     0.081,
+     0
+    ],
+    [
+     -2.31,
+     0.503,
+     0
+    ],
+    [
+     -2.45,
+     0.85,
+     0
+    ],
+    [
+     -1.9,
+     1.0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "field-0u"
+  },
+  {
+   "name": "field-1u",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.9,
+     1.0,
+     0
+    ],
+    [
+     2.94,
+     1.15,
+     0
+    ],
+    [
+     2.772,
+     1.842,
+     0
+    ],
+    [
+     2.121,
+     2.556,
+     0
+    ],
+    [
+     1.148,
+     3.033,
+     0
+    ],
+    [
+     0.0,
+     3.2,
+     0
+    ],
+    [
+     -1.148,
+     3.033,
+     0
+    ],
+    [
+     -2.121,
+     2.556,
+     0
+    ],
+    [
+     -2.772,
+     1.842,
+     0
+    ],
+    [
+     -2.94,
+     1.15,
+     0
+    ],
+    [
+     -1.9,
+     1.0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5,
+    "phase": 0.2
+   },
+   "parent": "field-0u"
+  },
+  {
+   "name": "field-1d",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.9,
+     1.0,
+     0
+    ],
+    [
+     2.94,
+     0.85,
+     0
+    ],
+    [
+     2.772,
+     0.158,
+     0
+    ],
+    [
+     2.121,
+     -0.556,
+     0
+    ],
+    [
+     1.148,
+     -1.033,
+     0
+    ],
+    [
+     0.0,
+     -1.2,
+     0
+    ],
+    [
+     -1.148,
+     -1.033,
+     0
+    ],
+    [
+     -2.121,
+     -0.556,
+     0
+    ],
+    [
+     -2.772,
+     0.158,
+     0
+    ],
+    [
+     -2.94,
+     0.85,
+     0
+    ],
+    [
+     -1.9,
+     1.0,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5,
+    "phase": 0.2
+   },
+   "parent": "field-0u"
+  },
+  {
+   "name": "clip-0",
+   "shape": "torus",
+   "size": [
+    0.3,
+    0.06
+   ],
+   "at": [
+    2.3,
+    1.0,
+    0.0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Paper clips",
+   "aliases": [
+    "clips",
+    "paper clip",
+    "iron filings",
+    "metal objects",
+    "steel pins"
+   ]
+  },
+  {
+   "name": "clip-1",
+   "shape": "torus",
+   "size": [
+    0.3,
+    0.06
+   ],
+   "at": [
+    0.6,
+    0.0,
+    -0.05
+   ],
+   "material": "steel",
+   "parent": "clip-0"
+  },
+  {
+   "name": "clip-2",
+   "shape": "torus",
+   "size": [
+    0.3,
+    0.06
+   ],
+   "at": [
+    1.2,
+    0.0,
+    0.1
+   ],
+   "material": "steel",
+   "parent": "clip-0"
+  },
+  {
+   "name": "clip-3",
+   "shape": "torus",
+   "size": [
+    0.3,
+    0.06
+   ],
+   "at": [
+    0.2,
+    0.1,
+    0.7
+   ],
+   "material": "steel",
+   "parent": "clip-0"
+  },
+  {
+   "name": "clip-4",
+   "shape": "torus",
+   "size": [
+    0.3,
+    0.06
+   ],
+   "at": [
+    0.8,
+    0.1,
+    0.6
+   ],
+   "material": "steel",
+   "parent": "clip-0"
+  }
+ ]
+}

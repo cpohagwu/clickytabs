@@ -1,0 +1,631 @@
+{
+ "id": "electric-car-drivetrain",
+ "title": "Electric car drivetrain",
+ "aliases": [
+  "electric car",
+  "ev",
+  "electric vehicle",
+  "ev drivetrain",
+  "electric drivetrain",
+  "battery electric car"
+ ],
+ "parts": [
+  {
+   "name": "rail-right",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.14,
+    0.14
+   ],
+   "at": [
+    0,
+    -0.1,
+    1.05
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "rail-left",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.14,
+    0.14
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.1
+   ],
+   "material": "dark-steel",
+   "parent": "rail-right"
+  },
+  {
+   "name": "front-beam",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.16,
+    2.3
+   ],
+   "at": [
+    2.4,
+    0.0,
+    -1.05
+   ],
+   "material": "dark-steel",
+   "parent": "rail-right"
+  },
+  {
+   "name": "rear-beam",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.16,
+    2.2
+   ],
+   "at": [
+    -3.1,
+    0.0,
+    -1.05
+   ],
+   "material": "dark-steel",
+   "parent": "rail-right"
+  },
+  {
+   "name": "battery-pack",
+   "shape": "box",
+   "size": [
+    3.0,
+    0.42,
+    2.0
+   ],
+   "at": [
+    0.45,
+    -0.3,
+    0
+   ],
+   "material": "glass",
+   "label": "Battery pack",
+   "aliases": [
+    "battery",
+    "batteries",
+    "battery modules",
+    "cells",
+    "lithium ion battery",
+    "traction battery"
+   ]
+  },
+  {
+   "name": "module-0",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.3,
+    1.8
+   ],
+   "at": [
+    -1.2,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "battery-pack"
+  },
+  {
+   "name": "module-1",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.3,
+    1.8
+   ],
+   "at": [
+    -0.6,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "battery-pack"
+  },
+  {
+   "name": "module-2",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.3,
+    1.8
+   ],
+   "material": "plastic-blue",
+   "parent": "battery-pack"
+  },
+  {
+   "name": "module-3",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.3,
+    1.8
+   ],
+   "at": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "battery-pack"
+  },
+  {
+   "name": "module-4",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.3,
+    1.8
+   ],
+   "at": [
+    1.2,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "battery-pack"
+  },
+  {
+   "name": "electric-motor",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.9
+   ],
+   "at": [
+    -1.6,
+    -0.1,
+    -0.3
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Electric motor",
+   "aliases": [
+    "motor",
+    "traction motor",
+    "e-motor",
+    "stator",
+    "rotor"
+   ]
+  },
+  {
+   "name": "motor-cap",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.1
+   ],
+   "at": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "electric-motor"
+  },
+  {
+   "name": "inverter",
+   "shape": "box",
+   "size": [
+    0.85,
+    0.3,
+    0.95
+   ],
+   "at": [
+    -1.6,
+    0.48,
+    -0.3
+   ],
+   "material": "plastic-black",
+   "label": "Inverter",
+   "aliases": [
+    "power electronics",
+    "motor controller",
+    "controller",
+    "dc to ac"
+   ]
+  },
+  {
+   "name": "reduction-gear",
+   "shape": "box",
+   "size": [
+    1.6,
+    1.4,
+    0.36
+   ],
+   "at": [
+    -2.0,
+    -0.1,
+    0.38
+   ],
+   "material": "glass",
+   "label": "Reduction gear",
+   "aliases": [
+    "gearbox",
+    "gear reduction",
+    "single speed gearbox",
+    "gears",
+    "differential",
+    "transmission"
+   ]
+  },
+  {
+   "name": "motor-pinion",
+   "shape": "gear",
+   "size": [
+    0.25,
+    0.22,
+    10
+   ],
+   "at": [
+    0.4,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.9743999999999999
+   },
+   "parent": "reduction-gear"
+  },
+  {
+   "name": "final-gear",
+   "shape": "gear",
+   "size": [
+    0.58,
+    0.22,
+    23
+   ],
+   "at": [
+    -0.4,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.42
+   },
+   "parent": "reduction-gear"
+  },
+  {
+   "name": "axles",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    2.6
+   ],
+   "at": [
+    -2.4,
+    -0.1,
+    0
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Axles",
+   "aliases": [
+    "axle",
+    "half shafts",
+    "drive shafts",
+    "rear axle"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.42
+   }
+  },
+  {
+   "name": "hv-cables",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.05,
+     -0.2,
+     -0.65
+    ],
+    [
+     -1.2,
+     0.1,
+     -0.7
+    ],
+    [
+     -1.25,
+     0.45,
+     -0.62
+    ]
+   ],
+   "material": "copper",
+   "label": "High-voltage cables",
+   "aliases": [
+    "cables",
+    "power cables",
+    "orange cables",
+    "current",
+    "wiring",
+    "electricity"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "ac-cables",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.95,
+     0.45,
+     -0.62
+    ],
+    [
+     -2.15,
+     0.3,
+     -0.55
+    ],
+    [
+     -2.05,
+     0.05,
+     -0.45
+    ]
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "hv-cables"
+  },
+  {
+   "name": "tyre-0",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    0.42
+   ],
+   "at": [
+    2.4,
+    -0.1,
+    1.35
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "rubber",
+   "label": "Wheels",
+   "aliases": [
+    "wheel",
+    "tyres",
+    "tires",
+    "tyre",
+    "tire"
+   ]
+  },
+  {
+   "name": "rim-0",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.44
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.42
+   },
+   "parent": "tyre-0"
+  },
+  {
+   "name": "spoke-0",
+   "shape": "box",
+   "size": [
+    0.68,
+    0.12,
+    0.46
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rim-0"
+  },
+  {
+   "name": "tyre-1",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    0.42
+   ],
+   "at": [
+    0.0,
+    -2.7,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "tyre-0"
+  },
+  {
+   "name": "rim-1",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.44
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.42
+   },
+   "parent": "tyre-1"
+  },
+  {
+   "name": "spoke-1",
+   "shape": "box",
+   "size": [
+    0.68,
+    0.12,
+    0.46
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rim-1"
+  },
+  {
+   "name": "tyre-2",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    0.42
+   ],
+   "at": [
+    -4.8,
+    0.0,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "tyre-0"
+  },
+  {
+   "name": "rim-2",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.44
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.42
+   },
+   "parent": "tyre-2"
+  },
+  {
+   "name": "spoke-2",
+   "shape": "box",
+   "size": [
+    0.68,
+    0.12,
+    0.46
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rim-2"
+  },
+  {
+   "name": "tyre-3",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    0.42
+   ],
+   "at": [
+    -4.8,
+    -2.7,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "tyre-0"
+  },
+  {
+   "name": "rim-3",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.44
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.42
+   },
+   "parent": "tyre-3"
+  },
+  {
+   "name": "spoke-3",
+   "shape": "box",
+   "size": [
+    0.68,
+    0.12,
+    0.46
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "rim-3"
+  }
+ ]
+}

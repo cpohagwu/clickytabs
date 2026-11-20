@@ -1,0 +1,687 @@
+{
+ "id": "combination-lock",
+ "title": "Combination padlock",
+ "aliases": [
+  "padlock",
+  "combination padlock",
+  "dial lock",
+  "number lock"
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "shape": "box",
+   "size": [
+    3.8,
+    3.2,
+    0.14
+   ],
+   "at": [
+    0,
+    -0.8,
+    -0.7
+   ],
+   "material": "steel",
+   "label": "Lock body",
+   "aliases": [
+    "body",
+    "case",
+    "casing",
+    "housing",
+    "lock case"
+   ]
+  },
+  {
+   "name": "body-left",
+   "shape": "box",
+   "size": [
+    0.14,
+    3.2,
+    1.5
+   ],
+   "at": [
+    -1.83,
+    0.0,
+    0.7
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "body-right",
+   "shape": "box",
+   "size": [
+    0.14,
+    3.2,
+    1.5
+   ],
+   "at": [
+    1.83,
+    0.0,
+    0.7
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "body-top",
+   "shape": "box",
+   "size": [
+    3.8,
+    0.14,
+    1.5
+   ],
+   "at": [
+    0.0,
+    1.53,
+    0.7
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "body-bottom",
+   "shape": "box",
+   "size": [
+    3.8,
+    0.14,
+    1.5
+   ],
+   "at": [
+    0.0,
+    -1.53,
+    0.7
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "body-front",
+   "shape": "box",
+   "size": [
+    3.8,
+    3.2,
+    0.06
+   ],
+   "at": [
+    0.0,
+    0.0,
+    1.42
+   ],
+   "material": "glass",
+   "parent": "body"
+  },
+  {
+   "name": "shackle",
+   "shape": "tube",
+   "size": [
+    0.2
+   ],
+   "points": [
+    [
+     -1.2,
+     -0.5,
+     0
+    ],
+    [
+     -1.2,
+     1.6,
+     0
+    ],
+    [
+     -0.8,
+     2.6,
+     0
+    ],
+    [
+     0,
+     3.0,
+     0
+    ],
+    [
+     0.8,
+     2.6,
+     0
+    ],
+    [
+     1.2,
+     1.6,
+     0
+    ],
+    [
+     1.2,
+     -0.5,
+     0
+    ]
+   ],
+   "material": "steel",
+   "label": "Shackle",
+   "aliases": [
+    "hasp",
+    "loop",
+    "u bolt",
+    "metal loop"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.25
+   }
+  },
+  {
+   "name": "shackle-notch",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.16,
+    0.34
+   ],
+   "at": [
+    1.2,
+    0.2,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "shackle"
+  },
+  {
+   "name": "spindle",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    1.9
+   ],
+   "at": [
+    0,
+    -0.8,
+    0.0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Spindle",
+   "aliases": [
+    "shaft",
+    "axle",
+    "center shaft"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.2,
+    "amount": 2.0
+   }
+  },
+  {
+   "name": "wheels",
+   "shape": "cylinder",
+   "size": [
+    1.05,
+    0.22
+   ],
+   "at": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Wheels",
+   "aliases": [
+    "wheel",
+    "disc",
+    "discs",
+    "code wheels",
+    "tumblers"
+   ],
+   "parent": "spindle"
+  },
+  {
+   "name": "gate-0",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.2,
+    0.24
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "wheels"
+  },
+  {
+   "name": "wheel-1",
+   "shape": "cylinder",
+   "size": [
+    1.05,
+    0.22
+   ],
+   "at": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "spindle"
+  },
+  {
+   "name": "gate-1",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.2,
+    0.24
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    -1.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "wheels"
+  },
+  {
+   "name": "wheel-2",
+   "shape": "cylinder",
+   "size": [
+    1.05,
+    0.22
+   ],
+   "at": [
+    0.0,
+    -0.25,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "spindle"
+  },
+  {
+   "name": "gate-2",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.2,
+    0.24
+   ],
+   "at": [
+    0.0,
+    -0.7,
+    -1.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "wheels"
+  },
+  {
+   "name": "dial",
+   "shape": "cylinder",
+   "size": [
+    1.25,
+    0.2
+   ],
+   "at": [
+    0.0,
+    0.95,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Dial",
+   "aliases": [
+    "combination dial",
+    "number dial",
+    "knob",
+    "turn dial",
+    "numbers"
+   ],
+   "parent": "spindle"
+  },
+  {
+   "name": "tick-0",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.11,
+    -1.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-1",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    0.5,
+    0.11,
+    -0.866
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -30.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-2",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    0.866,
+    0.11,
+    -0.5
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -60.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-3",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    1.0,
+    0.11,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-4",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    0.866,
+    0.11,
+    0.5
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -120.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-5",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    0.5,
+    0.11,
+    0.866
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -150.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-6",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.11,
+    1.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -180.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-7",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    -0.5,
+    0.11,
+    0.866
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    150.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-8",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    -0.866,
+    0.11,
+    0.5
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    120.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-9",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    -1.0,
+    0.11,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-10",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    -0.866,
+    0.11,
+    -0.5
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    60.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "tick-11",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.26,
+    0.04
+   ],
+   "at": [
+    -0.5,
+    0.11,
+    -0.866
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    30.0
+   ],
+   "material": "plastic-white",
+   "parent": "dial"
+  },
+  {
+   "name": "pointer",
+   "shape": "cone",
+   "size": [
+    0.12,
+    0.3
+   ],
+   "at": [
+    0,
+    0.75,
+    0.95
+   ],
+   "rotate": [
+    0,
+    0,
+    180
+   ],
+   "material": "plastic-red",
+   "label": "Index mark",
+   "aliases": [
+    "pointer",
+    "marker",
+    "index",
+    "arrow"
+   ]
+  },
+  {
+   "name": "latch",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.35,
+    0.5
+   ],
+   "at": [
+    1.2,
+    -0.1,
+    0
+   ],
+   "material": "brass",
+   "label": "Latch",
+   "aliases": [
+    "locking bar",
+    "locking pin",
+    "bolt",
+    "catch",
+    "pawl",
+    "fence"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.1
+   }
+  },
+  {
+   "name": "latch-spring",
+   "shape": "helix",
+   "size": [
+    0.12,
+    0.7,
+    6
+   ],
+   "at": [
+    0.0,
+    -0.55,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Spring",
+   "aliases": [
+    "return spring"
+   ],
+   "parent": "latch"
+  }
+ ]
+}

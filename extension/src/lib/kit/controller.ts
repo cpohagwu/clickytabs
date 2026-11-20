@@ -100,7 +100,9 @@ export class KitController {
 
   show(directive: ModelDirective): void {
     this.begin(directive.model_id, directive.prefab, directive.title ?? '', 'loading');
-    this.send({ op: 'show', modelId: directive.model_id, prefab: directive.prefab });
+    this.send(directive.parts
+      ? { op: 'show', modelId: directive.model_id, prefab: directive.prefab, parts: directive.parts }
+      : { op: 'show', modelId: directive.model_id, prefab: directive.prefab });
   }
 
   part(directive: PartDirective): void {

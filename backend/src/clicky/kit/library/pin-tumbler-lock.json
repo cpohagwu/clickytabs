@@ -1,0 +1,609 @@
+{
+ "id": "pin-tumbler-lock",
+ "title": "Pin tumbler lock",
+ "aliases": [
+  "lock",
+  "cylinder lock",
+  "pin tumbler",
+  "door lock",
+  "yale lock",
+  "lock cylinder",
+  "key lock"
+ ],
+ "parts": [
+  {
+   "name": "housing",
+   "shape": "box",
+   "size": [
+    5.0,
+    4.5,
+    0.12
+   ],
+   "at": [
+    -0.7,
+    0.0,
+    -1.05
+   ],
+   "material": "dark-steel",
+   "label": "Housing",
+   "aliases": [
+    "lock housing",
+    "shell",
+    "lock body",
+    "outer cylinder",
+    "pin chambers"
+   ]
+  },
+  {
+   "name": "housing-top",
+   "shape": "box",
+   "size": [
+    5.0,
+    0.15,
+    2.2
+   ],
+   "at": [
+    0.0,
+    2.2,
+    1.05
+   ],
+   "material": "dark-steel",
+   "parent": "housing"
+  },
+  {
+   "name": "housing-bottom",
+   "shape": "box",
+   "size": [
+    5.0,
+    0.15,
+    2.2
+   ],
+   "at": [
+    0.0,
+    -2.18,
+    1.05
+   ],
+   "material": "dark-steel",
+   "parent": "housing"
+  },
+  {
+   "name": "bezel",
+   "shape": "ring",
+   "size": [
+    0.95,
+    1.2
+   ],
+   "at": [
+    2.52,
+    -1.0,
+    1.05
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "brass",
+   "parent": "housing"
+  },
+  {
+   "name": "plug",
+   "shape": "cylinder",
+   "size": [
+    0.9,
+    4.9
+   ],
+   "at": [
+    -0.7,
+    -1.0,
+    0.0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Cylinder plug",
+   "aliases": [
+    "plug",
+    "core",
+    "inner cylinder",
+    "barrel"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.18
+   }
+  },
+  {
+   "name": "plug-face",
+   "shape": "disc",
+   "size": [
+    0.9
+   ],
+   "at": [
+    0.0,
+    -2.47,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -180.0
+   ],
+   "material": "brass",
+   "parent": "plug"
+  },
+  {
+   "name": "keyway",
+   "shape": "box",
+   "size": [
+    0.04,
+    0.7,
+    0.2
+   ],
+   "at": [
+    -0.35,
+    -2.5,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "label": "Keyway",
+   "aliases": [
+    "key slot",
+    "keyhole"
+   ],
+   "parent": "plug"
+  },
+  {
+   "name": "cam",
+   "shape": "box",
+   "size": [
+    0.25,
+    1.2,
+    0.35
+   ],
+   "at": [
+    -0.6,
+    2.6,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "steel",
+   "label": "Cam",
+   "aliases": [
+    "tailpiece",
+    "cam bolt",
+    "lock cam"
+   ],
+   "parent": "plug"
+  },
+  {
+   "name": "key",
+   "shape": "box",
+   "size": [
+    4.6,
+    0.5,
+    0.16
+   ],
+   "at": [
+    -0.4,
+    -0.1,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "steel",
+   "label": "Key",
+   "aliases": [
+    "key blade",
+    "bitting",
+    "cuts",
+    "key teeth",
+    "notches"
+   ],
+   "parent": "plug"
+  },
+  {
+   "name": "key-cut-0",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.5,
+    0.16
+   ],
+   "at": [
+    -1.7,
+    0.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "key"
+  },
+  {
+   "name": "key-cut-1",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.25,
+    0.16
+   ],
+   "at": [
+    -0.9,
+    0.375,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "key"
+  },
+  {
+   "name": "key-cut-2",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.6,
+    0.16
+   ],
+   "at": [
+    -0.1,
+    0.55,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "key"
+  },
+  {
+   "name": "key-cut-3",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.3,
+    0.16
+   ],
+   "at": [
+    0.7,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "key"
+  },
+  {
+   "name": "key-cut-4",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.45,
+    0.16
+   ],
+   "at": [
+    1.5,
+    0.475,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "key"
+  },
+  {
+   "name": "key-shoulder",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.75,
+    0.18
+   ],
+   "at": [
+    2.65,
+    0.1,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "key"
+  },
+  {
+   "name": "key-bow",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    0.18
+   ],
+   "at": [
+    3.5,
+    0.1,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "key"
+  },
+  {
+   "name": "shear-line",
+   "shape": "box",
+   "size": [
+    4.9,
+    0.03,
+    1.95
+   ],
+   "at": [
+    -0.7,
+    -0.1,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Shear line",
+   "aliases": [
+    "gap",
+    "shear plane"
+   ]
+  },
+  {
+   "name": "key-pins",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.55
+   ],
+   "at": [
+    0.625,
+    1.6,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "brass",
+   "label": "Key pins",
+   "aliases": [
+    "bottom pins",
+    "lower pins",
+    "pins",
+    "tumblers"
+   ],
+   "parent": "plug"
+  },
+  {
+   "name": "key-pin-1",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.8
+   ],
+   "at": [
+    0.8,
+    -0.125,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "key-pins"
+  },
+  {
+   "name": "key-pin-2",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.45
+   ],
+   "at": [
+    1.6,
+    0.05,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "key-pins"
+  },
+  {
+   "name": "key-pin-3",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.75
+   ],
+   "at": [
+    2.4,
+    -0.1,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "key-pins"
+  },
+  {
+   "name": "key-pin-4",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.6
+   ],
+   "at": [
+    3.2,
+    -0.025,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "key-pins"
+  },
+  {
+   "name": "driver-pins",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.6
+   ],
+   "at": [
+    -2.3,
+    0.22,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Driver pins",
+   "aliases": [
+    "top pins",
+    "upper pins",
+    "drivers"
+   ]
+  },
+  {
+   "name": "driver-pin-1",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.6
+   ],
+   "at": [
+    0.8,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "driver-pins"
+  },
+  {
+   "name": "driver-pin-2",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.6
+   ],
+   "at": [
+    1.6,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "driver-pins"
+  },
+  {
+   "name": "driver-pin-3",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.6
+   ],
+   "at": [
+    2.4,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "driver-pins"
+  },
+  {
+   "name": "driver-pin-4",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.6
+   ],
+   "at": [
+    3.2,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "driver-pins"
+  },
+  {
+   "name": "springs",
+   "shape": "helix",
+   "size": [
+    0.15,
+    1.75,
+    7
+   ],
+   "at": [
+    -2.3,
+    1.28,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Springs",
+   "aliases": [
+    "spring",
+    "pin springs"
+   ]
+  },
+  {
+   "name": "spring-1",
+   "shape": "helix",
+   "size": [
+    0.15,
+    1.75,
+    7
+   ],
+   "at": [
+    0.8,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "springs"
+  },
+  {
+   "name": "spring-2",
+   "shape": "helix",
+   "size": [
+    0.15,
+    1.75,
+    7
+   ],
+   "at": [
+    1.6,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "springs"
+  },
+  {
+   "name": "spring-3",
+   "shape": "helix",
+   "size": [
+    0.15,
+    1.75,
+    7
+   ],
+   "at": [
+    2.4,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "springs"
+  },
+  {
+   "name": "spring-4",
+   "shape": "helix",
+   "size": [
+    0.15,
+    1.75,
+    7
+   ],
+   "at": [
+    3.2,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "springs"
+  }
+ ]
+}

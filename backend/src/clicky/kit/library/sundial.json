@@ -1,0 +1,442 @@
+{
+ "id": "sundial",
+ "title": "Sundial",
+ "aliases": [
+  "sun dial",
+  "garden sundial",
+  "shadow clock"
+ ],
+ "parts": [
+  {
+   "name": "pedestal",
+   "shape": "lathe",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     1.6,
+     -3.2,
+     0
+    ],
+    [
+     1.3,
+     -3.0,
+     0
+    ],
+    [
+     0.8,
+     -2.5,
+     0
+    ],
+    [
+     0.7,
+     -1.5,
+     0
+    ],
+    [
+     1.0,
+     -0.8,
+     0
+    ],
+    [
+     1.5,
+     -0.3,
+     0
+    ],
+    [
+     0.0,
+     -0.3,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    -1.7,
+    0
+   ],
+   "material": "steel",
+   "label": "Pedestal",
+   "aliases": [
+    "stand",
+    "base",
+    "column",
+    "plinth",
+    "post"
+   ]
+  },
+  {
+   "name": "dial",
+   "shape": "cylinder",
+   "size": [
+    3.2,
+    0.25
+   ],
+   "at": [
+    0,
+    -0.15,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Dial plate",
+   "aliases": [
+    "dial",
+    "plate",
+    "face",
+    "sundial face",
+    "clock face",
+    "disc"
+   ]
+  },
+  {
+   "name": "rim",
+   "shape": "torus",
+   "size": [
+    3.2,
+    0.08
+   ],
+   "at": [
+    0.0,
+    0.15,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "dial"
+  },
+  {
+   "name": "hour-lines",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.02,
+    2.7
+   ],
+   "at": [
+    -1.477,
+    0.17,
+    0.26
+   ],
+   "rotate": [
+    0.0,
+    -80.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Hour lines",
+   "aliases": [
+    "hour marks",
+    "lines",
+    "hours",
+    "markings",
+    "numerals",
+    "hour"
+   ],
+   "parent": "dial"
+  },
+  {
+   "name": "hour-line-1",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.02,
+    2.7
+   ],
+   "at": [
+    0.513,
+    0.0,
+    -0.09
+   ],
+   "rotate": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "hour-lines"
+  },
+  {
+   "name": "hour-line-2",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.02,
+    2.7
+   ],
+   "at": [
+    0.964,
+    0.0,
+    -0.351
+   ],
+   "rotate": [
+    0.0,
+    40.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "hour-lines"
+  },
+  {
+   "name": "hour-line-3",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.02,
+    2.7
+   ],
+   "at": [
+    1.299,
+    0.0,
+    -0.75
+   ],
+   "rotate": [
+    0.0,
+    60.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "hour-lines"
+  },
+  {
+   "name": "hour-line-4",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.02,
+    2.7
+   ],
+   "at": [
+    1.477,
+    0.0,
+    -1.24
+   ],
+   "rotate": [
+    0.0,
+    80.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "hour-lines"
+  },
+  {
+   "name": "hour-line-5",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.02,
+    2.7
+   ],
+   "at": [
+    1.477,
+    0.0,
+    -1.76
+   ],
+   "rotate": [
+    -180.0,
+    80.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "hour-lines"
+  },
+  {
+   "name": "hour-line-6",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.02,
+    2.7
+   ],
+   "at": [
+    1.299,
+    0.0,
+    -2.25
+   ],
+   "rotate": [
+    -180.0,
+    60.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "hour-lines"
+  },
+  {
+   "name": "hour-line-7",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.02,
+    2.7
+   ],
+   "at": [
+    0.964,
+    0.0,
+    -2.649
+   ],
+   "rotate": [
+    -180.0,
+    40.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "hour-lines"
+  },
+  {
+   "name": "hour-line-8",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.02,
+    2.7
+   ],
+   "at": [
+    0.513,
+    0.0,
+    -2.91
+   ],
+   "rotate": [
+    -180.0,
+    20.0,
+    -180.0
+   ],
+   "material": "plastic-black",
+   "parent": "hour-lines"
+  },
+  {
+   "name": "gnomon",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.8,
+    3.4
+   ],
+   "at": [
+    0,
+    1.15,
+    -0.4
+   ],
+   "rotate": [
+    50,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Gnomon",
+   "aliases": [
+    "blade",
+    "pointer",
+    "stick",
+    "needle",
+    "style",
+    "triangle"
+   ]
+  },
+  {
+   "name": "gnomon-foot",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.2,
+    1.0
+   ],
+   "at": [
+    0.0,
+    0.462,
+    1.628
+   ],
+   "rotate": [
+    -50.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "gnomon"
+  },
+  {
+   "name": "shadow-pivot",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.05
+   ],
+   "at": [
+    0,
+    0.05,
+    0
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "shadow",
+   "shape": "box",
+   "size": [
+    0.28,
+    0.02,
+    2.6
+   ],
+   "at": [
+    -1.5,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Shadow",
+   "aliases": [
+    "shade",
+    "shadow line",
+    "shadow of the gnomon",
+    "time"
+   ],
+   "parent": "shadow-pivot"
+  },
+  {
+   "name": "sun-pivot",
+   "shape": "sphere",
+   "size": [
+    0.01
+   ],
+   "at": [
+    0,
+    3.4,
+    0
+   ],
+   "material": "plastic-yellow"
+  },
+  {
+   "name": "sun",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    4.2,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Sun",
+   "aliases": [
+    "sunlight",
+    "sun direction",
+    "sun's position",
+    "sunshine"
+   ],
+   "motion": {
+    "type": "orbit",
+    "axis": "y",
+    "speed": 1.0,
+    "amount": 0
+   },
+   "parent": "sun-pivot"
+  }
+ ]
+}

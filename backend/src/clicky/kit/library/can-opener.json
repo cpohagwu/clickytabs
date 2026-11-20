@@ -1,0 +1,348 @@
+{
+ "id": "can-opener",
+ "title": "Can opener",
+ "aliases": [
+  "tin opener",
+  "manual can opener",
+  "hand can opener"
+ ],
+ "parts": [
+  {
+   "name": "can",
+   "shape": "cylinder",
+   "size": [
+    1.6,
+    2.4
+   ],
+   "at": [
+    -0.55,
+    -1.6,
+    0
+   ],
+   "material": "steel",
+   "label": "Can",
+   "aliases": [
+    "tin",
+    "tin can"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": -0.18
+   }
+  },
+  {
+   "name": "can-label",
+   "shape": "cylinder",
+   "size": [
+    1.63,
+    1.3
+   ],
+   "material": "plastic-red",
+   "parent": "can"
+  },
+  {
+   "name": "can-lid",
+   "shape": "cylinder",
+   "size": [
+    1.5,
+    0.08
+   ],
+   "at": [
+    0.0,
+    1.18,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Lid",
+   "aliases": [
+    "can lid",
+    "top",
+    "cap"
+   ],
+   "parent": "can"
+  },
+  {
+   "name": "rim",
+   "shape": "torus",
+   "size": [
+    1.57,
+    0.1
+   ],
+   "at": [
+    0.0,
+    1.2,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Rim",
+   "aliases": [
+    "can rim",
+    "lip",
+    "seam",
+    "edge"
+   ],
+   "parent": "can"
+  },
+  {
+   "name": "head",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.8,
+    0.5
+   ],
+   "at": [
+    1.3,
+    0.2,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Head",
+   "aliases": [
+    "opener head",
+    "cutting head",
+    "frame"
+   ]
+  },
+  {
+   "name": "cutter",
+   "shape": "cylinder",
+   "size": [
+    0.4,
+    0.07
+   ],
+   "at": [
+    0.75,
+    -0.35,
+    0.0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Cutting wheel",
+   "aliases": [
+    "cutter",
+    "blade",
+    "cutting blade",
+    "sharp wheel",
+    "knife"
+   ]
+  },
+  {
+   "name": "feed-wheel",
+   "shape": "gear",
+   "size": [
+    0.42,
+    0.18,
+    14
+   ],
+   "at": [
+    1.45,
+    -0.45,
+    0.25
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Serrated feed wheel",
+   "aliases": [
+    "feed wheel",
+    "drive wheel",
+    "serrated wheel",
+    "gear",
+    "toothed wheel",
+    "traction wheel"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "axle",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    1.2
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "feed-wheel"
+  },
+  {
+   "name": "handle-fixed",
+   "shape": "tube",
+   "size": [
+    0.2
+   ],
+   "points": [
+    [
+     1.8,
+     0.5,
+     0.0
+    ],
+    [
+     1.95,
+     1.7,
+     0.0
+    ],
+    [
+     2.35,
+     2.9,
+     0.0
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Fixed handle",
+   "aliases": [
+    "handle",
+    "handles",
+    "grip",
+    "squeeze handle",
+    "arm"
+   ]
+  },
+  {
+   "name": "handle-lever",
+   "shape": "tube",
+   "size": [
+    0.2
+   ],
+   "points": [
+    [
+     0.95,
+     0.55,
+     0.0
+    ],
+    [
+     0.7,
+     1.7,
+     0.0
+    ],
+    [
+     1.0,
+     2.9,
+     0.0
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Lever handle",
+   "aliases": [
+    "lever",
+    "squeeze lever",
+    "moving handle"
+   ]
+  },
+  {
+   "name": "pivot",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.7
+   ],
+   "at": [
+    1.35,
+    0.55,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Pivot",
+   "aliases": [
+    "hinge",
+    "pivot pin",
+    "rivet"
+   ]
+  },
+  {
+   "name": "key-shaft",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.9
+   ],
+   "at": [
+    1.45,
+    -0.45,
+    -0.7
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Turning key",
+   "aliases": [
+    "key",
+    "wing nut",
+    "butterfly knob",
+    "turn key",
+    "crank"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "key-left",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.8,
+    0.16
+   ],
+   "at": [
+    0.0,
+    -0.5,
+    -0.45
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    30.0
+   ],
+   "material": "plastic-red",
+   "parent": "key-shaft"
+  },
+  {
+   "name": "key-right",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.8,
+    0.16
+   ],
+   "at": [
+    0.0,
+    -0.5,
+    0.45
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    30.0
+   ],
+   "material": "plastic-red",
+   "parent": "key-shaft"
+  }
+ ]
+}

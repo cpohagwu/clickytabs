@@ -1,0 +1,532 @@
+{
+ "id": "pendulum-clock",
+ "title": "Pendulum clock",
+ "aliases": [
+  "clock",
+  "grandfather clock",
+  "longcase clock",
+  "mechanical clock",
+  "pendulum wall clock"
+ ],
+ "parts": [
+  {
+   "name": "case",
+   "shape": "box",
+   "size": [
+    2.5,
+    7.0,
+    0.1
+   ],
+   "at": [
+    0,
+    0,
+    -0.65
+   ],
+   "material": "plastic-black",
+   "label": "Case",
+   "aliases": [
+    "clock case",
+    "cabinet",
+    "trunk",
+    "hood"
+   ]
+  },
+  {
+   "name": "side-left",
+   "shape": "box",
+   "size": [
+    0.14,
+    7.0,
+    1.3
+   ],
+   "at": [
+    -1.25,
+    0.0,
+    0.65
+   ],
+   "material": "plastic-black",
+   "parent": "case"
+  },
+  {
+   "name": "side-right",
+   "shape": "box",
+   "size": [
+    0.14,
+    7.0,
+    1.3
+   ],
+   "at": [
+    1.25,
+    0.0,
+    0.65
+   ],
+   "material": "plastic-black",
+   "parent": "case"
+  },
+  {
+   "name": "crown",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.45,
+    1.5
+   ],
+   "at": [
+    0.0,
+    3.62,
+    0.65
+   ],
+   "material": "plastic-black",
+   "parent": "case"
+  },
+  {
+   "name": "plinth",
+   "shape": "box",
+   "size": [
+    2.9,
+    1.0,
+    1.5
+   ],
+   "at": [
+    0.0,
+    -3.2,
+    0.65
+   ],
+   "material": "plastic-black",
+   "parent": "case"
+  },
+  {
+   "name": "door",
+   "shape": "box",
+   "size": [
+    2.36,
+    5.1,
+    0.04
+   ],
+   "at": [
+    0.0,
+    -0.2,
+    1.29
+   ],
+   "material": "glass",
+   "parent": "case"
+  },
+  {
+   "name": "dial",
+   "shape": "cylinder",
+   "size": [
+    0.86,
+    0.04
+   ],
+   "at": [
+    0,
+    2.4,
+    0.6
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Dial",
+   "aliases": [
+    "clock face",
+    "face",
+    "numbers"
+   ]
+  },
+  {
+   "name": "chapter-ring",
+   "shape": "gear",
+   "size": [
+    0.95,
+    0.03,
+    12
+   ],
+   "at": [
+    0.0,
+    -0.02,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "bezel",
+   "shape": "torus",
+   "size": [
+    1.02,
+    0.07
+   ],
+   "material": "brass",
+   "parent": "dial"
+  },
+  {
+   "name": "hands",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.06
+   ],
+   "at": [
+    0,
+    2.4,
+    0.66
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Hands",
+   "aliases": [
+    "hand",
+    "minute hand",
+    "hour hand",
+    "clock hands"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "minute-hand",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.78,
+    0.02
+   ],
+   "at": [
+    0.0,
+    -0.02,
+    0.34
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "hands"
+  },
+  {
+   "name": "hour-hand",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.5,
+    0.02
+   ],
+   "at": [
+    -0.191,
+    0.06,
+    -0.11
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    60.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "gear-train",
+   "shape": "gear",
+   "size": [
+    0.5,
+    0.06,
+    40
+   ],
+   "at": [
+    0.55,
+    1.2,
+    -0.1
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Gear train",
+   "aliases": [
+    "gears",
+    "wheels",
+    "movement",
+    "great wheel",
+    "clockwork"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "pinion-wheel",
+   "shape": "gear",
+   "size": [
+    0.3,
+    0.06,
+    24
+   ],
+   "at": [
+    -0.25,
+    1.4,
+    -0.05
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.15
+   }
+  },
+  {
+   "name": "drum",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    1.9
+   ],
+   "at": [
+    0,
+    0.75,
+    -0.25
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "brass"
+  },
+  {
+   "name": "escape-wheel",
+   "shape": "gear",
+   "size": [
+    0.36,
+    0.05,
+    30
+   ],
+   "at": [
+    0.0,
+    0.32,
+    0.12
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Escape wheel",
+   "aliases": [
+    "escapement wheel",
+    "escapement",
+    "scape wheel"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.12
+   }
+  },
+  {
+   "name": "anchor",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.42,
+     0.42,
+     0.2
+    ],
+    [
+     -0.3,
+     0.75,
+     0.2
+    ],
+    [
+     0.0,
+     0.9,
+     0.2
+    ],
+    [
+     0.3,
+     0.75,
+     0.2
+    ],
+    [
+     0.42,
+     0.42,
+     0.2
+    ]
+   ],
+   "material": "steel",
+   "label": "Anchor",
+   "aliases": [
+    "pallets",
+    "anchor escapement",
+    "verge",
+    "crutch"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.8,
+    "amount": 0.04
+   }
+  },
+  {
+   "name": "pendulum",
+   "shape": "cylinder",
+   "size": [
+    0.035,
+    3.0
+   ],
+   "at": [
+    0,
+    -0.65,
+    0.3
+   ],
+   "material": "steel",
+   "label": "Pendulum",
+   "aliases": [
+    "pendulum rod",
+    "rod"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.8,
+    "amount": 0.28
+   }
+  },
+  {
+   "name": "bob",
+   "shape": "cylinder",
+   "size": [
+    0.45,
+    0.12
+   ],
+   "at": [
+    0.0,
+    -1.55,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Pendulum bob",
+   "aliases": [
+    "bob",
+    "weight of the pendulum"
+   ],
+   "parent": "pendulum"
+  },
+  {
+   "name": "suspension",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.2,
+    0.2
+   ],
+   "at": [
+    0.0,
+    0.95,
+    0.95
+   ],
+   "material": "dark-steel",
+   "parent": "case"
+  },
+  {
+   "name": "weights",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    1.1
+   ],
+   "at": [
+    -0.8,
+    -1.0,
+    -0.3
+   ],
+   "material": "brass",
+   "label": "Weights",
+   "aliases": [
+    "weight",
+    "driving weights",
+    "drive weight"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.1,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "cable-0",
+   "shape": "cylinder",
+   "size": [
+    0.015,
+    1.75
+   ],
+   "at": [
+    0.0,
+    1.32,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "weights"
+  },
+  {
+   "name": "weight-right",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    1.1
+   ],
+   "at": [
+    1.6,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "weights"
+  },
+  {
+   "name": "cable-1",
+   "shape": "cylinder",
+   "size": [
+    0.015,
+    1.75
+   ],
+   "at": [
+    0.0,
+    1.32,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "weight-right"
+  }
+ ]
+}

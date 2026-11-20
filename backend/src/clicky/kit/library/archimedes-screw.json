@@ -1,0 +1,377 @@
+{
+ "id": "archimedes-screw",
+ "title": "Archimedes screw",
+ "aliases": [
+  "water screw",
+  "screw pump",
+  "archimedean screw",
+  "archimedes screw pump"
+ ],
+ "parts": [
+  {
+   "name": "ground",
+   "shape": "box",
+   "size": [
+    10.0,
+    0.2,
+    3.2
+   ],
+   "at": [
+    0,
+    -3.6,
+    0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "lower-water",
+   "shape": "box",
+   "size": [
+    3.6,
+    1.2,
+    2.4
+   ],
+   "at": [
+    -3.2,
+    -2.9,
+    0
+   ],
+   "material": "water",
+   "label": "Lower water",
+   "aliases": [
+    "lower pool",
+    "river",
+    "source water",
+    "water below",
+    "low water"
+   ]
+  },
+  {
+   "name": "basin",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.9,
+    2.2
+   ],
+   "at": [
+    3.9,
+    1.6,
+    0
+   ],
+   "material": "glass",
+   "label": "Upper basin",
+   "aliases": [
+    "upper pool",
+    "upper water",
+    "tank",
+    "field",
+    "water above",
+    "high water",
+    "reservoir"
+   ]
+  },
+  {
+   "name": "basin-water",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.45,
+    2.0
+   ],
+   "at": [
+    0.0,
+    -0.15,
+    0.0
+   ],
+   "material": "water",
+   "parent": "basin"
+  },
+  {
+   "name": "stand-top",
+   "shape": "box",
+   "size": [
+    0.3,
+    3.4,
+    0.3
+   ],
+   "at": [
+    1.6,
+    3.6,
+    -1.0
+   ],
+   "material": "plastic-white",
+   "parent": "ground"
+  },
+  {
+   "name": "stand-top-2",
+   "shape": "box",
+   "size": [
+    0.3,
+    3.4,
+    0.3
+   ],
+   "at": [
+    1.6,
+    3.6,
+    1.0
+   ],
+   "material": "plastic-white",
+   "parent": "ground"
+  },
+  {
+   "name": "stand-mid",
+   "shape": "box",
+   "size": [
+    0.3,
+    2.6,
+    0.3
+   ],
+   "at": [
+    -0.4,
+    2.1,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "ground"
+  },
+  {
+   "name": "casing",
+   "shape": "cylinder",
+   "size": [
+    0.95,
+    6.6
+   ],
+   "rotate": [
+    0,
+    0,
+    -40
+   ],
+   "material": "glass",
+   "label": "Tube",
+   "aliases": [
+    "casing",
+    "pipe",
+    "cylinder",
+    "trough",
+    "barrel",
+    "tilted tube",
+    "housing"
+   ]
+  },
+  {
+   "name": "shaft",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    7.6
+   ],
+   "rotate": [
+    0,
+    0,
+    -40
+   ],
+   "material": "steel",
+   "label": "Axle",
+   "aliases": [
+    "shaft",
+    "central shaft",
+    "spindle",
+    "central axis"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.35
+   }
+  },
+  {
+   "name": "screw",
+   "shape": "helix",
+   "size": [
+    0.72,
+    6.4,
+    6
+   ],
+   "material": "brass",
+   "label": "Helical screw",
+   "aliases": [
+    "screw",
+    "helix",
+    "spiral",
+    "thread",
+    "spiral blade",
+    "blades",
+    "flight"
+   ],
+   "parent": "shaft"
+  },
+  {
+   "name": "crank-arm",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.14,
+    0.14
+   ],
+   "at": [
+    0.55,
+    3.75,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Crank",
+   "aliases": [
+    "handle",
+    "crank handle",
+    "hand crank",
+    "turning handle",
+    "winch"
+   ],
+   "parent": "shaft"
+  },
+  {
+   "name": "crank-grip",
+   "shape": "cylinder",
+   "size": [
+    0.11,
+    0.6
+   ],
+   "at": [
+    1.1,
+    3.95,
+    0
+   ],
+   "material": "plastic-black",
+   "parent": "shaft"
+  },
+  {
+   "name": "bearing-low",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.3,
+    1.5
+   ],
+   "at": [
+    -2.121,
+    1.072,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "material": "dark-steel",
+   "parent": "ground"
+  },
+  {
+   "name": "lift",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -1.928,
+     -2.298,
+     0.55
+    ],
+    [
+     -0.643,
+     -0.766,
+     0.55
+    ],
+    [
+     0.643,
+     0.766,
+     0.55
+    ],
+    [
+     1.928,
+     2.298,
+     0.55
+    ]
+   ],
+   "material": "water",
+   "label": "Water carried up",
+   "aliases": [
+    "water lift",
+    "rising water",
+    "water flow",
+    "lifted water",
+    "water",
+    "flow"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "outflow",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    2.9,
+    2.35,
+    0.0
+   ],
+   "rotate": [
+    0,
+    0,
+    150
+   ],
+   "material": "water",
+   "label": "Outflow",
+   "aliases": [
+    "discharge",
+    "spill",
+    "water coming out",
+    "outlet",
+    "output"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "intake",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    -2.1,
+    -2.1,
+    0.0
+   ],
+   "rotate": [
+    0,
+    0,
+    -40
+   ],
+   "material": "water",
+   "label": "Intake",
+   "aliases": [
+    "inlet",
+    "water entering",
+    "water in",
+    "lower end"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.15,
+    "phase": 0.5
+   }
+  }
+ ]
+}

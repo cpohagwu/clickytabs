@@ -1,0 +1,343 @@
+{
+ "id": "transistor",
+ "title": "MOSFET transistor",
+ "aliases": [
+  "mosfet",
+  "fet",
+  "field effect transistor",
+  "power transistor"
+ ],
+ "parts": [
+  {
+   "name": "substrate",
+   "shape": "box",
+   "size": [
+    4.2,
+    1.4,
+    2.0
+   ],
+   "at": [
+    -2.4,
+    -1.1,
+    0
+   ],
+   "material": "plastic-blue",
+   "label": "Substrate",
+   "aliases": [
+    "silicon substrate",
+    "p-type substrate",
+    "body",
+    "silicon",
+    "wafer"
+   ]
+  },
+  {
+   "name": "source-region",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.7,
+    2.0
+   ],
+   "at": [
+    -3.6,
+    -0.62,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Source region",
+   "aliases": [
+    "source",
+    "n-type source",
+    "n+ region"
+   ]
+  },
+  {
+   "name": "drain-region",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.7,
+    2.0
+   ],
+   "at": [
+    -1.2,
+    -0.62,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Drain region",
+   "aliases": [
+    "drain",
+    "n-type drain"
+   ]
+  },
+  {
+   "name": "channel",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -3.6,
+     -0.7,
+     0
+    ],
+    [
+     -2.8,
+     -0.38,
+     0
+    ],
+    [
+     -2.0,
+     -0.38,
+     0
+    ],
+    [
+     -1.2,
+     -0.7,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Channel",
+   "aliases": [
+    "conducting channel",
+    "n-channel",
+    "inversion layer",
+    "current path"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "oxide",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.14,
+    2.0
+   ],
+   "at": [
+    -2.4,
+    -0.27,
+    0
+   ],
+   "material": "glass",
+   "label": "Oxide layer",
+   "aliases": [
+    "gate oxide",
+    "oxide",
+    "insulator",
+    "silicon dioxide",
+    "dielectric"
+   ]
+  },
+  {
+   "name": "gate",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.4,
+    2.0
+   ],
+   "at": [
+    -2.4,
+    0.0,
+    0
+   ],
+   "material": "steel",
+   "label": "Gate",
+   "aliases": [
+    "gate electrode",
+    "polysilicon gate",
+    "metal gate"
+   ]
+  },
+  {
+   "name": "source-pin",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.7
+   ],
+   "at": [
+    0.0,
+    1.12,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Source terminal",
+   "aliases": [
+    "source contact",
+    "source pin"
+   ],
+   "parent": "source-region"
+  },
+  {
+   "name": "gate-pin",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.7
+   ],
+   "at": [
+    0.0,
+    1.05,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Gate terminal",
+   "aliases": [
+    "gate contact",
+    "gate pin",
+    "gate voltage"
+   ],
+   "parent": "gate"
+  },
+  {
+   "name": "drain-pin",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.7
+   ],
+   "at": [
+    0.0,
+    1.12,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Drain terminal",
+   "aliases": [
+    "drain contact",
+    "drain pin"
+   ],
+   "parent": "drain-region"
+  },
+  {
+   "name": "package",
+   "shape": "box",
+   "size": [
+    2.0,
+    2.4,
+    0.7
+   ],
+   "at": [
+    2.6,
+    0.0,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Package",
+   "aliases": [
+    "case",
+    "to-220",
+    "plastic body",
+    "to220",
+    "housing"
+   ]
+  },
+  {
+   "name": "tab",
+   "shape": "box",
+   "size": [
+    2.0,
+    1.0,
+    0.12
+   ],
+   "at": [
+    0.0,
+    1.7,
+    -0.2
+   ],
+   "material": "steel",
+   "label": "Metal tab",
+   "aliases": [
+    "tab",
+    "heat sink tab",
+    "heatsink tab"
+   ],
+   "parent": "package"
+  },
+  {
+   "name": "tab-hole",
+   "shape": "ring",
+   "size": [
+    0.18,
+    0.3
+   ],
+   "at": [
+    0.0,
+    1.85,
+    -0.12
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "package"
+  },
+  {
+   "name": "legs",
+   "shape": "box",
+   "size": [
+    0.16,
+    1.9,
+    0.07
+   ],
+   "at": [
+    -0.65,
+    -2.1,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Legs",
+   "aliases": [
+    "leg",
+    "pins",
+    "pin",
+    "leads",
+    "lead"
+   ],
+   "parent": "package"
+  },
+  {
+   "name": "leg-1",
+   "shape": "box",
+   "size": [
+    0.16,
+    1.9,
+    0.07
+   ],
+   "at": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-2",
+   "shape": "box",
+   "size": [
+    0.16,
+    1.9,
+    0.07
+   ],
+   "at": [
+    1.3,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "legs"
+  }
+ ]
+}

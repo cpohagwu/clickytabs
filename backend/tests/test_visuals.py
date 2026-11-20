@@ -112,16 +112,16 @@ def test_a_line_without_a_note_starts_one_and_a_page_note_is_continued() -> None
 
 def test_models_parts_and_steps_are_checked_against_the_catalog() -> None:
     text = ('Here. <show model="Four Stroke Engine"/> The <part name="Piston"/>piston moves, the '
-            '<part name="flux capacitor"/>flux capacitor too. <step name="power"/> Power! <step name="sixth"/> No.')
+            '<part name="zorblax gizmo"/>zorblax gizmo too. <step name="power"/> Power! <step name="sixth"/> No.')
     speech, events, parser = run(text)
     found = directives(events)
-    assert speech == "Here. The piston moves, the flux capacitor too. Power! No."
+    assert speech == "Here. The piston moves, the zorblax gizmo too. Power! No."
     assert found == [
         ModelDirective(model_id="abcdef-m1", prefab="four-stroke-engine", title="Four-stroke engine"),
         PartDirective(model_id="abcdef-m1", name="piston", label="Piston"),
         StepDirective(model_id="abcdef-m1", name="power"),
     ]
-    assert parser.stats.problems == ["<part>: four-stroke-engine has no part 'flux capacitor'",
+    assert parser.stats.problems == ["<part>: four-stroke-engine has no part 'zorblax gizmo'",
                                      "<step>: four-stroke-engine has no step 'sixth'"]
 
 
@@ -137,11 +137,11 @@ def test_parts_follow_the_model_on_the_page_and_need_one() -> None:
 
 
 def test_unknown_models_and_build_blocks_become_builds() -> None:
-    speech, events, _ = run('Look. <show model="suspension bridge"/> It hangs. <build title="Kite">A box kite '
+    speech, events, _ = run('Look. <show model="zorblax gizmo"/> It hums. <build title="Kite">A box kite '
                             'with a long tail</build> It flies.')
-    assert speech == "Look. It hangs. It flies."
+    assert speech == "Look. It hums. It flies."
     builds = [e for e in events if isinstance(e, BuildRequest)]
-    assert builds == [BuildRequest(model_id="abcdef-m1", title="Suspension bridge", brief="suspension bridge"),
+    assert builds == [BuildRequest(model_id="abcdef-m1", title="Zorblax gizmo", brief="zorblax gizmo"),
                       BuildRequest(model_id="abcdef-m2", title="Kite", brief="A box kite with a long tail")]
 
 
@@ -182,7 +182,7 @@ def test_catalog_lookup_ignores_case_punctuation_and_plurals() -> None:
         "coil", "magnets", "commutator"]
     assert find_part(PREFABS["neuron"], "soma").name == "cell-body"                 # type: ignore[union-attr]
     assert find_part(PREFABS["four-stroke-engine"], "crank").name == "crankshaft"   # type: ignore[union-attr]
-    assert find_part(PREFABS["atom"], "flux capacitor") is None
+    assert find_part(PREFABS["atom"], "zorblax gizmo") is None
 
 
 def test_the_exported_catalog_is_current() -> None:
@@ -356,11 +356,11 @@ def test_spotting_keeps_explicit_tags_needs_a_model_and_skips_vague_words() -> N
 
 
 def test_a_3d_scene_becomes_a_build() -> None:
-    speech, events, _ = run('Sure. <scene kind="three" title="Tungsten bulb">A glass bulb with a coiled filament'
+    speech, events, _ = run('Sure. <scene kind="three" title="Zorblax gizmo">A box with three glowing tubes'
                             '</scene> Here it comes.')
     assert speech == "Sure. Here it comes."
     assert [e for e in events if isinstance(e, BuildRequest)] == [
-        BuildRequest(model_id="abcdef-m1", title="Tungsten bulb", brief="A glass bulb with a coiled filament")]
+        BuildRequest(model_id="abcdef-m1", title="Zorblax gizmo", brief="A box with three glowing tubes")]
 
 
 def test_prompts_send_physical_things_to_models_and_answer_beyond_the_page() -> None:

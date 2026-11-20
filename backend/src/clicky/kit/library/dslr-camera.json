@@ -1,0 +1,725 @@
+{
+ "id": "dslr-camera",
+ "title": "DSLR camera",
+ "aliases": [
+  "camera",
+  "dslr",
+  "digital slr",
+  "slr camera",
+  "slr",
+  "reflex camera",
+  "single-lens reflex camera"
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "shape": "box",
+   "size": [
+    2.4,
+    2.6,
+    4.2
+   ],
+   "at": [
+    1.113,
+    -0.3,
+    -0.169
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Camera body",
+   "aliases": [
+    "body",
+    "housing",
+    "chassis",
+    "camera housing"
+   ]
+  },
+  {
+   "name": "hump",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.95,
+    1.7
+   ],
+   "at": [
+    -0.05,
+    1.77,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "body"
+  },
+  {
+   "name": "bottom-plate",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.1,
+    4.2
+   ],
+   "at": [
+    0.0,
+    -1.32,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "body"
+  },
+  {
+   "name": "hot-shoe",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.08,
+    0.6
+   ],
+   "at": [
+    -0.05,
+    2.29,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "mode-dial",
+   "shape": "cylinder",
+   "size": [
+    0.4,
+    0.2
+   ],
+   "at": [
+    0.2,
+    1.4,
+    1.4
+   ],
+   "material": "dark-steel",
+   "parent": "body"
+  },
+  {
+   "name": "grip",
+   "shape": "box",
+   "size": [
+    1.6,
+    2.4,
+    1.0
+   ],
+   "at": [
+    -0.588,
+    -0.35,
+    -1.804
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    0.0
+   ],
+   "material": "rubber",
+   "label": "Grip",
+   "aliases": [
+    "hand grip",
+    "handle"
+   ]
+  },
+  {
+   "name": "shutter-button",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.12
+   ],
+   "at": [
+    -0.859,
+    0.91,
+    -1.677
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Shutter button",
+   "aliases": [
+    "shutter release",
+    "release button",
+    "button",
+    "trigger"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.04
+   }
+  },
+  {
+   "name": "mount",
+   "shape": "cylinder",
+   "size": [
+    1.05,
+    0.12
+   ],
+   "at": [
+    -0.029,
+    -0.2,
+    0.363
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Lens mount",
+   "aliases": [
+    "mount",
+    "bayonet",
+    "lens bayonet"
+   ]
+  },
+  {
+   "name": "lens",
+   "shape": "cylinder",
+   "size": [
+    1.0,
+    2.3
+   ],
+   "at": [
+    -1.108,
+    -0.2,
+    0.866
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    90.0
+   ],
+   "material": "glass",
+   "label": "Lens",
+   "aliases": [
+    "camera lens",
+    "lens barrel",
+    "objective",
+    "lens elements",
+    "glass elements"
+   ]
+  },
+  {
+   "name": "lens-rear-ring",
+   "shape": "cylinder",
+   "size": [
+    1.03,
+    0.25
+   ],
+   "at": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "lens"
+  },
+  {
+   "name": "lens-front-ring",
+   "shape": "cylinder",
+   "size": [
+    1.06,
+    0.15
+   ],
+   "at": [
+    0.0,
+    1.1,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "lens"
+  },
+  {
+   "name": "element-0",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.0,
+     -0.18,
+     0
+    ],
+    [
+     0.5,
+     -0.12,
+     0
+    ],
+    [
+     0.8,
+     0.0,
+     0
+    ],
+    [
+     0.5,
+     0.12,
+     0
+    ],
+    [
+     0.0,
+     0.18,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.9,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "lens"
+  },
+  {
+   "name": "element-1",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.0,
+     -0.18,
+     0
+    ],
+    [
+     0.5,
+     -0.12,
+     0
+    ],
+    [
+     0.8,
+     0.0,
+     0
+    ],
+    [
+     0.5,
+     0.12,
+     0
+    ],
+    [
+     0.0,
+     0.18,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.15,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "lens"
+  },
+  {
+   "name": "element-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.0,
+     -0.18,
+     0
+    ],
+    [
+     0.5,
+     -0.12,
+     0
+    ],
+    [
+     0.8,
+     0.0,
+     0
+    ],
+    [
+     0.5,
+     0.12,
+     0
+    ],
+    [
+     0.0,
+     0.18,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.7,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "lens"
+  },
+  {
+   "name": "focus-ring",
+   "shape": "cylinder",
+   "size": [
+    1.06,
+    0.5
+   ],
+   "at": [
+    -1.425,
+    -0.2,
+    1.014
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    90.0
+   ],
+   "material": "rubber",
+   "label": "Focus ring",
+   "aliases": [
+    "focus",
+    "manual focus ring",
+    "zoom ring"
+   ]
+  },
+  {
+   "name": "mirror",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.04,
+    1.4
+   ],
+   "at": [
+    1.067,
+    -0.2,
+    -0.148
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    45.0
+   ],
+   "material": "steel",
+   "label": "Mirror",
+   "aliases": [
+    "reflex mirror",
+    "flip mirror",
+    "main mirror"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.5,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "focus-screen",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.04,
+    1.3
+   ],
+   "at": [
+    -0.05,
+    1.15,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "body"
+  },
+  {
+   "name": "pentaprism",
+   "shape": "box",
+   "size": [
+    0.75,
+    0.75,
+    1.2
+   ],
+   "at": [
+    1.067,
+    1.42,
+    -0.148
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    45.0
+   ],
+   "material": "steel",
+   "label": "Pentaprism",
+   "aliases": [
+    "prism",
+    "pentamirror",
+    "penta prism"
+   ]
+  },
+  {
+   "name": "viewfinder",
+   "shape": "cylinder",
+   "size": [
+    0.35,
+    0.45
+   ],
+   "at": [
+    2.427,
+    1.42,
+    -0.782
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    90.0
+   ],
+   "material": "rubber",
+   "label": "Viewfinder",
+   "aliases": [
+    "eyepiece",
+    "optical viewfinder",
+    "finder",
+    "eyecup"
+   ]
+  },
+  {
+   "name": "eyepiece-lens",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.06
+   ],
+   "at": [
+    0.0,
+    0.25,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "viewfinder"
+  },
+  {
+   "name": "shutter",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.6,
+    1.4
+   ],
+   "at": [
+    1.883,
+    0.12,
+    -0.528
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Shutter",
+   "aliases": [
+    "shutter curtain",
+    "focal plane shutter",
+    "curtains",
+    "shutter curtains"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "shutter-2",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.6,
+    1.4
+   ],
+   "at": [
+    0.0,
+    -0.64,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "shutter"
+  },
+  {
+   "name": "sensor",
+   "shape": "box",
+   "size": [
+    0.08,
+    1.0,
+    1.4
+   ],
+   "at": [
+    2.037,
+    -0.2,
+    -0.6
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Image sensor",
+   "aliases": [
+    "sensor",
+    "cmos sensor",
+    "ccd",
+    "imaging chip",
+    "full frame sensor"
+   ]
+  },
+  {
+   "name": "sensor-face",
+   "shape": "box",
+   "size": [
+    0.02,
+    0.85,
+    1.2
+   ],
+   "at": [
+    -0.05,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "sensor"
+  },
+  {
+   "name": "rear-screen",
+   "shape": "box",
+   "size": [
+    0.06,
+    1.5,
+    2.6
+   ],
+   "at": [
+    2.354,
+    -0.6,
+    -0.417
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Rear screen",
+   "aliases": [
+    "lcd",
+    "screen",
+    "display",
+    "live view screen"
+   ]
+  },
+  {
+   "name": "rear-screen-face",
+   "shape": "box",
+   "size": [
+    0.02,
+    1.3,
+    2.4
+   ],
+   "at": [
+    0.04,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "rear-screen"
+  },
+  {
+   "name": "light",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -4.0,
+     0,
+     0
+    ],
+    [
+     0.35,
+     0,
+     0
+    ]
+   ],
+   "at": [
+    0.75,
+    -0.2,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    25.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Light path",
+   "aliases": [
+    "light",
+    "light rays",
+    "light ray",
+    "image"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "light-up",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.35,
+     0,
+     0
+    ],
+    [
+     0.35,
+     1.25,
+     0
+    ],
+    [
+     0.5,
+     1.55,
+     0
+    ],
+    [
+     0.8,
+     1.62,
+     0
+    ],
+    [
+     2.3,
+     1.62,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8,
+    "phase": 0.5
+   },
+   "parent": "light"
+  }
+ ]
+}

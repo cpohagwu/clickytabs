@@ -1,0 +1,553 @@
+{
+ "id": "skyscraper",
+ "title": "Skyscraper",
+ "aliases": [
+  "high-rise",
+  "tower block",
+  "office tower",
+  "highrise"
+ ],
+ "parts": [
+  {
+   "name": "raft",
+   "shape": "box",
+   "size": [
+    2.7,
+    0.3,
+    2.7
+   ],
+   "at": [
+    0,
+    -3.05,
+    0
+   ],
+   "material": "steel",
+   "label": "Foundation raft",
+   "aliases": [
+    "raft",
+    "foundation",
+    "foundations",
+    "base slab",
+    "mat foundation"
+   ]
+  },
+  {
+   "name": "pile-0",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    1.3
+   ],
+   "at": [
+    -0.9,
+    -3.85,
+    -0.9
+   ],
+   "material": "dark-steel",
+   "label": "Foundation piles",
+   "aliases": [
+    "piles",
+    "pile",
+    "deep foundations",
+    "bored piles",
+    "foundation piles"
+   ]
+  },
+  {
+   "name": "pile-1",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    1.3
+   ],
+   "at": [
+    1.8,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "pile-0"
+  },
+  {
+   "name": "pile-2",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    1.3
+   ],
+   "at": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "material": "dark-steel",
+   "parent": "pile-0"
+  },
+  {
+   "name": "pile-3",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    1.3
+   ],
+   "at": [
+    1.8,
+    0.0,
+    1.8
+   ],
+   "material": "dark-steel",
+   "parent": "pile-0"
+  },
+  {
+   "name": "core-back",
+   "shape": "box",
+   "size": [
+    1.0,
+    5.0,
+    0.1
+   ],
+   "at": [
+    0,
+    -0.4,
+    -0.45
+   ],
+   "material": "steel",
+   "label": "Concrete core",
+   "aliases": [
+    "core",
+    "central core",
+    "service core",
+    "shear wall",
+    "concrete"
+   ]
+  },
+  {
+   "name": "core-side--1",
+   "shape": "box",
+   "size": [
+    0.1,
+    5.0,
+    1.0
+   ],
+   "at": [
+    -0.45,
+    0.0,
+    0.45
+   ],
+   "material": "steel",
+   "parent": "core-back"
+  },
+  {
+   "name": "core-side-1",
+   "shape": "box",
+   "size": [
+    0.1,
+    5.0,
+    1.0
+   ],
+   "at": [
+    0.45,
+    0.0,
+    0.45
+   ],
+   "material": "steel",
+   "parent": "core-back"
+  },
+  {
+   "name": "shaft",
+   "shape": "box",
+   "size": [
+    0.04,
+    5.0,
+    0.85
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.45
+   ],
+   "material": "plastic-white",
+   "parent": "core-back"
+  },
+  {
+   "name": "car-0",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.38,
+    0.34
+   ],
+   "at": [
+    -0.2,
+    -0.5,
+    0.05
+   ],
+   "material": "plastic-yellow",
+   "label": "Elevator cars",
+   "aliases": [
+    "elevators",
+    "elevator",
+    "lift",
+    "lifts",
+    "elevator shafts",
+    "elevator shaft",
+    "shaft"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.2,
+    "amount": 2.0
+   }
+  },
+  {
+   "name": "car-1",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.38,
+    0.34
+   ],
+   "at": [
+    0.4,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.2,
+    "amount": 2.0,
+    "phase": 0.5
+   },
+   "parent": "car-0"
+  },
+  {
+   "name": "column-0",
+   "shape": "box",
+   "size": [
+    0.13,
+    6.2,
+    0.13
+   ],
+   "at": [
+    -1.0,
+    0.2,
+    -1.0
+   ],
+   "material": "dark-steel",
+   "label": "Steel frame",
+   "aliases": [
+    "frame",
+    "columns",
+    "column",
+    "steel columns",
+    "structural steel",
+    "skeleton",
+    "steel skeleton"
+   ]
+  },
+  {
+   "name": "column-1",
+   "shape": "box",
+   "size": [
+    0.13,
+    6.2,
+    0.13
+   ],
+   "at": [
+    2.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "column-0"
+  },
+  {
+   "name": "column-2",
+   "shape": "box",
+   "size": [
+    0.13,
+    6.2,
+    0.13
+   ],
+   "at": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "material": "dark-steel",
+   "parent": "column-0"
+  },
+  {
+   "name": "column-3",
+   "shape": "box",
+   "size": [
+    0.13,
+    6.2,
+    0.13
+   ],
+   "at": [
+    2.0,
+    0.0,
+    2.0
+   ],
+   "material": "dark-steel",
+   "parent": "column-0"
+  },
+  {
+   "name": "floor-0",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.07,
+    2.1
+   ],
+   "at": [
+    0,
+    -2.45,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Floors",
+   "aliases": [
+    "floor",
+    "floor slabs",
+    "slab",
+    "slabs",
+    "storeys",
+    "levels",
+    "stories"
+   ]
+  },
+  {
+   "name": "floor-1",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.07,
+    2.1
+   ],
+   "at": [
+    0.0,
+    0.7,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "floor-0"
+  },
+  {
+   "name": "floor-2",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.07,
+    2.1
+   ],
+   "at": [
+    0.0,
+    1.4,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "floor-0"
+  },
+  {
+   "name": "floor-3",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.07,
+    2.1
+   ],
+   "at": [
+    0.0,
+    2.1,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "floor-0"
+  },
+  {
+   "name": "floor-4",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.07,
+    2.1
+   ],
+   "at": [
+    0.0,
+    2.8,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "floor-0"
+  },
+  {
+   "name": "floor-5",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.07,
+    2.1
+   ],
+   "at": [
+    0.0,
+    3.5,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "floor-0"
+  },
+  {
+   "name": "floor-6",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.07,
+    2.1
+   ],
+   "at": [
+    0.0,
+    4.2,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "floor-0"
+  },
+  {
+   "name": "floor-7",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.07,
+    2.1
+   ],
+   "at": [
+    0.0,
+    4.9,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "floor-0"
+  },
+  {
+   "name": "curtain-wall",
+   "shape": "box",
+   "size": [
+    2.3,
+    6.2,
+    2.3
+   ],
+   "at": [
+    0,
+    0.2,
+    0
+   ],
+   "material": "glass",
+   "label": "Glass curtain wall",
+   "aliases": [
+    "curtain wall",
+    "glass facade",
+    "facade",
+    "glass skin",
+    "windows",
+    "glass",
+    "cladding"
+   ]
+  },
+  {
+   "name": "crown",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.3,
+    1.5
+   ],
+   "at": [
+    0.0,
+    3.25,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "curtain-wall"
+  },
+  {
+   "name": "mast",
+   "shape": "cone",
+   "size": [
+    0.07,
+    1.0
+   ],
+   "at": [
+    0.0,
+    3.9,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "curtain-wall"
+  },
+  {
+   "name": "tmd-pivot",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.12,
+    0.2
+   ],
+   "at": [
+    0,
+    3.2,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Tuned mass damper",
+   "aliases": [
+    "mass damper",
+    "damper",
+    "pendulum",
+    "tmd",
+    "counterweight",
+    "tuned mass",
+    "sway damper"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "tmd-rod",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.8
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "tmd-pivot"
+  },
+  {
+   "name": "tmd-mass",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    0.0,
+    -0.9,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "tmd-pivot"
+  }
+ ]
+}

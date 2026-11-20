@@ -1,0 +1,647 @@
+{
+ "id": "elevator",
+ "title": "Elevator",
+ "aliases": [
+  "lift",
+  "passenger elevator",
+  "passenger lift",
+  "traction elevator",
+  "elevator car"
+ ],
+ "parts": [
+  {
+   "name": "post-first",
+   "shape": "box",
+   "size": [
+    0.14,
+    8.0,
+    0.14
+   ],
+   "at": [
+    -1.6,
+    0.0,
+    -1.9
+   ],
+   "material": "steel",
+   "label": "Shaft",
+   "aliases": [
+    "elevator shaft",
+    "hoistway",
+    "lift shaft",
+    "well",
+    "shaft frame"
+   ]
+  },
+  {
+   "name": "postnn1p6n1p5",
+   "shape": "box",
+   "size": [
+    0.14,
+    8.0,
+    0.14
+   ],
+   "at": [
+    0.0,
+    0.0,
+    3.4
+   ],
+   "material": "steel",
+   "parent": "post-first"
+  },
+  {
+   "name": "postn1p6nn1p9",
+   "shape": "box",
+   "size": [
+    0.14,
+    8.0,
+    0.14
+   ],
+   "at": [
+    3.2,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "post-first"
+  },
+  {
+   "name": "postn1p6n1p5",
+   "shape": "box",
+   "size": [
+    0.14,
+    8.0,
+    0.14
+   ],
+   "at": [
+    3.2,
+    0.0,
+    3.4
+   ],
+   "material": "steel",
+   "parent": "post-first"
+  },
+  {
+   "name": "pit-floor",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.18,
+    3.6
+   ],
+   "at": [
+    1.6,
+    -4.0,
+    1.7
+   ],
+   "material": "plastic-white",
+   "parent": "post-first"
+  },
+  {
+   "name": "shaft-back",
+   "shape": "box",
+   "size": [
+    3.2,
+    7.6,
+    0.05
+   ],
+   "at": [
+    1.6,
+    0.0,
+    -0.05
+   ],
+   "material": "glass",
+   "parent": "post-first"
+  },
+  {
+   "name": "shaft-side",
+   "shape": "box",
+   "size": [
+    0.05,
+    7.6,
+    3.4
+   ],
+   "at": [
+    0.0,
+    0.0,
+    1.7
+   ],
+   "material": "glass",
+   "parent": "post-first"
+  },
+  {
+   "name": "machine-floor",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.14,
+    3.6
+   ],
+   "at": [
+    1.6,
+    2.7,
+    1.7
+   ],
+   "material": "dark-steel",
+   "parent": "post-first"
+  },
+  {
+   "name": "rail-car-l",
+   "shape": "box",
+   "size": [
+    0.1,
+    6.6,
+    0.22
+   ],
+   "at": [
+    -1.05,
+    -0.5,
+    0.3
+   ],
+   "material": "brass",
+   "label": "Guide rails",
+   "aliases": [
+    "rails",
+    "guide rail",
+    "rail",
+    "tracks",
+    "car rails",
+    "guides"
+   ]
+  },
+  {
+   "name": "rail-car-r",
+   "shape": "box",
+   "size": [
+    0.1,
+    6.6,
+    0.22
+   ],
+   "at": [
+    2.1,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "rail-car-l"
+  },
+  {
+   "name": "rail-cw-l",
+   "shape": "box",
+   "size": [
+    0.1,
+    6.6,
+    0.22
+   ],
+   "at": [
+    0.45,
+    0.0,
+    -1.3
+   ],
+   "material": "brass",
+   "parent": "rail-car-l"
+  },
+  {
+   "name": "rail-cw-r",
+   "shape": "box",
+   "size": [
+    0.1,
+    6.6,
+    0.22
+   ],
+   "at": [
+    1.65,
+    0.0,
+    -1.3
+   ],
+   "material": "brass",
+   "parent": "rail-car-l"
+  },
+  {
+   "name": "car",
+   "shape": "box",
+   "size": [
+    1.9,
+    2.2,
+    1.9
+   ],
+   "at": [
+    0,
+    -0.6,
+    0.3
+   ],
+   "material": "glass",
+   "label": "Car",
+   "aliases": [
+    "elevator car",
+    "cabin",
+    "cab",
+    "lift car",
+    "compartment",
+    "passenger car"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.18,
+    "amount": 0.45
+   }
+  },
+  {
+   "name": "car-roof",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.12,
+    2.0
+   ],
+   "at": [
+    0.0,
+    1.16,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "car"
+  },
+  {
+   "name": "car-floor",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.12,
+    2.0
+   ],
+   "at": [
+    0.0,
+    -1.16,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "car"
+  },
+  {
+   "name": "car-frame-l",
+   "shape": "box",
+   "size": [
+    0.08,
+    2.4,
+    0.08
+   ],
+   "at": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "car"
+  },
+  {
+   "name": "car-frame-r",
+   "shape": "box",
+   "size": [
+    0.08,
+    2.4,
+    0.08
+   ],
+   "at": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "car"
+  },
+  {
+   "name": "door-l",
+   "shape": "box",
+   "size": [
+    0.9,
+    2.0,
+    0.06
+   ],
+   "at": [
+    -0.46,
+    -0.05,
+    1.0
+   ],
+   "material": "plastic-white",
+   "label": "Doors",
+   "aliases": [
+    "door",
+    "sliding doors",
+    "car doors",
+    "elevator doors",
+    "lift doors"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.18,
+    "amount": 0.4
+   },
+   "parent": "car"
+  },
+  {
+   "name": "door-r",
+   "shape": "box",
+   "size": [
+    0.9,
+    2.0,
+    0.06
+   ],
+   "at": [
+    0.46,
+    -0.05,
+    1.0
+   ],
+   "material": "plastic-white",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.18,
+    "amount": 0.4,
+    "phase": 0.5
+   },
+   "parent": "car"
+  },
+  {
+   "name": "buttons",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.5,
+    0.05
+   ],
+   "at": [
+    1.1,
+    0.0,
+    1.0
+   ],
+   "material": "glow-blue",
+   "parent": "car"
+  },
+  {
+   "name": "counterweight",
+   "shape": "box",
+   "size": [
+    1.2,
+    1.9,
+    0.5
+   ],
+   "at": [
+    0,
+    0.2,
+    -1.0
+   ],
+   "material": "dark-steel",
+   "label": "Counterweight",
+   "aliases": [
+    "counter weight",
+    "balance weight",
+    "weights",
+    "counterbalance"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.18,
+    "amount": 0.45,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "cw-plate-0",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.12,
+    0.55
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "counterweight"
+  },
+  {
+   "name": "cw-plate-1",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.12,
+    0.55
+   ],
+   "material": "steel",
+   "parent": "counterweight"
+  },
+  {
+   "name": "cw-plate-2",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.12,
+    0.55
+   ],
+   "at": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "counterweight"
+  },
+  {
+   "name": "sheave",
+   "shape": "cylinder",
+   "size": [
+    0.65,
+    0.3
+   ],
+   "at": [
+    0,
+    3.35,
+    -0.35
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "brass",
+   "label": "Sheave",
+   "aliases": [
+    "drive sheave",
+    "pulley",
+    "traction sheave",
+    "wheel",
+    "drive pulley"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "sheave-hub",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.9
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "sheave"
+  },
+  {
+   "name": "motor",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    1.0
+   ],
+   "at": [
+    1.15,
+    3.35,
+    -0.35
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-blue",
+   "label": "Motor",
+   "aliases": [
+    "electric motor",
+    "drive motor",
+    "hoist motor",
+    "machine",
+    "engine"
+   ]
+  },
+  {
+   "name": "motor-base",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.3,
+    1.0
+   ],
+   "at": [
+    -0.4,
+    0.25,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "motor"
+  },
+  {
+   "name": "cable-car",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0,
+     3.35,
+     0.3
+    ],
+    [
+     0,
+     0.3,
+     0.3
+    ]
+   ],
+   "material": "steel",
+   "label": "Hoist cables",
+   "aliases": [
+    "cables",
+    "cable",
+    "ropes",
+    "hoist ropes",
+    "steel cables",
+    "wire ropes",
+    "rope"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "cable-car-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.3,
+     3.35,
+     0.3
+    ],
+    [
+     0.3,
+     0.3,
+     0.3
+    ]
+   ],
+   "material": "steel",
+   "parent": "cable-car"
+  },
+  {
+   "name": "cable-cw",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0,
+     3.35,
+     -1.0
+    ],
+    [
+     0,
+     1.0,
+     -1.0
+    ]
+   ],
+   "material": "steel",
+   "parent": "cable-car"
+  },
+  {
+   "name": "cable-cw-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.3,
+     3.35,
+     -1.0
+    ],
+    [
+     0.3,
+     1.0,
+     -1.0
+    ]
+   ],
+   "material": "steel",
+   "parent": "cable-car"
+  }
+ ]
+}

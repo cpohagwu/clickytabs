@@ -173,15 +173,15 @@ Directives are discriminated by `kind`. The brain writes them as inline tags (se
 | `note` | `note_id: str`, `title: str? ≤ 80`, `near: str?` | Starts a sticky note (beside element `near`); it becomes the current note |
 | `write` | `note_id: str`, `style: "text" \| "title" \| "math" \| "row" \| "flow" = "text"`, `text: str ≤ 300`, `cells: str[]? ≤ 8` | One line on a note. `math` is a TeX subset; `row` and `flow` carry their cells (table cells, flow boxes) |
 | `erase` | — | Removes every note and model the companion made in the tab |
-| `model` | `model_id: str`, `prefab: str`, `title: str?` | Shows a catalog model (`backend/kit.catalog.json`) |
+| `model` | `model_id: str`, `prefab: str`, `title: str?`, `parts: PartSpec[]?` | Shows a prefab (`backend/kit.catalog.json`), or a library model whose parts (at most 40) come with it and are drawn at once |
 | `part` | `model_id: str`, `name: str`, `label: str` | Lights up and labels one part of the current model (names from the catalog) |
 | `step` | `model_id: str`, `name: str` | Switches the current model to one of its stages |
 
 **`PartSpec`** (`model.part`): `name: str` (`^[a-z0-9][a-z0-9-]{0,39}$`), `shape` (box, sphere, cylinder, cone, torus,
 ring, disc, capsule, tube, lathe, gear, blades, helix, arrow), `size: float[1..3]`, `points: [x, y, z][2..32]?` (tube
 path, lathe profile), `at: [x, y, z]`, `rotate: [x, y, z]` (degrees), `material` (one of 16 presets), `label: str? ≤ 40`,
-`motion: {type: spin|oscillate|orbit|pulse|flow, axis, speed, amount}?`, `parent: str?` (an earlier part). Positions
-are clamped to ±10 units and sizes to 0.01-10 before sending.
+`motion: {type: spin|oscillate|swing|orbit|pulse|flow, axis, speed, amount, phase}?`, `parent: str?` (an earlier
+part). Positions are clamped to ±10 units and sizes to 0.01-10 before sending.
 
 **`TimedDirective`**: `at_char: int ≥ 0` (offset into the segment's spoken `text`: where the tag was written, i.e. the
 start of the words that name its target), `directive: Directive`. The content script fires it at

@@ -1,0 +1,291 @@
+{
+ "id": "methane-molecule",
+ "title": "Methane molecule",
+ "aliases": [
+  "methane",
+  "ch4",
+  "natural gas molecule"
+ ],
+ "parts": [
+  {
+   "name": "c",
+   "shape": "sphere",
+   "size": [
+    1.15
+   ],
+   "material": "plastic-black",
+   "label": "Carbon atom",
+   "aliases": [
+    "carbon",
+    "central carbon"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.15
+   }
+  },
+  {
+   "name": "h1",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    1.732,
+    1.732,
+    1.732
+   ],
+   "material": "plastic-white",
+   "label": "Hydrogen atoms",
+   "aliases": [
+    "hydrogen",
+    "hydrogens",
+    "hydrogen atom"
+   ],
+   "parent": "c"
+  },
+  {
+   "name": "bond1",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    3.0
+   ],
+   "at": [
+    0.866,
+    0.866,
+    0.866
+   ],
+   "rotate": [
+    45.0,
+    0.0,
+    -35.264
+   ],
+   "material": "steel",
+   "label": "Single bonds",
+   "aliases": [
+    "bond",
+    "bonds",
+    "c-h bond",
+    "covalent bond",
+    "sigma bond"
+   ],
+   "parent": "c"
+  },
+  {
+   "name": "h2",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    1.732,
+    -1.732,
+    -1.732
+   ],
+   "material": "plastic-white",
+   "parent": "c"
+  },
+  {
+   "name": "bond2",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    3.0
+   ],
+   "at": [
+    0.866,
+    -0.866,
+    -0.866
+   ],
+   "rotate": [
+    -135.0,
+    0.0,
+    -35.264
+   ],
+   "material": "steel",
+   "parent": "c"
+  },
+  {
+   "name": "h3",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    -1.732,
+    1.732,
+    -1.732
+   ],
+   "material": "plastic-white",
+   "parent": "c"
+  },
+  {
+   "name": "bond3",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    3.0
+   ],
+   "at": [
+    -0.866,
+    0.866,
+    -0.866
+   ],
+   "rotate": [
+    -45.0,
+    0.0,
+    35.264
+   ],
+   "material": "steel",
+   "parent": "c"
+  },
+  {
+   "name": "h4",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    -1.732,
+    -1.732,
+    1.732
+   ],
+   "material": "plastic-white",
+   "parent": "c"
+  },
+  {
+   "name": "bond4",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    3.0
+   ],
+   "at": [
+    -0.866,
+    -0.866,
+    0.866
+   ],
+   "rotate": [
+    135.0,
+    0.0,
+    35.264
+   ],
+   "material": "steel",
+   "parent": "c"
+  },
+  {
+   "name": "angle",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.866,
+     0.866,
+     0.866
+    ],
+    [
+     1.225,
+     0.612,
+     0.612
+    ],
+    [
+     1.5,
+     0.0,
+     0.0
+    ],
+    [
+     1.225,
+     -0.612,
+     -0.612
+    ],
+    [
+     0.866,
+     -0.866,
+     -0.866
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "109.5 degree angle",
+   "aliases": [
+    "bond angle",
+    "angle",
+    "109.5",
+    "tetrahedral angle"
+   ],
+   "parent": "c"
+  },
+  {
+   "name": "tetra",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     1.732,
+     1.732,
+     1.732
+    ],
+    [
+     1.732,
+     -1.732,
+     -1.732
+    ],
+    [
+     -1.732,
+     1.732,
+     -1.732
+    ],
+    [
+     1.732,
+     1.732,
+     1.732
+    ],
+    [
+     -1.732,
+     -1.732,
+     1.732
+    ],
+    [
+     1.732,
+     -1.732,
+     -1.732
+    ]
+   ],
+   "material": "glow-blue",
+   "parent": "c"
+  },
+  {
+   "name": "tetra2",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.732,
+     1.732,
+     -1.732
+    ],
+    [
+     -1.732,
+     -1.732,
+     1.732
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Tetrahedral shape",
+   "aliases": [
+    "tetrahedral",
+    "tetrahedron",
+    "pyramid shape",
+    "geometry"
+   ],
+   "parent": "c"
+  }
+ ]
+}

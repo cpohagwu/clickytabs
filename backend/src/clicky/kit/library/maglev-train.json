@@ -1,0 +1,559 @@
+{
+ "id": "maglev-train",
+ "title": "Maglev train",
+ "aliases": [
+  "maglev",
+  "magnetic levitation train",
+  "maglev rail",
+  "transrapid",
+  "floating train",
+  "levitating train"
+ ],
+ "parts": [
+  {
+   "name": "guideway",
+   "shape": "box",
+   "size": [
+    9.0,
+    0.5,
+    2.4
+   ],
+   "at": [
+    0.0,
+    0.25,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Guideway",
+   "aliases": [
+    "track",
+    "guideway beam",
+    "beam",
+    "rail"
+   ]
+  },
+  {
+   "name": "guideway-web",
+   "shape": "box",
+   "size": [
+    9.0,
+    1.3,
+    1.1
+   ],
+   "at": [
+    0.0,
+    -0.9,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "guideway"
+  },
+  {
+   "name": "pillar",
+   "shape": "cylinder",
+   "size": [
+    0.4,
+    1.5
+   ],
+   "at": [
+    2.9,
+    -2.05,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Support pillars",
+   "aliases": [
+    "pillar",
+    "pillars",
+    "columns",
+    "pylons"
+   ]
+  },
+  {
+   "name": "pillar-2",
+   "shape": "cylinder",
+   "size": [
+    0.4,
+    1.5
+   ],
+   "at": [
+    -5.8,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "pillar"
+  },
+  {
+   "name": "stator",
+   "shape": "box",
+   "size": [
+    9.0,
+    0.16,
+    0.45
+   ],
+   "at": [
+    0.0,
+    -0.08,
+    0.92
+   ],
+   "material": "dark-steel",
+   "label": "Long stator",
+   "aliases": [
+    "stator",
+    "stator packs",
+    "linear motor",
+    "iron core"
+   ]
+  },
+  {
+   "name": "coils",
+   "shape": "helix",
+   "size": [
+    0.11,
+    8.8,
+    12
+   ],
+   "at": [
+    0.0,
+    -0.12,
+    0.92
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "copper",
+   "label": "Guideway coils",
+   "aliases": [
+    "coils",
+    "stator coils",
+    "windings",
+    "electromagnets",
+    "guideway windings"
+   ]
+  },
+  {
+   "name": "field",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -4.45,
+     -0.7,
+     0.92
+    ],
+    [
+     4.45,
+     -0.7,
+     0.92
+    ]
+   ],
+   "at": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Travelling magnetic field",
+   "aliases": [
+    "magnetic field",
+    "moving field",
+    "travelling field",
+    "traveling field",
+    "propulsion"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "gap",
+   "shape": "box",
+   "size": [
+    6.6,
+    0.1,
+    0.4
+   ],
+   "at": [
+    0.0,
+    -0.22,
+    0.92
+   ],
+   "material": "glow-blue",
+   "label": "Levitation gap",
+   "aliases": [
+    "gap",
+    "air gap",
+    "hover gap",
+    "levitation",
+    "one centimetre gap"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "magnets",
+   "shape": "box",
+   "size": [
+    6.6,
+    0.2,
+    0.42
+   ],
+   "at": [
+    0.0,
+    -0.38,
+    0.92
+   ],
+   "material": "plastic-red",
+   "label": "Levitation magnets",
+   "aliases": [
+    "magnets",
+    "lifting magnets",
+    "support magnets",
+    "electromagnets on the train",
+    "train magnets"
+   ]
+  },
+  {
+   "name": "guide-magnets",
+   "shape": "box",
+   "size": [
+    6.2,
+    0.22,
+    0.09
+   ],
+   "at": [
+    0.0,
+    0.25,
+    1.3
+   ],
+   "material": "plastic-blue",
+   "label": "Guidance magnets",
+   "aliases": [
+    "guide magnets",
+    "side magnets",
+    "lateral guidance"
+   ]
+  },
+  {
+   "name": "stator-far",
+   "shape": "box",
+   "size": [
+    9.0,
+    0.16,
+    0.45
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.84
+   ],
+   "material": "dark-steel",
+   "parent": "stator"
+  },
+  {
+   "name": "coils-far",
+   "shape": "helix",
+   "size": [
+    0.11,
+    8.8,
+    12
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.84
+   ],
+   "material": "copper",
+   "parent": "coils"
+  },
+  {
+   "name": "field-far",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -4.45,
+     -0.7,
+     -0.92
+    ],
+    [
+     4.45,
+     -0.7,
+     -0.92
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "field"
+  },
+  {
+   "name": "gap-far",
+   "shape": "box",
+   "size": [
+    6.6,
+    0.1,
+    0.4
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.84
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.12
+   },
+   "parent": "gap"
+  },
+  {
+   "name": "magnets-far",
+   "shape": "box",
+   "size": [
+    6.6,
+    0.2,
+    0.42
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.84
+   ],
+   "material": "plastic-red",
+   "parent": "magnets"
+  },
+  {
+   "name": "guide-magnets-far",
+   "shape": "box",
+   "size": [
+    6.2,
+    0.22,
+    0.09
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.6
+   ],
+   "material": "plastic-blue",
+   "parent": "guide-magnets"
+  },
+  {
+   "name": "body",
+   "shape": "capsule",
+   "size": [
+    0.95,
+    6.0
+   ],
+   "at": [
+    0.0,
+    1.65,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-white",
+   "label": "Train car",
+   "aliases": [
+    "car body",
+    "carriage",
+    "train body",
+    "vehicle",
+    "passenger car"
+   ]
+  },
+  {
+   "name": "windows",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.3,
+    0.06
+   ],
+   "at": [
+    0.25,
+    0.2,
+    0.91
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "body"
+  },
+  {
+   "name": "windows-far",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.3,
+    0.06
+   ],
+   "at": [
+    0.25,
+    0.2,
+    -0.91
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "body"
+  },
+  {
+   "name": "windscreen",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.06,
+    1.0
+   ],
+   "at": [
+    0.65,
+    -3.64,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "material": "plastic-black",
+   "parent": "body"
+  },
+  {
+   "name": "stripe",
+   "shape": "box",
+   "size": [
+    6.0,
+    0.14,
+    0.06
+   ],
+   "at": [
+    -0.35,
+    0.0,
+    0.88
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-blue",
+   "parent": "body"
+  },
+  {
+   "name": "floor",
+   "shape": "box",
+   "size": [
+    7.0,
+    0.12,
+    2.95
+   ],
+   "at": [
+    -0.95,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "body"
+  },
+  {
+   "name": "skirt",
+   "shape": "box",
+   "size": [
+    7.0,
+    1.25,
+    0.08
+   ],
+   "at": [
+    0.0,
+    0.05,
+    1.42
+   ],
+   "material": "glass",
+   "label": "Wraparound skirt",
+   "aliases": [
+    "skirt",
+    "magnet arms",
+    "wrap-around frame",
+    "chassis arms"
+   ]
+  },
+  {
+   "name": "lip",
+   "shape": "box",
+   "size": [
+    7.0,
+    0.12,
+    0.75
+   ],
+   "at": [
+    0.0,
+    -0.59,
+    -0.37
+   ],
+   "material": "dark-steel",
+   "parent": "skirt"
+  },
+  {
+   "name": "skirt-far",
+   "shape": "box",
+   "size": [
+    7.0,
+    1.25,
+    0.08
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.84
+   ],
+   "material": "glass",
+   "parent": "skirt"
+  },
+  {
+   "name": "lip-far",
+   "shape": "box",
+   "size": [
+    7.0,
+    0.12,
+    0.75
+   ],
+   "at": [
+    0.0,
+    -0.59,
+    -2.47
+   ],
+   "material": "dark-steel",
+   "parent": "skirt"
+  }
+ ]
+}

@@ -1,0 +1,586 @@
+{
+ "id": "propeller-plane",
+ "title": "Propeller plane",
+ "aliases": [
+  "airplane",
+  "plane",
+  "aeroplane",
+  "propeller plane",
+  "prop plane",
+  "light aircraft",
+  "small plane",
+  "light plane",
+  "aircraft"
+ ],
+ "parts": [
+  {
+   "name": "fuselage",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.08,
+     -3.7,
+     0
+    ],
+    [
+     0.25,
+     -3.0,
+     0
+    ],
+    [
+     0.45,
+     -1.6,
+     0
+    ],
+    [
+     0.6,
+     -0.4,
+     0
+    ],
+    [
+     0.65,
+     0.6,
+     0
+    ],
+    [
+     0.62,
+     1.5,
+     0
+    ],
+    [
+     0.56,
+     2.0,
+     0
+    ]
+   ],
+   "at": [
+    -0.41,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-white",
+   "label": "Fuselage",
+   "aliases": [
+    "body",
+    "plane body",
+    "hull"
+   ]
+  },
+  {
+   "name": "cowling",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.56,
+     2.0,
+     0
+    ],
+    [
+     0.53,
+     2.4,
+     0
+    ],
+    [
+     0.42,
+     2.7,
+     0
+    ],
+    [
+     0.3,
+     2.78,
+     0
+    ]
+   ],
+   "at": [
+    2.83,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-red",
+   "label": "Engine cowling",
+   "aliases": [
+    "cowling",
+    "cowl",
+    "engine cover",
+    "nose"
+   ]
+  },
+  {
+   "name": "engine",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.5,
+    0.7
+   ],
+   "at": [
+    2.74,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Engine",
+   "aliases": [
+    "piston engine",
+    "motor",
+    "aero engine"
+   ]
+  },
+  {
+   "name": "spinner",
+   "shape": "cone",
+   "size": [
+    0.28,
+    0.45
+   ],
+   "at": [
+    3.42,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "steel",
+   "label": "Propeller",
+   "aliases": [
+    "prop",
+    "airscrew",
+    "propeller blades",
+    "spinner",
+    "blades"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   }
+  },
+  {
+   "name": "blade",
+   "shape": "box",
+   "size": [
+    0.07,
+    2.2,
+    0.17
+   ],
+   "at": [
+    0.0,
+    -0.08,
+    0.0
+   ],
+   "rotate": [
+    -25.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "parent": "spinner"
+  },
+  {
+   "name": "windscreen",
+   "shape": "box",
+   "size": [
+    0.75,
+    0.05,
+    1.0
+   ],
+   "at": [
+    1.99,
+    0.57,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -38.0
+   ],
+   "material": "glass",
+   "label": "Cockpit",
+   "aliases": [
+    "cabin",
+    "windscreen",
+    "windshield",
+    "windows",
+    "cockpit windows"
+   ]
+  },
+  {
+   "name": "side-windows",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.38,
+    1.34
+   ],
+   "at": [
+    -0.622,
+    -0.828,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    38.0
+   ],
+   "material": "glass",
+   "parent": "windscreen"
+  },
+  {
+   "name": "wing",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.12,
+    8.2
+   ],
+   "at": [
+    0.99,
+    0.68,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Wings",
+   "aliases": [
+    "wing",
+    "main wing",
+    "wing struts"
+   ]
+  },
+  {
+   "name": "strut",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.35,
+     -0.38,
+     0.5
+    ],
+    [
+     0.5,
+     0.62,
+     2.4
+    ]
+   ],
+   "at": [
+    -0.55,
+    -0.68,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "wing"
+  },
+  {
+   "name": "strut-far",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.35,
+     -0.38,
+     -0.5
+    ],
+    [
+     0.5,
+     0.62,
+     -2.4
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "strut"
+  },
+  {
+   "name": "aileron",
+   "shape": "box",
+   "size": [
+    0.32,
+    0.08,
+    2.4
+   ],
+   "at": [
+    0.08,
+    0.66,
+    2.75
+   ],
+   "material": "plastic-red",
+   "label": "Ailerons",
+   "aliases": [
+    "aileron",
+    "roll control"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "aileron-far",
+   "shape": "box",
+   "size": [
+    0.32,
+    0.08,
+    2.4
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -5.5
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.6,
+    "phase": 0.5
+   },
+   "parent": "aileron"
+  },
+  {
+   "name": "stabilizer",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.07,
+    3.0
+   ],
+   "at": [
+    -2.81,
+    0.12,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Horizontal stabilizer",
+   "aliases": [
+    "tailplane",
+    "stabilizer",
+    "horizontal tail"
+   ]
+  },
+  {
+   "name": "elevators",
+   "shape": "box",
+   "size": [
+    0.35,
+    0.06,
+    3.0
+   ],
+   "at": [
+    -3.44,
+    0.12,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Elevators",
+   "aliases": [
+    "elevator",
+    "pitch control"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.25,
+    "amount": 0.25
+   }
+  },
+  {
+   "name": "fin",
+   "shape": "box",
+   "size": [
+    1.1,
+    1.25,
+    0.07
+   ],
+   "at": [
+    -2.61,
+    0.8,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    25.0
+   ],
+   "material": "plastic-white",
+   "label": "Tail fin",
+   "aliases": [
+    "vertical stabilizer",
+    "fin",
+    "vertical tail"
+   ]
+  },
+  {
+   "name": "rudder",
+   "shape": "box",
+   "size": [
+    0.32,
+    1.2,
+    0.06
+   ],
+   "at": [
+    -3.25,
+    0.5,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    25.0
+   ],
+   "material": "plastic-red",
+   "label": "Rudder",
+   "aliases": [
+    "yaw control"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "landing-gear",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.2,
+     -1.15,
+     -1.0
+    ],
+    [
+     0.25,
+     -0.5,
+     -0.3
+    ],
+    [
+     0.25,
+     -0.5,
+     0.3
+    ],
+    [
+     0.2,
+     -1.15,
+     1.0
+    ]
+   ],
+   "at": [
+    0.44,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Landing gear",
+   "aliases": [
+    "undercarriage",
+    "wheels",
+    "gear",
+    "landing wheels",
+    "main wheels"
+   ]
+  },
+  {
+   "name": "wheel-0",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.16
+   ],
+   "at": [
+    0.2,
+    -1.2,
+    1.05
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "landing-gear"
+  },
+  {
+   "name": "wheel-1",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.16
+   ],
+   "at": [
+    0.2,
+    -1.2,
+    -1.05
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "landing-gear"
+  },
+  {
+   "name": "nose-leg",
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    0.75
+   ],
+   "at": [
+    2.15,
+    -0.8,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "landing-gear"
+  },
+  {
+   "name": "nose-wheel",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.14
+   ],
+   "at": [
+    2.15,
+    -1.23,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "landing-gear"
+  }
+ ]
+}

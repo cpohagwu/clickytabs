@@ -1,7 +1,7 @@
 /**
  * E2E: notes and models on the fake profile. The fake brain answers "[note]" with a note (a line, a formula, a
- * two-row table and a flow), "[model:<id>]" with that catalog model and two of its parts, and "[build]" with a build
- * whose three parts the fake codegen streams one by one (backend/src/clicky/capabilities/fake.py).
+ * two-row table and a flow), "[model:<id>]" with that catalog or library model and two of its parts, and "[build]"
+ * with a build whose three parts the fake codegen streams one by one (backend/src/clicky/capabilities/fake.py).
  *
  * CC_E2E_PREFABS=1 also shows every prefab in the real kit frame and saves test-results/prefabs-e2e/<id>.png.
  */
@@ -77,6 +77,21 @@ test('a catalog model shows at once, and its parts light up as they are named', 
   console.log(`directive -> drawn: cold ${Math.round(coldMs)} ms, warm ${Math.round(warmMs)} ms`);
   expect(coldMs).toBeLessThanOrEqual(600);
   expect(warmMs).toBeLessThanOrEqual(200);
+});
+
+test('a library model shows at once with all its parts, which light up as they are named', async ({ context, sw },
+  testInfo) => {
+  const { page, tabId, ui } = await open(context, sw);
+  await ask(page, ui, tabId, '[model:heart] how does the heart work?', { typingMs: 1_000 });
+  await expect.poll(async () => (await model(ui, tabId)).readyAtMs, { timeout: 15_000 }).not.toBeNull();
+  const shown = await model(ui, tabId);
+  expect(shown).toMatchObject({ open: true, prefab: 'heart', title: 'Human heart', status: 'shown' });
+  expect(shown.parts).toHaveLength(17);                           // all at once, not part by part like a build
+  expect(shown.readyAtMs! - shown.directiveAtMs!).toBeLessThanOrEqual(600);
+  await expect.poll(async () => (await model(ui, tabId)).named, { timeout: 10_000 })
+    .toEqual(['left-ventricle', 'right-ventricle']);
+  await page.waitForTimeout(1_200);
+  await page.screenshot({ path: testInfo.outputPath('heart.png') });
 });
 
 test('a build assembles part by part', async ({ context, sw }) => {

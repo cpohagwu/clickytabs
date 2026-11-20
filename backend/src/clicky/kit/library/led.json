@@ -1,0 +1,409 @@
+{
+ "id": "led",
+ "title": "LED (light-emitting diode)",
+ "aliases": [
+  "led",
+  "light emitting diode",
+  "light-emitting diode",
+  "led light",
+  "indicator led",
+  "5mm led"
+ ],
+ "parts": [
+  {
+   "name": "epoxy-lens",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0,
+     -1.0,
+     0
+    ],
+    [
+     1.48,
+     -1.0,
+     0
+    ],
+    [
+     1.48,
+     -0.78,
+     0
+    ],
+    [
+     1.26,
+     -0.78,
+     0
+    ],
+    [
+     1.26,
+     0.6,
+     0
+    ],
+    [
+     1.25,
+     1.35,
+     0
+    ],
+    [
+     1.175,
+     1.778,
+     0
+    ],
+    [
+     0.958,
+     2.153,
+     0
+    ],
+    [
+     0.625,
+     2.433,
+     0
+    ],
+    [
+     0.324,
+     2.557,
+     0
+    ],
+    [
+     0.0,
+     2.6,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    0.8,
+    0
+   ],
+   "material": "glass",
+   "label": "Epoxy lens",
+   "aliases": [
+    "lens",
+    "epoxy",
+    "epoxy case",
+    "epoxy dome",
+    "dome",
+    "plastic lens",
+    "package",
+    "casing"
+   ]
+  },
+  {
+   "name": "anode-lead",
+   "shape": "tube",
+   "size": [
+    0.075
+   ],
+   "points": [
+    [
+     0.55,
+     -4.3,
+     0
+    ],
+    [
+     0.55,
+     -2.5,
+     0
+    ],
+    [
+     0.55,
+     -0.9,
+     0
+    ]
+   ],
+   "material": "steel",
+   "label": "Anode lead",
+   "aliases": [
+    "anode",
+    "positive lead",
+    "positive leg",
+    "long leg",
+    "longer leg",
+    "anode leg",
+    "plus lead"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "anode-post",
+   "shape": "box",
+   "size": [
+    0.34,
+    1.45,
+    0.14
+   ],
+   "at": [
+    0.55,
+    -0.2,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "anode-lead"
+  },
+  {
+   "name": "cathode-lead",
+   "shape": "tube",
+   "size": [
+    0.075
+   ],
+   "points": [
+    [
+     -0.55,
+     -0.9,
+     0
+    ],
+    [
+     -0.55,
+     -2.2,
+     0
+    ],
+    [
+     -0.55,
+     -3.6,
+     0
+    ]
+   ],
+   "material": "steel",
+   "label": "Cathode lead",
+   "aliases": [
+    "cathode",
+    "negative lead",
+    "negative leg",
+    "short leg",
+    "shorter leg",
+    "cathode leg",
+    "minus lead",
+    "anvil",
+    "lead frame"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "anvil",
+   "shape": "box",
+   "size": [
+    0.8,
+    1.15,
+    0.14
+   ],
+   "at": [
+    -0.5,
+    -0.33,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cathode-lead"
+  },
+  {
+   "name": "reflector-cup",
+   "shape": "cone",
+   "size": [
+    0.44,
+    0.42
+   ],
+   "at": [
+    -0.45,
+    0.42,
+    0
+   ],
+   "rotate": [
+    180,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Reflector cup",
+   "aliases": [
+    "cup",
+    "reflector",
+    "reflective cup",
+    "reflective cavity",
+    "mirror cup"
+   ]
+  },
+  {
+   "name": "die",
+   "shape": "box",
+   "size": [
+    0.36,
+    0.16,
+    0.36
+   ],
+   "at": [
+    -0.45,
+    0.7,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Semiconductor die",
+   "aliases": [
+    "die",
+    "chip",
+    "led chip",
+    "semiconductor chip",
+    "semiconductor",
+    "p-n junction",
+    "pn junction",
+    "junction",
+    "diode chip"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.9,
+    "amount": 0.4
+   }
+  },
+  {
+   "name": "bond-wire",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -0.45,
+     0.78,
+     0
+    ],
+    [
+     -0.2,
+     1.25,
+     0
+    ],
+    [
+     0.25,
+     1.15,
+     0
+    ],
+    [
+     0.55,
+     0.55,
+     0
+    ]
+   ],
+   "material": "brass",
+   "label": "Bond wire",
+   "aliases": [
+    "gold wire",
+    "whisker",
+    "wire bond",
+    "bonding wire",
+    "fine wire"
+   ]
+  },
+  {
+   "name": "light",
+   "shape": "arrow",
+   "size": [
+    1.1
+   ],
+   "at": [
+    0,
+    3.35,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Light",
+   "aliases": [
+    "emitted light",
+    "light output",
+    "photons",
+    "glow",
+    "light rays",
+    "beam"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "light-left",
+   "shape": "arrow",
+   "size": [
+    1.0
+   ],
+   "at": [
+    -0.95,
+    -0.3,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    28.0
+   ],
+   "material": "glow-orange",
+   "parent": "light"
+  },
+  {
+   "name": "light-right",
+   "shape": "arrow",
+   "size": [
+    1.0
+   ],
+   "at": [
+    0.95,
+    -0.3,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -28.0
+   ],
+   "material": "glow-orange",
+   "parent": "light"
+  },
+  {
+   "name": "light-front",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    0.8
+   ],
+   "rotate": [
+    30.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "light"
+  },
+  {
+   "name": "flat-edge",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.22,
+    1.2
+   ],
+   "at": [
+    -1.45,
+    -0.89,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Flat edge",
+   "aliases": [
+    "flat spot",
+    "cathode mark",
+    "flat side"
+   ]
+  }
+ ]
+}

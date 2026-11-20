@@ -1,0 +1,646 @@
+{
+ "id": "diesel-engine",
+ "title": "Diesel engine",
+ "aliases": [
+  "diesel",
+  "diesel motor",
+  "compression ignition engine",
+  "ci engine",
+  "truck engine"
+ ],
+ "parts": [
+  {
+   "name": "crankcase",
+   "shape": "box",
+   "size": [
+    3.0,
+    1.9,
+    2.4
+   ],
+   "at": [
+    0,
+    -2.3,
+    0
+   ],
+   "material": "glass",
+   "label": "Crankcase",
+   "aliases": [
+    "engine block",
+    "block",
+    "sump",
+    "oil pan"
+   ]
+  },
+  {
+   "name": "sump",
+   "shape": "box",
+   "size": [
+    2.8,
+    0.35,
+    2.2
+   ],
+   "at": [
+    0.0,
+    -1.12,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "crankcase"
+  },
+  {
+   "name": "cylinder",
+   "shape": "cylinder",
+   "size": [
+    1.05,
+    2.35
+   ],
+   "at": [
+    0,
+    -0.075,
+    0
+   ],
+   "material": "glass",
+   "label": "Cylinder",
+   "aliases": [
+    "cylinder bore",
+    "bore",
+    "cylinder wall",
+    "liner"
+   ]
+  },
+  {
+   "name": "cylinder-head",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.9,
+    2.4
+   ],
+   "at": [
+    0,
+    1.55,
+    0
+   ],
+   "material": "glass",
+   "label": "Cylinder head",
+   "aliases": [
+    "head",
+    "combustion chamber"
+   ]
+  },
+  {
+   "name": "piston",
+   "shape": "cylinder",
+   "size": [
+    1.0,
+    1.0
+   ],
+   "at": [
+    0,
+    -0.05,
+    0
+   ],
+   "material": "steel",
+   "label": "Piston",
+   "aliases": [
+    "piston crown",
+    "piston bowl"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.45
+   }
+  },
+  {
+   "name": "ring-0",
+   "shape": "torus",
+   "size": [
+    1.0,
+    0.03
+   ],
+   "at": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "piston"
+  },
+  {
+   "name": "ring-1",
+   "shape": "torus",
+   "size": [
+    1.0,
+    0.03
+   ],
+   "at": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "piston"
+  },
+  {
+   "name": "piston-bowl",
+   "shape": "cylinder",
+   "size": [
+    0.45,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.51,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "piston"
+  },
+  {
+   "name": "gudgeon-pin",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    1.4
+   ],
+   "at": [
+    0.0,
+    -0.2,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "piston"
+  },
+  {
+   "name": "connecting-rod",
+   "shape": "box",
+   "size": [
+    0.28,
+    2.05,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -1.23,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Connecting rod",
+   "aliases": [
+    "con rod",
+    "conrod",
+    "rod"
+   ],
+   "parent": "piston"
+  },
+  {
+   "name": "crankshaft",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    2.8
+   ],
+   "at": [
+    0,
+    -2.3,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Crankshaft",
+   "aliases": [
+    "crank",
+    "crank shaft",
+    "crank pin"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "web-0",
+   "shape": "cylinder",
+   "size": [
+    0.72,
+    0.2
+   ],
+   "at": [
+    0.0,
+    0.33,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "crankshaft"
+  },
+  {
+   "name": "web-1",
+   "shape": "cylinder",
+   "size": [
+    0.72,
+    0.2
+   ],
+   "at": [
+    0.0,
+    -0.33,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "crankshaft"
+  },
+  {
+   "name": "crank-pin",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.5
+   ],
+   "at": [
+    0.45,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "crankshaft"
+  },
+  {
+   "name": "fuel-injector",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    1.65
+   ],
+   "at": [
+    0,
+    1.88,
+    0
+   ],
+   "material": "brass",
+   "label": "Fuel injector",
+   "aliases": [
+    "injector",
+    "injector nozzle",
+    "nozzle",
+    "fuel spray"
+   ]
+  },
+  {
+   "name": "fuel-line",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0,
+     2.7,
+     0
+    ],
+    [
+     0.25,
+     2.95,
+     0
+    ],
+    [
+     0.9,
+     3.0,
+     0.1
+    ],
+    [
+     1.5,
+     2.85,
+     0.3
+    ],
+    [
+     1.85,
+     2.75,
+     0.5
+    ]
+   ],
+   "material": "copper",
+   "label": "Fuel line",
+   "aliases": [
+    "fuel pipe",
+    "high pressure line",
+    "fuel rail",
+    "fuel",
+    "diesel fuel"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "fuel-rail",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    2.0
+   ],
+   "at": [
+    1.9,
+    2.75,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "fuel-line"
+  },
+  {
+   "name": "glow-plug",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.3,
+     1.08,
+     0.55
+    ],
+    [
+     0.65,
+     1.75,
+     0.8
+    ],
+    [
+     0.95,
+     2.3,
+     1.0
+    ]
+   ],
+   "material": "steel",
+   "label": "Glow plug",
+   "aliases": [
+    "glowplug",
+    "heater plug",
+    "starting aid"
+   ]
+  },
+  {
+   "name": "glow-tip",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    0.3,
+    1.06,
+    0.55
+   ],
+   "material": "glow-orange",
+   "parent": "glow-plug"
+  },
+  {
+   "name": "combustion",
+   "shape": "cylinder",
+   "size": [
+    0.92,
+    0.16
+   ],
+   "at": [
+    0,
+    1.0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Combustion",
+   "aliases": [
+    "ignition",
+    "burning fuel",
+    "explosion",
+    "power stroke",
+    "compression"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4166666666666667,
+    "amount": 0.8
+   }
+  },
+  {
+   "name": "intake-valve",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    1.5
+   ],
+   "at": [
+    -0.55,
+    1.74,
+    0
+   ],
+   "rotate": [
+    180,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Intake valve",
+   "aliases": [
+    "inlet valve",
+    "intake"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 0.06
+   }
+  },
+  {
+   "name": "intake-valve-head",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.07
+   ],
+   "at": [
+    0.0,
+    0.72,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "intake-valve"
+  },
+  {
+   "name": "intake-valve-spring",
+   "shape": "helix",
+   "size": [
+    0.16,
+    0.45,
+    5
+   ],
+   "at": [
+    0.0,
+    -0.54,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "intake-valve"
+  },
+  {
+   "name": "exhaust-valve",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    1.5
+   ],
+   "at": [
+    0.55,
+    1.74,
+    0
+   ],
+   "material": "steel",
+   "label": "Exhaust valve",
+   "aliases": [
+    "outlet valve"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 0.06
+   }
+  },
+  {
+   "name": "exhaust-valve-head",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.07
+   ],
+   "at": [
+    0.0,
+    -0.72,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "exhaust-valve"
+  },
+  {
+   "name": "exhaust-valve-spring",
+   "shape": "helix",
+   "size": [
+    0.16,
+    0.45,
+    5
+   ],
+   "at": [
+    0.0,
+    0.54,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "exhaust-valve"
+  },
+  {
+   "name": "air-intake",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -3.1,
+     1.65,
+     0
+    ],
+    [
+     -1.7,
+     1.65,
+     0
+    ],
+    [
+     -0.9,
+     1.4,
+     0
+    ],
+    [
+     -0.6,
+     1.2,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Air intake",
+   "aliases": [
+    "intake port",
+    "inlet port",
+    "fresh air",
+    "air"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "exhaust",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.6,
+     1.2,
+     0
+    ],
+    [
+     0.9,
+     1.4,
+     0
+    ],
+    [
+     1.7,
+     1.65,
+     0
+    ],
+    [
+     3.1,
+     1.65,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Exhaust",
+   "aliases": [
+    "exhaust port",
+    "exhaust gas",
+    "exhaust gases"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  }
+ ]
+}
