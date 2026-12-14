@@ -158,6 +158,8 @@ class OllamaChat:
         }
         if self.options.format is not None:
             body["format"] = self.options.format
+        if req.json_schema is not None:               # structured output (the tab agent's action)
+            body["format"] = req.json_schema
         return body
 
     async def stream(self, req: ChatRequest) -> AsyncIterator[ChatEvent]:

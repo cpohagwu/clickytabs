@@ -1,4 +1,4 @@
-"""Export the wire-protocol + worker-IPC JSON Schema.
+"""Export the wire-protocol JSON Schema.
 
     uv run python -m clicky.protocol.export          # write backend/protocol.schema.json
     uv run python -m clicky.protocol.export --check  # exit 1 if the committed file is stale (drift gate)
@@ -16,7 +16,6 @@ from typing import Any
 from pydantic import BaseModel
 
 from clicky.protocol.events import ClientEvent, ServerEvent
-from clicky.protocol.worker_ipc import WorkerCommand, WorkerEvent
 
 SCHEMA_PATH = Path(__file__).resolve().parents[3] / "protocol.schema.json"
 _DISCRIMINATORS = ("type", "kind")
@@ -27,8 +26,6 @@ class ClickyTabsProtocol(BaseModel):
 
     client: ClientEvent
     server: ServerEvent
-    worker_command: WorkerCommand
-    worker_event: WorkerEvent
 
 
 def build_schema() -> dict[str, Any]:

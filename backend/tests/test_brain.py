@@ -137,11 +137,10 @@ def test_task_requests_are_validated_not_trusted() -> None:
     validator = DirectiveValidator(PAGE, "image_px")
     task = validator.block(RawBlock(0, "task", {"start_url": "https://shop.example/cart", "session": "yes"},
                                     " Order  more milk "))
-    assert task == TaskRequest(goal="Order more milk", start_url="https://shop.example/cart", session=True,
-                               cross_site=True)
+    assert task == TaskRequest(goal="Order more milk", start_url="https://shop.example/cart", cross_site=True)
     assert validator.block(RawBlock(0, "task", {"start_url": "javascript:alert(1)"}, "Do it now")) is None
     same = validator.block(RawBlock(0, "task", {"start_url": "https://www.docs.example/x"}, "Open the guide"))
-    assert isinstance(same, TaskRequest) and not same.cross_site and not same.session
+    assert isinstance(same, TaskRequest) and not same.cross_site      # an old session attribute is ignored
 
 
 def test_directives_ride_with_the_sentence_that_names_their_target() -> None:

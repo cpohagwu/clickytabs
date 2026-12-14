@@ -10,6 +10,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
 
+from clicky.protocol.agent import COMMAND_ID_PATTERN, AgentCommandBody, AgentError, Observation
 from clicky.protocol.kit import MAX_PARTS, PartSpec
 from clicky.protocol.page import PageBudget, PageContext
 
@@ -233,6 +234,8 @@ class ConsentResponse(Event):
     decision: Literal["allow_once", "always", "deny"]
     sites: list[Annotated[str, Field(pattern=SITE_PATTERN, max_length=253)]] = Field(default_factory=list)
     tab_url: str | None = Field(default=None, max_length=4096)    # where the task starts when it names no URL
+    tab_id: int | None = Field(default=None, ge=0)                 # the task tab (the one asked from, or a new one)
+    reason: Literal["no_site"] | None = None      # refused without asking: no website to act on, and no start URL
 
     @field_validator("sites")
     @classmethod
@@ -240,46 +243,6 @@ class ConsentResponse(Event):
         if len(sites) > 4:                  # the tab's site and the task's (a list keeps the schema simple)
             raise ValueError("at most 4 sites")
         return sites
-
-
-class CookieRecord(Event):
-    name: str
-    value: str
-    domain: str
-    path: str = "/"
-    expires: float | None = None        # unix seconds; None = session cookie
-    http_only: bool = False
-    secure: bool = False
-    same_site: Literal["Strict", "Lax", "None"] | None = None
-    host_only: bool = False
-    partition_key: str | None = None    # top-level site for partitioned (CHIPS) cookies
-
-
-class OriginStorage(Event):
-    origin: str
-    local_storage: dict[str, str] = Field(default_factory=dict)
-
-
-class SessionBundle(Event):
-    """The user's login for the task's site, collected by the extension after consent: cookies of the tab's
-    registrable domain only, plus the tab origin's localStorage."""
-
-    type: Literal["session.bundle"] = "session.bundle"
-    task_id: str = Field(pattern=TASK_ID_PATTERN)
-    site: str = Field(pattern=SITE_PATTERN, max_length=253)
-    cookies: list[CookieRecord] = Field(default_factory=list, max_length=500)
-    origins: list[OriginStorage] = Field(default_factory=list)
-    user_agent: str | None = None
-    locale: str | None = None
-    timezone: str | None = None
-    viewport: tuple[int, int] | None = None
-
-    @field_validator("origins")
-    @classmethod
-    def _few_origins(cls, origins: list[OriginStorage]) -> list[OriginStorage]:
-        if len(origins) > 4:
-            raise ValueError("at most 4 origins")
-        return origins
 
 
 class TaskConfirmResponse(Event):
@@ -293,6 +256,29 @@ class TaskConfirmResponse(Event):
 class TaskCancel(Event):
     type: Literal["task.cancel"] = "task.cancel"
     task_id: str = Field(pattern=TASK_ID_PATTERN)
+
+
+class AgentResult(Event):
+    """What one agent.command did, and the page afterwards (protocol/agent.py). `host` names the site a
+    site_not_allowed / left_approved_sites error is about (the host only, never the URL)."""
+
+    type: Literal["agent.result"] = "agent.result"
+    task_id: str = Field(pattern=TASK_ID_PATTERN)
+    command_id: str = Field(pattern=COMMAND_ID_PATTERN)
+    ok: bool
+    error: AgentError | None = None
+    detail: str | None = Field(default=None, max_length=300)
+    host: str | None = Field(default=None, max_length=253)
+    observation: Observation | None = None
+
+
+class TaskSiteResponse(Event):
+    """The user's answer to task.site.request (one more site for a running task)."""
+
+    type: Literal["task.site.response"] = "task.site.response"
+    task_id: str = Field(pattern=TASK_ID_PATTERN)
+    site: str = Field(pattern=SITE_PATTERN, max_length=253)
+    allowed: bool
 
 
 class ConversationReset(Event):
@@ -348,7 +334,8 @@ class ConfigSet(Event):
 
 ClientEvent = Annotated[
     Hello | Ping | TurnStart | TurnCancel | AudioChunkEvent | AudioEnd | PlaybackEvent | SceneResult
-    | ConsentResponse | SessionBundle | TaskConfirmResponse | TaskCancel | ConversationReset | ConfigGet | ConfigSet,
+    | ConsentResponse | TaskConfirmResponse | TaskCancel | AgentResult | TaskSiteResponse
+    | ConversationReset | ConfigGet | ConfigSet,
     Field(discriminator="type"),
 ]
 
@@ -531,15 +518,14 @@ class ModelFailed(Event):
 
 
 class ConsentRequest(Event):
-    """The brain proposed a browser task: ask the user. The extension works out the sites itself (cookie scope =
-    the registrable domain of the turn's real tab; a start URL on another site makes the task cross-site)."""
+    """The brain proposed a browser task: ask the user. The extension works out the sites itself (the registrable
+    domain of the turn's real tab; a start URL on another site makes the task cross-site)."""
 
     type: Literal["consent.request"] = "consent.request"
     turn_id: str
     task_id: str
     goal: str
     start_url: str | None = None        # validated http(s); None = start on the user's tab
-    session: bool = True                # the task wants the user's login on the tab's site
 
 
 class TaskStarted(Event):
@@ -547,7 +533,6 @@ class TaskStarted(Event):
     task_id: str
     goal: str
     sites: list[str] = Field(default_factory=list)
-    cookies: int = 0                    # how many of the user's cookies the agent's browser got
 
 
 class TaskStep(Event):
@@ -564,6 +549,23 @@ class TaskConfirmRequest(Event):
     task_id: str
     request_id: str
     question: str
+
+
+class AgentCommand(Event):
+    """One step of a running task for the extension's executor to perform in the user's tab."""
+
+    type: Literal["agent.command"] = "agent.command"
+    task_id: str = Field(pattern=TASK_ID_PATTERN)
+    command_id: str = Field(pattern=COMMAND_ID_PATTERN)
+    command: AgentCommandBody
+
+
+class TaskSiteRequest(Event):
+    """A running task needs one more site: ask the user (the extension's consent window, "add a site")."""
+
+    type: Literal["task.site.request"] = "task.site.request"
+    task_id: str = Field(pattern=TASK_ID_PATTERN)
+    site: str = Field(pattern=SITE_PATTERN, max_length=253)
 
 
 class TaskDone(Event):
@@ -634,7 +636,8 @@ ServerEvent = Annotated[
     | TranscriptPartial | TranscriptFinal | SpeechSegment | SpeechAudio | SpeechSegmentEnd | VisualDirectiveEvent
     | SceneBuilding | SceneRender | SceneFailed | ModelBuilding | ModelPart | ModelDone | ModelFailed
     | ConsentRequest
-    | TaskStarted | TaskStep | TaskConfirmRequest | TaskDone | SetupProgress | ConversationStarted | ConfigState,
+    | TaskStarted | TaskStep | TaskConfirmRequest | TaskDone | AgentCommand | TaskSiteRequest | SetupProgress
+    | ConversationStarted | ConfigState,
     Field(discriminator="type"),
 ]
 

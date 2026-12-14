@@ -26,7 +26,6 @@ jobs:
       - run: uv run --no-sync pytest -q
       - run: uv run --no-sync python -m clicky.protocol.export --check
       - run: uv run --no-sync python -m clicky.kit.export --check
-      - run: uv lock --check --directory automation-worker
 
   extension:
     runs-on: ubuntu-latest

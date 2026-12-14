@@ -9,11 +9,15 @@ text change the script, so e2e tests can drive edge cases through the real UI:
 - `[page]`     describes the page context that arrived
 - `[point]`    points at the page's first button or link with a <point/> tag split across deltas
 - `[history]`  says how many earlier turns the request carried
-- `[task]`     proposes a browser task (session="yes") with the rest of the message as its goal
+- `[task]`     proposes a browser task with the rest of the message as its goal
 - `[scene]`, `[scene:svg]`, `[scene:html|A title]`  asks for a scene of that kind (default three) with a <scene> tag
                whose brief is the rest of the message (the scene eval drives real codegen models this way); as the
                codegen model (purpose "codegen") it writes a small working scene of the requested kind, or - with
                `[broken]` in the brief - code that fails at runtime until the repair turn
+
+As the tab agent's model (purpose "agent") it plays a shopping run, one JSON action per request, from the newest
+page and its own step history: type "blue mug" in the search box, click "Add to cart", ask before ordering, click
+"Place order" when the user said yes, then report (FAKE_AGENT_STEPS; the e2e shop fixture has those elements).
 """
 
 from __future__ import annotations
@@ -29,7 +33,6 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from clicky.capabilities.base import (
-    AgentLLMConfigOut,
     AudioChunk,
     ChatEvent,
     ChatRequest,
@@ -50,7 +53,6 @@ from clicky.capabilities.base import (
     UtteranceEnd,
 )
 from clicky.capabilities.options import (
-    FakeAgentOptions,
     FakeChatOptions,
     FakeEmbedOptions,
     FakeSTTOptions,
@@ -237,6 +239,50 @@ FAKE_BUILD_PARTS = (
 )
 
 
+_STEP_LINE = re.compile(r"^\d+\. (\w+)[^\n]*-> ([^\n]*)$", re.MULTILINE)
+
+
+def _agent_reply(req: ChatRequest) -> str:
+    """The fake tab agent's next action (see the module docstring)."""
+    import json
+
+    text = _last_user_text(req)
+    elements = _ELEMENT_LINE.findall(text)
+    steps = _STEP_LINE.findall(text)
+    done = [name for name, _outcome in steps]
+
+    def find(*words: str) -> str | None:
+        return next((ref for ref, role, name in elements
+                     if any(w in name.lower() or w == role for w in words)), None)
+
+    def reply(**action: object) -> str:
+        return json.dumps(action)
+
+    if "type" not in done:
+        ref = find("searchbox", "search")
+        if ref:
+            return reply(why="Searching the shop for the blue mug", action="type", ref=ref, text="blue mug")
+    if done.count("click") == 0:
+        ref = find("add to cart")
+        if ref is None:
+            return reply(why="I couldn't find the mug", action="done", success=False,
+                         summary="I couldn't find an Add to cart button for the Blue Mug.")
+        return reply(why="Adding the Blue Mug to the cart", action="click", ref=ref)
+    if "ask_user" not in done:
+        return reply(why="Checking with you before ordering", action="ask_user",
+                     question="Place the order for the Blue Mug, $12.00?")
+    said_yes = any(name == "ask_user" and outcome.startswith("the user said yes") for name, outcome in steps)
+    if said_yes and done.count("click") == 1:
+        ref = find("place order")
+        if ref:
+            return reply(why="Placing the order", action="click", ref=ref)
+    if said_yes:
+        return reply(why="Finished", action="done", success=True,
+                     summary="I added the Blue Mug to your cart and placed the order for $12.00.")
+    return reply(why="Finished", action="done", success=True,
+                 summary="I added the Blue Mug to your cart and didn't order it, as you asked.")
+
+
 def _is_build(req: ChatRequest) -> bool:
     first = " ".join(p.text for p in req.messages[0].parts if isinstance(p, TextPart)) if req.messages else ""
     return "Describe the model now" in first
@@ -297,6 +343,8 @@ class FakeChat(_FakeBase):
         text = _last_user_text(req)
         if opts.deltas is not None:
             return _Script(opts.deltas, opts.delay_s, opts.fail_at, opts.stop_reason)
+        if req.purpose == "agent":                          # the tab agent: one JSON action
+            return _Script((_agent_reply(req),), opts.delay_s, opts.fail_at, opts.stop_reason)
         if req.purpose == "codegen" and _is_build(req):     # one part per delta, so they arrive one by one
             return _Script(tuple(f"{line}\n" for line in FAKE_BUILD_PARTS), BUILD_LINE_DELAY_S, opts.fail_at,
                            opts.stop_reason)
@@ -311,7 +359,7 @@ class FakeChat(_FakeBase):
             return _Script(_words(reply), opts.delay_s, opts.fail_at, opts.stop_reason)
         if TASK_MARKER in text:
             goal = " ".join(_utterance(text).replace(TASK_MARKER, " ").split()) or "Add the item to the cart"
-            reply = f'On it. <task session="yes">{goal}</task> I will ask before anything you cannot undo.'
+            reply = f'On it. <task>{goal}</task> I will ask before anything you cannot undo.'
             return _Script(_words(reply), opts.delay_s, opts.fail_at, opts.stop_reason)
         if (scene := SCENE_MARKER.search(text)) is not None:
             return _Script(_words(_scene_reply(scene, text)), opts.delay_s, opts.fail_at, opts.stop_reason)
@@ -366,14 +414,6 @@ class FakeChat(_FakeBase):
 # ------------------------------------------------------------------------------------------------- agent LLM
 
 
-class FakeAgentLLM(_FakeBase):
-    def __init__(self, spec: ProviderSpec, *, model: str | None = None, options: FakeAgentOptions | None = None,
-                 context: ProviderContext | None = None) -> None:
-        super().__init__(spec, model=model, context=context)
-        self.options = options or FakeAgentOptions()
-
-    def worker_config(self) -> AgentLLMConfigOut:
-        return AgentLLMConfigOut(provider="fake", model=self.model)
 
 
 # ------------------------------------------------------------------------------------------------------ speech

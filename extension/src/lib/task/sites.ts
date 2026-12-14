@@ -1,14 +1,12 @@
 /**
- * Sites, cookies and consent grants for browser tasks. Pure (no extension APIs), so it is unit-tested.
+ * Sites and consent grants for browser tasks. Pure (no extension APIs), so it is unit-tested.
  *
  * A "site" is a registrable domain from the Public Suffix List (tldts, private domains included: two github.io
- * pages are different sites). The cookie scope of a task is always the site of the user's real tab, worked out here
- * from the tab URL the service worker reads from Chrome - never from anything the model wrote. A task whose start URL
- * is on another site is cross-site: it always asks, and can never be granted "Always".
+ * pages are different sites). The sites a task may act on are worked out here from the tab URL the service worker
+ * reads from Chrome and the start URL - never from anything else the model wrote. A task whose start URL is on another
+ * site is cross-site: it always asks, and can never be granted "Always".
  */
 import { getDomain } from 'tldts';
-
-import type { CookieRecord } from '../protocol.gen';
 
 export function siteOf(url: string | null | undefined): string | null {
   if (!url) return null;
@@ -29,7 +27,7 @@ export function hostInSite(host: string, site: string): boolean {
 }
 
 export interface TaskSites {
-  /** The site of the user's tab: the only site whose cookies may be shared. */
+  /** The site of the user's tab (or, for a task opened in a new tab, of its start URL). */
   tabSite: string;
   /** Where the task acts (the start URL's site, or the tab's). */
   taskSite: string;
@@ -48,52 +46,14 @@ export function taskSites(tabUrl: string | null | undefined, startUrl: string | 
   return { tabSite, taskSite, crossSite, sites: crossSite ? [tabSite, taskSite] : [tabSite] };
 }
 
-// ------------------------------------------------------------------------------------------------------ cookies
-
-/** The fields of chrome.cookies.Cookie this module reads. */
-export interface ChromeCookie {
-  name: string;
-  value: string;
-  domain: string;
-  path: string;
-  expirationDate?: number;
-  httpOnly: boolean;
-  secure: boolean;
-  sameSite: 'no_restriction' | 'lax' | 'strict' | 'unspecified';
-  hostOnly: boolean;
-  session: boolean;
-  partitionKey?: { topLevelSite?: string };
-}
-
-const SAME_SITE: Record<ChromeCookie['sameSite'], CookieRecord['same_site']> = {
-  no_restriction: 'None', lax: 'Lax', strict: 'Strict', unspecified: null,
-};
-
-/** Chrome cookies -> the wire form, keeping only the site's own (and dropping duplicates). */
-export function toCookieRecords(cookies: ChromeCookie[], site: string): CookieRecord[] {
-  const seen = new Set<string>();
-  const records: CookieRecord[] = [];
-  for (const cookie of cookies) {
-    if (!hostInSite(cookie.domain, site)) continue;
-    const key = `${cookie.name}|${cookie.domain}|${cookie.path}|${cookie.partitionKey?.topLevelSite ?? ''}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    records.push({
-      name: cookie.name, value: cookie.value, domain: cookie.domain, path: cookie.path || '/',
-      expires: cookie.session || cookie.expirationDate === undefined ? null : cookie.expirationDate,
-      http_only: cookie.httpOnly, secure: cookie.secure, same_site: SAME_SITE[cookie.sameSite] ?? null,
-      host_only: cookie.hostOnly, partition_key: cookie.partitionKey?.topLevelSite ?? null,
-    });
-  }
-  return records.slice(0, 500);
-}
-
 // ------------------------------------------------------------------------------------------------------ grants
 
 export const GRANTS_KEY = 'taskGrants';
 
-/** "Always allow" choices: site -> whether the login may be shared. Same-site tasks only. */
-/** `at`: when the user chose "Always"; `used`: the last task it let start without asking. */
+/**
+ * "Always allow" choices, same-site tasks only. `at`: when the user chose "Always"; `used`: the last task it let start
+ * without asking. `session` is kept from the time tasks ran in a separate browser (true for every grant now).
+ */
 export type Grants = Record<string, { session: boolean; at: number; used?: number }>;
 
 /** A grant lapses 90 days after it was last used (or given, if never used). */
@@ -124,4 +84,26 @@ export function grantCovers(grants: Grants, sites: TaskSites, wantsSession: bool
   if (sites.crossSite) return false;
   const grant = grants[sites.tabSite];
   return grant !== undefined && (grant.session || !wantsSession);
+}
+
+/**
+ * Grants given before the tab agent were for a separate browser holding a copy of the login; the agent now acts in
+ * the user's own tab, so they are cleared once (this flag in storage.local says it happened).
+ */
+export const GRANTS_RESET_KEY = 'taskGrantsReset';
+export const GRANTS_RESET_VERSION = 'tab-agent';
+
+export interface GrantStore {
+  get(key: string): Promise<Record<string, unknown>>;
+  set(items: Record<string, unknown>): Promise<void>;
+  remove(key: string): Promise<void>;
+}
+
+/** Clears the old grants once; true when it cleared them now. */
+export async function migrateGrants(store: GrantStore): Promise<boolean> {
+  const stored = await store.get(GRANTS_RESET_KEY);
+  if (stored[GRANTS_RESET_KEY] === GRANTS_RESET_VERSION) return false;
+  await store.remove(GRANTS_KEY);
+  await store.set({ [GRANTS_RESET_KEY]: GRANTS_RESET_VERSION });
+  return true;
 }

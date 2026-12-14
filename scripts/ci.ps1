@@ -3,7 +3,7 @@
   Everything CI checks, in order, stopping at the first failure.
 
 .DESCRIPTION
-  Backend: locked install, lint, tests, protocol schema, kit catalog, worker lock. Extension: locked install, generated types,
+  Backend: locked install, lint, tests, protocol schema, kit catalog. Extension: locked install, generated types,
   type check, unit tests, build, manifest, then the Playwright suite against `clicky serve` on the
   fake profile (no models, no keys). Run it from a clean checkout to reproduce CI:
 
@@ -38,7 +38,6 @@ try {
   Step 'backend: tests' { uv run --no-sync pytest -q }
   Step 'backend: protocol schema is current' { uv run --no-sync python -m clicky.protocol.export --check }
   Step 'backend: kit catalog is current' { uv run --no-sync python -m clicky.kit.export --check }
-  Step 'worker: lock file is current' { uv lock --check --directory automation-worker }
 } finally {
   Pop-Location
 }

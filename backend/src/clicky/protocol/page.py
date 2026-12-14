@@ -15,6 +15,8 @@ MAX_TEXT_CHARS = 20_000
 MAX_NAME_CHARS = 200
 MAX_SELECTION_CHARS = 4_000
 MAX_STATES = 10
+ELEMENT_ID_PATTERN = r"^e[1-9][0-9]{0,3}$"
+MAX_TABS = 20
 MAX_SCREENSHOT_B64_CHARS = 6_000_000      # ~4.5 MB of image bytes; budgets produce a few hundred KB
 
 ElementState = Literal[
@@ -42,7 +44,7 @@ class Screenshot(_Model):
 
 
 class ElementMark(_Model):
-    id: str = Field(pattern=r"^e[1-9][0-9]{0,3}$")   # "e1".."eN", stable for the turn
+    id: str = Field(pattern=ELEMENT_ID_PATTERN)   # "e1".."eN", stable for the turn
     role: str = Field(max_length=40)                  # ARIA role or tag-derived role
     name: str = Field(default="", max_length=MAX_NAME_CHARS)  # accessible name; never an input's value
     tag: str = Field(default="", max_length=40)
@@ -86,6 +88,15 @@ class OpenModel(_Model):
     title: str = Field(default="", max_length=80)
 
 
+class TabRef(_Model):
+    """One of the tabs in ClickyTabs' tab group (or a task's tabs), so the brain can talk about open tabs."""
+
+    tab_id: int = Field(ge=0)
+    url: str = Field(max_length=4096)              # redacted like the page URL
+    title: str = Field(default="", max_length=200)
+    active: bool = False
+
+
 class PageContext(_Model):
     url: str = Field(max_length=4096)
     title: str = Field(default="", max_length=500)
@@ -97,6 +108,14 @@ class PageContext(_Model):
     scene: OpenScene | None = None
     notes: list[OpenNote] = Field(default_factory=list)
     model: OpenModel | None = None
+    tabs: list[TabRef] = Field(default_factory=list)
+
+    @field_validator("tabs")
+    @classmethod
+    def _few_tabs(cls, value: list[TabRef]) -> list[TabRef]:
+        if len(value) > MAX_TABS:
+            raise ValueError(f"at most {MAX_TABS} tabs")
+        return value
 
     @field_validator("notes")
     @classmethod

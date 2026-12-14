@@ -183,6 +183,8 @@ class AnthropicChat:
         }
         if req.system:
             params["system"] = [{"type": "text", "text": req.system, "cache_control": {"type": "ephemeral"}}]
+        if req.json_schema is not None:               # structured output: the answer is JSON of this schema
+            params["output_config"]["format"] = {"type": "json_schema", "schema": req.json_schema}
         if self._fallbacks:
             params["fallbacks"] = "default"
             params["betas"] = [FALLBACK_BETA]

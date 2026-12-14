@@ -31,7 +31,9 @@ export default defineConfig({
     // pins one extension ID for dev, prod and e2e (not in the store build: the store assigns the ID)
     ...(mode === STORE_MODE ? {} : { key: readFileSync('keys/dev-public-key.b64', 'utf8').trim() }),
     minimum_chrome_version: '120',
-    permissions: ['activeTab', 'scripting', 'cookies', 'storage', 'offscreen', 'alarms', 'search'],
+    // debugger: the tab agent clicks and types in the user's tab with real input events; tabs and tabGroups: the
+    // tabs a task opens join a "ClickyTabs" group.
+    permissions: ['activeTab', 'scripting', 'storage', 'offscreen', 'alarms', 'search', 'debugger', 'tabs', 'tabGroups'],
     host_permissions: ['<all_urls>'],
     action: { default_title: APP_NAME },
     commands: {

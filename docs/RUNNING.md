@@ -2,7 +2,7 @@
 
 ClickyTabs has two parts, and you always run both:
 
-- **The backend** (`backend/`), a Python server that does the speech, the thinking and the browser tasks. It holds
+- **The backend** (`backend/`), a Python server that does the speech, the thinking and the decisions of the browser agent (the clicking itself happens in your Chrome tab). It holds
   your API keys and a pairing token, and listens on `ws://127.0.0.1:8765/v1/ws`.
 - **The extension** (`extension/`), which lives in Chrome. It only ever talks to *your* backend, paired with that
   token.
@@ -40,7 +40,7 @@ flowchart LR
 
 | Service | What it does |
 |---|---|
-| `backend` | The ClickyTabs server on `127.0.0.1:8765`, with the speech extras, the Claude SDK and the browser-task agent (headless Chromium) |
+| `backend` | The ClickyTabs server on `127.0.0.1:8765`, with the speech extras and the Claude SDK |
 | `ollama` | Its own Ollama for the local models; no published port, so an Ollama you already run is untouched |
 | `extension` | Builds the Chrome extension, copies it to `extension/dist`, and exits |
 
@@ -93,9 +93,8 @@ docker compose -f compose.yaml -f compose.gpu.yaml up -d --build
 **Data:** the models live in the `ollama-models` volume, and the token, settings and Kokoro files in `clicky-data`.
 `docker compose down` keeps both; `docker compose down -v` deletes them, and with them the token.
 
-**Browser tasks** run in a headless Chromium inside the container: you follow them in the tracker (each step has a
-screenshot), not in a window. That Chromium runs without its own sandbox, so the container is the boundary. For a
-visible browser with its sandbox, run the backend from source.
+**Browser tasks** work the same in Docker and from source: the backend only decides each step, and the extension acts
+in your own Chrome tab, so the image has no browser in it. You watch the task in the tab and in the tracker.
 
 ## 2. From source
 
@@ -108,7 +107,6 @@ stop it first (`docker compose down`): both use port 8765.
 ```bash
 cd backend
 uv sync --extra local --extra kokoro          # + --extra anthropic for Claude; --extra cloud for every paid SDK
-uv sync --directory automation-worker         # once, for browser tasks (installs browser-use)
 uv run clicky doctor                          # hardware, Ollama, models, keys: what will work
 uv run clicky models pull --profile local     # local models (several GB; skip for the cloud profile)
 uv run clicky serve                           # ws://127.0.0.1:8765/v1/ws
@@ -168,8 +166,8 @@ flowchart LR
    `npm run build`), load it, and pair it with `wss://clicky.example.com/v1/ws` and the token. The extension refuses
    to send the token over plain `ws://` to anything but your own machine.
 
-**One backend is one person's assistant.** Anyone with its token can use it fully: your API keys, browser tasks with
-the cookies they hand over, and the conversation. Give each person their own backend, or share one only with people
+**One backend is one person's assistant.** Anyone with its token can use it fully: your API keys, browser tasks in
+the tabs you've paired, and the conversation. Give each person their own backend, or share one only with people
 you'd share your API keys with. Rotate the token (`docker compose exec backend clicky token rotate`) whenever someone
 should lose access.
 

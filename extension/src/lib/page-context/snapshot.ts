@@ -74,9 +74,9 @@ const INLINE = new Set(['A', 'SPAN', 'B', 'STRONG', 'EM', 'I', 'U', 'S', 'CODE',
   'SUP', 'TIME', 'Q', 'CITE', 'KBD', 'VAR', 'DFN', 'BDI', 'BDO', 'FONT']);
 const SECRET_PARAM = /token|secret|passw|auth|session|sig|key|code|ticket|otp|nonce/i;
 /** Inputs that show something the user typed (everything but buttons, toggles, pickers and hidden ones). */
-const NOT_TYPED = new Set(['button', 'submit', 'reset', 'image', 'checkbox', 'radio', 'range', 'color', 'file', 'hidden']);
+export const NOT_TYPED: ReadonlySet<string> = new Set(['button', 'submit', 'reset', 'image', 'checkbox', 'radio', 'range', 'color', 'file', 'hidden']);
 const MAX_FIELD_BOXES = 200;
-const HOST_TAG = 'CLICKYTABS-UI';
+export const HOST_TAG = 'CLICKYTABS-UI';
 const TEXT_TIME_BOX_MS = 6;
 /** Past this, remaining (lower-priority) candidates are checked for visibility but not hit-tested. */
 const HIT_TEST_TIME_BOX_MS = 8;
@@ -86,7 +86,7 @@ const MIN_SIZE = 4;
 
 const collapse = (text: string): string => text.replace(/\s+/g, ' ').trim();
 
-function clip(text: string, max: number): string {
+export function clip(text: string, max: number): string {
   const clean = collapse(text);
   return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
 }
@@ -189,7 +189,7 @@ function statesOf(el: Element): State[] {
 }
 
 /** A pragmatic slice of the accessible-name computation that never touches user-entered values. */
-function accessibleName(el: Element, max: number): string {
+export function accessibleName(el: Element, max: number): string {
   const doc = el.ownerDocument;
   const labelledBy = el.getAttribute('aria-labelledby');
   if (labelledBy) {
@@ -228,7 +228,7 @@ function accessibleName(el: Element, max: number): string {
  * Our own UI lives in a closed shadow root, so queries never return its insides; hit tests are retargeted to the
  * host element.
  */
-function isOurs(el: Element | null): boolean {
+export function isOurs(el: Element | null): boolean {
   return el?.tagName === HOST_TAG;
 }
 
@@ -257,7 +257,7 @@ function isHiddenSubtree(el: Element): boolean {
   return parent?.tagName === 'DETAILS' && !(parent as HTMLDetailsElement).open && el.tagName !== 'SUMMARY';
 }
 
-function isRendered(el: Element): boolean {
+export function isRendered(el: Element): boolean {
   if (typeof el.checkVisibility === 'function') {
     return el.checkVisibility({ contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true });
   }

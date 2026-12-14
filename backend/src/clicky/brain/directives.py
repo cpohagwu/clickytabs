@@ -303,7 +303,6 @@ class TaskRequest:
 
     goal: str
     start_url: str | None
-    session: bool
     cross_site: bool
 
 
@@ -663,11 +662,10 @@ class DirectiveValidator:
                 self._reject("task", "start_url must be an http(s) URL")
                 return None
             target_host = parts.hostname
-        session = (block.attrs.get("session") or "no").strip().lower() in ("yes", "true", "1")
         tab_host = urlsplit(self._page.url).hostname if self._page is not None else None
         # Any host change counts as cross-site here; the extension scopes cookies by registrable domain.
         cross_site = target_host is not None and _bare(target_host) != _bare(tab_host)
-        return TaskRequest(goal=goal, start_url=start_url, session=session, cross_site=cross_site)
+        return TaskRequest(goal=goal, start_url=start_url, cross_site=cross_site)
 
 
 def _bare(host: str | None) -> str:

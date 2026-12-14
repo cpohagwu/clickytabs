@@ -103,6 +103,9 @@ class OpenAICompatChat:
         for key in ("reasoning_effort", "temperature", "top_p"):
             if (value := getattr(self.options, key)) is not None:
                 body[key] = value
+        if req.json_schema is not None and self.options.structured_output:
+            body["response_format"] = {"type": "json_schema",
+                                       "json_schema": {"name": "answer", "schema": req.json_schema}}
         return body
 
     async def stream(self, req: ChatRequest) -> AsyncIterator[ChatEvent]:

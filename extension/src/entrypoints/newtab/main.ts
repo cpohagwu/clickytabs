@@ -97,6 +97,7 @@ async function mountCompanion(): Promise<void> {
       if (document.visibilityState === 'visible') setTimeout(connect, RECONNECT_MS);
     });
     void companion.refreshStatus();
+    void companion.syncTask();
   };
   connect();
   document.addEventListener('visibilitychange', () => {

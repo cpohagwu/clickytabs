@@ -56,7 +56,6 @@ services:
       - clicky-data:/data
     ports:
       - "127.0.0.1:${CLICKY_PORT:-8765}:8765"   # this machine only; remote clients go through Caddy (TLS)
-    shm_size: 1gb                              # headless Chromium for browser tasks
     restart: unless-stopped
 
   caddy:

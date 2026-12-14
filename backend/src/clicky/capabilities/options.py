@@ -94,6 +94,9 @@ class OpenAICompatChatOptions(AdapterOptions):
     # Pre-fill the page context while the user is still speaking. For servers with a prompt-prefix cache you run
     # yourself (llama.cpp, vLLM); off by default because a hosted API bills the whole prompt again for it.
     prefill: bool = False
+    # Ask the server to enforce the tab agent's JSON schema (response_format json_schema); off by default because
+    # not every OpenAI-compatible server supports it (the answer is validated either way).
+    structured_output: bool = False
     # What the model can do (the API can't tell): screenshots, and how it writes pixel coordinates.
     vision: bool = True
     coord_space: Literal["image_px", "norm1000", "norm1"] | None = "image_px"
@@ -107,42 +110,6 @@ class FakeChatOptions(AdapterOptions):
     stop_reason: Literal["end", "max_tokens", "refusal", "error"] = "end"
     prefill_delay_s: float = Field(default=0.0, ge=0)   # how long prefill() takes
     prefill_fails: bool = False
-
-
-# ------------------------------------------------------------------------------------------------- agent LLM
-
-
-class AnthropicAgentOptions(AdapterOptions):
-    """ChatAnthropic inside the worker, always with adaptive thinking (Opus 5.5 can't disable it, and browser-use
-    then uses tool_choice auto, which Opus 5.5 requires). Effort is the speed / cost knob per agent step."""
-
-    effort: Literal["low", "medium", "high"] = "low"
-    max_tokens: int | None = Field(default=None, ge=1024)
-
-
-class OpenAICompatAgentOptions(AdapterOptions):
-    base_url: str | None = None
-    reasoning_effort: str | None = None
-    temperature: float | None = Field(default=None, ge=0)
-
-
-class OllamaAgentOptions(AdapterOptions):
-    """ChatOllama inside the worker; runner options come from [ollama.runner] like every other role."""
-
-    think: ThinkSetting = False
-    keep_alive: KeepAlive = "30m"
-    flash_mode: bool = True              # browser-use fast mode: no evaluation/next-goal fields
-    use_vision: bool = False             # DOM-only: small VLMs follow the action schema better without screenshots
-    llm_timeout_s: float = Field(default=180.0, gt=0)
-
-    @model_validator(mode="before")
-    @classmethod
-    def _no_runner_keys(cls, data: Any) -> Any:
-        return _reject(data, RUNNER_KEYS, 'runner options belong under [ollama.runner."<model>"] in clicky.toml')
-
-
-class FakeAgentOptions(AdapterOptions):
-    pass
 
 
 # ------------------------------------------------------------------------------------------------------- STT
@@ -267,12 +234,8 @@ _CHAT_ADAPTERS = {
 
 ADAPTERS: dict[tuple[Capability, str], AdapterSpec] = {
     **{(cap, name): adapter
-       for cap in (Capability.BRAIN, Capability.CODEGEN, Capability.SUMMARIZER)
+       for cap in (Capability.BRAIN, Capability.CODEGEN, Capability.SUMMARIZER, Capability.AGENT_LLM)
        for name, adapter in _CHAT_ADAPTERS.items()},
-    (Capability.AGENT_LLM, "anthropic"): AdapterSpec(AnthropicAgentOptions, "claude-opus-5-5"),
-    (Capability.AGENT_LLM, "openai_compat"): AdapterSpec(OpenAICompatAgentOptions),
-    (Capability.AGENT_LLM, "ollama"): AdapterSpec(OllamaAgentOptions),
-    (Capability.AGENT_LLM, "fake"): AdapterSpec(FakeAgentOptions, needs_model=False),
     (Capability.STT, "deepgram"): AdapterSpec(DeepgramSTTOptions, "nova-3"),
     (Capability.STT, "openai"): AdapterSpec(OpenAISTTOptions, "gpt-4o-mini-transcribe"),
     (Capability.STT, "ollama_audio"): AdapterSpec(OllamaAudioSTTOptions),

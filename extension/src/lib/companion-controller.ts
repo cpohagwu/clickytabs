@@ -28,7 +28,7 @@ import { applyDirective, type Directive, type DirectiveHost } from './overlay/di
 import type { Point } from './overlay/geometry';
 import type { OverlayRenderer } from './overlay/renderer';
 import { offsetForChar, scheduleSegment, Timeline, type TimelineTimers } from './overlay/scheduler';
-import { ElementRegistry } from './overlay/targets';
+import { elementTarget, ElementRegistry } from './overlay/targets';
 import { buildTimeline, type ClientMarks, type TurnTimeline } from './timeline';
 
 export interface CompanionView {
@@ -170,15 +170,29 @@ export class CompanionController {
    * refer to this snapshot. With `hideUi` the companion disappears until `restoreAfterCapture` (or a timeout).
    */
   snapshotForTurn(budget: SnapshotBudget, hideUi: boolean): PageSnapshot {
-    const sentinel = hideUi && this.view?.setCapturing ? randomSentinel() : undefined;
+    const sentinel = hideUi ? this.hideForCapture() : undefined;
+    const snapshot = snapshotPage(this.deps.document ?? document, this.registry, budget);
+    this.capture = { viewport: snapshot.viewport, image: null };
+    return sentinel ? { ...snapshot, sentinel } : snapshot;
+  }
+
+  /** Hides the companion for a screenshot until `restoreAfterCapture` (or a timeout); the sentinel's colour. */
+  hideForCapture(): Rgb | undefined {
+    const sentinel = this.view?.setCapturing ? randomSentinel() : undefined;
     if (sentinel) {
       this.view?.setCapturing?.(true, sentinel);
       if (this.restoreTimer !== null) clearTimeout(this.restoreTimer);
       this.restoreTimer = setTimeout(() => this.restoreAfterCapture(null), CAPTURE_RESTORE_MS);
     }
-    const snapshot = snapshotPage(this.deps.document ?? document, this.registry, budget);
-    this.capture = { viewport: snapshot.viewport, image: null };
-    return sentinel ? { ...snapshot, sentinel } : snapshot;
+    return sentinel;
+  }
+
+  /** The tab agent's next target: the pointer flies there first, so the user sees what it is about to do. */
+  async pointAt(element: Element): Promise<void> {
+    const view = this.view;
+    if (!view) return;
+    view.raise();
+    await view.renderer.pointTo(elementTarget(element), view.origin());
   }
 
   restoreAfterCapture(image: ImageSize | null): void {

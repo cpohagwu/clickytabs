@@ -345,12 +345,17 @@
     </div>
   {/if}
 
+  {#if $trackerStore.here && ($trackerStore.status === 'running' || $trackerStore.status === 'starting'
+    || $trackerStore.status === 'confirm')}
+    <!-- The agent is acting in this tab: a soft frame around the viewport, so it is never mistaken for the user. -->
+    <div class="cc-agent-glow" aria-hidden="true"></div>
+  {/if}
+
   {#if $trackerStore.open}
     <AgentTracker
       tracker={$trackerStore}
       onStop={() => tracker.stop()}
       onAnswer={(approved) => tracker.answer(approved)}
-      onOpen={() => tracker.openInTab()}
       onClose={() => tracker.close()}
     />
   {/if}
@@ -457,6 +462,25 @@
   }
   .cc-layer[data-capturing='true'] > .cc-sentinel {
     display: block;
+  }
+
+  .cc-agent-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px rgb(0 240 255 / 0.55), inset 0 0 28px 4px rgb(0 240 255 / 0.28);
+    animation: cc-agent-glow 2.4s ease-in-out infinite;
+  }
+  @keyframes cc-agent-glow {
+    50% {
+      box-shadow: inset 0 0 0 2px rgb(124 92 255 / 0.6), inset 0 0 36px 6px rgb(124 92 255 / 0.3);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cc-agent-glow {
+      animation: none;
+    }
   }
 
   .cc-overlay {

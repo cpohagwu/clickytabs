@@ -12,8 +12,8 @@ Rules shared by all providers:
 from __future__ import annotations
 
 from collections.abc import AsyncIterator
-from dataclasses import dataclass, field
-from typing import Literal, Protocol, runtime_checkable
+from dataclasses import dataclass
+from typing import Any, Literal, Protocol, runtime_checkable
 
 from clicky.capabilities.kinds import Capability, Kind, Source
 
@@ -99,7 +99,11 @@ class ChatRequest:
     system: str
     messages: tuple[ChatMessage, ...]
     max_tokens: int = 4096
-    purpose: Literal["brain", "codegen", "summarizer"] = "brain"
+    purpose: Literal["brain", "codegen", "summarizer", "agent"] = "brain"
+    # A JSON schema the answer must follow (the tab agent's actions). Providers that can enforce one do
+    # (Claude output_config.format, Ollama format, OpenAI-compatible response_format when enabled); the caller
+    # validates the answer either way.
+    json_schema: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -216,32 +220,11 @@ class Embedder(Provider, Protocol):
     async def embed(self, texts: list[str]) -> list[list[float]]: ...
 
 
-# ------------------------------------------------------------------------------------------------- agent LLM
-
-
-@dataclass(frozen=True)
-class AgentLLMConfigOut:
-    """What the automation worker needs to build its browser-use LLM. API keys travel via the child env only."""
-
-    provider: str
-    model: str
-    base_url: str | None = None
-    options: dict[str, object] = field(default_factory=dict)
-    env: dict[str, str] = field(default_factory=dict)   # e.g. {"ANTHROPIC_API_KEY": "..."}; never logged
-
-
-@runtime_checkable
-class AgentLLM(Provider, Protocol):
-    """agent_llm has no in-process inference: it describes the LLM the worker should build."""
-
-    def worker_config(self) -> AgentLLMConfigOut: ...
-
-
 CAPABILITY_PROTOCOLS: dict[Capability, type] = {
     Capability.BRAIN: ChatModel,
     Capability.CODEGEN: ChatModel,
     Capability.SUMMARIZER: ChatModel,
-    Capability.AGENT_LLM: AgentLLM,
+    Capability.AGENT_LLM: ChatModel,
     Capability.STT: STTEngine,
     Capability.TTS: TTSEngine,
     Capability.EMBEDDINGS: Embedder,

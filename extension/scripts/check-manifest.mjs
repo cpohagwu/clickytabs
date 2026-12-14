@@ -14,10 +14,11 @@ const check = (ok, message) => {
 
 check(manifest.manifest_version === 3, 'manifest_version must be 3');
 check(manifest.key === expectedKey, 'key must be the pinned dev public key');
-for (const permission of ['activeTab', 'scripting', 'cookies', 'storage', 'offscreen', 'alarms', 'search']) {
+for (const permission of ['activeTab', 'scripting', 'storage', 'offscreen', 'alarms', 'search', 'debugger', 'tabs',
+  'tabGroups']) {
   check(manifest.permissions?.includes(permission), `permissions must include ${permission}`);
 }
-check(!manifest.permissions?.includes('tabs'), 'the production build must not request "tabs"');
+check(!manifest.permissions?.includes('cookies'), 'ClickyTabs never reads cookies: no "cookies" permission');
 check(JSON.stringify(manifest.host_permissions) === '["<all_urls>"]', 'host_permissions must be ["<all_urls>"]');
 check(manifest.background?.service_worker === 'background.js', 'background.service_worker must be background.js');
 check(manifest.background?.type !== 'module', 'background must be the default classic bundle (no type: module)');

@@ -10,6 +10,7 @@
 import { get } from 'svelte/store';
 import { browser } from 'wxt/browser';
 
+import { AgentPage } from './agent/page';
 import { APP_NAME } from './brand';
 import { companion, displayOrb } from './companion';
 import { CompanionController } from './companion-controller';
@@ -22,7 +23,7 @@ import { NoteBoard } from './notes/store';
 import type { ContentPrefs } from './prefs';
 import { SceneHost } from './scene-host';
 import { StageController } from './scene/stage';
-import { TrackerController } from './task/tracker';
+import { type TrackerState, TrackerController } from './task/tracker';
 import { applyVisual } from './visuals/apply';
 
 export type Ask = <T>(request: SwRequest) => Promise<T | undefined>;
@@ -49,8 +50,6 @@ export interface CompanionOptions {
   log: (message: string, error?: unknown) => void;
   /** Press-and-hold on the orb to talk (the new tab page). */
   holdToTalk?: { start(): void; end(): void };
-  /** The page origin's localStorage for a consented browser task; null where there is none to give. */
-  exportStorage?: () => { origin: string; entries: Record<string, string> } | null;
 }
 
 export interface Companion {
@@ -65,6 +64,9 @@ export interface Companion {
   /** A message from the service worker; returns true when it answers later. */
   handle(raw: unknown, sendResponse: (reply: unknown) => void): true | undefined;
   refreshStatus(): Promise<void>;
+  /** Call once the companion listens for the worker's messages: the worker learns the tab is ready, and sends the
+   * tracker if a task runs here (the tracker survives navigation). */
+  syncTask(): Promise<void>;
   destroy(): void;
 }
 
@@ -132,8 +134,17 @@ export function createCompanion(options: CompanionOptions): Companion {
   const tracker = new TrackerController({
     stop: (taskId) => void ask<Ack>({ type: 'task.stop', taskId }),
     answer: (taskId, requestId, approved) => void ask<Ack>({ type: 'task.answer', taskId, requestId, approved }),
-    open: (taskId, url) => void ask<Ack>({ type: 'task.open', taskId, url }),
+    close: (taskId) => void ask<Ack>({ type: 'task.close', taskId }),
   });
+  // The tab agent's half in this page: its own observations and checks (input comes from the worker's debugger).
+  const agent = new AgentPage({
+    pointAt: (element) => controller.pointAt(element),
+    hideForCapture: () => controller.hideForCapture(),
+  });
+  const syncTask = async (): Promise<void> => {
+    const reply = await ask<{ view: TrackerState | null }>({ type: 'task.sync' });
+    if (reply) tracker.setView(reply.view);
+  };
   let sceneHost: SceneHost | null = null;
   let ui: CompanionUi | null = null;
 
@@ -154,6 +165,7 @@ export function createCompanion(options: CompanionOptions): Companion {
         controller.workerRestarted();
         tracker.workerRestarted();
         stage.connectionLost();
+        void syncTask();
         return undefined;
       case 'orb.state':
         companion.update((s) => ({ ...s, orb: message.state }));
@@ -223,14 +235,35 @@ export function createCompanion(options: CompanionOptions): Companion {
         stage.onEvent(message.event);
         sendResponse({ ok: true } satisfies Ack);          // the worker answers "unavailable" when no tab replies
         return undefined;
-      case 'task.event':
-        companion.update((s) => ({ ...s, visible: true }));
-        tracker.onEvent(message.event);
+      case 'task.view':
+        if (message.view?.open) companion.update((s) => ({ ...s, visible: true }));
+        tracker.setView(message.view);
         sendResponse({ ok: true } satisfies Ack);
         return undefined;
-      case 'context.storage':
-        sendResponse(options.exportStorage?.() ?? null);
+      case 'agent.observe': {
+        const observation = agent.observe(message.obsId, message.budget, message.hideUi);
+        // Let the hidden companion reach the screen before the worker captures it.
+        void (message.hideUi ? afterPaint() : Promise.resolve()).then(() => sendResponse(observation));
+        return true;
+      }
+      case 'agent.locate':
+        void agent.locate(message).then(sendResponse);
+        return true;
+      case 'agent.focus':
+        sendResponse(agent.focusTarget(message.obsId, message.ref, message.clear));
         return undefined;
+      case 'agent.focusState':
+        sendResponse(agent.focusState());
+        return undefined;
+      case 'agent.select':
+        sendResponse(agent.select(message.obsId, message.ref, message.option));
+        return undefined;
+      case 'agent.scroll':
+        void agent.scrollTo(message.obsId, message.ref).then(sendResponse);
+        return true;
+      case 'agent.settle':
+        void agent.settle(message.quietMs, message.maxMs).then(sendResponse);
+        return true;
       case 'debug.taskAnswer':
         tracker.answer(message.approved);
         sendResponse({ ok: true } satisfies Ack);
@@ -278,6 +311,7 @@ export function createCompanion(options: CompanionOptions): Companion {
     },
     handle,
     refreshStatus: async () => applyStatus(await ask<PublicStatus>({ type: 'status.get' })),
+    syncTask,
     destroy() {
       controller.destroy();
       stage.destroy();

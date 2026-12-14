@@ -37,7 +37,7 @@ export default defineContentScript({
     if (ctx.isInvalid || prefs?.siteDisabled) return;
     if (prefs) applyPrefs(prefs);
 
-    const companion = createCompanion({ log: (message, error) => log.warn(message, error), exportStorage });
+    const companion = createCompanion({ log: (message, error) => log.warn(message, error) });
     const ui = await createShadowRootUi(ctx, {
       name: 'clickytabs-ui',
       position: 'inline',
@@ -66,22 +66,6 @@ export default defineContentScript({
       companion.handle(raw, sendResponse);
     browser.runtime.onMessage.addListener(onMessage);
     ctx.onInvalidated(() => browser.runtime.onMessage.removeListener(onMessage));
+    void companion.syncTask(); // last: the worker may now send this tab work (the tab agent waits for this)
   },
 });
-
-/**
- * The page origin's localStorage for a browser task the user allowed to use their login (the worker checks the
- * origin is on the task's site). Sandboxed or opaque-origin pages have none.
- */
-function exportStorage(): { origin: string; entries: Record<string, string> } | null {
-  try {
-    const entries: Record<string, string> = {};
-    for (let i = 0; i < localStorage.length && i < 500; i += 1) {
-      const key = localStorage.key(i);
-      if (key !== null) entries[key] = localStorage.getItem(key) ?? '';
-    }
-    return { origin: location.origin, entries };
-  } catch {
-    return null;
-  }
-}

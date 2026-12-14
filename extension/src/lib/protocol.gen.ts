@@ -12,9 +12,10 @@ export type ClientEvent =
   | PlaybackEvent
   | SceneResult
   | ConsentResponse
-  | SessionBundle
   | TaskConfirmResponse
   | TaskCancel
+  | AgentResult
+  | TaskSiteResponse
   | ConversationReset
   | ConfigGet
   | ConfigSet;
@@ -44,19 +45,11 @@ export type ServerEvent =
   | TaskStep
   | TaskConfirmRequest
   | TaskDone
+  | AgentCommand
+  | TaskSiteRequest
   | SetupProgress
   | ConversationStarted
   | ConfigState;
-export type WorkerCommand =
-  WorkerPing | WorkerTaskStart | WorkerTaskCancel | WorkerConfirmResponse | WorkerShutdown;
-export type WorkerEvent =
-  | WorkerReady
-  | WorkerPong
-  | WorkerTaskStep
-  | WorkerConfirmRequest
-  | WorkerTaskDone
-  | WorkerTaskError
-  | WorkerLog;
 
 /**
  * Bundle model: one property per message family so every model lands in $defs.
@@ -64,8 +57,6 @@ export type WorkerEvent =
 export interface ClickyTabsProtocol {
   client: ClientEvent;
   server: ServerEvent;
-  worker_command: WorkerCommand;
-  worker_event: WorkerEvent;
 }
 export interface Hello {
   client_version: string;
@@ -97,6 +88,7 @@ export interface PageContext {
   scene?: OpenScene | null;
   screenshot?: Screenshot | null;
   selection?: string | null;
+  tabs?: TabRef[];
   text_excerpt?: string | null;
   title?: string;
   url: string;
@@ -155,6 +147,15 @@ export interface Screenshot {
   mime?: 'image/jpeg' | 'image/png' | 'image/webp';
   width: number;
 }
+/**
+ * One of the tabs in ClickyTabs' tab group (or a task's tabs), so the brain can talk about open tabs.
+ */
+export interface TabRef {
+  active?: boolean;
+  tab_id: number;
+  title?: string;
+  url: string;
+}
 export interface Viewport {
   dpr?: number;
   height: number;
@@ -201,46 +202,12 @@ export interface SceneResult {
  */
 export interface ConsentResponse {
   decision: 'allow_once' | 'always' | 'deny';
+  reason?: 'no_site' | null;
   sites?: string[];
+  tab_id?: number | null;
   tab_url?: string | null;
   task_id: string;
   type: 'consent.response';
-}
-/**
- * The user's login for the task's site, collected by the extension after consent: cookies of the tab's
- * registrable domain only, plus the tab origin's localStorage.
- */
-export interface SessionBundle {
-  /**
-   * @maxItems 500
-   */
-  cookies?: CookieRecord[];
-  locale?: string | null;
-  origins?: OriginStorage[];
-  site: string;
-  task_id: string;
-  timezone?: string | null;
-  type: 'session.bundle';
-  user_agent?: string | null;
-  viewport?: [number, number] | null;
-}
-export interface CookieRecord {
-  domain: string;
-  expires?: number | null;
-  host_only?: boolean;
-  http_only?: boolean;
-  name: string;
-  partition_key?: string | null;
-  path?: string;
-  same_site?: ('Strict' | 'Lax' | 'None') | null;
-  secure?: boolean;
-  value: string;
-}
-export interface OriginStorage {
-  local_storage?: {
-    [k: string]: string | undefined;
-  };
-  origin: string;
 }
 export interface TaskConfirmResponse {
   approved: boolean;
@@ -252,6 +219,65 @@ export interface TaskConfirmResponse {
 export interface TaskCancel {
   task_id: string;
   type: 'task.cancel';
+}
+/**
+ * What one agent.command did, and the page afterwards (protocol/agent.py). `host` names the site a
+ * site_not_allowed / left_approved_sites error is about (the host only, never the URL).
+ */
+export interface AgentResult {
+  command_id: string;
+  detail?: string | null;
+  error?:
+    | (
+        | 'stale_ref'
+        | 'target_changed'
+        | 'not_found'
+        | 'covered'
+        | 'site_not_allowed'
+        | 'left_approved_sites'
+        | 'not_task_tab'
+        | 'refused'
+        | 'dialog_open'
+        | 'detached'
+        | 'timeout'
+        | 'failed'
+      )
+    | null;
+  host?: string | null;
+  observation?: Observation | null;
+  ok: boolean;
+  task_id: string;
+  type: 'agent.result';
+}
+export interface Observation {
+  dialog?: DialogInfo | null;
+  focus?: FocusInfo;
+  obs_id: string;
+  page: PageContext;
+  tab_id: number;
+  tabs?: TabRef[];
+  thumb_b64?: string | null;
+}
+export interface DialogInfo {
+  message?: string;
+  type: 'alert' | 'confirm' | 'prompt' | 'beforeunload';
+}
+/**
+ * What a key press would act on: the focused element and, inside a form, the labels of its submit buttons.
+ */
+export interface FocusInfo {
+  form_submit_labels?: string[];
+  kind?: 'none' | 'field' | 'search' | 'message' | 'password';
+  ref?: string | null;
+}
+/**
+ * The user's answer to task.site.request (one more site for a running task).
+ */
+export interface TaskSiteResponse {
+  allowed: boolean;
+  site: string;
+  task_id: string;
+  type: 'task.site.response';
 }
 /**
  * Forget the conversation so far; the server answers with conversation.started.
@@ -636,19 +662,17 @@ export interface ModelFailed {
   type: 'model.failed';
 }
 /**
- * The brain proposed a browser task: ask the user. The extension works out the sites itself (cookie scope =
- * the registrable domain of the turn's real tab; a start URL on another site makes the task cross-site).
+ * The brain proposed a browser task: ask the user. The extension works out the sites itself (the registrable
+ * domain of the turn's real tab; a start URL on another site makes the task cross-site).
  */
 export interface ConsentRequest {
   goal: string;
-  session?: boolean;
   start_url?: string | null;
   task_id: string;
   turn_id: string;
   type: 'consent.request';
 }
 export interface TaskStarted {
-  cookies?: number;
   goal: string;
   sites?: string[];
   task_id: string;
@@ -674,6 +698,114 @@ export interface TaskDone {
   summary: string;
   task_id: string;
   type: 'task.done';
+}
+/**
+ * One step of a running task for the extension's executor to perform in the user's tab.
+ */
+export interface AgentCommand {
+  command:
+    | ObserveCommand
+    | ClickCommand
+    | TypeCommand
+    | KeyCommand
+    | ScrollCommand
+    | SelectCommand
+    | HoverCommand
+    | NavigateCommand
+    | BackCommand
+    | OpenTabCommand
+    | SwitchTabCommand
+    | CloseTabCommand
+    | WaitCommand;
+  command_id: string;
+  task_id: string;
+  type: 'agent.command';
+}
+export interface ObserveCommand {
+  op?: 'observe';
+}
+export interface ClickCommand {
+  allow_frame?: boolean;
+  expect_name?: string;
+  obs_id: string;
+  op?: 'click';
+  ref: string;
+}
+export interface TypeCommand {
+  clear?: boolean;
+  enter?: boolean;
+  expect_name?: string;
+  obs_id: string;
+  op?: 'type';
+  ref: string;
+  text: string;
+}
+export interface KeyCommand {
+  key:
+    | 'Enter'
+    | 'Escape'
+    | 'Tab'
+    | 'Backspace'
+    | 'ArrowUp'
+    | 'ArrowDown'
+    | 'ArrowLeft'
+    | 'ArrowRight'
+    | 'PageUp'
+    | 'PageDown'
+    | 'Home'
+    | 'End'
+    | 'Control+A';
+  op?: 'key';
+}
+export interface ScrollCommand {
+  dy?: number;
+  obs_id?: string | null;
+  op?: 'scroll';
+  ref?: string | null;
+}
+export interface SelectCommand {
+  expect_name?: string;
+  obs_id: string;
+  op?: 'select';
+  option: string;
+  ref: string;
+}
+export interface HoverCommand {
+  expect_name?: string;
+  obs_id: string;
+  op?: 'hover';
+  ref: string;
+}
+export interface NavigateCommand {
+  op?: 'navigate';
+  url: string;
+}
+export interface BackCommand {
+  op?: 'back';
+}
+export interface OpenTabCommand {
+  op?: 'open_tab';
+  url: string;
+}
+export interface SwitchTabCommand {
+  op?: 'switch_tab';
+  tab_id: number;
+}
+export interface CloseTabCommand {
+  op?: 'close_tab';
+  tab_id: number;
+}
+export interface WaitCommand {
+  ms?: number;
+  op?: 'wait';
+}
+/**
+ * A running task needs one more site: ask the user (the extension's consent window, "add a site").
+ */
+export interface TaskSiteRequest {
+  site: string;
+  task_id: string;
+  type: 'task.site.request';
 }
 export interface SetupProgress {
   completed?: number | null;
@@ -725,99 +857,4 @@ export interface ProviderOption {
 export interface VoiceOption {
   id: string;
   name: string;
-}
-export interface WorkerPing {
-  nonce: string;
-  payload?: string;
-  type: 'ping';
-}
-export interface WorkerTaskStart {
-  browser?: BrowserConfig;
-  goal: string;
-  limits?: TaskLimits;
-  llm: AgentLLMConfig;
-  start_url?: string | null;
-  storage_state?: {
-    [k: string]: unknown | undefined;
-  } | null;
-  task_id: string;
-  type: 'task.start';
-}
-export interface BrowserConfig {
-  allowed_domains?: string[];
-  args?: string[];
-  executable_path?: string | null;
-  headless?: boolean;
-  locale?: string | null;
-  timezone?: string | null;
-  user_agent?: string | null;
-  viewport?: [number, number] | null;
-}
-export interface TaskLimits {
-  confirm_timeout_s?: number;
-  max_steps?: number;
-  step_timeout_s?: number;
-}
-export interface AgentLLMConfig {
-  base_url?: string | null;
-  model: string;
-  options?: {
-    [k: string]: unknown | undefined;
-  };
-  provider: 'anthropic' | 'openai_compat' | 'ollama' | 'fake';
-}
-export interface WorkerTaskCancel {
-  task_id: string;
-  type: 'task.cancel';
-}
-export interface WorkerConfirmResponse {
-  approved: boolean;
-  note?: string | null;
-  request_id: string;
-  task_id: string;
-  type: 'confirm.response';
-}
-export interface WorkerShutdown {
-  type: 'shutdown';
-}
-export interface WorkerReady {
-  mode: 'stub' | 'live';
-  type: 'ready';
-  version: string;
-}
-export interface WorkerPong {
-  nonce: string;
-  payload?: string;
-  type: 'pong';
-}
-export interface WorkerTaskStep {
-  action_text: string;
-  n: number;
-  task_id: string;
-  thumb_b64?: string | null;
-  type: 'task.step';
-  url?: string | null;
-}
-export interface WorkerConfirmRequest {
-  question: string;
-  request_id: string;
-  task_id: string;
-  type: 'confirm.request';
-}
-export interface WorkerTaskDone {
-  final_url?: string | null;
-  success: boolean;
-  summary: string;
-  task_id: string;
-  type: 'task.done';
-}
-export interface WorkerTaskError {
-  message: string;
-  task_id?: string | null;
-  type: 'task.error';
-}
-export interface WorkerLog {
-  level?: 'debug' | 'info' | 'warning' | 'error';
-  message: string;
-  type: 'log';
 }

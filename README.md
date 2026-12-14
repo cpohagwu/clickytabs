@@ -6,8 +6,8 @@
 **A voice companion that lives in your Chrome tab.** Hold a key and ask about the page you're on. ClickyTabs looks at
 it, answers out loud, and points at, circles or draws over the things it's talking about while it speaks. Ask it to
 show you something and it builds a 3D model, animation or diagram right in front of the page. Ask it to do something
-on the site and, once you allow it, a separate browser does it with your login, checking with you before anything
-that can't be undone.
+on the site and, once you allow it, it does it right in your tab, signed in as you while you watch, checking with you
+before anything that can't be undone.
 
 ![ClickyTabs on a web page: asked "Show me what you can do", it answers aloud while its pointer circles the main heading, underlines a sentence, points at an image and draws around another](docs/assets/clickytabs-demo.gif)
 
@@ -33,8 +33,9 @@ self-hosted Python backend.
   separate code model writes a canvas, SVG or HTML scene that runs in a sandbox, on a paper card in front of the page.
   Follow-ups edit it ("make it slower"). Anything physical is shown as a 3D model instead.
 - **Do things.** "Add the blue mug in large to my cart." A consent window shows the task word for word and which
-  site's login it would use. A [browser-use](https://github.com/browser-use/browser-use) agent then works in a fresh
-  browser profile, never leaves the sites you allowed, shows each step, and asks before ordering, paying or sending.
+  site it would work on. The companion then clicks and types in your own tab, signed in as you, with its pointer
+  showing where. It never leaves the sites you allowed, shows each step, and asks before ordering, paying or
+  sending.
 - **Keep the conversation.** Follow-up questions continue where you left off, across tabs.
 - **Be there from the first tab.** New tabs open ClickyTabs' own page: a search box (your usual search engine) and
   the companion, so you can ask before you've opened a site. The options page switches back to Chrome's.
@@ -145,13 +146,12 @@ latency and accuracy.
 ## Run from source
 
 Run the backend outside Docker to develop on it, to use an Ollama you already have (with its models), to use a Mac's
-GPU, or to watch the agent's browser during tasks. You need Python 3.12 with [uv](https://docs.astral.sh/uv/),
+GPU, or to change the code. You need Python 3.12 with [uv](https://docs.astral.sh/uv/),
 Node.js 22+ and [Ollama](https://ollama.com) 0.40.13+.
 
 ```bash
 cd backend
 uv sync --extra local --extra kokoro          # add --extra anthropic for Claude
-uv sync --directory automation-worker         # once, for browser tasks
 uv run clicky doctor                          # detects your GPU and tier; says what's missing
 uv run clicky models pull --profile local     # several GB; --dry-run first
 uv run clicky serve                           # ws://127.0.0.1:8765/v1/ws; `uv run clicky token show` for pairing
@@ -185,9 +185,7 @@ flowchart LR
   subgraph host["Your machine or server"]
     be["FastAPI backend<br/>STT → brain → TTS,<br/>scenes, browser tasks"]
     cap["Capability layer<br/>paid APIs · Ollama · Hugging Face"]
-    worker["Automation worker<br/>browser-use + Chromium"]
     be --> cap
-    be --> worker
   end
   sw <-->|"WebSocket + pairing token"| be
 ```
@@ -199,8 +197,9 @@ flowchart LR
   belongs to, so the pointer lands on the audio clock.
 - **Scenes** are written by a separate codegen model and run in a sandboxed extension page: a Worker on an
   OffscreenCanvas, with no network access.
-- **Browser tasks** run in a separate worker process with browser-use, seeded with the consented site's cookies,
-  locked to the approved sites, and gated before irreversible clicks.
+- **Browser tasks** run in your own tab. The backend's tab agent asks the agent model for one JSON action at a time;
+  the extension performs it with real input events through Chrome's debugger, locked to the approved sites and gated
+  before irreversible clicks. No cookies leave the browser.
 - **Security:** only the service worker talks to the backend. The backend binds to `127.0.0.1` and checks a pairing
   token, the extension's Origin and its ID.
 
@@ -213,7 +212,6 @@ message), [docs/SECURITY.md](docs/SECURITY.md) (threat model).
 clickytabs/
 ├─ backend/                 Python 3.12 (uv), package `clicky`
 │  ├─ src/clicky/           api/ session/ protocol/ capabilities/ speech/ brain/ automation/
-│  ├─ automation-worker/    browser-use in its own environment, driven over JSON lines
 │  ├─ evals/                brain, scene and browser-task evals
 │  ├─ tests/
 │  └─ clicky.toml.example, .env.example, Dockerfile
@@ -279,16 +277,20 @@ describes its setup in its header.
 | The mic stops working after closing the welcome page | The permission was "Allow this time". Click **Pairing & mic** in the popup and choose **Allow on every visit**. |
 | No orb on a page | Extensions can't run on `chrome://` pages, the Web Store or the PDF viewer. New tabs open ClickyTabs' own page with the companion (unless **Open new tabs with ClickyTabs** is off in the options). |
 | Cloud answers have captions but no voice (ElevenLabs **402**) | Free ElevenLabs accounts can only use default voices through the API. Pick one on the options page. |
-| "Browser tasks need the automation worker" | `uv sync --directory automation-worker` in `backend/`, once. |
-| The agent starts signed out | Some sites tie a login to the browser or device (Google, for one) and reject copied cookies. Do that step yourself. |
+| Chrome shows "ClickyTabs started debugging this browser" during a task | That bar is Chrome's own and stays while the agent acts in your tab. Closing it stops the task. |
+| "Tell me which website to do that on" | The tab isn't a website (the new tab page, `chrome://`). Open the site first, or name it in the request. |
+| The agent stops at a form inside a frame | Elements inside iframes aren't in the page context, so it asks before clicking into one and can't fill embedded forms. Do that step yourself. |
+| The agent stops at a password field | It never types passwords. Type it yourself, then let it continue. |
+| The agent says it can't read the page | The companion is turned off on that site (see the options page). Turn it on there first. |
 | "Could not build this scene" | The scene code failed twice or took too long. Ask again more simply; small local models do best with simple scenes. |
 | `docker compose up`: port 8765 in use | Another backend is running. Stop it, or set `CLICKY_PORT=18765` and pair with that port. |
 
 ## Known limitations
 
-- Chrome only; the page context covers the top document, not iframes.
+- Chrome only; the page context covers the top document, not iframes, so the agent can't fill forms inside them.
+- One browser task per session at a time, and Chrome's debugging bar is visible while it runs.
 - On a 4 GB GPU, spoken answers start about 7 seconds after you let go of the key; the cloud profile takes 2-5 seconds.
-- Small local models point less reliably and are experimental as browser agents.
+- Small local models point less reliably and are slower as browser agents.
 - Conversations live in the backend's memory and are forgotten when it restarts.
 - More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-limitations).
 
@@ -302,7 +304,7 @@ Please report security problems privately: see [docs/SECURITY.md](docs/SECURITY.
 ## Acknowledgements
 
 - [Clicky](https://github.com/farzaa/clicky) by Farza, the idea this project grew from.
-- [browser-use](https://github.com/browser-use/browser-use), [Ollama](https://ollama.com),
+- [Ollama](https://ollama.com),
   [WXT](https://wxt.dev), [Svelte](https://svelte.dev), [three.js](https://threejs.org),
   [FastAPI](https://fastapi.tiangolo.com), [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx),
   [onnx-asr](https://github.com/istupakov/onnx-asr) and [faster-whisper](https://github.com/SYSTRAN/faster-whisper).

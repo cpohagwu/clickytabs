@@ -32,6 +32,7 @@ from clicky.brain.history import Conversation, ConversationStore
 from clicky.brain.scenes import SceneManager
 from clicky.capabilities.registry import Capabilities
 from clicky.protocol.events import (
+    AgentResult,
     AudioChunkEvent,
     AudioEnd,
     ConfigGet,
@@ -46,9 +47,9 @@ from clicky.protocol.events import (
     PlaybackEvent,
     Pong,
     SceneResult,
-    SessionBundle,
     TaskCancel,
     TaskConfirmResponse,
+    TaskSiteResponse,
     TurnCancel,
     TurnDone,
     TurnStart,
@@ -137,7 +138,7 @@ class Session:
         await self._cancel_turn(reason=None)
         await self.scenes.cancel()
         await self.builds.cancel()
-        await self.tasks.cancel()                  # kills the worker and its browser (the user's cookies with it)
+        await self.tasks.cancel()                  # the extension detaches from the tab when the socket goes
         if self._ws.application_state == WebSocketState.CONNECTED:
             with contextlib.suppress(Exception):
                 await self._ws.close(code=code, reason=reason)
@@ -199,8 +200,10 @@ class Session:
             self.scenes.on_result(event)
         elif isinstance(event, ConsentResponse):
             self.tasks.on_consent(event)
-        elif isinstance(event, SessionBundle):
-            self.tasks.on_bundle(event)
+        elif isinstance(event, AgentResult):
+            self.tasks.on_result(event)
+        elif isinstance(event, TaskSiteResponse):
+            self.tasks.on_site(event)
         elif isinstance(event, TaskConfirmResponse):
             await self.tasks.on_confirm(event)
         elif isinstance(event, TaskCancel):

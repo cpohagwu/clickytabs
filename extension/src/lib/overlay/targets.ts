@@ -68,6 +68,12 @@ export class ElementRegistry {
     return this.byId.size;
   }
 
+  /** The element's id if this registry knows it (without registering it). */
+  idOf(element: Element): string | null {
+    const id = this.ids.get(element);
+    return id !== undefined && this.byId.get(id)?.deref() === element ? id : null;
+  }
+
   /** A new snapshot replaces the previous ids. */
   reset(): void {
     this.byId.clear();

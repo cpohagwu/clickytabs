@@ -29,6 +29,8 @@ export interface Settings {
   devTimeline: boolean;
   /** New tabs open ClickyTabs' own page (with the companion) instead of Chrome's. */
   newTabPage: boolean;
+  /** Tabs the companion is used in, and the tabs a task works in, join a "ClickyTabs" tab group. */
+  groupTabs: boolean;
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
@@ -39,10 +41,11 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   disabledSites: [],
   devTimeline: false,
   newTabPage: true,
+  groupTabs: true,
 });
 
 export const SETTINGS_KEYS = ['backendUrl', 'token', 'pttChord', 'companionMode', 'disabledSites', 'devTimeline',
-  'newTabPage'] as const satisfies readonly (keyof Settings)[];
+  'newTabPage', 'groupTabs'] as const satisfies readonly (keyof Settings)[];
 /** A change to any of these needs a fresh connection (and clears the terminal `unauthorized` state). */
 export const CONNECTION_KEYS = ['backendUrl', 'token'] as const satisfies readonly (keyof Settings)[];
 /** A change to any of these is pushed to content scripts as `prefs.changed`. */
@@ -72,6 +75,7 @@ export function normalizeSettings(raw: Record<string, unknown>): Settings {
     disabledSites: Array.isArray(raw.disabledSites) ? uniqueSites(raw.disabledSites) : [],
     devTimeline: raw.devTimeline === true,
     newTabPage: raw.newTabPage !== false,
+    groupTabs: raw.groupTabs !== false,
   };
 }
 
@@ -96,6 +100,7 @@ export function validateSettingsPatch(patch: SettingsPatch): PatchCheck {
   if (patch.companionMode !== undefined) values.companionMode = patch.companionMode;
   if (patch.devTimeline !== undefined) values.devTimeline = patch.devTimeline;
   if (patch.newTabPage !== undefined) values.newTabPage = patch.newTabPage;
+  if (patch.groupTabs !== undefined) values.groupTabs = patch.groupTabs;
   if (patch.disabledSites !== undefined) {
     if (patch.disabledSites.length > MAX_DISABLED_SITES) {
       return { ok: false, error: `At most ${MAX_DISABLED_SITES} sites can be disabled.` };
@@ -116,6 +121,7 @@ export function toPagePrefs(settings: Settings): PagePrefs {
     disabledSites: [...settings.disabledSites],
     devTimeline: settings.devTimeline,
     newTabPage: settings.newTabPage,
+    groupTabs: settings.groupTabs,
   };
 }
 

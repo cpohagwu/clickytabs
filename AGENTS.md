@@ -8,11 +8,9 @@ docs are [README.md](README.md) and [docs/](docs/); this file is about working o
 ClickyTabs is a voice companion inside the active Chrome tab. Two halves talk over one authenticated WebSocket:
 
 - **`extension/`**: Chrome MV3 extension (WXT + Svelte 5 + TypeScript, npm). UI, overlay, microphone and playback,
-  screenshot and DOM capture, consent, cookie export.
+  screenshot and DOM capture, consent, and the tab agent's hands (real input through `chrome.debugger`).
 - **`backend/`**: FastAPI orchestrator (Python 3.12, uv, package `clicky`, CLI `clicky`). Speech-to-text, the brain,
-  text-to-speech, scene codegen, browser tasks, all behind a model-agnostic capability layer.
-- **`backend/automation-worker/`**: browser-use in its **own** uv environment (its pins clash with the backend's),
-  spawned per task and driven over JSON lines on stdio.
+  text-to-speech, scene codegen, the tab agent that decides each browser-task step, all behind a model-agnostic capability layer.
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before changing how parts interact.
 
@@ -47,8 +45,8 @@ for anything crossing the socket, run both.
 | How page context is rendered for the model | `backend/src/clicky/brain/context.py`, budgets in `brain/budget.py` |
 | A voice or text turn | `backend/src/clicky/session/voice_turn.py`, `text_turn.py`, `brain_turn.py` |
 | Providers, presets, fallbacks | `backend/src/clicky/capabilities/` (`catalog.py`, `profiles.py`, `registry.py`, `options.py`) |
-| Browser tasks (backend side) | `backend/src/clicky/automation/` (`tasks.py`, `session_bridge.py`, `worker_client.py`) |
-| The agent and its click gate | `backend/automation-worker/src/clicky_worker/` (`runner.py`, `guard.py`, `hitl.py`) |
+| Browser tasks (backend side) | `backend/src/clicky/automation/` (`tasks.py`, `tab_agent.py`, `actions.py`, `gate.py`), `automation/prompts/agent_*.md` |
+| Browser tasks (extension side: consent, executor, debugger rules) | `extension/src/lib/agent/` (`executor.ts`, `debugger.ts`, `rules.ts`, `page.ts`, `group.ts`), `src/lib/task/hub.ts` |
 | The service worker (socket, routing, push-to-talk, capture) | `extension/src/entrypoints/background.ts`, `src/lib/socket.ts`, `src/lib/ptt.ts` |
 | What a page may ask the service worker | `extension/src/lib/messages.ts` (message types and sender rules) |
 | The bubble, captions and HUD | `extension/src/components/` (`Companion.svelte`, `Orb.svelte`), `src/lib/companion-controller.ts` |
@@ -101,9 +99,15 @@ in an issue first.
   messages use the `companion-page` port (a unit test enforces it).
 - Every runtime message passes the **sender rules** in `messages.ts`: page data and consent only from the top frame
   of the turn's tab; settings only from extension pages.
-- The **cookie scope comes from the tab's URL**, never from the model. The model writes only a goal and at most a
-  start URL; the backend rejects start URLs off the approved sites.
-- The agent's **click gate** (`guard.py`) asks before irreversible clicks and Enter submits, whatever the model does.
+- The **sites a task may use come from the tab's URL**, never from the model. The model writes only a goal and at most
+  a start URL; the extension's hub works out the sites and the executor refuses anything off them.
+- The agent's **click gate** (`automation/gate.py`) asks before irreversible clicks and Enter submits, whatever the
+  model does.
+- The executor's **eight rules** (`extension/src/lib/agent/rules.ts`, unit-tested) hold whatever the model asks:
+  approved sites only, never observe an unapproved site, act only on task tabs, no input while a question is pending,
+  never touch the companion's own UI, frames only with approval, no password or file fields, and only the CDP `Input`
+  domain, `Page.captureScreenshot` and dialog events.
+- ClickyTabs **never exports cookies**: there is no `cookies` permission, and the manifest check enforces it.
 - Scene code runs only in the sandboxed page, in a Worker, with `connect-src 'none'`; no page data enters it.
 - Notes and models are data drawn by our own code: no model-written markup or code reaches them (texlite builds
   MathML with `createElementNS`; builds are clamped `PartSpec`s).

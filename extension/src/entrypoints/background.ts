@@ -14,10 +14,18 @@
  *   buffered until `turn.start` (with the page) is out, then streamed; key release sends `audio.end`. Speech comes
  *   back as segments that go to the offscreen player in order; playback progress goes to the tab (captions, pointer
  *   timing) and back to the backend. Pressing the key while it talks stops the answer at once (barge-in).
+ * - Browser tasks (lib/task/hub.ts): consent, the task's state and tabs; the tab agent's commands run in the user's
+ *   tab through lib/agent/executor.ts with chrome.debugger (lib/agent/debugger.ts). Tabs the companion is used in and
+ *   task tabs join the "ClickyTabs" group (lib/agent/group.ts) when the setting is on.
  */
 import { type Browser, browser } from 'wxt/browser';
 import { defineBackground } from 'wxt/utils/define-background';
 
+import { DebuggerHub, type DebuggerApi } from '@/lib/agent/debugger';
+import { AgentExecutor, type ObservedPage } from '@/lib/agent/executor';
+import { ensureGroup, type GroupDeps, groupTabRefs } from '@/lib/agent/group';
+import type { AgentObservation } from '@/lib/agent/page';
+import { cleanFocus, parseAgentCommand } from '@/lib/agent/rules';
 import { APP_NAME } from '@/lib/brand';
 import { CONN_KEY, type ConnInfo, type ConnState, needsPairing } from '@/lib/conn';
 import { createLogger } from '@/lib/log';
@@ -102,6 +110,10 @@ const CONFIG_TIMEOUT_MS = 45_000;          // config.set health-checks the new p
 /** chrome.tabs.captureVisibleTab allows at most 2 calls per second. */
 const CAPTURE_INTERVAL_MS = 520;
 const CAPTURE_ATTEMPTS = 3;
+const CDP_CAPTURE_TIMEOUT_MS = 5_000;
+/** The tracker's small picture of the task's tab after each step. */
+const THUMB_LONG_EDGE = 320;
+const THUMB_QUALITY = 0.6;
 
 export default defineBackground(() => {
   const extensionId = browser.runtime.id;
@@ -225,7 +237,17 @@ export default defineBackground(() => {
     }
     if (event.type === 'task.started' || event.type === 'task.step' || event.type === 'task.confirm.request'
       || event.type === 'task.done') {
-      tasks.route(event);
+      void tasks.route(event);
+      return;
+    }
+    if (event.type === 'agent.command') {               // one step of the tab agent, in the user's tab
+      const command = parseAgentCommand(event);
+      if (command) void executor.onCommand(command);
+      else log.warn('ignoring a malformed agent.command');
+      return;
+    }
+    if (event.type === 'task.site.request') {
+      void tasks.onSiteRequest(event);
       return;
     }
     const turnId = 'turn_id' in event ? event.turn_id : undefined;
@@ -308,9 +330,10 @@ export default defineBackground(() => {
       return { ok: false, error: `Not connected to the backend (${manager.conn.state}).` };
     }
     cancelTabTurns(tabId); // one turn per tab: a new question replaces the old one
+    groupOnFirstUse(tabId);
     const turnId = crypto.randomUUID();
     tabTurns.set(turnId, tabId);
-    const context = await collectPageContext(tabId).catch((error: unknown) => {
+    const context = await collectPageContext(tabId, { tabs: true }).catch((error: unknown) => {
       log.warn('page context failed; sending the question alone', error);
       return null;
     });
@@ -339,20 +362,61 @@ export default defineBackground(() => {
     return [r, g, b];
   }
 
+  /** What the user sees in the tab's window (captureVisibleTab: the active tab only, at most twice a second). */
+  async function grabVisible(windowId: number): Promise<Blob> {
+    const wait = lastCaptureAt + CAPTURE_INTERVAL_MS - Date.now();
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+    lastCaptureAt = Date.now();
+    return dataUrlToBlob(await browser.tabs.captureVisibleTab(windowId, { format: 'jpeg', quality: 92 }));
+  }
+
+  /** The tab over chrome.debugger while the agent is attached: any tab of the task, no rate limit. */
+  async function grabDebugger(tabId: number): Promise<Blob> {
+    const shot = await withTimeout(dbg.send<{ data: string }>(tabId, 'Page.captureScreenshot',
+      { format: 'jpeg', quality: 92 }), CDP_CAPTURE_TIMEOUT_MS);
+    return dataUrlToBlob(`data:image/jpeg;base64,${shot.data}`);
+  }
+
+  /** Scales the capture into `size`, paints the sentinel over and masks the text fields; base64 JPEG. */
+  async function encodeCapture(bitmap: ImageBitmap, size: { width: number; height: number }, quality: number,
+    snapshot: PageSnapshot, beside: Rgb | null): Promise<string> {
+    const { viewport, sentinel } = snapshot;
+    const canvas = new OffscreenCanvas(size.width, size.height);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('2D canvas unavailable');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bitmap, 0, 0, size.width, size.height);
+    if (sentinel && beside) {
+      // Paint the sentinel over with the page pixel beside it.
+      ctx.fillStyle = `rgb(${beside.join(' ')})`;
+      const scale = size.width / viewport.width;
+      ctx.fillRect(0, 0, Math.ceil(SENTINEL_CSS_PX * scale) + 1, Math.ceil(SENTINEL_CSS_PX * scale) + 1);
+    }
+    // Whatever the user typed stays out of the picture, as it stays out of the DOM payload.
+    ctx.fillStyle = FIELD_MASK.fill;
+    ctx.strokeStyle = FIELD_MASK.stroke;
+    ctx.lineWidth = 1;
+    for (const box of snapshot.field_boxes ?? []) {
+      const [x, y, w, h] = boxToImage(box, viewport, size);
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeRect(x + 0.5, y + 0.5, Math.max(0, w - 1), Math.max(0, h - 1));
+    }
+    const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality });
+    return bytesToBase64(new Uint8Array(await blob.arrayBuffer()));
+  }
+
   /**
-   * The tab's window as the user sees it, scaled down to the budget and re-encoded as JPEG. A capture that doesn't
-   * show the sentinel predates the companion hiding itself (stale frame): it is retried, then given up (null).
+   * The tab as the user sees it, scaled down to the budget and re-encoded as JPEG (and, for the tracker, a small
+   * thumbnail). A capture that doesn't show the sentinel predates the companion hiding itself (stale frame): it is
+   * retried, then given up (null).
    */
-  async function captureScreenshot(windowId: number, budget: PageBudget, snapshot: PageSnapshot,
-    report: CaptureReport): Promise<Screenshot | null> {
+  async function captureScreenshot(grab: () => Promise<Blob>, budget: PageBudget, snapshot: PageSnapshot,
+    report: CaptureReport, want: { full: boolean; thumb: boolean }):
+    Promise<{ screenshot: Screenshot | null; thumb: string | null }> {
     const { viewport, sentinel } = snapshot;
     for (let attempt = 0; attempt < CAPTURE_ATTEMPTS; attempt += 1) {
       report.attempts += 1;
-      const wait = lastCaptureAt + CAPTURE_INTERVAL_MS - Date.now();
-      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-      lastCaptureAt = Date.now();
-      const dataUrl = await browser.tabs.captureVisibleTab(windowId, { format: 'jpeg', quality: 92 });
-      const bitmap = await createImageBitmap(dataUrlToBlob(dataUrl));
+      const bitmap = await createImageBitmap(await grab());
       // The capture's own device-px per CSS px (not devicePixelRatio: emulation and zoom can differ from it).
       const probes = sentinelProbePoints(bitmap.width / viewport.width);
       try {
@@ -361,66 +425,71 @@ export default defineBackground(() => {
           report.stale += 1;
           continue;
         }
-        const size = fitWithin(bitmap.width, bitmap.height, budget.image_long_edge, budget.image_max_pixels);
-        const canvas = new OffscreenCanvas(size.width, size.height);
-        const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('2D canvas unavailable');
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(bitmap, 0, 0, size.width, size.height);
-        if (sentinel) {
-          // Paint the sentinel over with the page pixel beside it.
-          ctx.fillStyle = `rgb(${pixelAt(bitmap, probes.beside).join(' ')})`;
-          const scale = size.width / viewport.width;
-          ctx.fillRect(0, 0, Math.ceil(SENTINEL_CSS_PX * scale) + 1, Math.ceil(SENTINEL_CSS_PX * scale) + 1);
+        const beside = sentinel ? pixelAt(bitmap, probes.beside) : null;
+        let screenshot: Screenshot | null = null;
+        if (want.full) {
+          const size = fitWithin(bitmap.width, bitmap.height, budget.image_long_edge, budget.image_max_pixels);
+          const data = await encodeCapture(bitmap, size, budget.jpeg_quality, snapshot, beside);
+          screenshot = { data_b64: data, mime: 'image/jpeg', width: size.width, height: size.height };
         }
-        // Whatever the user typed stays out of the picture, as it stays out of the DOM payload.
-        ctx.fillStyle = FIELD_MASK.fill;
-        ctx.strokeStyle = FIELD_MASK.stroke;
-        ctx.lineWidth = 1;
-        for (const box of snapshot.field_boxes ?? []) {
-          const [x, y, w, h] = boxToImage(box, viewport, size);
-          ctx.fillRect(x, y, w, h);
-          ctx.strokeRect(x + 0.5, y + 0.5, Math.max(0, w - 1), Math.max(0, h - 1));
-        }
-        const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality: budget.jpeg_quality });
-        const data = bytesToBase64(new Uint8Array(await blob.arrayBuffer()));
-        return { data_b64: data, mime: 'image/jpeg', width: size.width, height: size.height };
+        const thumb = want.thumb
+          ? await encodeCapture(bitmap, fitWithin(bitmap.width, bitmap.height, THUMB_LONG_EDGE,
+            THUMB_LONG_EDGE * THUMB_LONG_EDGE), THUMB_QUALITY, snapshot, beside)
+          : null;
+        return { screenshot, thumb };
       } finally {
         bitmap.close();
       }
     }
     log.warn('no fresh capture after retries; sending the DOM only');
-    return null;
+    return { screenshot: null, thumb: null };
+  }
+
+  interface CollectOptions {
+    budget?: PageBudget;
+    /** Ask the tab for its snapshot (the tab agent's own, with its own registry); default: a brain turn's. */
+    snapshot?: (hideUi: boolean) => Promise<PageSnapshot | undefined>;
+    /** Capture over chrome.debugger instead of captureVisibleTab (the agent, while attached). */
+    grab?: () => Promise<Blob>;
+    /** A small JPEG for the tracker too (the full screenshot only when the brain has vision). */
+    thumb?: boolean;
+    /** The ClickyTabs group's tabs in `page.tabs` (brain turns). */
+    tabs?: boolean;
   }
 
   /**
    * DOM snapshot from the tab's content script, plus a screenshot when the brain has vision and the tab is the one
-   * showing in its window (captureVisibleTab can only see that). The companion hides itself for the capture.
+   * showing in its window (captureVisibleTab can only see that), or over chrome.debugger for the tab agent. The
+   * companion hides itself for the capture.
    */
-  async function collectPageContext(tabId: number, budgetOverride?: PageBudget):
-    Promise<{ page: PageContext; snapshotMs: number; capture: CaptureReport; phases: Record<string, number> } | null> {
-    const budget = budgetOverride ?? manager.conn.pageBudget ?? DEFAULT_PAGE_BUDGET;
+  async function collectPageContext(tabId: number, options: CollectOptions = {}): Promise<{ page: PageContext;
+    snapshot: PageSnapshot; thumb: string | null; snapshotMs: number; capture: CaptureReport;
+    phases: Record<string, number> } | null> {
+    const budget = options.budget ?? manager.conn.pageBudget ?? DEFAULT_PAGE_BUDGET;
     const tab = await browser.tabs.get(tabId).catch(() => null);
     if (!tab) return null;
     // Never on the new tab page: its URL is chrome://newtab/, which Chrome lets no extension capture without an
     // activeTab grant, and there is nothing on it the DOM doesn't already say.
-    const wantScreenshot = budget.vision && tab.active && !pagePorts.has(tabId);
-    const snapshot = await toTab<PageSnapshot>(tabId, {
-      type: 'context.snapshot',
-      budget: snapshotBudget(budget),
-      hideUi: wantScreenshot,
-    });
+    const grab = options.grab ?? (() => grabVisible(tab.windowId));
+    const wantScreenshot = !pagePorts.has(tabId)
+      && (options.grab ? budget.vision || options.thumb === true : budget.vision && tab.active);
+    const ask = options.snapshot ?? ((hideUi: boolean) => toTab<PageSnapshot>(tabId, {
+      type: 'context.snapshot', budget: snapshotBudget(budget), hideUi }));
+    const snapshot = await ask(wantScreenshot);
     if (!snapshot || !(snapshot.viewport?.width >= 1) || !(snapshot.viewport?.height >= 1)) return null;
     let screenshot: Screenshot | null = null;
+    let thumb: string | null = null;
     const capture: CaptureReport = { attempts: 0, stale: 0 };
     if (wantScreenshot) {
       try {
-        screenshot = await captureScreenshot(tab.windowId, budget, snapshot, capture);
+        ({ screenshot, thumb } = await captureScreenshot(grab, budget, snapshot, capture,
+          { full: budget.vision, thumb: options.thumb === true }));
       } catch (error) {
         capture.error = error instanceof Error ? error.message : String(error);
         log.warn('screenshot failed; sending the DOM only', error);
       } finally {
-        const image = screenshot ? { width: screenshot.width, height: screenshot.height } : null;
+        // The agent's capture must not change the geometry a brain turn's pointers map through.
+        const image = screenshot && !options.snapshot ? { width: screenshot.width, height: screenshot.height } : null;
         void toTab(tabId, { type: 'context.restore', image });
       }
     }
@@ -448,7 +517,55 @@ export default defineBackground(() => {
       && (model.prefab === null || (typeof model.prefab === 'string' && model.prefab.length <= 40))) {
       page.model = { model_id: model.model_id, prefab: model.prefab, title: model.title.slice(0, 80) };
     }
-    return { page, snapshotMs: snapshot.took_ms, capture, phases: snapshot.phases ?? {} };
+    if (options.tabs) {
+      const tabs = await groupTabRefs(groupDeps, tab.windowId).catch(() => []);
+      if (tabs.length) page.tabs = tabs;
+    }
+    return { page, snapshot, thumb, snapshotMs: snapshot.took_ms, capture, phases: snapshot.phases ?? {} };
+  }
+
+  // ------------------------------------------------------------------------------------------- tab agent
+
+  const groupDeps = {
+    tabs: browser.tabs, tabGroups: browser.tabGroups, store: browser.storage.session,
+  } as unknown as GroupDeps;
+  /** Tabs this worker put in the group already ("the first time the companion is used in a tab"). */
+  const groupedTabs = new Set<number>();
+
+  async function groupIfOn(tabId: number): Promise<void> {
+    if (!(await loadSettings()).groupTabs) return;
+    await ensureGroup(groupDeps, tabId);
+  }
+
+  function groupOnFirstUse(tabId: number): void {
+    if (groupedTabs.has(tabId)) return;
+    groupedTabs.add(tabId);
+    void groupIfOn(tabId).catch(() => undefined);
+  }
+
+  const dbg = new DebuggerHub({
+    api: browser.debugger as unknown as DebuggerApi,
+    store: browser.storage.session,
+    onUserCanceled: (tabId) => void tasks.debuggerCanceled(tabId),
+  });
+
+  let observations = 0;
+
+  /** A fresh observation for the agent: its own snapshot (own registry) and a CDP screenshot while attached. */
+  async function observeForAgent(tabId: number): Promise<ObservedPage | null> {
+    observations += 1;
+    const obsId = `o${observations.toString(36)}-${crypto.randomUUID().slice(0, 8)}`;
+    const budget = manager.conn.pageBudget ?? DEFAULT_PAGE_BUDGET;
+    const context = await collectPageContext(tabId, {
+      budget,
+      snapshot: (hideUi) => toTab<AgentObservation>(tabId,
+        { type: 'agent.observe', obsId, budget: snapshotBudget(budget), hideUi }),
+      grab: dbg.isAttached(tabId) ? () => grabDebugger(tabId) : undefined,
+      thumb: true,
+    });
+    const snapshot = context?.snapshot as AgentObservation | undefined;
+    if (!context || snapshot?.obs_id !== obsId) return null;
+    return { obs_id: obsId, page: context.page, focus: cleanFocus(snapshot.focus), thumb_b64: context.thumb };
   }
 
   function cancelTabTurns(tabId: number): void {
@@ -464,6 +581,17 @@ export default defineBackground(() => {
     send: (event) => manager.send(event),
     toTab: (tabId, message, allFrames, timeoutMs) => toTab(tabId, message, allFrames, timeoutMs),
     tabForTurn: (turnId) => tabTurns.get(turnId) ?? voiceRecord(turnId)?.tabId,
+    dbg,
+    group: (tabId) => groupIfOn(tabId),
+  });
+
+  const executor = new AgentExecutor({
+    hub: tasks,
+    dbg,
+    tabs: browser.tabs as unknown as ConstructorParameters<typeof AgentExecutor>[0]['tabs'],
+    toTab: (tabId, message, allFrames, timeoutMs) => toTab(tabId, message, allFrames, timeoutMs),
+    observe: observeForAgent,
+    send: (event) => manager.send(event),
   });
 
   const manager = new SocketManager({
@@ -504,7 +632,10 @@ export default defineBackground(() => {
       else await browser.storage.local.remove(BLOCKED_KEY);
     },
     onServerEvent: routeServerEvent,
-    onSessionEnded: () => failPendingTurns('The connection to the backend was lost.'),
+    onSessionEnded: () => {
+      failPendingTurns('The connection to the backend was lost.');
+      void tasks.connectionLost();               // the backend ended the task with the session: detach
+    },
     conversation: {
       read: async () => {
         const stored = await browser.storage.session.get(CONVERSATION_KEY);
@@ -621,10 +752,11 @@ export default defineBackground(() => {
     void toTab(tabId, { type: 'voice.turn', turnId: record.turnId });
 
     // The microphone and the page capture start together; the backend's speech models warm up meanwhile.
+    groupOnFirstUse(tabId);
     const [mic, context] = await Promise.all([
       toOffscreenQueued<RecStartReply>({ target: 'offscreen', type: 'rec.start', turnId: record.turnId })
         .catch((error: unknown): RecStartReply => ({ ok: false, name: 'Error', error: String(error) })),
-      collectPageContext(tabId).catch(() => null),
+      collectPageContext(tabId, { tabs: true }).catch(() => null),
     ]);
     if (live.cancelled) return;
     if (!mic.ok) {
@@ -773,10 +905,11 @@ export default defineBackground(() => {
       case 'debug.pageContext': {
         const started = performance.now();
         const context = await collectPageContext(request.tabId,
-          request.budget ? NAMED_PAGE_BUDGETS[request.budget] : undefined);
+          { budget: request.budget ? NAMED_PAGE_BUDGETS[request.budget] : undefined, tabs: true });
         if (!context) return { ok: false, error: 'no content script in that tab' } satisfies SwResponseMap['debug.pageContext'];
         const totalMs = Math.round(performance.now() - started);
-        return { ok: true, ...context, totalMs } satisfies SwResponseMap['debug.pageContext'];
+        const { page, snapshotMs, capture, phases } = context;
+        return { ok: true, page, snapshotMs, capture, phases, totalMs } satisfies SwResponseMap['debug.pageContext'];
       }
       case 'debug.marks': {
         const budget = snapshotBudget(manager.conn.pageBudget ?? DEFAULT_PAGE_BUDGET);
@@ -798,19 +931,22 @@ export default defineBackground(() => {
           ? { ok: true } : { ok: false, error: 'not connected to the backend' }) satisfies SwResponseMap['scene.result'];
       }
       case 'consent.get':
-        return tasks.view(request.taskId, sender) satisfies SwResponseMap['consent.get'];
+        return tasks.view(request.taskId, request.mode, sender) satisfies SwResponseMap['consent.get'];
       case 'consent.decide':
-        return ((await tasks.decide(request.taskId, request.decision, sender))
+        return ((await tasks.decide(request.taskId, request.mode, request.decision, sender))
           ? { ok: true } : { ok: false, error: 'This request is no longer open.' }) satisfies SwResponseMap['consent.decide'];
       case 'task.stop':
-        return (tasks.stop(request.taskId, tabId)
+        return ((await tasks.stop(request.taskId, tabId))
           ? { ok: true } : { ok: false, error: 'not this tab\u2019s task' }) satisfies SwResponseMap['task.stop'];
       case 'task.answer':
         return (tasks.answer(request.taskId, request.requestId, request.approved, tabId)
           ? { ok: true } : { ok: false, error: 'not this tab\u2019s task' }) satisfies SwResponseMap['task.answer'];
-      case 'task.open':
-        return ((await tasks.open(request.taskId, request.url, tabId))
-          ? { ok: true } : { ok: false, error: 'not a page this task may open' }) satisfies SwResponseMap['task.open'];
+      case 'task.close':
+        return ((await tasks.close(request.taskId, tabId))
+          ? { ok: true } : { ok: false, error: 'not this tab\u2019s task' }) satisfies SwResponseMap['task.close'];
+      case 'task.sync':
+        await startup;                             // the task state is back from storage.session first
+        return { view: tasks.sync(tabId) } satisfies SwResponseMap['task.sync'];
       case 'grants.list':
         return { grants: await tasks.grants() } satisfies SwResponseMap['grants.list'];
       case 'grants.clear':
@@ -996,13 +1132,17 @@ export default defineBackground(() => {
   browser.tabs.onRemoved.addListener((tabId) => {
     ptt.releaseTab(tabId, 'tab-closed');
     cancelTabTurns(tabId);
+    groupedTabs.delete(tabId);
+    void tasks.onTabRemoved(tabId);
     if (speakingTab === tabId) {
       toOffscreenInOrder({ target: 'offscreen', type: 'play.stop' });
       speakingTab = null;
     }
     orbStates.delete(tabId);
   });
+  browser.tabs.onCreated.addListener((tab) => void tasks.onTabCreated(tab));   // a task tab opening another
   browser.tabs.onUpdated.addListener((tabId, change) => {
+    if (change.url) void tasks.onTabUrl(tabId, change.url);
     if (change.status !== 'loading') return;
     ptt.releaseTab(tabId, 'navigated');
     cancelTabTurns(tabId); // the companion that asked is gone
@@ -1014,6 +1154,9 @@ export default defineBackground(() => {
     if (command === 'toggle-listen') ptt.toggle(tab.id);
     else if (command === 'toggle-companion') void toTab(tab.id, { type: 'orb.toggle' });
   });
+
+  browser.debugger.onDetach.addListener((source, reason) => dbg.handleDetach(source, reason));
+  browser.debugger.onEvent.addListener((source, method, params) => dbg.handleEvent(source, method, params));
 
   browser.alarms.onAlarm.addListener((alarm) => {
     if (alarm.name === RECONNECT_ALARM) void manager.ensureConnected('alarm');
@@ -1053,7 +1196,14 @@ export default defineBackground(() => {
   }
 
   void manager.ensureConnected('worker-start');
-  // Whatever an earlier worker was doing for a tab (a turn, a task, push-to-talk) ended with it.
+  // Whatever an earlier worker was doing for a tab (a turn, a task, push-to-talk) ended with it: its debugger
+  // sessions may outlive it, so they are detached here, and a running task is recorded as stopped.
+  const startup = (async () => {
+    await dbg.cleanupAtStart().catch((error: unknown) => log.warn('could not detach leftover debugger sessions', error));
+    await tasks.restore();
+    await lockStorage;
+    await tasks.migrateGrants().catch((error: unknown) => log.warn('could not reset the old task grants', error));
+  })();
   void broadcast({ type: 'worker.started' });
 });
 

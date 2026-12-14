@@ -1,28 +1,17 @@
 /**
- * The browser-task tracker on the page side: consent, start, steps (with a small screenshot), the agent's
- * questions before irreversible steps, and the result. The worker routes a task's events only to the tab that asked
- * for it; answers go back through the worker, which checks this tab owns the task.
+ * The task tracker: consent, the steps the agent takes in the user's tab, its questions before irreversible steps,
+ * and the result.
+ *
+ * The state lives in the service worker (chrome.storage.session, lib/task/hub.ts), which works it out with the pure
+ * functions below and sends it to every tab of the task (`task.view`), so the tracker survives navigation and follows
+ * the task into the tabs it opens. A freshly loaded companion asks for it (`task.sync`). The page side only shows
+ * it; its buttons go back through the worker, which checks the tab belongs to the task.
  */
 import { writable } from 'svelte/store';
 
 import type { TaskConfirmRequest, TaskDone, TaskStarted, TaskStep } from '../protocol.gen';
 
 export type TrackerStatus = 'consent' | 'starting' | 'running' | 'confirm' | 'done' | 'failed';
-
-/** What the worker tells the tab when it asks for consent (sites as the worker worked them out). */
-export interface TaskConsentView {
-  type: 'task.consent';
-  task_id: string;
-  goal: string;
-  sites: string[];
-  cross_site: boolean;
-  session: boolean;
-  cookies: number;
-  /** Allowed without asking ("Always" for this site), or waiting for the consent window. */
-  auto: boolean;
-}
-
-export type TaskEvent = TaskConsentView | TaskStarted | TaskStep | TaskConfirmRequest | TaskDone;
 
 export interface TrackerStep {
   n: number;
@@ -36,30 +25,79 @@ export interface TrackerState {
   goal: string;
   status: TrackerStatus;
   sites: string[];
-  session: boolean;
-  cookies: number;
+  /** Allowed without asking ("Always" for this site). */
   auto: boolean;
+  /** The task runs in a new tab (it was asked from a page the agent can't act on). */
+  newTab: boolean;
   steps: TrackerStep[];
   thumb: string | null;
   confirm: { requestId: string; question: string } | null;
+  /** One more site the running task asks for (the consent window is open for it). */
+  askingSite: string | null;
   summary: string;
-  finalUrl: string | null;
+  /** The agent is acting in this tab right now (the viewport glows). Set per tab by the worker. */
+  here: boolean;
 }
 
 export const CLOSED_TRACKER: TrackerState = {
-  open: false, taskId: null, goal: '', status: 'consent', sites: [], session: false, cookies: 0, auto: false,
-  steps: [], thumb: null, confirm: null, summary: '', finalUrl: null,
+  open: false, taskId: null, goal: '', status: 'consent', sites: [], auto: false, newTab: false, steps: [], thumb: null,
+  confirm: null, askingSite: null, summary: '', here: false,
 };
 
 export const MAX_STEPS_SHOWN = 6;
 
-/** One tracker per content script, so one module-level store (as the companion and the stage do). */
+export function isActive(state: TrackerState): boolean {
+  return state.open && state.status !== 'done' && state.status !== 'failed';
+}
+
+// ------------------------------------------------------------------------------------------------ the worker's side
+
+export function consentView(taskId: string, goal: string, sites: string[], auto: boolean, newTab: boolean):
+  TrackerState {
+  return { ...CLOSED_TRACKER, open: true, taskId, goal, sites, auto, newTab, status: auto ? 'starting' : 'consent' };
+}
+
+export type TrackerEvent = TaskStarted | TaskStep | TaskConfirmRequest | TaskDone;
+
+/** The next view after a backend task event; events of another task leave it alone. */
+export function reduceTracker(state: TrackerState, event: TrackerEvent): TrackerState {
+  if (event.task_id !== state.taskId) return state;
+  switch (event.type) {
+    case 'task.started':
+      return { ...state, status: state.confirm ? 'confirm' : 'running', sites: event.sites ?? state.sites };
+    case 'task.step': {
+      const steps = [...state.steps, { n: event.n, text: event.action_text, url: event.url ?? null }];
+      return { ...state, status: state.confirm ? 'confirm' : 'running', steps: steps.slice(-MAX_STEPS_SHOWN),
+        thumb: event.thumb_b64 ?? state.thumb };
+    }
+    case 'task.confirm.request':
+      return { ...state, status: 'confirm', confirm: { requestId: event.request_id, question: event.question } };
+    case 'task.done':
+      return { ...state, open: true, status: event.success ? 'done' : 'failed', confirm: null, askingSite: null,
+        summary: event.summary };
+  }
+}
+
+/** The question was answered (or the backend stopped waiting): back to work. */
+export function answered(state: TrackerState): TrackerState {
+  return { ...state, confirm: null, status: isActive(state) ? 'running' : state.status };
+}
+
+/** The task ended on this side (Stop, the debugging bar closed, the connection lost). */
+export function ended(state: TrackerState, summary: string): TrackerState {
+  if (!isActive(state)) return state;
+  return { ...state, status: 'failed', confirm: null, askingSite: null, summary };
+}
+
+// ------------------------------------------------------------------------------------------------ the page's side
+
+/** One tracker per companion, so one module-level store (as the companion and the stage do). */
 export const trackerStore = writable<TrackerState>(CLOSED_TRACKER);
 
 export interface TrackerDeps {
   stop: (taskId: string) => void;
   answer: (taskId: string, requestId: string, approved: boolean) => void;
-  open: (taskId: string, url: string) => void;
+  close: (taskId: string) => void;
 }
 
 export class TrackerController {
@@ -67,79 +105,42 @@ export class TrackerController {
 
   constructor(private readonly deps: TrackerDeps) {}
 
-  private set(patch: Partial<TrackerState>): void {
-    this.state = { ...this.state, ...patch };
-    trackerStore.set(this.state);
+  private set(next: TrackerState): void {
+    this.state = next;
+    trackerStore.set(next);
   }
 
-  onEvent(event: TaskEvent): void {
-    const current = event.task_id === this.state.taskId;
-    switch (event.type) {
-      case 'task.consent':
-        this.set({
-          ...CLOSED_TRACKER, open: true, taskId: event.task_id, goal: event.goal, status: event.auto ? 'starting' : 'consent',
-          sites: event.sites, session: event.session, cookies: event.cookies, auto: event.auto,
-        });
-        return;
-      case 'task.started':
-        if (!current) return;
-        this.set({ status: 'starting', sites: event.sites ?? this.state.sites, cookies: event.cookies ?? 0 });
-        return;
-      case 'task.step': {
-        if (!current) return;
-        const steps = [...this.state.steps, { n: event.n, text: event.action_text, url: event.url ?? null }];
-        this.set({ status: this.state.confirm ? 'confirm' : 'running', steps: steps.slice(-MAX_STEPS_SHOWN),
-          thumb: event.thumb_b64 ?? this.state.thumb });
-        return;
-      }
-      case 'task.confirm.request':
-        if (!current) return;
-        this.set({ status: 'confirm', confirm: { requestId: event.request_id, question: event.question } });
-        return;
-      case 'task.done':
-        if (!current && this.state.open && this.state.status !== 'done' && this.state.status !== 'failed') return;
-        this.set({
-          open: true, taskId: event.task_id, status: event.success ? 'done' : 'failed', confirm: null,
-          summary: event.summary, finalUrl: event.final_url ?? null,
-          goal: current ? this.state.goal : this.state.goal || 'Browser task',
-        });
-        return;
-    }
+  /** The worker's view of the task for this tab (null: no task here). */
+  setView(view: TrackerState | null): void {
+    this.set(view ?? CLOSED_TRACKER);
   }
 
   stop(): void {
-    const { taskId, status } = this.state;
-    if (taskId && status !== 'done' && status !== 'failed') this.deps.stop(taskId);
+    const { taskId } = this.state;
+    if (taskId && isActive(this.state)) this.deps.stop(taskId);
   }
 
   answer(approved: boolean): void {
     const { taskId, confirm } = this.state;
     if (!taskId || !confirm) return;
     this.deps.answer(taskId, confirm.requestId, approved);
-    this.set({ status: 'running', confirm: null });
-  }
-
-  openInTab(): void {
-    const { taskId, finalUrl } = this.state;
-    if (taskId && finalUrl) this.deps.open(taskId, finalUrl);
+    this.set(answered(this.state));
   }
 
   close(): void {
-    const { status } = this.state;
-    if (status === 'done' || status === 'failed') this.set(CLOSED_TRACKER);
+    const { taskId } = this.state;
+    if (isActive(this.state)) return;
+    if (taskId) this.deps.close(taskId);
+    this.set(CLOSED_TRACKER);
   }
 
   /**
-   * A new service worker started: the old one's backend session closed with it, and the backend stops a
-   * session's task (and its browser) when the session ends. Say so instead of showing a task that never finishes.
+   * A new service worker started: the old one's backend session closed with it, and the backend stops a session's
+   * task when the session ends. Say so at once (the new worker records the same).
    */
   workerRestarted(): void {
-    const { open, status } = this.state;
-    if (!open || status === 'done' || status === 'failed') return;
-    this.set({
-      status: 'failed', confirm: null, finalUrl: null,
-      summary: 'Stopped: the connection to the backend was interrupted, so the task was ended. Ask again to retry.',
-    });
+    this.set(ended(this.state,
+      'Stopped: the connection to the backend was interrupted, so the task was ended. Ask again to retry.'));
   }
 
   debug(): Omit<TrackerState, 'thumb'> & { hasThumb: boolean } {

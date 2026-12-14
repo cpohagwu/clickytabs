@@ -24,7 +24,8 @@ import type { SceneEvent, StageDebug } from './scene/stage';
 import { isSceneKind, MAX_SCENE_CODE_CHARS, type RenderResult, type SceneKind } from './scene/types';
 import type { Grants } from './task/sites';
 import type { TurnTimeline } from './timeline';
-import type { TaskEvent, TrackerState } from './task/tracker';
+import type { TrackerState } from './task/tracker';
+import type { LocatePurpose } from './agent/page';
 import type {
   AssistantTextDelta,
   ConfigState,
@@ -64,6 +65,7 @@ export interface PagePrefs {
   disabledSites: string[];
   devTimeline: boolean;
   newTabPage: boolean;
+  groupTabs: boolean;
 }
 
 export interface SettingsPatch {
@@ -74,6 +76,7 @@ export interface SettingsPatch {
   disabledSites?: string[];
   devTimeline?: boolean;
   newTabPage?: boolean;
+  groupTabs?: boolean;
 }
 
 export type Ack = { ok: true } | { ok: false; error: string };
@@ -105,13 +108,15 @@ export type SwRequest =
   | { type: 'debug.sceneRender'; tabId: number; kind: SceneKind; code: string; title?: string }
   /** Tests: close a tab's stage (its shadow root is closed, so its button can't be clicked from outside). */
   | { type: 'debug.sceneClose'; tabId: number }
-  /** The consent window: what it is asking about, and the user's answer. */
-  | { type: 'consent.get'; taskId: string }
-  | { type: 'consent.decide'; taskId: string; decision: ConsentDecision }
-  /** The tracker in the tab that owns the task. */
+  /** The consent window: what it is asking about (a new task, or one more site for a running one), and the answer. */
+  | { type: 'consent.get'; taskId: string; mode: ConsentMode }
+  | { type: 'consent.decide'; taskId: string; mode: ConsentMode; decision: ConsentDecision }
+  /** The tracker in a tab of the task. */
   | { type: 'task.stop'; taskId: string }
   | { type: 'task.answer'; taskId: string; requestId: string; approved: boolean }
-  | { type: 'task.open'; taskId: string; url: string }
+  | { type: 'task.close'; taskId: string }
+  /** A companion that just loaded: the task view for its tab, if any (also tells the worker the tab is ready). */
+  | { type: 'task.sync' }
   /** Options: the sites a task may use without asking ("Always"). */
   | { type: 'grants.list' }
   | { type: 'grants.remove'; site: string }
@@ -196,18 +201,25 @@ export interface DebugStateReply {
 
 export const CONSENT_DECISIONS = ['allow_once', 'always', 'deny'] as const;
 export type ConsentDecision = (typeof CONSENT_DECISIONS)[number];
+export const CONSENT_MODES = ['task', 'site'] as const;
+export type ConsentMode = (typeof CONSENT_MODES)[number];
 
 /** What the consent window shows (all of it worked out by the worker from the real tab, never from the model). */
 export interface ConsentView {
   taskId: string;
+  mode: ConsentMode;
   goal: string;
   tabSite: string;
   taskSite: string;
   crossSite: boolean;
-  session: boolean;
-  cookieCount: number;
+  /** The task opens its start URL in a new tab (it was asked from a page the agent can't act on). */
+  newTab: boolean;
   startUrl: string | null;
   tabTitle: string;
+  /** "site" mode: the one more site the running task asks for. */
+  site: string | null;
+  /** "Always allow" is offered (same-site tasks in the user's own tab only). */
+  canAlways: boolean;
 }
 
 export type ScenePingReply =
@@ -273,7 +285,8 @@ export interface SwResponseMap {
   'consent.decide': Ack;
   'task.stop': Ack;
   'task.answer': Ack;
-  'task.open': Ack;
+  'task.close': Ack;
+  'task.sync': { view: TrackerState | null };
   'grants.list': { grants: Grants };
   'grants.remove': Ack;
   'grants.clear': Ack;
@@ -319,11 +332,22 @@ export type TabMessage =
   | { type: 'model.event'; event: ModelEvent }
   | { type: 'debug.sceneRender'; kind: SceneKind; code: string; title: string }
   | { type: 'debug.sceneClose' }
-  /** A browser task this tab asked for: consent, start, steps, questions, result. */
-  | { type: 'task.event'; event: TaskEvent }
-  /** The tab origin's localStorage, for a task the user allowed to use their login. */
-  | { type: 'context.storage' }
-  | { type: 'debug.taskAnswer'; approved: boolean };
+  /** The task this tab belongs to (asked from it, or acted in): consent, steps, questions, result. null: none. */
+  | { type: 'task.view'; view: TrackerState | null }
+  | { type: 'debug.taskAnswer'; approved: boolean }
+  // The tab agent (lib/agent/page.ts answers; the worker dispatches the input itself over chrome.debugger).
+  /** A snapshot with its own element registry (refs valid until the next observation). */
+  | { type: 'agent.observe'; obsId: string; budget: SnapshotBudget; hideUi: boolean }
+  /** Checks and scrolls to an element of the latest observation; the pointer flies there; its center comes back. */
+  | { type: 'agent.locate'; obsId: string; ref: string; expectName: string; purpose: LocatePurpose; allowFrame: boolean }
+  /** After the click that should focus a field: is it focused, may it be typed into; select its content to replace. */
+  | { type: 'agent.focus'; obsId: string; ref: string; clear: boolean }
+  /** Where the focus is, before a key press. */
+  | { type: 'agent.focusState' }
+  | { type: 'agent.select'; obsId: string; ref: string; option: string }
+  | { type: 'agent.scroll'; obsId: string; ref: string }
+  /** Resolves once the DOM has been quiet for `quietMs` (at most `maxMs`). */
+  | { type: 'agent.settle'; quietMs: number; maxMs: number };
 
 /** Events of a turn started from this tab (HUD or push-to-talk), forwarded by the worker. */
 export type TabTurnEvent =
@@ -495,7 +519,8 @@ export const REQUEST_POLICY: Record<SwRequestType, Audience> = {
   'consent.decide': 'extension-page',
   'task.stop': 'top-frame', // and only the tab that owns the task
   'task.answer': 'top-frame',
-  'task.open': 'top-frame',
+  'task.close': 'top-frame',
+  'task.sync': 'top-frame', // the view goes only to a tab of the task (checked by the worker)
   'grants.list': 'extension-page',
   'grants.remove': 'extension-page',
   'grants.clear': 'extension-page',
@@ -566,6 +591,7 @@ export function parseSettingsPatch(value: unknown): SettingsPatch | null {
         break;
       case 'devTimeline':
       case 'newTabPage':
+      case 'groupTabs':
         if (typeof item !== 'boolean') return null;
         patch[key] = item;
         break;
@@ -592,6 +618,7 @@ export function parseSwRequest(raw: unknown): SwRequest | null {
     case 'turn.stop':
     case 'debug.voice':
     case 'conversation.reset':
+    case 'task.sync':
       return { type: raw.type };
     case 'rec.chunk':
       return isId(raw.turnId) && isCount(raw.seq, 100_000) && typeof raw.data === 'string'
@@ -645,19 +672,20 @@ export function parseSwRequest(raw: unknown): SwRequest | null {
       return result;
     }
     case 'consent.get':
-      return isTaskId(raw.taskId) ? { type: 'consent.get', taskId: raw.taskId } : null;
+      return isTaskId(raw.taskId) && isConsentMode(raw.mode)
+        ? { type: 'consent.get', taskId: raw.taskId, mode: raw.mode } : null;
     case 'consent.decide':
-      return isTaskId(raw.taskId) && (CONSENT_DECISIONS as readonly unknown[]).includes(raw.decision)
-        ? { type: 'consent.decide', taskId: raw.taskId, decision: raw.decision as ConsentDecision } : null;
+      return isTaskId(raw.taskId) && isConsentMode(raw.mode)
+        && (CONSENT_DECISIONS as readonly unknown[]).includes(raw.decision)
+        ? { type: 'consent.decide', taskId: raw.taskId, mode: raw.mode, decision: raw.decision as ConsentDecision }
+        : null;
     case 'task.stop':
-      return isTaskId(raw.taskId) ? { type: 'task.stop', taskId: raw.taskId } : null;
+    case 'task.close':
+      return isTaskId(raw.taskId) ? { type: raw.type, taskId: raw.taskId } : null;
     case 'task.answer':
       return isTaskId(raw.taskId) && typeof raw.requestId === 'string' && raw.requestId.length <= 64
         && typeof raw.approved === 'boolean'
         ? { type: 'task.answer', taskId: raw.taskId, requestId: raw.requestId, approved: raw.approved } : null;
-    case 'task.open':
-      return isTaskId(raw.taskId) && typeof raw.url === 'string' && raw.url.length <= 4096
-        ? { type: 'task.open', taskId: raw.taskId, url: raw.url } : null;
     case 'grants.list':
       return { type: 'grants.list' };
     case 'grants.clear':
@@ -690,19 +718,34 @@ export function isTaskId(value: unknown): value is string {
   return typeof value === 'string' && SCENE_ID.test(value);
 }
 
-const TASK_EVENT_TYPES = ['task.consent', 'task.started', 'task.step', 'task.confirm.request', 'task.done'];
+function isConsentMode(value: unknown): value is ConsentMode {
+  return typeof value === 'string' && (CONSENT_MODES as readonly string[]).includes(value);
+}
 
-/** Shallow check of a task event the worker forwards (it built or parsed it already). */
-export function parseTaskEvent(raw: unknown): TaskEvent | null {
-  if (!isRecord(raw) || typeof raw.type !== 'string' || !TASK_EVENT_TYPES.includes(raw.type)) return null;
-  if (!isTaskId(raw.task_id)) return null;
-  if (raw.type === 'task.step' && (typeof raw.n !== 'number' || typeof raw.action_text !== 'string')) return null;
-  if (raw.type === 'task.confirm.request' && (typeof raw.request_id !== 'string' || typeof raw.question !== 'string')) {
-    return null;
-  }
-  if (raw.type === 'task.done' && (typeof raw.success !== 'boolean' || typeof raw.summary !== 'string')) return null;
-  if (raw.type === 'task.consent' && (typeof raw.goal !== 'string' || !Array.isArray(raw.sites))) return null;
-  return raw as unknown as TaskEvent;
+const TRACKER_STATUSES = ['consent', 'starting', 'running', 'confirm', 'done', 'failed'];
+
+/** Shallow check of the task view the worker sends (it built it). */
+export function parseTaskView(raw: unknown): TrackerState | null {
+  if (!isRecord(raw) || typeof raw.open !== 'boolean' || typeof raw.goal !== 'string') return null;
+  if (raw.taskId !== null && !isTaskId(raw.taskId)) return null;
+  if (typeof raw.status !== 'string' || !TRACKER_STATUSES.includes(raw.status)) return null;
+  if (!Array.isArray(raw.sites) || !Array.isArray(raw.steps) || typeof raw.summary !== 'string') return null;
+  if (raw.confirm !== null && (!isRecord(raw.confirm) || typeof raw.confirm.requestId !== 'string'
+    || typeof raw.confirm.question !== 'string')) return null;
+  return raw as unknown as TrackerState;
+}
+
+const LOCATE_PURPOSES: readonly string[] = ['click', 'hover', 'type', 'select'];
+/** The tab agent's ids, as protocol/agent.py defines them. */
+export const OBS_ID = /^[A-Za-z0-9_-]{1,40}$/;
+export const ELEMENT_REF = /^e[1-9][0-9]{0,3}$/;
+
+function isObsId(value: unknown): value is string {
+  return typeof value === 'string' && OBS_ID.test(value);
+}
+
+function isRef(value: unknown): value is string {
+  return typeof value === 'string' && ELEMENT_REF.test(value);
 }
 
 export function isSceneId(value: unknown): value is string {
@@ -848,12 +891,35 @@ export function parseTabMessage(raw: unknown): TabMessage | null {
         && typeof raw.title === 'string'
         ? { type: 'debug.sceneRender', kind: raw.kind, code: raw.code, title: raw.title.slice(0, 120) }
         : null;
-    case 'task.event': {
-      const event = parseTaskEvent(raw.event);
-      return event ? { type: 'task.event', event } : null;
+    case 'task.view': {
+      if (raw.view === null) return { type: 'task.view', view: null };
+      const view = parseTaskView(raw.view);
+      return view ? { type: 'task.view', view } : null;
     }
-    case 'context.storage':
-      return { type: 'context.storage' };
+    case 'agent.observe': {
+      const budget = parseSnapshotBudget(raw.budget);
+      return budget && isObsId(raw.obsId) && typeof raw.hideUi === 'boolean'
+        ? { type: 'agent.observe', obsId: raw.obsId, budget, hideUi: raw.hideUi } : null;
+    }
+    case 'agent.locate':
+      return isObsId(raw.obsId) && isRef(raw.ref) && typeof raw.expectName === 'string' && raw.expectName.length <= 200
+        && typeof raw.purpose === 'string' && LOCATE_PURPOSES.includes(raw.purpose) && typeof raw.allowFrame === 'boolean'
+        ? { type: 'agent.locate', obsId: raw.obsId, ref: raw.ref, expectName: raw.expectName,
+            purpose: raw.purpose as LocatePurpose, allowFrame: raw.allowFrame }
+        : null;
+    case 'agent.focus':
+      return isObsId(raw.obsId) && isRef(raw.ref) && typeof raw.clear === 'boolean'
+        ? { type: 'agent.focus', obsId: raw.obsId, ref: raw.ref, clear: raw.clear } : null;
+    case 'agent.focusState':
+      return { type: 'agent.focusState' };
+    case 'agent.select':
+      return isObsId(raw.obsId) && isRef(raw.ref) && typeof raw.option === 'string' && raw.option.length <= 200
+        ? { type: 'agent.select', obsId: raw.obsId, ref: raw.ref, option: raw.option } : null;
+    case 'agent.scroll':
+      return isObsId(raw.obsId) && isRef(raw.ref) ? { type: 'agent.scroll', obsId: raw.obsId, ref: raw.ref } : null;
+    case 'agent.settle':
+      return isCount(raw.quietMs, 5_000) && isCount(raw.maxMs, 10_000)
+        ? { type: 'agent.settle', quietMs: raw.quietMs, maxMs: raw.maxMs } : null;
     case 'debug.taskAnswer':
       return typeof raw.approved === 'boolean' ? { type: 'debug.taskAnswer', approved: raw.approved } : null;
     default:

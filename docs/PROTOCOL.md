@@ -5,13 +5,12 @@ This document describes every channel between ClickyTabs's parts:
 1. [WebSocket wire protocol](#websocket-wire-protocol): extension service worker <-> backend.
 2. [Scene sandbox handshake](#scene-sandbox-handshake): content script <-> `scene.html` iframe.
 3. [Extension-internal messages](#extension-internal-messages): pages and content scripts <-> service worker.
-4. [Worker IPC](#worker-ipc): backend <-> automation worker.
 
-**Source of truth.** The wire protocol and worker IPC are Pydantic v2 models:
+**Source of truth.** The wire protocol is made of Pydantic v2 models:
 
 - `backend/src/clicky/protocol/events.py` — client and server events, directives;
 - `backend/src/clicky/protocol/page.py` — page context;
-- `backend/src/clicky/protocol/worker_ipc.py` — worker commands and events.
+- `backend/src/clicky/protocol/agent.py` — the tab agent's commands and observations.
 
 If this document and the models disagree, the models win; fix the document. See [Schema drift gate](#schema-drift-gate).
 
@@ -76,8 +75,9 @@ Authentication has three parts, all required:
 | `audio.end` | `turn_id: str` | PTT released; no more audio |
 | `playback.event` | `turn_id: str`, `seq: int`, `state: "started" \| "ended" \| "interrupted"`, `at_ms: float` | Playback progress of a `speech.segment` (drives directive timing) |
 | `scene.result` | `scene_id: str` (`^[A-Za-z0-9_-]{8,64}$`), `attempt: int = 1`, `ok: bool`, `error: str? ≤ 2000`, `unavailable: bool = false` | The sandbox ran a `scene.render`: drawn, or why not (with the failing line). A failure gets one repair; `unavailable` (no stage, closed by the user, no answer) never does |
-| `consent.response` | `task_id: str`, `decision: "allow_once" \| "always" \| "deny"`, `sites: str[] ≤ 4` (registrable domains, lowercase), `tab_url: str?` | The user's answer in the consent window (or an "Always" grant). `sites` are what the extension worked out from the real tab URL and the start URL: the tab's site, plus the task's for a cross-site task. `always` is never sent for cross-site |
-| `session.bundle` | `task_id: str`, `site: str` (the cookie scope), `cookies: CookieRecord[] ≤ 500`, `origins: OriginStorage[] ≤ 4`, `user_agent: str?`, `locale: str?`, `timezone: str?`, `viewport: [int, int]?` | The user's login, collected after consent when the task asked for it: cookies of the tab's registrable domain only (partitioned ones included) and the tab origin's localStorage, plus what keeps the agent's browser alike (UA, language, time zone, viewport). The backend drops anything outside `site` again |
+| `consent.response` | `task_id: str`, `decision: "allow_once" \| "always" \| "deny"`, `sites: str[] ≤ 4` (registrable domains, lowercase), `tab_url: str?`, `tab_id: int?`, `reason: "no_site"?` | The user's answer in the consent window (or an "Always" grant). `sites` are what the extension worked out from the real tab URL and the start URL: the tab's site, plus the task's for a cross-site task. `always` is never sent for cross-site. `tab_id` is the task tab: the one asked from, or a new one opened at the start URL when the tab wasn't a website. `reason: "no_site"` goes with `deny` when there was no website to act on and no start URL |
+| `agent.result` | `task_id: str`, `command_id: str`, `ok: bool`, `error: AgentError?`, `detail: str? ≤ 300`, `host: str?`, `observation: Observation?` | What one `agent.command` did, and the page afterwards. `host` names the site a `site_not_allowed` or `left_approved_sites` error is about (the host only, never the URL or any page content) |
+| `task.site.response` | `task_id: str`, `site: str`, `allowed: bool` | The user's answer to `task.site.request`: one more site for a running task |
 | `task.confirm.response` | `task_id: str`, `request_id: str`, `approved: bool`, `note: str?` | Answer to `task.confirm.request` |
 | `task.cancel` | `task_id: str` | Stops a running browser task |
 | `conversation.reset` | — | Forget the conversation so far (a running turn is cancelled); answered by `conversation.started` |
@@ -90,20 +90,24 @@ Authentication has three parts, all required:
 `options: {str: str | float | bool}` with keys from `voice`, `voice_id`, `effort`, `speed` only (string values ≤ 200).
 Base URLs, hosts and keys can't be set over the socket (`clicky.toml` / `.env` only).
 
-**`CookieRecord`**: `name`, `value`, `domain`, `path = "/"`, `expires: float?` (unix seconds; null = session cookie),
-`http_only = false`, `secure = false`, `same_site: "Strict" | "Lax" | "None" | null`, `host_only = false`,
-`partition_key: str?` (top-level site for CHIPS cookies).
+**`Observation`** (`agent.py`): `obs_id: str`, `tab_id: int`, `page: PageContext`, `focus: FocusInfo`, `tabs: TabRef[] ≤ 20`
+(the task's tabs), `dialog: {type, message}?` (a JavaScript dialog waiting for the user), `thumb_b64: str?` (a small
+JPEG for the tracker). `FocusInfo`: `ref: str?`, `kind: "none" | "field" | "search" | "message" | "password"`,
+`form_submit_labels: str[] ≤ 8` (what a key press would act on; the gate reads it). Element refs belong to one
+observation (`obs_id`).
 
-**`OriginStorage`**: `origin: str`, `local_storage: {str: str}`.
+**`AgentError`** (`agent.py`): `stale_ref`, `target_changed`, `not_found`, `covered`, `site_not_allowed`,
+`left_approved_sites`, `not_task_tab`, `refused`, `dialog_open`, `detached`, `timeout`, `failed`.
 
 #### Page context (`page.py`)
 
 | Model | Fields |
 |---|---|
-| `PageContext` | `url: str ≤ 4096` (fragment dropped, secret-looking parameters redacted), `title: str ≤ 500`, `viewport: Viewport`, `screenshot: Screenshot?`, `elements: ElementMark[] ≤ 400`, `selection: str? ≤ 4000`, `text_excerpt: str? ≤ 20000` (budgeted visible text), `scene: OpenScene?`, `notes: OpenNote[] ≤ 6`, `model: OpenModel?`. All of it is **untrusted** |
+| `PageContext` | `url: str ≤ 4096` (fragment dropped, secret-looking parameters redacted), `title: str ≤ 500`, `viewport: Viewport`, `screenshot: Screenshot?`, `elements: ElementMark[] ≤ 400`, `tabs: TabRef[] ≤ 20` (the ClickyTabs tab group's tabs, so the brain can talk about open tabs), `selection: str? ≤ 4000`, `text_excerpt: str? ≤ 20000` (budgeted visible text), `scene: OpenScene?`, `notes: OpenNote[] ≤ 6`, `model: OpenModel?`. All of it is **untrusted** |
 | `OpenScene` | `scene_id: str`, `title: str ≤ 200`: the scene the stage is showing, so a follow-up ("make it spin faster") edits it |
 | `OpenNote` | `note_id: str`, `title: str ≤ 80`, `text: str ≤ 300` (its lines, joined): a note the companion wrote in this tab, oldest first; the last is the current note |
 | `OpenModel` | `model_id: str`, `prefab: str?` (null for a build), `title: str ≤ 80`: the model floating in front of the page |
+| `TabRef` | `tab_id: int`, `url: str ≤ 4096` (redacted like the page URL), `title: str ≤ 200`, `active: bool`: one tab of the group |
 | `Viewport` | `width: int ≥ 1`, `height: int ≥ 1` (CSS px), `dpr: float > 0 = 1.0`, `scroll_x = 0`, `scroll_y = 0` |
 | `Screenshot` | `data_b64: str` (≤ 6 MB of base64; already resized to the model's budget; text fields masked), `mime: "image/jpeg" \| "image/png" \| "image/webp"`, `width`, `height` ≤ 8192 (pixel size of this image; element boxes and directive coordinates refer to it) |
 | `ElementMark` | `id: "e1"…"e9999"` (stable for the turn), `role: str`, `name: str ≤ 200` (accessible name; never input values), `tag: str` (`input:<type>` for inputs), `level: 1–6?` (headings), `states: ("disabled" \| "checked" \| "mixed" \| "selected" \| "expanded" \| "collapsed" \| "pressed" \| "required" \| "readonly" \| "current")[] ≤ 10`, `bbox: [x, y, w, h]` in screenshot pixels (CSS px when there is no screenshot) |
@@ -133,8 +137,10 @@ Base URLs, hosts and keys can't be set over the socket (`clicky.toml` / `.env` o
 | `model.part` | `turn_id: str`, `model_id: str`, `part: PartSpec` | One validated part, sent as soon as it is written |
 | `model.done` | `turn_id: str`, `model_id: str`, `parts: int`, `skipped: int = 0`, `ms: float?` | Every part is in (`skipped`: lines that weren't valid parts) |
 | `model.failed` | `turn_id: str`, `model_id: str`, `error: str ≤ 500` | No usable part, a timeout, or a provider error |
-| `consent.request` | `turn_id: str`, `task_id: str`, `goal: str`, `start_url: str?` (validated http(s)), `session: bool` | The brain proposed a browser task. Sent before the turn's `turn.done`. The extension works out the sites itself from the turn's tab (cookie scope = that tab's registrable domain, never the model's) and opens the consent window, or allows it at once under an "Always" grant |
-| `task.started` | `task_id: str`, `goal: str`, `sites: str[]`, `cookies: int` | The worker started; how many of the user's cookies its browser got |
+| `consent.request` | `turn_id: str`, `task_id: str`, `goal: str`, `start_url: str?` (validated http(s)) | The brain proposed a browser task. Sent before the turn's `turn.done`. The extension works out the sites itself from the turn's tab (registrable domain, never the model's) and opens the consent window, or allows it at once under an "Always" grant |
+| `task.started` | `task_id: str`, `goal: str`, `sites: str[]` | The task was allowed and the extension attached to its tab; the tracker opens |
+| `agent.command` | `task_id: str`, `command_id: str`, `command: AgentCommandBody` | One step for the extension's executor, performed in the user's tab. `op` is one of `observe`, `click`, `type`, `key`, `scroll`, `select`, `hover`, `navigate`, `back`, `open_tab`, `switch_tab`, `close_tab`, `wait`. Answered by `agent.result` with the same `command_id` |
+| `task.site.request` | `task_id: str`, `site: str` | The agent needs one more site; the consent window opens in an "add a site" mode. Answered by `task.site.response` |
 | `task.step` | `task_id: str`, `n: int`, `action_text: str`, `url: str?`, `thumb_b64: str?` | Progress for the tracker |
 | `task.confirm.request` | `task_id: str`, `request_id: str`, `question: str` | Pause before an irreversible step |
 | `task.done` | `task_id: str`, `success: bool`, `summary: str`, `final_url: str?` | Task finished |
@@ -203,25 +209,32 @@ tags start the consent flow (`consent.request`, see Browser tasks below).
 sequenceDiagram
   participant EXT as Extension
   participant BE as Backend
-  participant W as Worker
-  BE->>EXT: consent.request {turn_id, task_id, goal, start_url?, session}
+  BE->>EXT: consent.request {turn_id, task_id, goal, start_url?}
   Note over EXT: sites from the real tab (tldts)<br/>an "Always" grant for this site? allow<br/>else the consent window (extension popup)
-  EXT->>BE: consent.response {decision, sites, tab_url}
-  EXT->>BE: session.bundle {site, cookies, origins, user agent, ...}
+  EXT->>BE: consent.response {decision, sites, tab_url, tab_id}
   Note over BE: the start URL must be on an approved site
-  BE->>W: start (one worker per task)
-  BE->>EXT: task.started {sites, cookies}
+  BE->>EXT: task.started {sites}
   loop every step
+    BE->>EXT: agent.command {observe}
+    EXT->>BE: agent.result {observation}
+    BE->>EXT: agent.command {click, type, ...}
+    EXT->>BE: agent.result {ok, error?, observation}
     BE->>EXT: task.step (+ thumbnail)
   end
   BE->>EXT: task.confirm.request
   EXT->>BE: task.confirm.response
   BE->>EXT: task.done
-  Note over EXT,BE: task.cancel works at any time, before consent too.<br/>Closing the session kills the worker and its browser.
+  Note over EXT,BE: task.cancel works at any time, before consent too.<br/>task.site.request / task.site.response when a site is missing.
 ```
 
+The backend decides each step (the agent model answers one action); the extension performs it in the user's own tab
+through `chrome.debugger` after its own rules (see [SECURITY.md](SECURITY.md#threats-and-mitigations)). A task is at most 30 steps
+and 15 minutes. Without a website to act on and no start URL the extension answers `consent.response {decision:
+"deny", reason: "no_site"}` at once.
+
 One task per session at a time (a second one is answered `task.done {success: false}` at once). No answer to the
-consent request within 3 minutes (the window gives up after 2.5) is a refusal; so is closing the window.
+consent request within 3 minutes (the window gives up after 2.5) is a refusal; so is closing the window. Closing the
+session ends the task, and the extension detaches the debugger when the socket is lost.
 
 ### Conversations
 
@@ -376,10 +389,11 @@ validated by the service worker's sender rules:
 | `model.event` | SW -> content | SW | `model.building` / `model.part` / `model.done` / `model.failed` of a build this tab's turn asked for (the SW maps model id → tab) |
 | `scene.result` | content -> SW | top frame of the tab that owns the scene | The stage's verdict on a render, forwarded upstream as `scene.result` |
 | `debug.sceneRender` / `debug.sceneClose` | page -> SW -> content | extension pages | Render code straight into a tab's stage without the backend (sandbox tests); close the stage |
-| `task.event` | SW -> content | SW | A browser task this tab asked for: `task.consent` (the sites, whether the login is shared and how many cookies, waiting for the window or allowed by an "Always" grant), `task.started`, `task.step`, `task.confirm.request`, `task.done` |
-| `context.storage` | SW -> content | SW | The tab origin's localStorage, only after the user allowed a task to use their login (the SW checks the origin is on the tab's site) |
+| `task.event` | SW -> content | SW | A browser task this tab asked for: `task.consent` (the sites, waiting for the window or allowed by an "Always" grant), `task.started`, `task.step`, `task.confirm.request`, `task.done` |
+| `task.sync` / `task.view` | content -> SW, SW -> content | top frame of a task tab | A companion that just loaded asks for its tab's task, and the worker answers with the tracker's state (or none), so the tracker survives navigation. State lives in `chrome.storage.session` |
+| `agent.observe` / `agent.locate` / `agent.focus` / `agent.focusState` / `agent.select` / `agent.scroll` / `agent.settle` | SW -> content | SW | The executor's questions to the page of a task tab: a snapshot with its own element registry, check and scroll to an element (the pointer flies there), focus state before a key, select an option, scroll into view, wait for the DOM to be quiet. The input itself is dispatched by the SW over `chrome.debugger`, not by the page |
 | `consent.get` / `consent.decide` | consent window -> SW | the consent window the SW opened for that task (extension page, same window id, `consent.html`) | What to show (worked out by the SW, never by the model) / the user's real-click answer: `allow_once`, `always` (same-site only), `deny` |
-| `task.stop` / `task.answer` / `task.open` | content -> SW | top frame of the tab that owns the task | The tracker: stop the task (also before consent), answer the agent's question, open the final page in this tab (only a URL on one of the task's sites) |
+| `task.stop` / `task.answer` / `task.close` | content -> SW | top frame of the tab that owns the task | The tracker: stop the task (also before consent), answer the agent's question, dismiss the finished tracker |
 | `grants.list` / `grants.remove` / `grants.clear` | options -> SW | extension pages | The sites a task may use without the consent window ("Always"); forget all. Grants lapse 90 days after their last use, are capped at 50, and are cleared when the backend URL changes |
 | `config.get` / `config.set` | options -> SW -> backend | extension pages | The runtime configuration (`config.state`, or `{ok:false, error}` when not connected or no answer within 45 s); `config.set` takes `{profile?, capability?, choice?, reset?}`, validated like the wire event |
 | `worker.started` | SW -> content | SW | A new service worker started: the content script ends a turn in flight ("the connection to the backend was interrupted"), clears push-to-talk, marks a running task stopped and tells the scene stage the connection was lost |
@@ -393,57 +407,11 @@ Connection state lives in `chrome.storage.session` under `conn` (`unpaired`, `co
 `disconnected`, `unauthorized`, `rejected`); the conversation id under `conversation`. Secrets (token, backend URL, consent grants under `taskGrants`) live in
 `chrome.storage.local` with access level `TRUSTED_CONTEXTS`, so content scripts can't read them.
 
-## Worker IPC
-
-The backend drives the automation worker (`backend/automation-worker`, package `clicky_worker`) over stdio.
-
-- **Framing:** JSON lines: one JSON object per line, `\n`-terminated, no embedded newlines.
-- **Encoding:** UTF-8 both ways. The child runs with `PYTHONUTF8=1`; pipes are opened with `encoding="utf-8"`;
-  non-ASCII stays as UTF-8 (not `\u` escapes).
-- **stdout guard:** the worker re-routes stray `print` / library output on stdout to stderr, so stdout carries only
-  protocol lines. stderr is drained to a log file by a reader thread.
-- **Secrets:** API keys travel **only via the child process environment**, never over IPC and never on the command
-  line.
-- **Process:** `subprocess.Popen` with reader threads (not asyncio subprocesses, which uvicorn's Windows reload loop
-  can't spawn), inside a **Windows Job Object with kill-on-close**, so the headed browser can't outlive the backend.
-- **Models:** defined in `worker_ipc.py`. The worker runs in its own environment and can't import `clicky`, so
-  `clicky_worker/ipc.py` mirrors them; a test asserts both produce identical JSON Schemas.
-
-Backend -> worker commands (`type`):
-
-| `type` | Fields |
-|---|---|
-| `ping` | `nonce: str`, `payload: str = ""` |
-| `task.start` | `task_id`, `goal`, `start_url?`, `storage_state: object?` (Playwright `{cookies, origins}`), `llm: AgentLLMConfig`, `browser: BrowserConfig`, `limits: TaskLimits` |
-| `task.cancel` | `task_id` |
-| `confirm.response` | `task_id`, `request_id`, `approved: bool`, `note?` |
-| `shutdown` | — |
-
-- `AgentLLMConfig`: `provider: "anthropic" | "openai_compat" | "ollama" | "fake"`, `model: str`, `base_url: str?`,
-  `options: object`.
-- `BrowserConfig`: `headless = false`, `user_agent?`, `locale?`, `timezone?`, `viewport: [int, int]?`,
-  `allowed_domains: str[]`.
-- `TaskLimits`: `max_steps = 40`, `step_timeout_s = 180.0`.
-
-Worker -> backend events (`type`):
-
-| `type` | Fields |
-|---|---|
-| `ready` | `version: str`, `mode: "stub" \| "live"` (first line after start) |
-| `pong` | `nonce`, `payload` |
-| `task.step` | `task_id`, `n`, `action_text`, `url?`, `thumb_b64?` |
-| `confirm.request` | `task_id`, `request_id`, `question` |
-| `task.done` | `task_id`, `success`, `summary`, `final_url?` |
-| `task.error` | `task_id?`, `message` |
-| `log` | `level: "debug" \| "info" \| "warning" \| "error"`, `message` |
-
-`python -m clicky_worker --stub` answers `ping` with `pong` (used by the IPC round-trip test).
-
 ## Schema drift gate
 
 ```mermaid
 flowchart TD
-  py["events.py · page.py · worker_ipc.py"] -->|"uv run clicky schema export"| schema["backend/protocol.schema.json<br/>committed"]
+  py["events.py · page.py · agent.py"] -->|"uv run clicky schema export"| schema["backend/protocol.schema.json<br/>committed"]
   schema -->|"npm run gen:protocol<br/>(json-schema-to-typescript)"| ts["extension/src/lib/protocol.gen.ts<br/>committed, generated: never edit by hand"]
 ```
 
@@ -451,4 +419,7 @@ flowchart TD
 - `uv run python -m clicky.protocol.export --check` exits 1 if the committed schema is stale; the backend test suite
   runs the same check.
 - The extension suite fails if `npm run gen:protocol` would change `protocol.gen.ts`.
-- Changes must stay backward compatible within a release: add optional fields, don't rename or remove.
+- Changes must stay backward compatible within a release: add optional fields, don't rename or remove. One
+  deliberate exception: when browser tasks moved into the user's own tab, `session.bundle` (with its cookie and
+  storage records), `consent.request.session` and `task.started.cookies` were removed, because ClickyTabs no longer
+  exports cookies at all. Update the backend and the extension together across that change.

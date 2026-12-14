@@ -6,7 +6,7 @@
 //   node scripts/gen-protocol.mjs --check   # exit 1 if the committed file is stale (drift gate)
 //
 // The schema is normalised before json-schema-to-typescript sees it, so the output is small and stable:
-// - the four root unions (client/server events, worker IPC) become named $defs (ClientEvent, ServerEvent, ...);
+// - the two root unions (client and server events) become named $defs (ClientEvent, ServerEvent);
 // - `title` is dropped everywhere except on named definitions (json2ts otherwise emits an alias per property);
 // - JSON Schema 2020-12 tuples (`prefixItems`) are rewritten to the draft-07 form json2ts understands;
 // - OpenAPI-style `discriminator` hints are dropped (unions narrow on the required `type`/`kind` const instead).
@@ -22,8 +22,6 @@ const outPath = resolve(root, 'src/lib/protocol.gen.ts');
 const ROOT_UNIONS = {
   client: 'ClientEvent',
   server: 'ServerEvent',
-  worker_command: 'WorkerCommand',
-  worker_event: 'WorkerEvent',
 };
 
 const BANNER = [

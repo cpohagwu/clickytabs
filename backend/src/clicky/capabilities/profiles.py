@@ -132,7 +132,7 @@ def _local(tier: T) -> dict[C, ProviderChoice]:
         C.BRAIN: llm,
         C.CODEGEN: llm,              # same model as the brain, so no reload
         C.SUMMARIZER: llm,           # runs between turns on the already-loaded brain model
-        C.AGENT_LLM: _chain("ollama", LOCAL_AGENT[tier]),
+        C.AGENT_LLM: _chain("ollama", LOCAL_AGENT[tier], _OLLAMA_CHAT_OPTIONS),
         C.STT: ProviderChoice(provider="ollama_audio", model=lfm3, fallbacks=[
             ProviderChoice(provider="parakeet", model=PARAKEET),
             ProviderChoice(provider="faster_whisper", model=_WHISPER[tier], options=whisper_options),
@@ -154,7 +154,7 @@ def _cloud() -> dict[C, ProviderChoice]:
         C.BRAIN: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
         C.CODEGEN: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
         C.SUMMARIZER: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
-        C.AGENT_LLM: ProviderChoice(provider="anthropic", model=CLAUDE),
+        C.AGENT_LLM: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
         C.STT: ProviderChoice(provider="deepgram", model="nova-3", fallbacks=[
             ProviderChoice(provider="openai", model="gpt-4o-mini-transcribe"),
         ]),
