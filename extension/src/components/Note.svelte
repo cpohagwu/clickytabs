@@ -32,8 +32,20 @@
     if (height) onMeasure(height);
   });
 
+  /** A formula wider than the note shrinks to fit (down to 11 px) instead of being cut off at the edge. */
   function math(node: HTMLElement, tex: string) {
-    const render = (value: string): void => node.replaceChildren(texToMathML(value, node.ownerDocument));
+    const fit = (): void => {
+      node.style.fontSize = '';
+      const room = node.clientWidth;
+      const needed = node.scrollWidth;
+      if (room === 0 || needed <= room) return;
+      const base = parseFloat(getComputedStyle(node).fontSize) || 17;
+      node.style.fontSize = `${Math.max(11, Math.floor((base * room) / needed))}px`;
+    };
+    const render = (value: string): void => {
+      node.replaceChildren(texToMathML(value, node.ownerDocument));
+      requestAnimationFrame(fit);
+    };
     render(tex);
     return { update: render };
   }
