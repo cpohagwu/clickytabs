@@ -289,7 +289,8 @@ options = { url = "ws://host.docker.internal:8080/v1/realtime" }
 
 What to expect ([measured](#realtime-voice)): the answer starts well under a second after you let go of the key, but
 LFM3-Omni points less reliably than the standard local brain, sometimes reads an element id aloud, and tends to
-propose a browser task when you ask how to do something. Measure your own setup with `clicky eval realtime`.
+propose a browser task when you ask how to do something. The cloud engine points almost as well as the cloud brain.
+Measure your own setup with `clicky eval realtime`.
 
 ## All providers
 
@@ -434,20 +435,21 @@ sent as one clip) and scores the pointer the same way; first audio is measured f
 | Engine | Hits | Tool calls accepted | First audio p50 |
 |---|---|---|---|
 | LFM3-Omni-2B, two-pass (4 GB GPU) | 14/20 | 17/20 | 1.06 s |
+| `gpt-realtime-2` (cloud) | 19/20 | 20/20 | 1.46 s |
 | standard `local` brain, asked in text (`qwen3.5:4b`, for comparison) | 18/20 | 20/20 | 4.8 s (first sentence) |
+| standard `cloud` brain, asked in text (`claude-opus-5-5`, for comparison) | 20/20 | 20/20 | 1.92 s (first sentence) |
 
 LFM3-Omni's three refused calls were browser tasks proposed for "how do I ..." questions; its other three misses
-pointed at the wrong element. In a five-question check of the cloud engine (`gpt-realtime-2`) every pointing
-question pointed at the right element, first audio p50 1.14 s from the end of the clip; it has not been run on all
-20 pages yet.
+pointed at the wrong element. `gpt-realtime-2`'s one miss is the chart question: a voice model gets the page without
+coordinates, so it pointed at the whole chart instead of the tallest bar (its spoken answer was right).
 
 Before the adapter was built, a gate measured LFM3-Omni directly: with tools offered in the spoken response it
 called them on 1 of 10 pointing questions; as a text-only response it called them on 9 of 10; tool calls in a
 text-only response followed by the spoken answer were valid 10 of 10, first audio p50 0.52 s. The adapter uses that
 two-pass form.
 
-Realtime is at least 40 % faster but points less well than the standard local brain, so it stays experimental and
-off by default.
+Realtime is at least 40 % faster but points less well than the standard brain of the same profile (14 vs 18 of 20
+locally, 19 vs 20 in the cloud), so it stays experimental and off by default.
 
 ### Pointing (brain eval)
 
