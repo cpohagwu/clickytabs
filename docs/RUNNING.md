@@ -2,15 +2,16 @@
 
 ClickyTabs has two parts, and you always run both:
 
-- **The backend** (`backend/`), a Python server that does the speech, the thinking and the decisions of the browser agent (the clicking itself happens in your Chrome tab). It holds
-  your API keys and a pairing token, and listens on `ws://127.0.0.1:8765/v1/ws`.
+- **The backend** (`backend/`), a Python server that does the speech, the thinking and the decisions of the browser
+  agent (the clicking itself happens in your Chrome tab). It holds your API keys and a pairing token, and listens on
+  `ws://127.0.0.1:8765/v1/ws`.
 - **The extension** (`extension/`), which lives in Chrome. It only ever talks to *your* backend, paired with that
   token.
 
 | | Use it when | Section |
 |---|---|---|
 | Docker | The easy way: one command builds and starts everything | [1](#1-docker) |
-| From source | You develop on it, have Ollama and models already, use a Mac's GPU, or want to watch the agent's browser | [2](#2-from-source) |
+| From source | You develop on it, have Ollama and models already, or use a Mac's GPU | [2](#2-from-source) |
 | Docker on a server, with TLS | The extension runs on another computer than the backend | [3](#3-host-the-backend-on-a-server) |
 
 ## 1. Docker
