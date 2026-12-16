@@ -176,6 +176,10 @@ class TurnStart(Event):
     mode: Literal["text", "voice"]
     text: str | None = None
     tab_id: int | None = None
+    # A voice turn through the speech-to-speech engine (one model hears and speaks) instead of STT -> brain -> TTS;
+    # its audio then arrives as audio/pcm;rate=24000. The backend falls back to the pipeline when it has no
+    # healthy realtime engine.
+    voice_engine: Literal["pipeline", "realtime"] | None = None
     page: PageContext | None = None
 
 
@@ -327,7 +331,8 @@ class ConfigSet(Event):
     type: Literal["config.set"] = "config.set"
     request_id: str = Field(pattern=REQUEST_ID_PATTERN)
     profile: Literal["local", "cloud", "hybrid"] | None = None
-    capability: Literal["brain", "codegen", "agent_llm", "stt", "tts", "summarizer", "embeddings"] | None = None
+    capability: Literal["brain", "codegen", "agent_llm", "stt", "tts", "summarizer", "embeddings",
+                        "realtime"] | None = None
     choice: ProviderChoiceWire | None = None
     reset: bool = False
 
@@ -426,6 +431,8 @@ class SpeechSegment(Event):
     mime: str                            # "audio/pcm" (s16le mono, streamed) or a complete file type ("audio/wav", ...)
     sample_rate: int | None = None       # required for audio/pcm
     directives: list[TimedDirective] = Field(default_factory=list)
+    # The text is not known yet: it arrives as speech.text deltas while the audio plays (a speech-to-speech turn).
+    streaming: bool = False
 
 
 class SpeechAudio(Event):
@@ -434,6 +441,15 @@ class SpeechAudio(Event):
     seq: int = Field(ge=0)               # the segment
     index: int = Field(ge=0)             # chunk order within the segment
     data_b64: str
+
+
+class SpeechText(Event):
+    """The next words of a streaming segment, as the speech-to-speech model writes them (captions append them)."""
+
+    type: Literal["speech.text"] = "speech.text"
+    turn_id: str
+    seq: int = Field(ge=0)
+    delta: str = Field(max_length=4000)
 
 
 class SpeechSegmentEnd(Event):
@@ -633,7 +649,8 @@ class ConfigState(Event):
 
 ServerEvent = Annotated[
     Welcome | Pong | ErrorEvent | TurnState | AssistantTextDelta | TurnDone | CapabilityStatusEvent
-    | TranscriptPartial | TranscriptFinal | SpeechSegment | SpeechAudio | SpeechSegmentEnd | VisualDirectiveEvent
+    | TranscriptPartial | TranscriptFinal | SpeechSegment | SpeechAudio | SpeechText | SpeechSegmentEnd
+    | VisualDirectiveEvent
     | SceneBuilding | SceneRender | SceneFailed | ModelBuilding | ModelPart | ModelDone | ModelFailed
     | ConsentRequest
     | TaskStarted | TaskStep | TaskConfirmRequest | TaskDone | AgentCommand | TaskSiteRequest | SetupProgress

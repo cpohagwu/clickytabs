@@ -31,6 +31,7 @@ export type ServerEvent =
   | TranscriptFinal
   | SpeechSegment
   | SpeechAudio
+  | SpeechText
   | SpeechSegmentEnd
   | VisualDirectiveEvent
   | SceneBuilding
@@ -77,6 +78,7 @@ export interface TurnStart {
   text?: string | null;
   turn_id: string;
   type: 'turn.start';
+  voice_engine?: ('pipeline' | 'realtime') | null;
 }
 export interface PageContext {
   /**
@@ -297,7 +299,8 @@ export interface ConfigGet {
  * `reset` drops the options page's choice for `capability` (back to clicky.toml or the preset).
  */
 export interface ConfigSet {
-  capability?: ('brain' | 'codegen' | 'agent_llm' | 'stt' | 'tts' | 'summarizer' | 'embeddings') | null;
+  capability?:
+    ('brain' | 'codegen' | 'agent_llm' | 'stt' | 'tts' | 'summarizer' | 'embeddings' | 'realtime') | null;
   choice?: ProviderChoiceWire | null;
   profile?: ('local' | 'cloud' | 'hybrid') | null;
   request_id: string;
@@ -399,6 +402,7 @@ export interface SpeechSegment {
   mime: string;
   sample_rate?: number | null;
   seq: number;
+  streaming?: boolean;
   text: string;
   turn_id: string;
   type: 'speech.segment';
@@ -572,6 +576,15 @@ export interface SpeechAudio {
   seq: number;
   turn_id: string;
   type: 'speech.audio';
+}
+/**
+ * The next words of a streaming segment, as the speech-to-speech model writes them (captions append them).
+ */
+export interface SpeechText {
+  delta: string;
+  seq: number;
+  turn_id: string;
+  type: 'speech.text';
 }
 export interface SpeechSegmentEnd {
   char_times_ms?: number[] | null;

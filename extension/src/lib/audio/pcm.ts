@@ -62,3 +62,89 @@ export function startBufferMs(estimatedTotalMs: number, arrivalRate: number): nu
   const needed = estimatedTotalMs * (1 - rate) + SAFETY_MS;
   return Math.min(Math.max(needed, MIN_START_BUFFER_MS), Math.max(estimatedTotalMs, MIN_START_BUFFER_MS));
 }
+
+// ------------------------------------------------------------------------------------- raw capture (realtime)
+
+/** A speech-to-speech engine hears 24 kHz little-endian PCM16 mono, sent in 40 ms frames as it is recorded. */
+export const PCM_CAPTURE_RATE = 24_000;
+export const PCM_FRAME_SAMPLES = 960;
+export const PCM_CAPTURE_MIME = `audio/pcm;rate=${PCM_CAPTURE_RATE}`;
+
+/** Float samples -> little-endian PCM16 (clamped to [-1, 1]). */
+export function floatToPcm16(samples: ArrayLike<number>): Uint8Array<ArrayBuffer> {
+  const bytes = new Uint8Array(samples.length * 2);
+  const view = new DataView(bytes.buffer);
+  for (let i = 0; i < samples.length; i += 1) {
+    const s = Math.max(-1, Math.min(1, samples[i] || 0));
+    view.setInt16(i * 2, Math.round(s < 0 ? s * 32768 : s * 32767), true);
+  }
+  return bytes;
+}
+
+/**
+ * Streaming linear resampler: blocks of any size in, the same signal at `outRate` out, continuous across blocks.
+ * Used when the microphone's context can't run at 24 kHz itself (the device rate is then usually 44.1 or 48 kHz;
+ * speech has little energy above 8 kHz, so no low-pass is needed for a speech model).
+ */
+export class Resampler {
+  private readonly step: number;
+  /** Where the next output sample lies, in input samples from the start of the next block (may be in [-1, 0)). */
+  private pos = 0;
+  private last = 0;
+
+  constructor(readonly inRate: number, readonly outRate: number) {
+    this.step = inRate / outRate;
+  }
+
+  push(input: Float32Array): Float32Array {
+    if (this.inRate === this.outRate) return input;
+    const n = input.length;
+    if (n === 0) return new Float32Array(0);
+    const out: number[] = [];
+    let pos = this.pos;
+    while (pos <= n - 1) {
+      const i = Math.floor(pos);
+      const frac = pos - i;
+      const a = i < 0 ? this.last : input[i]!;
+      const b = i + 1 < n ? input[i + 1]! : a;
+      out.push(a + (b - a) * frac);
+      pos += this.step;
+    }
+    this.pos = pos - n;
+    this.last = input[n - 1]!;
+    return Float32Array.from(out);
+  }
+}
+
+/** Cuts a stream of float samples into fixed PCM16 frames; `flush` returns the partial last one at the end. */
+export class PcmFramer {
+  private readonly buffer: Float32Array;
+  private fill = 0;
+
+  constructor(readonly frameSamples = PCM_FRAME_SAMPLES) {
+    this.buffer = new Float32Array(frameSamples);
+  }
+
+  push(samples: Float32Array): Uint8Array<ArrayBuffer>[] {
+    const frames: Uint8Array<ArrayBuffer>[] = [];
+    let offset = 0;
+    while (offset < samples.length) {
+      const take = Math.min(this.frameSamples - this.fill, samples.length - offset);
+      this.buffer.set(samples.subarray(offset, offset + take), this.fill);
+      this.fill += take;
+      offset += take;
+      if (this.fill === this.frameSamples) {
+        frames.push(floatToPcm16(this.buffer));
+        this.fill = 0;
+      }
+    }
+    return frames;
+  }
+
+  flush(): Uint8Array<ArrayBuffer> | null {
+    if (this.fill === 0) return null;
+    const frame = floatToPcm16(this.buffer.subarray(0, this.fill));
+    this.fill = 0;
+    return frame;
+  }
+}

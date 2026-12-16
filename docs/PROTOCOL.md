@@ -69,9 +69,9 @@ Authentication has three parts, all required:
 |---|---|---|
 | `hello` | `token: str`, `client_version: str`, `extension_id: str`, `features: str[] = []`, `conversation_id: str?` (`^[A-Za-z0-9_-]{8,64}$`) | First frame; authenticates the session and names the conversation to continue (an unknown id starts a new one with that id) |
 | `ping` | `t: float?` | Keepalive; echoed in `pong.t` |
-| `turn.start` | `turn_id: str`, `mode: "text" \| "voice"`, `text: str?`, `tab_id: int?`, `page: PageContext?` | Starts a turn. Text mode carries `text`; voice mode is followed by `audio.chunk`s |
+| `turn.start` | `turn_id: str`, `mode: "text" \| "voice"`, `text: str?`, `tab_id: int?`, `page: PageContext?`, `voice_engine: "pipeline" \| "realtime"?` | Starts a turn. Text mode carries `text`; voice mode is followed by `audio.chunk`s. `voice_engine: "realtime"` asks for the speech-to-speech engine (the backend falls back to the pipeline when it can't) |
 | `turn.cancel` | `turn_id: str` | Cancels the active turn (also used for barge-in) |
-| `audio.chunk` | `turn_id: str`, `seq: int ≥ 0`, `data_b64: str`, `mime: str = "audio/webm;codecs=opus"` | Microphone audio, 100 ms chunks |
+| `audio.chunk` | `turn_id: str`, `seq: int ≥ 0`, `data_b64: str`, `mime: str = "audio/webm;codecs=opus"` | Microphone audio, 100 ms chunks; realtime turns send 40 ms raw frames, `audio/pcm;rate=24000` (PCM16 mono) |
 | `audio.end` | `turn_id: str` | PTT released; no more audio |
 | `playback.event` | `turn_id: str`, `seq: int`, `state: "started" \| "ended" \| "interrupted"`, `at_ms: float` | Playback progress of a `speech.segment` (drives directive timing) |
 | `scene.result` | `scene_id: str` (`^[A-Za-z0-9_-]{8,64}$`), `attempt: int = 1`, `ok: bool`, `error: str? ≤ 2000`, `unavailable: bool = false` | The sandbox ran a `scene.render`: drawn, or why not (with the failing line). A failure gets one repair; `unavailable` (no stage, closed by the user, no answer) never does |
@@ -126,7 +126,8 @@ observation (`obs_id`).
 | `capability.status` | `status: CapabilityStatus` | Health change of one capability |
 | `transcript.partial` | `turn_id: str`, `text: str` | Live STT text |
 | `transcript.final` | `turn_id: str`, `text: str` | Final transcript |
-| `speech.segment` | `turn_id: str`, `seq: int ≥ 0`, `text: str`, `mime: str` (`audio/pcm` = PCM16 mono, streamed), `sample_rate: int?`, `directives: TimedDirective[]` | Announces one spoken sentence with the directives written in it; its audio follows |
+| `speech.segment` | `turn_id: str`, `seq: int ≥ 0`, `text: str`, `mime: str` (`audio/pcm` = PCM16 mono, streamed), `sample_rate: int?`, `directives: TimedDirective[]`, `streaming: bool = false` | Announces one spoken sentence with the directives written in it; its audio follows. A realtime turn's answer is one `streaming` segment: `text` is empty and arrives as `speech.text` |
+| `speech.text` | `turn_id: str`, `seq: int ≥ 0`, `delta: str` (≤ 4000) | More words of a streaming segment, as the voice says them |
 | `speech.audio` | `turn_id: str`, `seq: int ≥ 0` (the sentence), `index: int ≥ 0`, `data_b64: str` | One chunk of the sentence's audio, in order |
 | `speech.segment.end` | `turn_id: str`, `seq: int ≥ 0`, `duration_ms: float`, `char_times_ms: float[]?` | No more audio for the sentence; exact per-character times when the TTS reports alignment |
 | `visual.directive` | `turn_id: str`, `directive: Directive` | An untimed directive, applied at once: every directive of a text turn; in a voice turn, one written after the last spoken sentence started, or any when there is no voice |
@@ -377,10 +378,12 @@ validated by the service worker's sender rules:
 | `debug.pageContext` | page -> SW -> content | extension pages | The page context a turn would send now, with snapshot phases, total time and capture health (attempts, stale frames, error); optional `budget: "full" \| "compact"` captures at that named budget instead of the active brain's |
 | `conversation.reset` | page -> SW | extension pages | The popup's "New conversation": sends `conversation.reset` upstream; `{ok:false}` when not connected |
 | `debug.marks` | page -> SW -> content | extension pages | Outlines every mark with its id on the page ("Show what the brain sees") |
-| `rec.start` / `rec.stop` / `rec.cancel` | SW -> offscreen | SW | Push-to-talk recorder (ordered queue) |
+| `rec.start` / `rec.stop` / `rec.cancel` | SW -> offscreen | SW | Push-to-talk recorder (ordered queue); `rec.start {format: 'pcm'}` records raw 24 kHz PCM for a realtime turn and answers with the format really recorded (opus when the worklet can't start) |
 | `rec.chunk` / `rec.level` / `rec.done` | offscreen -> SW | offscreen | 100 ms webm/opus slices (≤ 1 MB each), mic level, end of recording (after the last slice) |
 | `play.segment` / `play.audio` / `play.end` / `play.stop` | SW -> offscreen | SW | Speech for the player, in order; `play.stop` = barge-in |
 | `play.event` / `play.level` | offscreen -> SW | offscreen | A sentence `started` (audible in `inMs`), `ended`, `interrupted`, or all audio so far finished (`idle`); speech level |
+| `play.lead` | offscreen -> SW | extension pages | A streaming segment's lead: audio scheduled but not yet heard (at most every 100 ms); forwarded to the tab as `speech.lead` |
+| `voice.engine` / `speech.lead` | SW -> content | SW | The engine of the push-to-talk turn about to start (`pipeline` or `realtime`), sent before `turn.start`; the player's lead, which delays a streaming turn's captions and directives |
 | `voice.turn` / `voice.error` / `voice.level` / `speech.playback` | SW -> content | SW | A push-to-talk turn started here / could not start (no backend, no mic) / mic or speech level / playback progress |
 | `debug.voice` | page -> SW | extension pages | Recent push-to-talk turns: key down/release, first audible answer, release → audible latency, mic start time, chunks, transcript, outcome, backend metrics |
 | `debug.state` | page -> SW -> content | extension pages | Orb state, visibility, connection, whether `storage.local` is locked, orb mode, HUD open, annotation count, the latest directive and the text of its target, caption, a layout probe (orb rect, hit-test at the orb, top-layer state, canvas size) and the scene stage (status, attempt, error, codegen time, render stats). the error, whether a turn is in flight, the last turn's latency timeline. The shadow root is closed, so tests ask |

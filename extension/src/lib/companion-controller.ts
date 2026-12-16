@@ -21,13 +21,20 @@ import type {
 } from './messages';
 import { imageToPage, randomSentinel, type Rgb } from './page-context/capture';
 import { type PageSnapshot, type SnapshotBudget, snapshotPage } from './page-context/snapshot';
-import type { CompanionMode } from './prefs';
+import type { CompanionMode, VoiceEngine } from './prefs';
 import type { TimedDirective, Viewport } from './protocol.gen';
 import { type DemoStep, planDemo } from './overlay/demo';
 import { applyDirective, type Directive, type DirectiveHost } from './overlay/directives';
 import type { Point } from './overlay/geometry';
 import type { OverlayRenderer } from './overlay/renderer';
-import { offsetForChar, scheduleSegment, Timeline, type TimelineTimers } from './overlay/scheduler';
+import {
+  offsetForChar,
+  type PlayerLead,
+  scheduleSegment,
+  streamingDelayMs,
+  Timeline,
+  type TimelineTimers,
+} from './overlay/scheduler';
 import { elementTarget, ElementRegistry } from './overlay/targets';
 import { buildTimeline, type ClientMarks, type TurnTimeline } from './timeline';
 
@@ -81,6 +88,11 @@ interface VoiceSegment {
   directives: TimedDirective[];
   durationMs?: number;
   charTimes?: number[];
+  /** A speech-to-speech segment: its text arrives as `speech.text` deltas while it plays. */
+  streaming?: boolean;
+  /** Streaming: the caption before it, and how much of its text is shown. */
+  prefix?: string;
+  shown?: number;
 }
 
 /** The page side of a push-to-talk turn: captions and pointers follow what is audible, not what was generated. */
@@ -96,6 +108,13 @@ interface VoiceTurn {
   done: boolean;
   timeline: Timeline;
   drain: ReturnType<typeof setTimeout> | null;
+  /** From the worker, before any event of the turn: `realtime` means words and directives come ahead of the audio. */
+  engine: VoiceEngine;
+  /** A streaming segment was announced. */
+  streaming: boolean;
+  /** The player's latest lead (streaming), and directives that arrived before the voice started. */
+  lead: PlayerLead | null;
+  held: Directive[];
 }
 
 /**
@@ -286,10 +305,21 @@ export class CompanionController {
   beginVoiceTurn(turnId: string): void {
     this.halt();
     this.voice = { turnId, segments: new Map(), text: '', revealed: '', played: false, started: new Set(), idle: false,
-      done: false, timeline: new Timeline(this.deps.timers), drain: null };
+      done: false, timeline: new Timeline(this.deps.timers), drain: null, engine: 'pipeline', streaming: false,
+      lead: null, held: [] };
     this.timing = { kind: 'voice', start: null, marks: {} };
     this.view?.raise();
     this.patch({ turnId, userText: '', caption: '', error: null, busy: true, activity: 'listening' });
+  }
+
+  /** Which engine answers the current voice turn (the worker sends it just before `turn.start`). */
+  setVoiceEngine(turnId: string, engine: VoiceEngine): void {
+    if (this.voice?.turnId === turnId) this.voice.engine = engine;
+  }
+
+  /** The player is `leadMs` ahead of what is audible (streaming segments). */
+  onSpeechLead(turnId: string, leadMs: number): void {
+    if (this.voice?.turnId === turnId) this.voice.lead = { leadMs, at: Date.now() };
   }
 
   /** The key was released: from now on the orb shows the backend's progress. */
@@ -352,6 +382,10 @@ export class CompanionController {
   }
 
   private speakSegment(voice: VoiceTurn, segment: VoiceSegment, inMs: number): void {
+    if (segment.streaming) {
+      this.startStreaming(voice, segment, inMs);
+      return;
+    }
     const duration = segment.durationMs || estimateSpeechMs(segment.text);
     const prefix = voice.revealed ? `${voice.revealed} ` : '';
     for (const word of segment.text.matchAll(/\S+\s*/g)) {
@@ -370,6 +404,38 @@ export class CompanionController {
     }
   }
 
+  /**
+   * A streaming segment became audible: show the words received so far when it starts, then each delta after the
+   * player's lead (`speech.text`); directives that came before the voice land as it starts.
+   */
+  private startStreaming(voice: VoiceTurn, segment: VoiceSegment, inMs: number): void {
+    segment.prefix = voice.revealed ? `${voice.revealed} ` : '';
+    segment.shown = 0;
+    voice.lead = { leadMs: inMs, at: Date.now() };          // until the player's next report
+    voice.timeline.at(inMs, () => this.reveal(voice, segment, segment.text.length));
+    const held = voice.held.splice(0);
+    if (this.view && held.length) {
+      const host = this.host(this.view);
+      for (const directive of held) voice.timeline.at(inMs, () => this.apply(directive, host));
+    }
+  }
+
+  /** Shows a streaming segment's text up to `upto` (never less than already shown: timers may fire out of order). */
+  private reveal(voice: VoiceTurn, segment: VoiceSegment, upto: number): void {
+    if (upto <= (segment.shown ?? 0)) return;
+    segment.shown = upto;
+    voice.revealed = ((segment.prefix ?? '') + segment.text.slice(0, upto).trim()).slice(-MAX_CAPTION_CHARS);
+    this.patch({ caption: voice.revealed });
+  }
+
+  /** Directives the realtime engine sent before any voice, applied at once (it ended without audio, or fell back). */
+  private flushHeld(voice: VoiceTurn): void {
+    const held = voice.held.splice(0);
+    if (!this.view) return;
+    const host = this.host(this.view);
+    for (const directive of held) this.apply(directive, host);
+  }
+
   private onVoiceEvent(voice: VoiceTurn, event: TabTurnEvent): boolean {
     switch (event.type) {
       case 'transcript.partial':
@@ -377,8 +443,36 @@ export class CompanionController {
         this.patch({ userText: event.text });
         return true;
       case 'speech.segment':
-        voice.segments.set(event.seq, { text: event.text, directives: event.directives ?? [] });
+        voice.segments.set(event.seq, { text: event.text, directives: event.directives ?? [],
+          ...(event.streaming ? { streaming: true } : {}) });
+        if (event.streaming) {
+          voice.streaming = true;
+        } else if (voice.engine === 'realtime') {   // the backend answered with the pipeline after all
+          voice.engine = 'pipeline';
+          this.flushHeld(voice);
+        }
         return true;
+      case 'speech.text': {
+        const segment = voice.segments.get(event.seq);
+        if (!segment?.streaming) return true;
+        segment.text += event.delta;
+        if (voice.started.has(event.seq)) {
+          const upto = segment.text.length;
+          voice.timeline.at(streamingDelayMs(voice.lead, Date.now()), () => this.reveal(voice, segment, upto));
+        }
+        return true;
+      }
+      case 'visual.directive': {
+        // Pipeline: a directive comes this way only when its sentence has no voice, so it applies at once.
+        if (!voice.streaming && voice.engine !== 'realtime') return false;
+        if (!voice.played) {
+          voice.held.push(event.directive);
+        } else if (this.view) {
+          const host = this.host(this.view);
+          voice.timeline.at(streamingDelayMs(voice.lead, Date.now()), () => this.apply(event.directive, host));
+        }
+        return true;
+      }
       case 'speech.segment.end': {
         const segment = voice.segments.get(event.seq);
         if (segment) {
@@ -405,8 +499,10 @@ export class CompanionController {
             : get(this.deps.store).error ?? DONE_MESSAGES[event.reason] ?? 'The turn failed.');
           return true;
         }
-        if (!voice.played) {
-          this.patch({ caption: voice.text.trim().slice(-MAX_CAPTION_CHARS) });   // no audio: show the answer
+        if (!voice.played) {                           // no audio: show the answer
+          const streamed = [...voice.segments.values()].filter((s) => s.streaming).map((s) => s.text.trim()).join(' ');
+          this.patch({ caption: (voice.text.trim() || streamed.trim()).slice(-MAX_CAPTION_CHARS) });
+          this.flushHeld(voice);
           this.completeVoice();
         } else if (voice.idle && allStarted(voice)) {
           this.completeVoice();
@@ -463,6 +559,7 @@ export class CompanionController {
       case 'transcript.partial':
       case 'transcript.final':
       case 'speech.segment':
+      case 'speech.text':
       case 'speech.segment.end':
         return;
       case 'visual.directive':

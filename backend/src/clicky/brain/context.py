@@ -53,6 +53,22 @@ def _element_line(mark: ElementMark) -> str:
     return f'{mark.id} {role} "{_clean(mark.name)}"{states} [{x},{y},{w},{h}]'
 
 
+def render_page_brief(page: PageContext, max_text: int = 2_000) -> str:
+    """The page for a speech-to-speech model: the same fenced, defanged block without coordinates or viewport (a
+    voice model reads numbers like these aloud, and it points by element id only)."""
+    lines = [f"<{FENCE}>", f"URL: {_clean(page.url)}", f"Title: {_clean(page.title)}"]
+    if page.selection:
+        lines.append(f'Selected text: "{_clean(page.selection)}"')
+    if page.elements:
+        lines.append("Elements on screen (id role \"name\"):")
+        lines.extend(f'{mark.id} {mark.role} "{_clean(mark.name)}"' for mark in page.elements)
+    if page.text_excerpt:
+        lines.append("Visible text:")
+        lines.extend(defang(line) for line in page.text_excerpt[:max_text].splitlines() if line.strip())
+    lines.append(f"</{FENCE}>")
+    return "\n".join(lines)
+
+
 def render_page(page: PageContext) -> str:
     vp = page.viewport
     lines = [

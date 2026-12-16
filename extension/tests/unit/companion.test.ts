@@ -264,4 +264,77 @@ describe('companion controller', () => {
     expect(get(store).timeline?.marks.map((m) => m.label)).toEqual(['heard', 'transcript']);
     vi.useRealTimers();
   });
+
+  it('a realtime turn: captions append as the words come, directives wait for the voice', async () => {
+    vi.useFakeTimers();
+    const { store, renderer, controller } = setup();
+    const { heading, button } = buildPage();
+    const title = controller.registry.register(heading);
+    const buy = controller.registry.register(button);
+    controller.beginVoiceTurn('r1');
+    controller.setVoiceEngine('r1', 'realtime');
+    controller.onPttReleased();
+    // A tool call arrives before any audio: it waits for the voice to start.
+    controller.onTurnEvent({ type: 'visual.directive', turn_id: 'r1', directive: { kind: 'mark', to: title, style: 'circle' } });
+    controller.onTurnEvent({ type: 'speech.segment', turn_id: 'r1', seq: 0, text: '', mime: 'audio/pcm',
+      sample_rate: 24_000, streaming: true });
+    controller.onTurnEvent({ type: 'speech.text', turn_id: 'r1', seq: 0, delta: 'This is' });
+    await vi.advanceTimersByTimeAsync(100);
+    expect(renderer.mark).not.toHaveBeenCalled();
+    expect(get(store).caption).toBe('');
+    controller.onPlayback('r1', 0, 'started', 40);
+    await vi.advanceTimersByTimeAsync(40);
+    expect(get(store).caption).toBe('This is');
+    expect(renderer.mark).toHaveBeenCalledTimes(1);
+    // The player is 600 ms ahead: the next words and the next pointer land when the voice gets there.
+    controller.onSpeechLead('r1', 600);
+    controller.onTurnEvent({ type: 'speech.text', turn_id: 'r1', seq: 0, delta: ' the title, and this' });
+    controller.onTurnEvent({ type: 'visual.directive', turn_id: 'r1', directive: { kind: 'mark', to: buy, style: 'box' } });
+    controller.onTurnEvent({ type: 'speech.text', turn_id: 'r1', seq: 0, delta: ' button.' });
+    await vi.advanceTimersByTimeAsync(550);
+    expect(get(store).caption).toBe('This is');
+    expect(renderer.mark).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(60);
+    expect(get(store).caption).toBe('This is the title, and this button.');
+    expect(renderer.mark).toHaveBeenCalledTimes(2);
+    expect(controller.lastDirective).toEqual({ kind: 'mark', target: 'Add to cart' });
+    controller.onTurnEvent({ type: 'speech.segment.end', turn_id: 'r1', seq: 0, duration_ms: 2_000 });
+    controller.onTurnEvent({ type: 'turn.done', turn_id: 'r1', reason: 'end' });
+    controller.onPlayback('r1', 0, 'idle', 0);
+    await vi.advanceTimersByTimeAsync(10);
+    expect(get(store)).toMatchObject({ busy: false, caption: 'This is the title, and this button.' });
+    vi.useRealTimers();
+  });
+
+  it('a pipeline voice turn still applies a voiceless directive at once', async () => {
+    vi.useFakeTimers();
+    const { renderer, controller } = setup();
+    const { heading } = buildPage();
+    const title = controller.registry.register(heading);
+    controller.beginVoiceTurn('p1');
+    controller.setVoiceEngine('p1', 'pipeline');
+    controller.onTurnEvent({ type: 'visual.directive', turn_id: 'p1', directive: { kind: 'mark', to: title, style: 'circle' } });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(renderer.mark).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it('a realtime turn that ends without audio shows its words and applies held directives', async () => {
+    vi.useFakeTimers();
+    const { store, renderer, controller } = setup();
+    const { heading } = buildPage();
+    const title = controller.registry.register(heading);
+    controller.beginVoiceTurn('r2');
+    controller.setVoiceEngine('r2', 'realtime');
+    controller.onPttReleased();
+    controller.onTurnEvent({ type: 'speech.segment', turn_id: 'r2', seq: 0, text: '', mime: 'audio/pcm',
+      sample_rate: 24_000, streaming: true });
+    controller.onTurnEvent({ type: 'visual.directive', turn_id: 'r2', directive: { kind: 'mark', to: title, style: 'circle' } });
+    controller.onTurnEvent({ type: 'speech.text', turn_id: 'r2', seq: 0, delta: 'Up there.' });
+    controller.onTurnEvent({ type: 'turn.done', turn_id: 'r2', reason: 'end' });
+    await vi.advanceTimersByTimeAsync(10);
+    expect(renderer.mark).toHaveBeenCalledTimes(1);
+    expect(get(store)).toMatchObject({ busy: false, caption: 'Up there.' });
+    vi.useRealTimers();
+  });
 });

@@ -102,6 +102,9 @@ Open any website and **hold Right Ctrl** while you ask, then let go.
 - The toolbar popup shows the connection, starts a **New conversation** and has a debug text box.
 - The **options page** holds models and voices (switched live), the push-to-talk key, sites where ClickyTabs stays
   off, and the sites you've allowed browser tasks on.
+- **Voice engine: Realtime (experimental)** on the options page lets one speech-to-speech model hear you and answer
+  (LFM3-Omni on llama.cpp locally, OpenAI realtime in the cloud). The answer starts in under a second instead of
+  several, but it points less reliably; see [docs/MODELS.md](docs/MODELS.md#realtime-voice-experimental).
 
 The microphone is only open while you hold the key.
 

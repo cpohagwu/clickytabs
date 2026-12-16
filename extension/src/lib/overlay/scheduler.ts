@@ -87,3 +87,22 @@ export class Timeline {
     this.handles.clear();
   }
 }
+
+/** The player's latest lead report: `leadMs` of audio scheduled but not yet heard, as of `at` (Date.now()). */
+export interface PlayerLead {
+  leadMs: number;
+  at: number;
+}
+
+export const MAX_STREAM_DELAY_MS = 30_000;
+
+/**
+ * How long to hold a word or a directive of a streaming (speech-to-speech) segment so it lands when the voice gets
+ * there: it arrived with the audio it belongs to, and everything received before it plays first. The report ages
+ * as playback goes on; never negative, never more than MAX_STREAM_DELAY_MS.
+ */
+export function streamingDelayMs(lead: PlayerLead | null, now: number): number {
+  if (!lead) return 0;
+  const left = lead.leadMs - Math.max(0, now - lead.at);
+  return Math.round(Math.min(MAX_STREAM_DELAY_MS, Math.max(0, left)));
+}

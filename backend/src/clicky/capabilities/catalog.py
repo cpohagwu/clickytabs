@@ -30,6 +30,13 @@ def _chat_rows() -> Iterator[ProviderSpec]:
 
 CATALOG: tuple[ProviderSpec, ...] = (
     *_chat_rows(),
+    # --- speech-to-speech (one model hears and answers; experimental, chosen per voice turn)
+    ProviderSpec(C.REALTIME, "openai_realtime", K.PAID, S.API,
+                 "clicky.capabilities.realtime.openai:OpenAIRealtime", secret="openai_api_key",
+                 requires=("websockets",)),
+    ProviderSpec(C.REALTIME, "llama_realtime", K.OPEN, S.LOCAL,          # a llama.cpp server the user runs
+                 "clicky.capabilities.realtime.llama:LlamaRealtime", requires=("websockets",)),
+    ProviderSpec(C.REALTIME, "fake", K.TEST, S.LOCAL, "clicky.capabilities.fake:FakeRealtime"),
     # --- speech-to-text (+ endpointing)
     # Speech APIs are called over httpx / websockets (core dependencies): no vendor SDK needed.
     ProviderSpec(C.STT, "deepgram", K.PAID, S.API, "clicky.capabilities.stt.deepgram:DeepgramSTT",

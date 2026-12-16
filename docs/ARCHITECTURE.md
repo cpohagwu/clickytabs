@@ -242,6 +242,33 @@ sequenceDiagram
   release, plus `prefill_ms` (how long the prefill took) and `prefill_wait_ms` (how long the request waited for it);
   the SW records release → audible (`debug.voice`). Measured numbers are in [MODELS.md](MODELS.md#measured-results).
 
+### Realtime voice (experimental)
+
+With **Voice engine: Realtime** on the options page, one speech-to-speech model hears the question and speaks the
+answer, instead of STT, the brain and TTS one after another (`session/realtime_turn.py`, engines in
+`capabilities/realtime/`). The worker uses it only when the setting is on and the backend reports a healthy
+`realtime` capability; otherwise the turn is a pipeline turn.
+
+- **Audio in.** The offscreen recorder runs an AudioWorklet (`public/pcm-worklet.js`) on a 24 kHz `AudioContext` and
+  sends 40 ms PCM16 frames as `audio.chunk` with mime `audio/pcm;rate=24000` (resampled in the document when Chrome
+  won't run the microphone at 24 kHz). `turn.start` carries `voice_engine: "realtime"`, and the worker tells the tab
+  first (`voice.engine`), so directives that arrive before the voice are held.
+- **A turn.** At `turn.start` the backend opens a session with the realtime prompt (`brain/prompts/realtime.md`), the
+  last six exchanges, and tools; sends the page (`render_page_brief`: the same fenced, defanged block without
+  coordinates, which a voice model would read aloud) and the screenshot for engines with vision; streams the frames;
+  and at `audio.end` commits and asks for the reply. The transcript arrives afterwards and is recorded in the history
+  like a pipeline turn's.
+- **Visuals are tool calls.** A speech model can't hide tags in its voice, so it calls `point`, `note`,
+  `show_model`, `part` and `start_task`. Each call goes through the same `DirectiveValidator` as a written tag and
+  becomes a `visual.directive`; the model gets "ok" or why it was refused. LFM3-Omni calls tools reliably only in a
+  text-only response, so for it the reply is two responses: tool calls in text, then the spoken answer with tools off.
+- **Output.** One streaming segment: `speech.segment {streaming: true, text: ""}` at the first audio, then
+  `speech.text` deltas and `speech.audio` as they arrive, then `speech.segment.end`. The player starts it once
+  250 ms is buffered and reports its lead (audio scheduled but not yet heard) as `play.lead`; the tab delays captions
+  and directives by that lead, so they keep pace with the voice.
+- **Fallback.** If the engine can't be opened, or audio arrives in another format, the pipeline answers from the
+  audio received so far (wrapped as WAV). Metrics: `first_audio_ms`, `total_ms`, `realtime_fallback`.
+
 **Text turns** skip STT and TTS: the popup's debug text box and the HUD's text box send `turn.start {mode: "text"}`
 and render `assistant.text.delta` events as captions; their directives arrive as `visual.directive` events and apply
 at once.

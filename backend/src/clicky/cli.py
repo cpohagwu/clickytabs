@@ -1,5 +1,5 @@
-"""`clicky` command line: serve | doctor | chat | eval brain | config show | models list/pull | token show/rotate |
-schema export."""
+"""`clicky` command line: serve | doctor | chat | eval brain/realtime | config show | models list/pull |
+token show/rotate | schema export."""
 
 from __future__ import annotations
 
@@ -352,6 +352,99 @@ async def _eval_brain(pages: Path | None, provider: str | None, model: str | Non
     slug = "".join(c if c.isalnum() or c in "-." else "-" for c in label)
     path = out_dir / f"brain-{slug}-{stamp}.json"
     path.write_text(json.dumps({"model": label, "budget": chosen, "prompt": info.prompt, "summary": summary,
+                                "results": [asdict(r) for r in results]}, indent=2), encoding="utf-8")
+    console.print(f"[dim]saved {path}[/]")
+    return 0
+
+
+@eval_app.command("realtime")
+def eval_realtime(
+    pages: Annotated[Path | None, typer.Option(help="Captured pages (default: .clicky/eval/pages, as for `eval "
+                                               "brain`).")] = None,
+    provider: Annotated[str | None, typer.Option(help="Realtime provider (default: the profile's).")] = None,
+    model: Annotated[str | None, typer.Option(help="Model for --provider.")] = None,
+    budget: Annotated[str, typer.Option(help="Page budget: auto (API engines full, local compact) | full | "
+                                        "compact.")] = "auto",
+    cases: Annotated[str | None, typer.Option(help="Comma-separated case ids (default: all).")] = None,
+) -> None:
+    """Score the realtime voice engine on the brain eval's pages, each question spoken by the TTS chain."""
+    raise typer.Exit(asyncio.run(_eval_realtime(pages, provider, model, budget, cases)))
+
+
+async def _eval_realtime(pages: Path | None, provider: str | None, model: str | None, budget: str,
+                         only: str | None) -> int:
+    import json
+    from dataclasses import asdict
+    from datetime import datetime
+    from typing import cast
+
+    from clicky.brain.evaluate import load_cases, load_page, summarize
+    from clicky.capabilities.base import REALTIME_INPUT_RATE, RealtimeEngine, TTSEngine
+    from clicky.capabilities.context import ProviderContext, new_http_client
+    from clicky.capabilities.kinds import Capability, Source
+    from clicky.capabilities.registry import check_member, effective_choices, resolve_member, resolve_tier
+    from clicky.config import ProviderChoice
+    from clicky.session.realtime_eval import run_realtime_case
+    from clicky.speech.audio import resample_pcm
+
+    settings = _settings()
+    pages_dir = pages or settings.data_dir / "eval" / "pages"
+    tier = await asyncio.to_thread(resolve_tier, settings)
+    choices = effective_choices(settings, tier)
+    if provider:
+        choice, source = ProviderChoice(provider=provider, model=model), "--provider"
+    else:
+        choice, source = choices[Capability.REALTIME]
+        choice = choice.model_copy(update={"fallbacks": [], **({"model": model} if model else {})})
+    member = resolve_member(Capability.REALTIME, choice, source)
+    tts_choice, tts_source = choices[Capability.TTS]
+    tts_member = resolve_member(Capability.TTS, tts_choice.model_copy(update={"fallbacks": []}), tts_source)
+    selected = load_cases(only=set(only.split(",")) if only else None)
+    chosen = budget if budget != "auto" else ("full" if member.spec.source is Source.API else "compact")
+    if not (pages_dir / chosen).is_dir():
+        err.print(f"[red]no captured pages in {pages_dir / chosen}[/] - run the capture first "
+                  "(see backend/evals/brain/README.md)")
+        return 1
+
+    async with new_http_client() as http:
+        context = ProviderContext.create(settings, http)
+        checked, voice = await check_member(member, context), await check_member(tts_member, context)
+        for item in (checked, voice):
+            if item.provider is None or not item.health.ok:
+                err.print(f"[red]{item.label} unavailable:[/] {item.health.reason} {item.health.hint}")
+                return 1
+        engine, tts = cast(RealtimeEngine, checked.provider), cast(TTSEngine, voice.provider)
+        console.print(f"Realtime eval: {checked.label}  ({len(selected)} cases, {chosen} pages, questions spoken "
+                      f"by {voice.label})")
+        results = []
+        try:
+            for case in selected:
+                pcm, rate = b"", REALTIME_INPUT_RATE
+                async for chunk in tts.synthesize(case.question):
+                    rate = chunk.sample_rate or rate
+                    pcm += chunk.data
+                pcm = resample_pcm(pcm, rate, REALTIME_INPUT_RATE)
+                result = await run_realtime_case(engine, case, load_page(pages_dir, chosen, case.id), pcm)
+                results.append(result)
+                verdict = "[green]hit[/]" if result.hit else "[red]miss[/]"
+                validity = "" if result.valid else " [yellow]refused tool call[/]"
+                console.print(f"  {case.id:<13} {verdict}{validity}  first audio "
+                              f"{result.first_sentence_ms or 0:>6.0f} ms  total {result.total_ms:>6.0f} ms  "
+                              f"[dim]{(result.error or result.spoken)[:70]}[/]")
+        finally:
+            for provider_ in (engine, tts):
+                with contextlib.suppress(Exception):
+                    await provider_.aclose()                                  # type: ignore[attr-defined]
+    summary = summarize(results)
+    console.print(f"hits {summary['hits']}/{summary['cases']}  valid tool calls {summary['valid']}/"
+                  f"{summary['cases']}  said {summary['said']}  p50 first audio {summary['p50_first_sentence_ms']} ms"
+                  f"  p50 total {summary['p50_total_ms']} ms")
+    out_dir = settings.data_dir / "eval"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    slug = "".join(c if c.isalnum() or c in "-." else "-" for c in checked.label)
+    path = out_dir / f"realtime-{slug}-{stamp}.json"
+    path.write_text(json.dumps({"engine": checked.label, "budget": chosen, "tts": voice.label, "summary": summary,
                                 "results": [asdict(r) for r in results]}, indent=2), encoding="utf-8")
     console.print(f"[dim]saved {path}[/]")
     return 0

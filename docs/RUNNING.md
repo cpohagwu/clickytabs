@@ -120,6 +120,9 @@ uv run clicky serve                           # ws://127.0.0.1:8765/v1/ws
   backend applies it within 2 seconds and disconnects the extension, which then asks to be paired again.
 - `uv sync` installs exactly the extras you list and removes the others, so always list all of the ones you use. On
   Windows, stop `clicky serve` first.
+- **Realtime voice (experimental):** the local engine needs a llama.cpp server next to the backend
+  (`llama serve -hf LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M --reasoning off --temp 0 --port 8080`); then pick **Voice
+  engine: Realtime** on the options page. See [MODELS.md](MODELS.md#realtime-voice-experimental).
 
 ### The extension
 

@@ -16,6 +16,7 @@ class Capability(StrEnum):
     TTS = "tts"                  # text-to-speech
     SUMMARIZER = "summarizer"    # conversation-history compaction
     EMBEDDINGS = "embeddings"    # optional semantic memory
+    REALTIME = "realtime"        # speech-to-speech: one model hears the question and speaks the answer
 
 
 class Kind(StrEnum):

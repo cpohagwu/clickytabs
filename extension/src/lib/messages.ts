@@ -13,8 +13,8 @@
  */
 import type { ConnState } from './conn';
 import { isConnState } from './conn';
-import type { CompanionMode, ContentPrefs, PttChord } from './prefs';
-import { isCompanionMode, isPttChord } from './prefs';
+import type { CompanionMode, ContentPrefs, PttChord, VoiceEngine } from './prefs';
+import { isCompanionMode, isPttChord, isVoiceEngine } from './prefs';
 import type { PageBudgetName } from './page-context/capture';
 import type { SnapshotBudget } from './page-context/snapshot';
 import type { KitDebug, ModelEvent } from './kit/controller';
@@ -34,6 +34,7 @@ import type {
   ProviderChoiceWire,
   SpeechSegment,
   SpeechSegmentEnd,
+  SpeechText,
   TranscriptFinal,
   TranscriptPartial,
   TurnDone,
@@ -66,6 +67,7 @@ export interface PagePrefs {
   devTimeline: boolean;
   newTabPage: boolean;
   groupTabs: boolean;
+  voiceEngine: VoiceEngine;
 }
 
 export interface SettingsPatch {
@@ -77,6 +79,7 @@ export interface SettingsPatch {
   devTimeline?: boolean;
   newTabPage?: boolean;
   groupTabs?: boolean;
+  voiceEngine?: VoiceEngine;
 }
 
 export type Ack = { ok: true } | { ok: false; error: string };
@@ -131,7 +134,9 @@ export type SwRequest =
   | { type: 'rec.level'; turnId: string; level: number }
   | { type: 'rec.done'; turnId: string; chunks: number; durationMs: number }
   | { type: 'play.event'; turnId: string; seq: number; state: PlaybackState; inMs: number; durationMs?: number }
-  | { type: 'play.level'; turnId: string; level: number };
+  | { type: 'play.level'; turnId: string; level: number }
+  /** Audio of a streaming segment scheduled but not yet heard (the page delays its words and directives by it). */
+  | { type: 'play.lead'; turnId: string; leadMs: number };
 export type SwRequestType = SwRequest['type'];
 
 export const PLAYBACK_STATES = ['started', 'ended', 'interrupted', 'idle'] as const;
@@ -154,6 +159,11 @@ export interface VoiceTurnRecord {
   error?: string;
   /** The backend's own breakdown (turn.done metrics): stt_ms, brain_first_token_ms, first_audio_ms, total_ms. */
   metrics?: Partial<Record<string, number>>;
+  /** The engine the turn asked for (realtime only with the setting and a healthy engine), and the audio it sent. */
+  engine?: VoiceEngine;
+  audioMime?: string;
+  /** The answer came as a streaming (speech-to-speech) segment: false or absent after a pipeline answer. */
+  streamed?: boolean;
 }
 
 /** Geometry and hit-testing of the companion, measured inside its closed shadow root (e2e + debugging). */
@@ -298,6 +308,7 @@ export interface SwResponseMap {
   'rec.done': Ack;
   'play.event': Ack;
   'play.level': Ack;
+  'play.lead': Ack;
 }
 
 // ----------------------------------------------------------------------- worker → content scripts (per tab)
@@ -321,6 +332,13 @@ export type TabMessage =
   | { type: 'debug.marks'; budget: SnapshotBudget }
   /** A push-to-talk turn started in this tab. */
   | { type: 'voice.turn'; turnId: string }
+  /**
+   * Sent just before the turn's `turn.start`, so ahead of any of its events: a realtime turn's directives and words
+   * arrive ahead of its audio, and the page holds them until the voice gets there.
+   */
+  | { type: 'voice.engine'; turnId: string; engine: VoiceEngine }
+  /** How far the player is ahead of what is audible (ms), for a streaming segment. */
+  | { type: 'speech.lead'; turnId: string; leadMs: number }
   /** A voice turn could not start (no backend, no microphone). */
   | { type: 'voice.error'; message: string }
   /** Mic level while recording, speech level while answering (0..1). */
@@ -359,26 +377,30 @@ export type TabTurnEvent =
   | TranscriptPartial
   | TranscriptFinal
   | SpeechSegment
+  | SpeechText
   | SpeechSegmentEnd;
 
 export const TAB_TURN_EVENT_TYPES = ['turn.state', 'assistant.text.delta', 'turn.done', 'error', 'visual.directive',
-  'transcript.partial', 'transcript.final', 'speech.segment', 'speech.segment.end'] as const;
+  'transcript.partial', 'transcript.final', 'speech.segment', 'speech.text', 'speech.segment.end'] as const;
 
 // ------------------------------------------------------------------------------- worker → offscreen document
 
 export type OffscreenRequest =
   | { target: 'offscreen'; type: 'ping' }
   | { target: 'offscreen'; type: 'mic.probe' }
-  | { target: 'offscreen'; type: 'rec.start'; turnId: string }
+  /** `pcm`: raw 24 kHz capture for a realtime turn (the reply says which format it really records). */
+  | { target: 'offscreen'; type: 'rec.start'; turnId: string; format?: 'opus' | 'pcm' }
   | { target: 'offscreen'; type: 'rec.stop'; turnId: string }
   | { target: 'offscreen'; type: 'rec.cancel' }
   | { target: 'offscreen'; type: 'play.segment'; turnId: string; seq: number; mime: string; sampleRate: number | null;
-      text: string }
+      text: string; streaming?: boolean }
   | { target: 'offscreen'; type: 'play.audio'; turnId: string; seq: number; data: string }
   | { target: 'offscreen'; type: 'play.end'; turnId: string; seq: number }
   | { target: 'offscreen'; type: 'play.stop' };
 
-export type RecStartReply = { ok: true; startMs: number } | { ok: false; error: string; name: string };
+export type RecStartReply =
+  | { ok: true; startMs: number; format?: 'opus' | 'pcm' }
+  | { ok: false; error: string; name: string };
 
 // ------------------------------------------------------------------------- popup ⇄ worker: debug text turns
 
@@ -395,7 +417,8 @@ export const COMPANION_PAGE_PORT = 'companion-page';
 
 // ------------------------------------------------------------------------------------------- runtime config
 
-export const CONFIG_CAPABILITIES = ['brain', 'codegen', 'agent_llm', 'stt', 'tts', 'summarizer', 'embeddings'] as const;
+export const CONFIG_CAPABILITIES = ['brain', 'codegen', 'agent_llm', 'stt', 'tts', 'summarizer', 'embeddings',
+  'realtime'] as const;
 export const CONFIG_PROFILES = ['local', 'cloud', 'hybrid'] as const;
 /** Mirrors the backend's UI_OPTION_KEYS: base URLs and hosts can only be set in clicky.toml. */
 export const CONFIG_OPTION_KEYS = ['voice', 'voice_id', 'effort', 'speed'] as const;
@@ -532,6 +555,7 @@ export const REQUEST_POLICY: Record<SwRequestType, Audience> = {
   'rec.done': 'extension-page',
   'play.event': 'extension-page',
   'play.level': 'extension-page',
+  'play.lead': 'extension-page',
 };
 
 export function isAllowed(type: SwRequestType, kind: SenderKind): boolean {
@@ -595,6 +619,10 @@ export function parseSettingsPatch(value: unknown): SettingsPatch | null {
         if (typeof item !== 'boolean') return null;
         patch[key] = item;
         break;
+      case 'voiceEngine':
+        if (!isVoiceEngine(item)) return null;
+        patch.voiceEngine = item;
+        break;
       default:
         return null;
     }
@@ -632,6 +660,9 @@ export function parseSwRequest(raw: unknown): SwRequest | null {
       return isId(raw.turnId) && isCount(raw.chunks, 100_000) && typeof raw.durationMs === 'number'
         ? { type: 'rec.done', turnId: raw.turnId, chunks: raw.chunks, durationMs: raw.durationMs }
         : null;
+    case 'play.lead':
+      return isId(raw.turnId) && isLeadMs(raw.leadMs)
+        ? { type: 'play.lead', turnId: raw.turnId, leadMs: raw.leadMs } : null;
     case 'play.event': {
       if (!isId(raw.turnId) || !isCount(raw.seq, 100_000) || !isPlaybackState(raw.state)) return null;
       if (typeof raw.inMs !== 'number') return null;
@@ -800,6 +831,11 @@ function isLevel(value: unknown): value is number {
   return typeof value === 'number' && value >= 0 && value <= 1;
 }
 
+/** A player lead in ms: finite, not negative, at most ten minutes. */
+function isLeadMs(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 600_000;
+}
+
 export function isPlaybackState(value: unknown): value is PlaybackState {
   return typeof value === 'string' && (PLAYBACK_STATES as readonly string[]).includes(value);
 }
@@ -824,6 +860,7 @@ export function parseTabTurnEvent(raw: unknown): TabTurnEvent | null {
   if (raw.type === 'visual.directive' && (!isRecord(raw.directive) || typeof raw.directive.kind !== 'string')) {
     return null;
   }
+  if (raw.type === 'speech.text' && (typeof raw.delta !== 'string' || !isCount(raw.seq, 100_000))) return null;
   return raw as unknown as TabTurnEvent;
 }
 
@@ -867,6 +904,12 @@ export function parseTabMessage(raw: unknown): TabMessage | null {
     }
     case 'voice.turn':
       return isId(raw.turnId) ? { type: 'voice.turn', turnId: raw.turnId } : null;
+    case 'voice.engine':
+      return isId(raw.turnId) && isVoiceEngine(raw.engine)
+        ? { type: 'voice.engine', turnId: raw.turnId, engine: raw.engine } : null;
+    case 'speech.lead':
+      return isId(raw.turnId) && isLeadMs(raw.leadMs)
+        ? { type: 'speech.lead', turnId: raw.turnId, leadMs: raw.leadMs } : null;
     case 'voice.error':
       return typeof raw.message === 'string' ? { type: 'voice.error', message: raw.message.slice(0, 300) } : null;
     case 'voice.level':
@@ -937,13 +980,17 @@ export function parseOffscreenRequest(raw: unknown): OffscreenRequest | null {
     case 'play.stop':
       return { target, type: raw.type };
     case 'rec.start':
+      if (!isId(raw.turnId)) return null;
+      return raw.format === 'pcm' ? { target, type: 'rec.start', turnId: raw.turnId, format: 'pcm' }
+        : { target, type: 'rec.start', turnId: raw.turnId };
     case 'rec.stop':
       return isId(raw.turnId) ? { target, type: raw.type, turnId: raw.turnId } : null;
     case 'play.segment':
       return isId(raw.turnId) && isCount(raw.seq, 100_000) && typeof raw.mime === 'string'
         && (raw.sampleRate === null || isCount(raw.sampleRate, 384_000)) && typeof raw.text === 'string'
         ? { target, type: 'play.segment', turnId: raw.turnId, seq: raw.seq, mime: raw.mime,
-            sampleRate: raw.sampleRate as number | null, text: raw.text }
+            sampleRate: raw.sampleRate as number | null, text: raw.text,
+            ...(raw.streaming === true ? { streaming: true } : {}) }
         : null;
     case 'play.audio':
       return isId(raw.turnId) && isCount(raw.seq, 100_000) && typeof raw.data === 'string'

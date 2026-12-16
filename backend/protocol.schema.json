@@ -586,7 +586,8 @@
                 "stt",
                 "tts",
                 "summarizer",
-                "embeddings"
+                "embeddings",
+                "realtime"
               ],
               "type": "string"
             },
@@ -2931,6 +2932,11 @@
           "title": "Seq",
           "type": "integer"
         },
+        "streaming": {
+          "default": false,
+          "title": "Streaming",
+          "type": "boolean"
+        },
         "text": {
           "title": "Text",
           "type": "string"
@@ -3002,6 +3008,40 @@
         "duration_ms"
       ],
       "title": "SpeechSegmentEnd",
+      "type": "object"
+    },
+    "SpeechText": {
+      "additionalProperties": false,
+      "description": "The next words of a streaming segment, as the speech-to-speech model writes them (captions append them).",
+      "properties": {
+        "delta": {
+          "maxLength": 4000,
+          "title": "Delta",
+          "type": "string"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "speech.text",
+          "default": "speech.text",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "seq",
+        "delta"
+      ],
+      "title": "SpeechText",
       "type": "object"
     },
     "StepDirective": {
@@ -3644,6 +3684,22 @@
           "default": "turn.start",
           "title": "Type",
           "type": "string"
+        },
+        "voice_engine": {
+          "anyOf": [
+            {
+              "enum": [
+                "pipeline",
+                "realtime"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice Engine"
         }
       },
       "required": [
@@ -4114,6 +4170,7 @@
           "speech.audio": "#/$defs/SpeechAudio",
           "speech.segment": "#/$defs/SpeechSegment",
           "speech.segment.end": "#/$defs/SpeechSegmentEnd",
+          "speech.text": "#/$defs/SpeechText",
           "task.confirm.request": "#/$defs/TaskConfirmRequest",
           "task.done": "#/$defs/TaskDone",
           "task.site.request": "#/$defs/TaskSiteRequest",
@@ -4161,6 +4218,9 @@
         },
         {
           "$ref": "#/$defs/SpeechAudio"
+        },
+        {
+          "$ref": "#/$defs/SpeechText"
         },
         {
           "$ref": "#/$defs/SpeechSegmentEnd"

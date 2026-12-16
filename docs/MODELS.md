@@ -1,6 +1,6 @@
 # Models and hardware
 
-ClickyTabs is model-agnostic. It needs seven capabilities, and each one can come from a paid API or from an open
+ClickyTabs is model-agnostic. It uses eight capabilities, and each one can come from a paid API or from an open
 model on your own machine:
 
 | Capability | What it does |
@@ -12,6 +12,7 @@ model on your own machine:
 | `tts` | Text-to-speech |
 | `summarizer` | Condenses long conversations between turns |
 | `embeddings` | Reserved for an optional memory feature; nothing uses it yet |
+| `realtime` | Optional, experimental: one speech-to-speech model hears the question and speaks the answer ([below](#realtime-voice-experimental)) |
 
 A **profile** picks a provider for each one:
 
@@ -259,6 +260,37 @@ These matter most on 4-6 GB cards, where the brain only partly fits:
 - `uv run clicky doctor --bench` measures the speech models while the brain is busy, and demotes any that can't keep
   up (below).
 
+### Realtime voice (experimental)
+
+Instead of speech-to-text, the brain and text-to-speech one after another, one speech-to-speech model can hear the
+question and speak the answer. Turn it on with **Voice engine: Realtime (experimental)** on the options page; the
+standard engine stays the default. If the engine isn't available the turn quietly uses the standard pipeline.
+
+| Profile | Engine | Needs |
+|---|---|---|
+| `local`, `hybrid` | `llama_realtime`: LFM3-Omni-2B (Q4_K_M, about 2.4 GB of GPU memory) on llama.cpp | a running llama.cpp server |
+| `cloud` | `openai_realtime`: `gpt-realtime-2`, then `llama_realtime` | `OPENAI_API_KEY` |
+
+Start the llama.cpp server (a [release build](https://github.com/ggml-org/llama.cpp/releases), CUDA or CPU; the
+first start downloads the model from Hugging Face):
+
+```bash
+llama serve -hf LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M --reasoning off --temp 0 --port 8080
+```
+
+The backend looks for it at `ws://127.0.0.1:8080/v1/realtime`. From Docker, point it at the host:
+
+```toml
+[profiles.local.capabilities.realtime]
+provider = "llama_realtime"
+model = "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M"
+options = { url = "ws://host.docker.internal:8080/v1/realtime" }
+```
+
+What to expect ([measured](#realtime-voice)): the answer starts well under a second after you let go of the key, but
+LFM3-Omni points less reliably than the standard local brain, sometimes reads an element id aloud, and tends to
+propose a browser task when you ask how to do something. Measure your own setup with `clicky eval realtime`.
+
 ## All providers
 
 Every capability has at least one paid and one open provider; a test enforces it. The catalog is
@@ -271,6 +303,7 @@ Every capability has at least one paid and one open provider; a test enforces it
 | stt | `deepgram` (`nova-3`, streaming), `openai` (`gpt-4o-mini-transcribe`) | `ollama_audio` (`lfm3-audio:2b`), `parakeet` (Parakeet-TDT-0.6B-v2), `faster_whisper` | `fake` |
 | tts | `elevenlabs` (`eleven_flash_v2_5`, with timing alignment), `openai` (`gpt-4o-mini-tts`) | `kokoro` (Kokoro-82M), `ollama_audio` (`lfm3-audio:2b`) | `fake` |
 | embeddings | `openai` (planned) | `ollama` (planned) | `fake` |
+| realtime | `openai_realtime` (`gpt-realtime-2`) | `llama_realtime` (LFM3-Omni-2B on llama.cpp) | `fake` |
 
 - `openai_compat` counts as paid because it targets OpenAI by default, but it works with any compatible server.
 - Endpointing is part of speech-to-text: native for Deepgram, Silero VAD (ONNX, no PyTorch) for the others.
@@ -385,6 +418,37 @@ The answer can't start before the reading is done, so a question about a new pag
 the reading or your question. On a CPU that is the reading (~30 s with a screenshot). `lfm3-omni:2b` can't resume a
 stored prompt, so it doesn't read ahead (see [runner options](#context-length-and-other-runner-options)).
 
+### Realtime voice
+
+Key release → first audible answer, p50, five turns through the extension with the same page and spoken question as
+[voice latency](#voice-latency), December 2026:
+
+| Setup | p50 |
+|---|---|
+| `local`, standard pipeline (`qwen3.5:4b`, from the table above) | 7.3 s |
+| `local`, realtime: LFM3-Omni-2B on llama.cpp b13171 (CUDA), 4 GB GPU | 0.73 s |
+
+`clicky eval realtime` asks the [brain eval](#pointing-brain-eval)'s 20 questions out loud (spoken by the TTS chain,
+sent as one clip) and scores the pointer the same way; first audio is measured from the end of the clip.
+
+| Engine | Hits | Tool calls accepted | First audio p50 |
+|---|---|---|---|
+| LFM3-Omni-2B, two-pass (4 GB GPU) | 14/20 | 17/20 | 1.06 s |
+| standard `local` brain, asked in text (`qwen3.5:4b`, for comparison) | 18/20 | 20/20 | 4.8 s (first sentence) |
+
+LFM3-Omni's three refused calls were browser tasks proposed for "how do I ..." questions; its other three misses
+pointed at the wrong element. In a five-question check of the cloud engine (`gpt-realtime-2`) every pointing
+question pointed at the right element, first audio p50 1.14 s from the end of the clip; it has not been run on all
+20 pages yet.
+
+Before the adapter was built, a gate measured LFM3-Omni directly: with tools offered in the spoken response it
+called them on 1 of 10 pointing questions; as a text-only response it called them on 9 of 10; tool calls in a
+text-only response followed by the spoken answer were valid 10 of 10, first audio p50 0.52 s. The adapter uses that
+two-pass form.
+
+Realtime is at least 40 % faster but points less well than the standard local brain, so it stays experimental and
+off by default.
+
 ### Pointing (brain eval)
 
 `clicky eval brain`: 20 scripted pages, one spoken-style question each ("where is X", "how do I Y", a chart question
@@ -464,7 +528,7 @@ ClickyTabs' code is MIT-licensed. Models have their own licenses, which apply wh
 
 | Component | License | Notes |
 |---|---|---|
-| LFM models (`lfm3-audio:2b`) | LFM Open License v1.0 | Free for organizations under $10M annual revenue; check the terms above that |
+| LFM models (`lfm3-audio:2b`, LFM3-Omni-2B) | LFM Open License v1.0 | Free for organizations under $10M annual revenue; check the terms above that |
 | Qwen models | Per model card | Terms vary by model and size |
 | Gemma models | Gemma terms | |
 | Ministral models | Per model card | |

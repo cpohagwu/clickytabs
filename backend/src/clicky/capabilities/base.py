@@ -220,6 +220,71 @@ class Embedder(Provider, Protocol):
     async def embed(self, texts: list[str]) -> list[list[float]]: ...
 
 
+# ------------------------------------------------------------------------------------------- speech-to-speech
+
+
+@dataclass(frozen=True)
+class RealtimeInfo:
+    name: str
+    vision: bool = False             # takes a screenshot as context
+    transcribes: bool = False        # reports what the user said by itself (else it is transcribed after the reply)
+
+
+@dataclass(frozen=True)
+class RealtimeConfig:
+    instructions: str                         # the system prompt; set before any audio (some servers require it)
+    tools: tuple[dict[str, Any], ...] = ()    # {"type": "function", "name", "description", "parameters"}
+
+
+@dataclass(frozen=True)
+class AudioDelta:
+    pcm: bytes                       # PCM16 mono, little-endian
+    rate: int
+
+
+@dataclass(frozen=True)
+class ToolCall:
+    call_id: str
+    name: str
+    arguments: str                   # a JSON string, as the model wrote it
+
+
+RealtimeEvent = TextDelta | AudioDelta | ToolCall
+
+
+class RealtimeSession(Protocol):
+    """One voice turn with a speech-to-speech model: context, the user's audio as it is recorded, then one reply."""
+
+    async def add_context(self, text: str, image: bytes | None = None) -> None: ...
+
+    async def append_audio(self, pcm: bytes) -> None: ...     # PCM16 mono at REALTIME_INPUT_RATE
+
+    async def commit(self) -> None: ...
+
+    def respond(self) -> AsyncIterator[RealtimeEvent]:
+        """The whole reply. The caller answers every ToolCall with tool_result() before reading on; a reply that
+        called tools continues with what the model says after their results."""
+        ...
+
+    async def tool_result(self, call_id: str, output: str) -> None: ...
+
+    async def transcript(self) -> str | None: ...             # what the user said (after respond), None if unknown
+
+    async def cancel(self) -> None: ...
+
+    async def aclose(self) -> None: ...
+
+
+REALTIME_INPUT_RATE = 24_000         # what the extension records for a realtime turn
+
+
+@runtime_checkable
+class RealtimeEngine(Provider, Protocol):
+    def info(self) -> RealtimeInfo: ...
+
+    async def open(self, config: RealtimeConfig) -> RealtimeSession: ...
+
+
 CAPABILITY_PROTOCOLS: dict[Capability, type] = {
     Capability.BRAIN: ChatModel,
     Capability.CODEGEN: ChatModel,
@@ -228,4 +293,5 @@ CAPABILITY_PROTOCOLS: dict[Capability, type] = {
     Capability.STT: STTEngine,
     Capability.TTS: TTSEngine,
     Capability.EMBEDDINGS: Embedder,
+    Capability.REALTIME: RealtimeEngine,
 }

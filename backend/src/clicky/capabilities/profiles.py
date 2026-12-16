@@ -146,6 +146,9 @@ def _local(tier: T) -> dict[C, ProviderChoice]:
             ProviderChoice(provider="kokoro", model=KOKORO),
         ])),
         C.EMBEDDINGS: embeddings,
+        # Speech-to-speech for "Realtime" voice turns: LFM3-Omni on a llama.cpp server the user starts
+        # (docs/RUNNING.md).
+        C.REALTIME: ProviderChoice(provider="llama_realtime", model="LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M"),
     }
 
 
@@ -162,6 +165,9 @@ def _cloud() -> dict[C, ProviderChoice]:
             ProviderChoice(provider="openai", model="gpt-4o-mini-tts"),
         ]),
         C.EMBEDDINGS: ProviderChoice(provider="openai", model="text-embedding-3-small"),
+        C.REALTIME: ProviderChoice(provider="openai_realtime", model="gpt-realtime-2", fallbacks=[
+            ProviderChoice(provider="llama_realtime", model="LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M"),
+        ]),
     }
 
 

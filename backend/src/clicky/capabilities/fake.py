@@ -25,6 +25,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import io
+import json
 import math
 import re
 import wave
@@ -34,6 +35,7 @@ from typing import TYPE_CHECKING
 
 from clicky.capabilities.base import (
     AudioChunk,
+    AudioDelta,
     ChatEvent,
     ChatRequest,
     Finish,
@@ -42,12 +44,16 @@ from clicky.capabilities.base import (
     ModelInfo,
     Partial,
     ProviderSpec,
+    RealtimeConfig,
+    RealtimeEvent,
+    RealtimeInfo,
     SpeechEnded,
     SpeechStarted,
     StopReason,
     STTEvent,
     TextDelta,
     TextPart,
+    ToolCall,
     Transcript,
     Usage,
     UtteranceEnd,
@@ -55,6 +61,7 @@ from clicky.capabilities.base import (
 from clicky.capabilities.options import (
     FakeChatOptions,
     FakeEmbedOptions,
+    FakeRealtimeOptions,
     FakeSTTOptions,
     FakeTTSOptions,
 )
@@ -69,7 +76,7 @@ PAGE_MARKER = "[page]"          # reply with what arrived of the page context (e
 POINT_MARKER = "[point]"
 HISTORY_MARKER = "[history]"
 SCENE_MARKER = re.compile(r"\[scene(?::(three|canvas|svg|html))?(?:\|([^\]\n]{1,80}))?\]")
-TASK_MARKER = "[task]"          # proposes a browser task (session="yes") whose goal is the rest of the message
+TASK_MARKER = "[task]"          # proposes a browser task whose goal is the rest of the message
 BROKEN_MARKER = "[broken]"
 NOCODE_MARKER = "[nocode]"      # codegen answers with prose instead of code until the repair turn
 NOTE_MARKER = "[note]"          # writes a note: a title, a text line, a formula, a two-row table and a flow
@@ -516,3 +523,76 @@ class FakeEmbedder(_FakeBase):
         values = [byte / 127.5 - 1.0 for byte in raw[: self.options.dimensions]]
         norm = math.sqrt(sum(v * v for v in values)) or 1.0
         return [v / norm for v in values]
+
+
+# --------------------------------------------------------------------------------------------- speech-to-speech
+
+FAKE_REALTIME_TRANSCRIPT = "hello from the fake microphone"      # the same words as the fake STT
+FAKE_REALTIME_REPLY = "This is the fake realtime voice answering."
+_FIRST_ELEMENT = re.compile(r"^(e[1-9][0-9]*) ", re.MULTILINE)
+
+
+class FakeRealtimeSession:
+    """Points at the page's first element (a `point` tool call, when the context lists elements), then speaks a short
+    tone with its words, in three audio chunks; says what the user said was FAKE_REALTIME_TRANSCRIPT."""
+
+    def __init__(self, config: RealtimeConfig, options: FakeRealtimeOptions) -> None:
+        self.config = config
+        self.options = options
+        self.context: list[str] = []
+        self.images = 0
+        self.audio = bytearray()
+        self.committed = False
+        self.results: list[tuple[str, str]] = []
+        self.cancelled = False
+        self.closed = False
+
+    async def add_context(self, text: str, image: bytes | None = None) -> None:
+        self.context.append(text)
+        self.images += image is not None
+
+    async def append_audio(self, pcm: bytes) -> None:
+        self.audio += pcm
+
+    async def commit(self) -> None:
+        self.committed = True
+
+    async def respond(self) -> AsyncIterator[RealtimeEvent]:
+        first = _FIRST_ELEMENT.search("\n".join(self.context))
+        if self.options.point and first is not None and any(t.get("name") == "point" for t in self.config.tools):
+            yield ToolCall("fake-call-1", "point", json.dumps({"ref": first.group(1), "label": "here"}))
+        words = FAKE_REALTIME_REPLY.split(" ")
+        pcm = tone_pcm(600, 24_000)
+        third = len(pcm) // 3 // 2 * 2
+        for i in range(3):
+            await asyncio.sleep(self.options.delay_s)
+            yield TextDelta(" ".join(words[i * 2:(i + 1) * 2 if i < 2 else None]) + ("" if i == 2 else " "))
+            yield AudioDelta(pcm[i * third:(i + 1) * third if i < 2 else None], 24_000)
+
+    async def tool_result(self, call_id: str, output: str) -> None:
+        self.results.append((call_id, output))
+
+    async def transcript(self) -> str | None:
+        return FAKE_REALTIME_TRANSCRIPT if self.audio else None
+
+    async def cancel(self) -> None:
+        self.cancelled = True
+
+    async def aclose(self) -> None:
+        self.closed = True
+
+
+class FakeRealtime(_FakeBase):
+    def __init__(self, spec: ProviderSpec, *, model: str | None = None, options: FakeRealtimeOptions | None = None,
+                 context: ProviderContext | None = None) -> None:
+        super().__init__(spec, model=model, context=context)
+        self.options = options or FakeRealtimeOptions()
+        self.sessions: list[FakeRealtimeSession] = []
+
+    def info(self) -> RealtimeInfo:
+        return RealtimeInfo(name="fake", vision=True, transcribes=True)
+
+    async def open(self, config: RealtimeConfig) -> FakeRealtimeSession:
+        session = FakeRealtimeSession(config, self.options)
+        self.sessions.append(session)
+        return session

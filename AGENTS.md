@@ -57,6 +57,7 @@ for anything crossing the socket, run both.
 | Sticky notes | `extension/src/lib/notes/` (`store.ts`, `layout.ts`, `texlite.ts`), `src/components/Note.svelte`, `NoteBoard.svelte` |
 | 3D models (catalog, prefabs, library, builds) | `backend/src/clicky/kit/catalog.py`, `kit/library.py` + `kit/library/*.json`, `brain/builds.py`; `extension/src/lib/kit/` (`prefabs/`, `runtime.ts`, `assemble.ts`), `src/components/ModelFloat.svelte` |
 | Microphone and playback | `extension/src/entrypoints/offscreen/` |
+| Realtime voice (speech-to-speech engines, the turn, the voice eval) | `backend/src/clicky/capabilities/realtime/`, `session/realtime_turn.py`, `session/realtime_eval.py`, `brain/prompts/realtime.md`; `extension/public/pcm-worklet.js`, `src/lib/audio/` |
 
 ## Conventions
 

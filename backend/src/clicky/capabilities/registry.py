@@ -468,7 +468,9 @@ async def build_capabilities(settings: Settings, *, http: httpx.AsyncClient | No
     for chain in chains.values():
         active = chain.active
         if not active.health.ok:
-            log.warning("%s: no healthy provider (%s: %s)", chain.capability.value, active.label,
-                        active.health.reason)
+            # The realtime engine is used only when the user turns it on, so its absence is not a problem.
+            level = logging.INFO if chain.capability is Capability.REALTIME else logging.WARNING
+            log.log(level, "%s: no healthy provider (%s: %s)", chain.capability.value, active.label,
+                    active.health.reason)
     return Capabilities(settings=settings, tier=resolved_tier, chains=chains, context=context, owns_http=owns_http,
                         ui=picks)

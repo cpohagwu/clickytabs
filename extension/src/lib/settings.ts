@@ -10,10 +10,13 @@ import {
   type CompanionMode,
   DEFAULT_COMPANION_MODE,
   DEFAULT_PTT_CHORD,
+  DEFAULT_VOICE_ENGINE,
   isCompanionMode,
   isPttChord,
+  isVoiceEngine,
   normalizeSite,
   type PttChord,
+  type VoiceEngine,
 } from './prefs';
 import { checkBackendUrl } from './url-policy';
 
@@ -31,6 +34,8 @@ export interface Settings {
   newTabPage: boolean;
   /** Tabs the companion is used in, and the tabs a task works in, join a "ClickyTabs" tab group. */
   groupTabs: boolean;
+  /** Voice turns through the speech-to-speech engine (when the backend has a healthy one) instead of the pipeline. */
+  voiceEngine: VoiceEngine;
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
@@ -42,10 +47,11 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   devTimeline: false,
   newTabPage: true,
   groupTabs: true,
+  voiceEngine: DEFAULT_VOICE_ENGINE,
 });
 
 export const SETTINGS_KEYS = ['backendUrl', 'token', 'pttChord', 'companionMode', 'disabledSites', 'devTimeline',
-  'newTabPage', 'groupTabs'] as const satisfies readonly (keyof Settings)[];
+  'newTabPage', 'groupTabs', 'voiceEngine'] as const satisfies readonly (keyof Settings)[];
 /** A change to any of these needs a fresh connection (and clears the terminal `unauthorized` state). */
 export const CONNECTION_KEYS = ['backendUrl', 'token'] as const satisfies readonly (keyof Settings)[];
 /** A change to any of these is pushed to content scripts as `prefs.changed`. */
@@ -76,6 +82,7 @@ export function normalizeSettings(raw: Record<string, unknown>): Settings {
     devTimeline: raw.devTimeline === true,
     newTabPage: raw.newTabPage !== false,
     groupTabs: raw.groupTabs !== false,
+    voiceEngine: isVoiceEngine(raw.voiceEngine) ? raw.voiceEngine : DEFAULT_VOICE_ENGINE,
   };
 }
 
@@ -101,6 +108,7 @@ export function validateSettingsPatch(patch: SettingsPatch): PatchCheck {
   if (patch.devTimeline !== undefined) values.devTimeline = patch.devTimeline;
   if (patch.newTabPage !== undefined) values.newTabPage = patch.newTabPage;
   if (patch.groupTabs !== undefined) values.groupTabs = patch.groupTabs;
+  if (patch.voiceEngine !== undefined) values.voiceEngine = patch.voiceEngine;
   if (patch.disabledSites !== undefined) {
     if (patch.disabledSites.length > MAX_DISABLED_SITES) {
       return { ok: false, error: `At most ${MAX_DISABLED_SITES} sites can be disabled.` };
@@ -122,6 +130,7 @@ export function toPagePrefs(settings: Settings): PagePrefs {
     devTimeline: settings.devTimeline,
     newTabPage: settings.newTabPage,
     groupTabs: settings.groupTabs,
+    voiceEngine: settings.voiceEngine,
   };
 }
 

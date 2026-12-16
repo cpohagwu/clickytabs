@@ -13,7 +13,10 @@
  * - Voice turns: push-to-talk starts the offscreen recorder and captures the page in parallel; audio chunks are
  *   buffered until `turn.start` (with the page) is out, then streamed; key release sends `audio.end`. Speech comes
  *   back as segments that go to the offscreen player in order; playback progress goes to the tab (captions, pointer
- *   timing) and back to the backend. Pressing the key while it talks stops the answer at once (barge-in).
+ *   timing) and back to the backend. Pressing the key while it talks stops the answer at once (barge-in). With the
+ *   realtime setting and a healthy `realtime` capability, the recorder captures 24 kHz PCM16 instead of opus and
+ *   `turn.start` asks for the speech-to-speech engine; its streaming segment's words and its directives arrive ahead
+ *   of the audio, so the player's lead (`play.lead`) goes to the tab too.
  * - Browser tasks (lib/task/hub.ts): consent, the task's state and tabs; the tab agent's commands run in the user's
  *   tab through lib/agent/executor.ts with chrome.debugger (lib/agent/debugger.ts). Tabs the companion is used in and
  *   task tabs join the "ClickyTabs" group (lib/agent/group.ts) when the setting is on.
@@ -78,7 +81,7 @@ import {
   toImageSpace,
 } from '@/lib/page-context/capture';
 import type { PageSnapshot, SnapshotBudget } from '@/lib/page-context/snapshot';
-import { isSiteDisabled } from '@/lib/prefs';
+import { chooseVoiceEngine, isSiteDisabled, type VoiceEngine } from '@/lib/prefs';
 import type {
   ClientEvent, ConfigState, ModelBuilding, ModelDone, ModelFailed, ModelPart, OpenNote, PageBudget, PageContext,
   SceneBuilding, SceneFailed, SceneRender, Screenshot, ServerEvent,
@@ -696,9 +699,11 @@ export default defineBackground(() => {
    * Recorder/player commands reach the offscreen document strictly in order (audio chunks above all, and a quick
    * tap's rec.stop never overtakes its rec.start).
    */
-  function toOffscreenQueued<T>(request: OffscreenRequest): Promise<T> {
-    const reply = offscreenQueue.then(() => toOffscreen<T>(request));
-    offscreenQueue = reply.catch((error: unknown) => log.warn(`offscreen ${request.type} failed`, error));
+  function toOffscreenQueued<T>(request: OffscreenRequest | (() => Promise<OffscreenRequest>)): Promise<T> {
+    // A request built lazily keeps its place in the queue while what it needs (the voice engine) is being read.
+    const reply = offscreenQueue.then(async () => toOffscreen<T>(typeof request === 'function' ? await request() : request));
+    const label = typeof request === 'function' ? 'request' : request.type;
+    offscreenQueue = reply.catch((error: unknown) => log.warn(`offscreen ${label} failed`, error));
     return reply;
   }
 
@@ -743,6 +748,9 @@ export default defineBackground(() => {
       return;
     }
     const record: VoiceTurnRecord = { turnId: crypto.randomUUID(), tabId, pressedAt: Date.now(), chunks: 0 };
+    // Read now, used by rec.start in its place in the queue (a quick tap's rec.stop must still come after it).
+    const wanted: Promise<VoiceEngine> = loadSettings()
+      .then((settings) => chooseVoiceEngine(settings.voiceEngine, manager.conn.capabilities), () => 'pipeline');
     voiceRecords.push(record);
     if (voiceRecords.length > MAX_VOICE_RECORDS) voiceRecords.shift();
     const live: LiveVoice = { record, sent: false, pending: [], recDone: false, endSent: false, cancelled: false };
@@ -754,7 +762,8 @@ export default defineBackground(() => {
     // The microphone and the page capture start together; the backend's speech models warm up meanwhile.
     groupOnFirstUse(tabId);
     const [mic, context] = await Promise.all([
-      toOffscreenQueued<RecStartReply>({ target: 'offscreen', type: 'rec.start', turnId: record.turnId })
+      toOffscreenQueued<RecStartReply>(async () => ({ target: 'offscreen', type: 'rec.start', turnId: record.turnId,
+        ...((await wanted) === 'realtime' ? { format: 'pcm' as const } : {}) }))
         .catch((error: unknown): RecStartReply => ({ ok: false, name: 'Error', error: String(error) })),
       collectPageContext(tabId, { tabs: true }).catch(() => null),
     ]);
@@ -770,8 +779,13 @@ export default defineBackground(() => {
       return;
     }
     record.micStartMs = mic.startMs;
+    // Realtime only if the recorder really captures PCM (it falls back to opus if its worklet can't start).
+    const engine: VoiceEngine = mic.format === 'pcm' ? 'realtime' : 'pipeline';
+    record.engine = engine;
     const page = context?.page ?? null;
-    if (!manager.send({ type: 'turn.start', turn_id: record.turnId, mode: 'voice', tab_id: tabId, page })) {
+    void toTab(tabId, { type: 'voice.engine', turnId: record.turnId, engine });   // ahead of the turn's events
+    if (!manager.send({ type: 'turn.start', turn_id: record.turnId, mode: 'voice', tab_id: tabId, page,
+      ...(engine === 'realtime' ? { voice_engine: 'realtime' as const } : {}) })) {
       toOffscreenInOrder({ target: 'offscreen', type: 'rec.cancel' });
       abortVoice(live, 'The connection dropped; try again.');
       return;
@@ -806,8 +820,9 @@ export default defineBackground(() => {
       case 'speech.segment':
         speakingTab = record.tabId;
         speakingTurn = turnId;
+        if (event.streaming) record.streamed = true;
         toOffscreenInOrder({ target: 'offscreen', type: 'play.segment', turnId, seq: event.seq, mime: event.mime,
-          sampleRate: event.sample_rate ?? null, text: event.text });
+          sampleRate: event.sample_rate ?? null, text: event.text, ...(event.streaming ? { streaming: true } : {}) });
         return false;                                  // the tab gets the header too (captions)
       case 'speech.audio':
         toOffscreenInOrder({ target: 'offscreen', type: 'play.audio', turnId, seq: event.seq, data: event.data_b64 });
@@ -975,6 +990,7 @@ export default defineBackground(() => {
         // A turn this worker doesn't know (it restarted, or gave the turn up): the document stops recording.
         if (!live || live.cancelled) return { ok: false, error: 'stale turn' } satisfies Ack;
         live.record.chunks += 1;
+        live.record.audioMime ??= request.mime;
         const event: ClientEvent = { type: 'audio.chunk', turn_id: request.turnId, seq: request.seq,
           data_b64: request.data, mime: request.mime };
         if (live.sent) manager.send(event);
@@ -997,6 +1013,11 @@ export default defineBackground(() => {
       case 'play.level':
         if (speakingTab !== null) void toTab(speakingTab, { type: 'voice.level', source: 'speech', level: request.level });
         return { ok: true } satisfies Ack;
+      case 'play.lead': {
+        const tabId = voiceRecord(request.turnId)?.tabId;
+        if (tabId !== undefined) void toTab(tabId, { type: 'speech.lead', turnId: request.turnId, leadMs: request.leadMs });
+        return { ok: true } satisfies Ack;
+      }
       case 'play.event': {
         const record = voiceRecord(request.turnId);
         if (record && request.state === 'started' && request.seq === 0 && record.firstAudioAt === undefined) {

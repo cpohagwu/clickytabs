@@ -188,6 +188,12 @@ export function createCompanion(options: CompanionOptions): Companion {
       case 'speech.playback':
         controller.onPlayback(message.turnId, message.seq, message.state, message.inMs);
         return undefined;
+      case 'voice.engine':
+        controller.setVoiceEngine(message.turnId, message.engine);
+        return undefined;
+      case 'speech.lead':
+        controller.onSpeechLead(message.turnId, message.leadMs);
+        return undefined;
       case 'orb.toggle':
         companion.update((s) => ({ ...s, visible: !s.visible }));
         return undefined;

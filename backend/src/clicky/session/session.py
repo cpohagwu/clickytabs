@@ -57,6 +57,7 @@ from clicky.protocol.events import (
 )
 from clicky.protocol.page import PageContext
 from clicky.session.config_service import ConfigService
+from clicky.session.realtime_turn import run_realtime_turn
 from clicky.session.text_turn import run_text_turn
 from clicky.session.turn import TurnContext
 from clicky.session.voice_turn import AudioItem, run_voice_turn
@@ -254,8 +255,11 @@ class Session:
             # Speech models load while the user is still speaking (the turn itself prefills the brain).
             self._capabilities.prewarm_speech()
             inbox = asyncio.Queue()
-            work = run_voice_turn(event, ctx, self._capabilities, inbox, self.conversation, on_scene=on_scene,
-                                  on_task=on_task, on_build=on_build)
+            # A "Realtime" turn: one model hears and answers (it falls back to the pipeline by itself when no engine
+            # is usable, so the extension's choice never costs the user an answer).
+            run = run_realtime_turn if event.voice_engine == "realtime" else run_voice_turn
+            work = run(event, ctx, self._capabilities, inbox, self.conversation, on_scene=on_scene,
+                       on_task=on_task, on_build=on_build)
         else:
             work = run_text_turn(event, ctx, self._capabilities, self.conversation, on_scene=on_scene,
                                  on_task=on_task, on_build=on_build)

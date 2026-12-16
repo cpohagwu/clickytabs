@@ -215,6 +215,36 @@ class FakeEmbedOptions(AdapterOptions):
     dimensions: int = Field(default=8, ge=1)
 
 
+# -------------------------------------------------------------------------------------------- speech-to-speech
+
+
+class OpenAIRealtimeOptions(AdapterOptions):
+    """OpenAI's Realtime API over a WebSocket: manual turns (no server VAD), PCM16 at 24 kHz both ways."""
+
+    url: str = "wss://api.openai.com/v1/realtime"
+    voice: str = "marin"
+    transcription_model: str = "gpt-4o-mini-transcribe"      # what the user said, for the history and captions
+    vision: bool = True                                      # send the screenshot as an input_image
+
+
+class LlamaRealtimeOptions(AdapterOptions):
+    """A llama.cpp server running a speech-to-speech model (LFM3-Omni): `llama serve -hf
+    LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M --reasoning off --port 8080`."""
+
+    url: str = "ws://127.0.0.1:8080/v1/realtime"
+    # LFM3-Omni calls tools reliably only in a text-only response, so a reply that may point is two responses: text
+    # (the tool calls), then text and speech (measured: 10/10 valid calls, first audio 0.52 s p50 on a 4 GB GPU).
+    two_pass: bool = True
+    request_timeout_s: float = Field(default=60.0, gt=0)
+    # Speech is many tokens: this keeps a reply to roughly half a minute (one answer once ran on for minutes).
+    max_output_tokens: int = Field(default=1500, ge=64)
+
+
+class FakeRealtimeOptions(AdapterOptions):
+    delay_s: float = Field(default=0.02, ge=0)
+    point: bool = True                    # call the point tool on the page's first element
+
+
 # ------------------------------------------------------------------------------------------------- registry
 
 
@@ -250,6 +280,9 @@ ADAPTERS: dict[tuple[Capability, str], AdapterSpec] = {
     (Capability.EMBEDDINGS, "openai"): AdapterSpec(OpenAIEmbedOptions, "text-embedding-3-small"),
     (Capability.EMBEDDINGS, "ollama"): AdapterSpec(OllamaEmbedOptions),
     (Capability.EMBEDDINGS, "fake"): AdapterSpec(FakeEmbedOptions, needs_model=False),
+    (Capability.REALTIME, "openai_realtime"): AdapterSpec(OpenAIRealtimeOptions, "gpt-realtime-2"),
+    (Capability.REALTIME, "llama_realtime"): AdapterSpec(LlamaRealtimeOptions, "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M"),
+    (Capability.REALTIME, "fake"): AdapterSpec(FakeRealtimeOptions, needs_model=False),
 }
 
 
