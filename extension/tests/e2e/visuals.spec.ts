@@ -96,11 +96,16 @@ test('a library model shows at once with all its parts, which light up as they a
 
 test('a build assembles part by part', async ({ context, sw }) => {
   const { page, tabId, ui } = await open(context, sw);
+  // Draw a catalog model first: on a slow runner the model view's cold start can outlast the whole fake build, and
+  // parts that arrive before the first frame are all drawn in it.
+  await ask(page, ui, tabId, '[model:atom] an atom first');
+  await expect.poll(async () => (await model(ui, tabId)).readyAtMs, { timeout: 15_000 }).not.toBeNull();
+  await expect.poll(async () => (await debugState(ui, tabId)).busy, { timeout: 15_000 }).toBe(false);
   await ask(page, ui, tabId, '[build] a lamp please');
   const seen: { parts: number; at: number }[] = [];
   await expect.poll(async () => {
     const state = await model(ui, tabId);
-    const parts = state.parts.length;
+    const parts = state.title === 'Fake lamp' ? state.parts.length : 0;     // the atom's parts don't count
     if (!seen.length || seen.at(-1)!.parts !== parts) seen.push({ parts, at: Date.now() });
     return parts;
   }, { timeout: 15_000, intervals: [50] }).toBe(3);
