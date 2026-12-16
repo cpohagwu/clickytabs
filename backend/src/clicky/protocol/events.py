@@ -170,10 +170,15 @@ class Ping(Event):
     t: float | None = None
 
 
+MAX_SPOKEN_LINES = 12
+MAX_SPOKEN_LINE_CHARS = 300
+
+
 class TurnStart(Event):
     type: Literal["turn.start"] = "turn.start"
     turn_id: str
-    mode: Literal["text", "voice"]
+    # "speak": say `lines` with the TTS chain (the extension's page tour); no brain, no history.
+    mode: Literal["text", "voice", "speak"]
     text: str | None = None
     tab_id: int | None = None
     # A voice turn through the speech-to-speech engine (one model hears and speaks) instead of STT -> brain -> TTS;
@@ -181,6 +186,15 @@ class TurnStart(Event):
     # healthy realtime engine.
     voice_engine: Literal["pipeline", "realtime"] | None = None
     page: PageContext | None = None
+    lines: list[Annotated[str, Field(min_length=1, max_length=MAX_SPOKEN_LINE_CHARS)]] | None = None
+
+    @field_validator("lines")
+    @classmethod
+    def _few_lines(cls, value: list[str] | None) -> list[str] | None:
+        # A validator, not max_length: a bounded array would generate a union of every tuple length in TypeScript.
+        if value is not None and len(value) > MAX_SPOKEN_LINES:
+            raise ValueError(f"at most {MAX_SPOKEN_LINES} lines")
+        return value
 
 
 class TurnCancel(Event):

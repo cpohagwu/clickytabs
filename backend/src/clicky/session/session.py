@@ -58,6 +58,7 @@ from clicky.protocol.events import (
 from clicky.protocol.page import PageContext
 from clicky.session.config_service import ConfigService
 from clicky.session.realtime_turn import run_realtime_turn
+from clicky.session.speak_turn import run_speak_turn
 from clicky.session.text_turn import run_text_turn
 from clicky.session.turn import TurnContext
 from clicky.session.voice_turn import AudioItem, run_voice_turn
@@ -260,6 +261,8 @@ class Session:
             run = run_realtime_turn if event.voice_engine == "realtime" else run_voice_turn
             work = run(event, ctx, self._capabilities, inbox, self.conversation, on_scene=on_scene,
                        on_task=on_task, on_build=on_build)
+        elif event.mode == "speak":       # the page tour: its own lines, only a voice
+            work = run_speak_turn(event, ctx, self._capabilities)
         else:
             work = run_text_turn(event, ctx, self._capabilities, self.conversation, on_scene=on_scene,
                                  on_task=on_task, on_build=on_build)

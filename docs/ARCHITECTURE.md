@@ -594,7 +594,8 @@ sequenceDiagram
 - The overlay draws on the top document only; elements inside cross-origin iframes can't be targeted (page context
   is top-frame only).
 - The demo picks elements with simple heuristics (first visible heading, action, prose paragraph, image). It skips a
-  step when nothing fits.
+  step when nothing fits. The backend's voice says it (a `speak` turn: the TTS chain only) and each pointer lands as
+  its words play; with no backend, or no voice, it plays silently with captions.
 - The screenshot needs the turn's tab to be the visible tab of its window (`captureVisibleTab`); otherwise the turn
   goes DOM-only. During the capture (about 0.2 s) the companion blinks out and a 16 px colour square shows in the
   top-left corner.

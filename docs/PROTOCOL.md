@@ -69,7 +69,7 @@ Authentication has three parts, all required:
 |---|---|---|
 | `hello` | `token: str`, `client_version: str`, `extension_id: str`, `features: str[] = []`, `conversation_id: str?` (`^[A-Za-z0-9_-]{8,64}$`) | First frame; authenticates the session and names the conversation to continue (an unknown id starts a new one with that id) |
 | `ping` | `t: float?` | Keepalive; echoed in `pong.t` |
-| `turn.start` | `turn_id: str`, `mode: "text" \| "voice"`, `text: str?`, `tab_id: int?`, `page: PageContext?`, `voice_engine: "pipeline" \| "realtime"?` | Starts a turn. Text mode carries `text`; voice mode is followed by `audio.chunk`s. `voice_engine: "realtime"` asks for the speech-to-speech engine (the backend falls back to the pipeline when it can't) |
+| `turn.start` | `turn_id: str`, `mode: "text" \| "voice" \| "speak"`, `text: str?`, `tab_id: int?`, `page: PageContext?`, `voice_engine: "pipeline" \| "realtime"?`, `lines: str[]?` | Starts a turn. Text mode carries `text`; voice mode is followed by `audio.chunk`s. `voice_engine: "realtime"` asks for the speech-to-speech engine (the backend falls back to the pipeline when it can't). Speak mode carries `lines` (1-12, each ≤ 300 chars): the TTS chain says each as one segment (`seq` = the line's index), with no brain and no history; without any voice it ends with `turn.done {reason: "error", detail: "tts_unavailable"}` |
 | `turn.cancel` | `turn_id: str` | Cancels the active turn (also used for barge-in) |
 | `audio.chunk` | `turn_id: str`, `seq: int ≥ 0`, `data_b64: str`, `mime: str = "audio/webm;codecs=opus"` | Microphone audio, 100 ms chunks; realtime turns send 40 ms raw frames, `audio/pcm;rate=24000` (PCM16 mono) |
 | `audio.end` | `turn_id: str` | PTT released; no more audio |
@@ -371,9 +371,10 @@ validated by the service worker's sender rules:
 | `settings.get` | content -> SW | any frame | Non-sensitive prefs only: PTT chord, orb mode (`dock`/`follow`) and whether this site is disabled |
 | `settings.read` / `settings.set` | pages -> SW | extension pages only | Read (token never echoed, only `hasToken`) / validated write of backend URL, token, chord, orb mode, disabled sites, the developer latency timeline |
 | `turn.text` | content -> SW | top frame | HUD text turn (trimmed, ≤ 4000 chars). The SW sends `turn.start{mode:"text", tab_id}` and replies `{ok, turn_id}` or `{ok:false, error}`; a new turn replaces the tab's previous one |
-| `turn.stop` | content -> SW | top frame | Cancels this tab's turns (`turn.cancel` upstream) |
+| `turn.speak` | content -> SW | top frame | The page tour's lines (1-12, each ≤ 300 chars). The SW sends `turn.start{mode:"speak", lines, tab_id}`, plays the speech like a voice turn's answer and replies `{ok, turn_id}` or `{ok:false, error}`; the tab keeps the tour's directives and times them to each line's audio |
+| `turn.stop` | content -> SW | top frame | Cancels this tab's turns (`turn.cancel` upstream) and silences the tab's answer |
 | `turn.event` | SW -> content | SW | `turn.state`, `assistant.text.delta`, `visual.directive`, `error`, `turn.done` of a turn this tab started. Tab close or navigation cancels the turn; a lost connection ends it with `turn.done{error}` |
-| `demo.run` | page -> SW -> content | extension pages | Plays the scripted overlay tour on that tab (no backend needed) |
+| `demo.run` | page -> SW -> content | extension pages | Plays the page tour on that tab: said by the backend's voice (`turn.speak`), or silently without a backend or a voice |
 | `context.snapshot` / `context.restore` | SW -> content | SW | DOM snapshot for a turn under the budget (hiding the companion and showing the capture sentinel when `hideUi`), plus the open scene; then show it again, with the screenshot size for mapping `x,y` directives |
 | `debug.pageContext` | page -> SW -> content | extension pages | The page context a turn would send now, with snapshot phases, total time and capture health (attempts, stale frames, error); optional `budget: "full" \| "compact"` captures at that named budget instead of the active brain's |
 | `conversation.reset` | page -> SW | extension pages | The popup's "New conversation": sends `conversation.reset` upstream; `{ok:false}` when not connected |

@@ -98,7 +98,8 @@ Chrome extension to `extension/dist`.
 Open any website and **hold Right Ctrl** while you ask, then let go.
 
 - The orb shows what it's doing: listening, thinking, speaking. Press the key again while it talks to cut it off.
-- Click the orb for the panel: type a question (Enter sends), or play **Tour** to see the pointer without a backend.
+- Click the orb for the panel: type a question (Enter sends), or play **Tour**: it says what it can do while it points
+  (silently, with captions, when no backend is running).
 - The toolbar popup shows the connection, starts a **New conversation** and has a debug text box.
 - The **options page** holds models and voices (switched live), the push-to-talk key, sites where ClickyTabs stays
   off, and the sites you've allowed browser tasks on.

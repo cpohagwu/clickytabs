@@ -136,30 +136,97 @@ describe('companion controller', () => {
     vi.useRealTimers();
   });
 
-  it('plays the demo through the directive path and ends idle', async () => {
-    vi.useFakeTimers();
-    buildPage();
-    const { store, renderer, controller, view } = setup();
-    const done = controller.runDemo();
-    expect(get(store)).toMatchObject({ busy: true, activity: 'speaking', userText: 'Show me what you can do.' });
-    expect(view.raise).toHaveBeenCalled();
-    await vi.advanceTimersByTimeAsync(60_000);
-    await done;
+  const offline = (message: SwRequest) =>
+    message.type === 'turn.speak' ? { ok: false, error: 'Not connected to the backend (closed).' } : { ok: true };
+  const voiced = (message: SwRequest) => (message.type === 'turn.speak' ? { ok: true, turn_id: 'tour1' } : { ok: true });
 
+  function expectWholeTour(renderer: ReturnType<typeof fakeRenderer>): void {
     expect(renderer.pointTo).toHaveBeenCalledTimes(2);
     expect(renderer.mark.mock.calls.map((call: unknown[]) => call[1])).toEqual(['circle', 'box', 'underline', 'glow']);
     expect(renderer.arrow).toHaveBeenCalledTimes(1);
     expect(renderer.path).toHaveBeenCalledTimes(1);
     expect(renderer.clear).toHaveBeenCalled();
+  }
+
+  it('plays the demo silently through the directive path without a backend, and ends idle', async () => {
+    vi.useFakeTimers();
+    buildPage();
+    const { store, renderer, controller, view, request } = setup(offline);
+    const done = controller.runDemo();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(request.mock.calls[0]![0]).toMatchObject({ type: 'turn.speak' });
+    expect(get(store)).toMatchObject({ busy: true, activity: 'speaking', userText: 'Show me what you can do.', error: null });
+    expect(view.raise).toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(60_000);
+    await done;
+
+    expectWholeTour(renderer);
     const state = get(store);
     expect(state).toMatchObject({ busy: false, activity: 'idle' });
     expect(state.caption).toMatch(/^Hi, I'm ClickyTabs\..*Cleaning up now\.$/);
   });
 
+  it('says the tour with the backend voice, pointing as each line is heard', async () => {
+    vi.useFakeTimers();
+    buildPage();
+    const { store, renderer, controller, request } = setup(voiced);
+    await controller.runDemo();
+    const ask = request.mock.calls[0]![0];
+    if (ask.type !== 'turn.speak') throw new Error('expected turn.speak');
+    expect(ask.lines[0]).toBe("Hi, I'm ClickyTabs. Here's what I can do on this page.");
+    expect(get(store)).toMatchObject({ busy: true, activity: 'thinking', turnId: 'tour1' });
+
+    ask.lines.forEach((text, seq) => controller.onTurnEvent({ type: 'speech.segment', turn_id: 'tour1', seq, text,
+      mime: 'audio/pcm', sample_rate: 24_000, directives: [] }));
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(renderer.pointTo).not.toHaveBeenCalled();             // nothing before its words are heard
+
+    controller.onPlayback('tour1', 0, 'started', 0);
+    controller.onPlayback('tour1', 1, 'started', 3_000);         // "This is the main heading."
+    await vi.advanceTimersByTimeAsync(2_900);
+    expect(renderer.pointTo).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(renderer.pointTo).toHaveBeenCalledTimes(1);
+    expect(get(store).activity).toBe('speaking');
+
+    for (let seq = 2; seq < ask.lines.length; seq += 1) controller.onPlayback('tour1', seq, 'started', (seq - 1) * 3_000);
+    controller.onTurnEvent({ type: 'turn.done', turn_id: 'tour1', reason: 'end' });
+    await vi.advanceTimersByTimeAsync(60_000);
+    controller.onPlayback('tour1', ask.lines.length - 1, 'idle', 0);
+    await vi.advanceTimersByTimeAsync(10);
+    expectWholeTour(renderer);
+    expect(get(store)).toMatchObject({ busy: false, activity: 'idle' });
+    expect(get(store).caption).toMatch(/Cleaning up now\.$/);
+  });
+
+  it('plays the tour silently when the backend has no voice, without showing the error', async () => {
+    vi.useFakeTimers();
+    buildPage();
+    const { store, renderer, controller } = setup(voiced);
+    await controller.runDemo();
+    controller.onTurnEvent({ type: 'error', turn_id: 'tour1', code: 'tts_unavailable', message: 'no usable tts provider' });
+    controller.onTurnEvent({ type: 'turn.done', turn_id: 'tour1', reason: 'error', detail: 'tts_unavailable' });
+    expect(get(store)).toMatchObject({ busy: true, activity: 'speaking', error: null });
+    await vi.advanceTimersByTimeAsync(60_000);
+    expectWholeTour(renderer);
+    expect(get(store)).toMatchObject({ busy: false, activity: 'idle', error: null });
+  });
+
+  it('stopping the voiced tour asks the worker to stop it', async () => {
+    vi.useFakeTimers();
+    buildPage();
+    const { store, controller, request } = setup(voiced);
+    await controller.runDemo();
+    await controller.stop();
+    expect(request.mock.calls.map(([m]) => m.type)).toEqual(['turn.speak', 'turn.stop']);
+    controller.onTurnEvent({ type: 'turn.done', turn_id: 'tour1', reason: 'cancelled' });
+    expect(get(store)).toMatchObject({ busy: false, activity: 'idle' });
+  });
+
   it('stopping the demo cancels the remaining steps', async () => {
     vi.useFakeTimers();
     buildPage();
-    const { store, renderer, controller } = setup();
+    const { store, renderer, controller } = setup(offline);
     void controller.runDemo();
     await vi.advanceTimersByTimeAsync(500);
     await controller.stop();

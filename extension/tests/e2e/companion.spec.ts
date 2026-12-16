@@ -9,7 +9,7 @@
  */
 import type { BrowserContext, Page, TestInfo, Worker } from '@playwright/test';
 
-import { debugState, expect, openFixture, pair, popup, test } from './fixtures';
+import { debugState, expect, openFixture, pair, popup, test, voiceTurns } from './fixtures';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 declare const chrome: any;
@@ -177,6 +177,11 @@ test('renders untouched on a hostile strict-CSP page, and the demo draws on the 
   await expect.poll(async () => (await debugState(ui, tabId)).caption, { timeout: 40_000 }).toContain('Cleaning up now.');
   await expect.poll(async () => (await debugState(ui, tabId)).orbState).toBe('idle');
   await expect.poll(async () => (await debugState(ui, tabId)).annotations).toBe(0);
+  // Paired, so the backend's voice said the tour: every line played, through the same player as an answer.
+  const tour = (await voiceTurns(ui)).filter((turn) => turn.scripted && turn.tabId === tabId).at(-1);
+  expect(tour).toMatchObject({ outcome: 'end' });
+  expect(tour!.firstAudioAt).toBeGreaterThan(tour!.pressedAt);
+  expect(tour!.metrics?.first_audio_ms).toBeGreaterThan(0);
 });
 
 test('stays above a page modal dialog, page popovers and fullscreen', async ({ context, sw }, testInfo) => {

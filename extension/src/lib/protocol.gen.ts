@@ -72,7 +72,8 @@ export interface Ping {
   type: 'ping';
 }
 export interface TurnStart {
-  mode: 'text' | 'voice';
+  lines?: string[] | null;
+  mode: 'text' | 'voice' | 'speak';
   page?: PageContext | null;
   tab_id?: number | null;
   text?: string | null;

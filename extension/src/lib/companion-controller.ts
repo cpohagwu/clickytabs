@@ -1,6 +1,7 @@
 /**
- * The page-side half of the companion: runs HUD text turns through the service worker, plays the scripted overlay
- * demo, applies visual directives, and keeps the store (orb activity, captions, synthetic voice level) in sync.
+ * The page-side half of the companion: runs HUD text turns through the service worker, plays the page tour (said by
+ * the backend's voice when it has one, silently otherwise), applies visual directives, and keeps the store (orb
+ * activity, captions, synthetic voice level) in sync.
  *
  * Pure enough to unit-test: extension APIs come in through `request`, the view (canvas renderer + orb position)
  * attaches once the Svelte app has mounted.
@@ -115,6 +116,8 @@ interface VoiceTurn {
   /** The player's latest lead (streaming), and directives that arrived before the voice started. */
   lead: PlayerLead | null;
   held: Directive[];
+  /** The page tour: the backend says these steps' lines (segment seq = step index); their directives stay here. */
+  tour: DemoStep[] | null;
 }
 
 /**
@@ -238,17 +241,40 @@ export class CompanionController {
 
   // ------------------------------------------------------------------------------------------------ demo
 
-  /** Scripted tour of the current page through the real directive path; needs no backend. */
+  /**
+   * Tour of the current page through the real directive path. The backend's voice says each step while its pointers
+   * land on the audio clock, like a spoken answer; with no backend or no voice the tour plays silently on a timer.
+   */
   async runDemo(): Promise<void> {
     if (this.halt()) void this.deps.request<Ack>({ type: 'turn.stop' });
     const view = this.view;
     if (!view) return;
-    const host = this.host(view);
     const steps = planDemo(this.deps.document ?? document, this.registry, this.viewport());
+    view.raise();
+    this.patch({ busy: true, error: null, userText: DEMO_PROMPT, caption: '', activity: 'thinking', turnId: null });
+    const voice = this.newVoice('', steps);       // its turn id comes with the reply (or its first event)
+    this.timing = null;
+    this.awaitingTurn = true;
+    const reply = await this.deps.request<TurnTextResponse>({ type: 'turn.speak', lines: steps.map((s) => s.text) });
+    if (this.voice !== voice) return;            // stopped or replaced meanwhile
+    this.awaitingTurn = false;
+    if (reply?.ok) {
+      if (!voice.turnId) voice.turnId = reply.turn_id;
+      this.patch({ turnId: voice.turnId });
+      return;
+    }
+    this.endVoice();
+    await this.playSilently(steps);
+  }
+
+  /** The tour without a voice: captions and pointers on a timer. */
+  private async playSilently(steps: DemoStep[]): Promise<void> {
+    const view = this.view;
+    if (!view) return;
+    const host = this.host(view);
     const timeline = new Timeline(this.deps.timers);
     this.demo = timeline;
-    view.raise();
-    this.patch({ busy: true, error: null, userText: DEMO_PROMPT, caption: '', activity: 'speaking', turnId: null });
+    this.patch({ busy: true, error: null, caption: '', activity: 'speaking', turnId: null });
     this.startLevel();
     for (const step of steps) {
       this.playStep(step, host, timeline);
@@ -304,12 +330,17 @@ export class CompanionController {
   /** The worker started a push-to-talk turn in this tab. */
   beginVoiceTurn(turnId: string): void {
     this.halt();
-    this.voice = { turnId, segments: new Map(), text: '', revealed: '', played: false, started: new Set(), idle: false,
-      done: false, timeline: new Timeline(this.deps.timers), drain: null, engine: 'pipeline', streaming: false,
-      lead: null, held: [] };
+    this.newVoice(turnId, null);
     this.timing = { kind: 'voice', start: null, marks: {} };
     this.view?.raise();
     this.patch({ turnId, userText: '', caption: '', error: null, busy: true, activity: 'listening' });
+  }
+
+  private newVoice(turnId: string, tour: DemoStep[] | null): VoiceTurn {
+    this.voice = { turnId, segments: new Map(), text: '', revealed: '', played: false, started: new Set(), idle: false,
+      done: false, timeline: new Timeline(this.deps.timers), drain: null, engine: 'pipeline', streaming: false,
+      lead: null, held: [], tour };
+    return this.voice;
   }
 
   /** Which engine answers the current voice turn (the worker sends it just before `turn.start`). */
@@ -443,7 +474,8 @@ export class CompanionController {
         this.patch({ userText: event.text });
         return true;
       case 'speech.segment':
-        voice.segments.set(event.seq, { text: event.text, directives: event.directives ?? [],
+        voice.segments.set(event.seq, { text: event.text,
+          directives: voice.tour ? voice.tour[event.seq]?.directives ?? [] : event.directives ?? [],
           ...(event.streaming ? { streaming: true } : {}) });
         if (event.streaming) {
           voice.streaming = true;
@@ -489,8 +521,16 @@ export class CompanionController {
           this.patch({ activity: TURN_ACTIVITY[event.state] ?? 'thinking' });
         }
         return true;
+      case 'error':
+        return voice.tour !== null;                  // the tour falls back to playing silently instead
       case 'turn.done':
         voice.done = true;
+        if (voice.tour && !voice.played && event.reason !== 'cancelled') {   // no voice (none configured, or failed)
+          const steps = voice.tour;
+          this.endVoice();
+          void this.playSilently(steps);
+          return true;
+        }
         if (event.reason === 'end') this.mark('done', Date.now(), event.metrics);
         if (event.reason !== 'end') {
           this.endVoice();
@@ -541,6 +581,7 @@ export class CompanionController {
       // Events can overtake the turn.text reply: adopt the first turn id while waiting for it.
       if (!(this.awaitingTurn && state.turnId === null && turnId !== null)) return;
       this.patch({ turnId });
+      if (this.voice?.turnId === '') this.voice.turnId = turnId;      // the tour's events overtook its reply
     }
     if (this.voice && this.voice.turnId === turnId && this.onVoiceEvent(this.voice, event)) return;
     switch (event.type) {

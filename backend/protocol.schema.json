@@ -3632,10 +3632,28 @@
     "TurnStart": {
       "additionalProperties": false,
       "properties": {
+        "lines": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lines"
+        },
         "mode": {
           "enum": [
             "text",
-            "voice"
+            "voice",
+            "speak"
           ],
           "title": "Mode",
           "type": "string"

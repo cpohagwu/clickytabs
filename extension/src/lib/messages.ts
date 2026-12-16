@@ -98,6 +98,8 @@ export type SwRequest =
   | { type: 'debug.offscreenPing' }
   | { type: 'debug.micProbe' }
   | { type: 'turn.text'; text: string }
+  /** The page tour's own sentences, said by the backend's voice (seq = the line's index). */
+  | { type: 'turn.speak'; lines: string[] }
   | { type: 'turn.stop' }
   | { type: 'demo.run'; tabId: number }
   | { type: 'debug.pageContext'; tabId: number; budget?: PageBudgetName }
@@ -164,6 +166,8 @@ export interface VoiceTurnRecord {
   audioMime?: string;
   /** The answer came as a streaming (speech-to-speech) segment: false or absent after a pipeline answer. */
   streamed?: boolean;
+  /** The page tour: its own lines said by the backend's voice, no microphone. */
+  scripted?: boolean;
 }
 
 /** Geometry and hit-testing of the companion, measured inside its closed shadow root (e2e + debugging). */
@@ -282,6 +286,7 @@ export interface SwResponseMap {
   'debug.offscreenPing': OffscreenPingReply;
   'debug.micProbe': MicProbeResult;
   'turn.text': TurnTextResponse;
+  'turn.speak': TurnTextResponse;
   'turn.stop': Ack;
   'demo.run': Ack;
   'debug.pageContext': PageContextReply;
@@ -489,6 +494,9 @@ export type DebugTurnEvent =
 
 export const MAX_DEBUG_TURN_CHARS = 4000;
 export const MAX_TURN_TEXT_CHARS = 4000;
+/** As the backend's turn.start `lines` (MAX_SPOKEN_LINES, MAX_SPOKEN_LINE_CHARS). */
+export const MAX_SPOKEN_LINES = 12;
+export const MAX_SPOKEN_LINE_CHARS = 300;
 
 // ------------------------------------------------------------------------------------------------ sender rules
 
@@ -529,6 +537,7 @@ export const REQUEST_POLICY: Record<SwRequestType, Audience> = {
   'debug.offscreenPing': 'extension-page',
   'debug.micProbe': 'extension-page',
   'turn.text': 'top-frame', // the companion HUD; the turn carries page data, which only the top frame may send
+  'turn.speak': 'top-frame', // the page tour, started by the companion in that tab
   'turn.stop': 'top-frame',
   'demo.run': 'extension-page',
   'debug.pageContext': 'extension-page',
@@ -674,6 +683,13 @@ export function parseSwRequest(raw: unknown): SwRequest | null {
       if (typeof raw.text !== 'string') return null;
       const text = raw.text.trim();
       return text && text.length <= MAX_TURN_TEXT_CHARS ? { type: 'turn.text', text } : null;
+    }
+    case 'turn.speak': {
+      const lines = raw.lines;
+      if (!Array.isArray(lines) || lines.length === 0 || lines.length > MAX_SPOKEN_LINES) return null;
+      const ok = lines.every((line): line is string =>
+        typeof line === 'string' && line.trim().length > 0 && line.length <= MAX_SPOKEN_LINE_CHARS);
+      return ok ? { type: 'turn.speak', lines: [...lines] } : null;
     }
     case 'ptt.up':
       return isFrameReleaseReason(raw.reason) ? { type: 'ptt.up', reason: raw.reason } : null;

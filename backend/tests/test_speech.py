@@ -325,6 +325,62 @@ def test_voice_turn_streams_transcript_text_and_speech(client: TestClient) -> No
         done["metrics"])
 
 
+def test_a_speak_turn_says_each_line_as_its_own_segment(client: TestClient) -> None:
+    lines = ["Hi, I'm ClickyTabs.", "This is the main heading.", "Cleaning up now."]
+    with client.websocket_connect("/v1/ws", headers={"origin": ORIGIN}) as ws:
+        ws.send_json(hello())
+        ws.receive_json()
+        ws.send_json({"type": "turn.start", "turn_id": "t1", "mode": "speak", "lines": lines, "tab_id": 3})
+        events = _voice_events(ws, "t1")
+    headers = [e for e in events if e["type"] == "speech.segment"]
+    assert [(h["seq"], h["text"], h["directives"]) for h in headers] == [(i, line, []) for i, line in enumerate(lines)]
+    assert len([e for e in events if e["type"] == "speech.segment.end"]) == 3
+    assert "".join(e["delta"] for e in events if e["type"] == "assistant.text.delta") == " ".join(lines)
+    assert [e["state"] for e in events if e["type"] == "turn.state"] == ["thinking", "speaking"]
+    done = events[-1]
+    assert done["reason"] == "end" and {"first_audio_ms", "total_ms"} <= set(done["metrics"])
+
+
+def test_a_speak_turn_needs_lines_and_keeps_them_short(client: TestClient) -> None:
+    with client.websocket_connect("/v1/ws", headers={"origin": ORIGIN}) as ws:
+        ws.send_json(hello())
+        ws.receive_json()
+        ws.send_json({"type": "turn.start", "turn_id": "t2", "mode": "speak"})
+        missing = _voice_events(ws, "t2")
+        ws.send_json({"type": "turn.start", "turn_id": "t3", "mode": "speak", "lines": ["x" * 301]})
+        too_long = _voice_events(ws, "t3")
+        ws.send_json({"type": "turn.start", "turn_id": "t4", "mode": "speak", "lines": ["Hi."] * 13})
+        too_many = _voice_events(ws, "t4")
+    for events in (missing, too_long, too_many):
+        assert events[-1]["reason"] == "error"
+        assert not any(e["type"] == "speech.segment" for e in events)
+
+
+async def test_a_speak_turn_without_a_voice_ends_in_error_so_the_tour_plays_silently(monkeypatch) -> None:
+    from clicky.capabilities.fallback import NoUsableProvider
+    from clicky.protocol.events import TurnStart
+    from clicky.session import voice_turn
+    from clicky.session.speak_turn import run_speak_turn
+    from clicky.session.turn import TurnContext
+
+    async def no_voice(_chain: Any, _text: str) -> AsyncIterator[Any]:
+        raise NoUsableProvider(Capability.TTS, [("kokoro", "not installed")])
+        yield
+
+    class Caps:
+        def get(self, _capability: Capability) -> None:
+            return None
+
+    monkeypatch.setattr(voice_turn, "synthesize_speech", no_voice)
+    events: list[Any] = []
+    start = TurnStart(turn_id="t", mode="speak", lines=["Hi.", "Bye."])
+    await run_speak_turn(start, TurnContext(turn_id="t", emit=events.append), Caps())  # type: ignore[arg-type]
+    errors = [e for e in events if e.type == "error"]
+    assert [e.code for e in errors] == ["tts_unavailable"]
+    assert not any(e.type == "speech.segment" for e in events)
+    assert events[-1].type == "turn.done" and events[-1].reason == "error" and events[-1].detail == "tts_unavailable"
+
+
 def test_barge_in_cancels_a_speaking_voice_turn(client: TestClient) -> None:
     with client.websocket_connect("/v1/ws", headers={"origin": ORIGIN}) as ws:
         ws.send_json(hello())

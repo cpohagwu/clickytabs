@@ -43,7 +43,7 @@ for anything crossing the socket, run both.
 | What the brain is told | `backend/src/clicky/brain/prompts/` (`full.md` for big models, `compact.md` for small ones) |
 | How tags in the answer are parsed and validated | `backend/src/clicky/brain/directives.py` |
 | How page context is rendered for the model | `backend/src/clicky/brain/context.py`, budgets in `brain/budget.py` |
-| A voice or text turn | `backend/src/clicky/session/voice_turn.py`, `text_turn.py`, `brain_turn.py` |
+| A voice or text turn | `backend/src/clicky/session/voice_turn.py`, `text_turn.py`, `brain_turn.py`; the spoken page tour: `speak_turn.py`, `extension/src/lib/overlay/demo.ts` |
 | Providers, presets, fallbacks | `backend/src/clicky/capabilities/` (`catalog.py`, `profiles.py`, `registry.py`, `options.py`) |
 | Browser tasks (backend side) | `backend/src/clicky/automation/` (`tasks.py`, `tab_agent.py`, `actions.py`, `gate.py`), `automation/prompts/agent_*.md` |
 | Browser tasks (extension side: consent, executor, debugger rules) | `extension/src/lib/agent/` (`executor.ts`, `debugger.ts`, `rules.ts`, `page.ts`, `group.ts`), `src/lib/task/hub.ts` |

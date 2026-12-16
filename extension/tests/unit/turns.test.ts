@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { isAllowed, MAX_TURN_TEXT_CHARS, parseSwRequest, parseTabMessage } from '@/lib/messages';
+import {
+  isAllowed,
+  MAX_SPOKEN_LINE_CHARS,
+  MAX_SPOKEN_LINES,
+  MAX_TURN_TEXT_CHARS,
+  parseSwRequest,
+  parseTabMessage,
+} from '@/lib/messages';
 import { normalizeSettings, toPagePrefs, validateSettingsPatch } from '@/lib/settings';
 
 describe('HUD turn + demo messages', () => {
@@ -18,8 +25,21 @@ describe('HUD turn + demo messages', () => {
     expect(parseSwRequest({ type: 'turn.stop', extra: true })).toEqual({ type: 'turn.stop' });
   });
 
+  it('bounds the tour\'s spoken lines like the backend does', () => {
+    const lines = ["Hi, I'm ClickyTabs.", 'This is the main heading.'];
+    expect(parseSwRequest({ type: 'turn.speak', lines })).toEqual({ type: 'turn.speak', lines });
+    expect(parseSwRequest({ type: 'turn.speak', lines: [] })).toBeNull();
+    expect(parseSwRequest({ type: 'turn.speak', lines: ['ok', '  '] })).toBeNull();
+    expect(parseSwRequest({ type: 'turn.speak', lines: ['ok', 7] })).toBeNull();
+    expect(parseSwRequest({ type: 'turn.speak', lines: ['x'.repeat(MAX_SPOKEN_LINE_CHARS + 1)] })).toBeNull();
+    expect(parseSwRequest({ type: 'turn.speak', lines: Array(MAX_SPOKEN_LINES + 1).fill('Hi.') })).toBeNull();
+    expect(parseSwRequest({ type: 'turn.speak', lines: 'Hi.' })).toBeNull();
+  });
+
   it('lets only the top frame start HUD turns and only extension pages start the demo', () => {
     expect(isAllowed('turn.text', 'content-top')).toBe(true);
+    expect(isAllowed('turn.speak', 'content-top')).toBe(true);
+    expect(isAllowed('turn.speak', 'content-frame')).toBe(false);
     expect(isAllowed('turn.text', 'content-frame')).toBe(false);
     expect(isAllowed('turn.stop', 'content-frame')).toBe(false);
     expect(isAllowed('demo.run', 'content-top')).toBe(false);

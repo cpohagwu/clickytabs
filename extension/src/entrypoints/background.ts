@@ -577,6 +577,10 @@ export default defineBackground(() => {
       tabTurns.delete(turnId);
       manager.send({ type: 'turn.cancel', turn_id: turnId });
     }
+    if (speakingTab === tabId) {        // Stop, or a new question: the old answer goes quiet too
+      toOffscreenInOrder({ target: 'offscreen', type: 'play.stop' });
+      speakingTab = null;
+    }
   }
 
   const tasks = new TaskHub({
@@ -795,6 +799,28 @@ export default defineBackground(() => {
     if (live.recDone) sendAudioEnd(live);
   }
 
+  /**
+   * The page tour asks for a voice: the backend says its lines (turn.start{mode: speak}) and the audio plays like a
+   * voice turn's answer, so the tab times its own pointers to it. The tab knows the turn from this reply.
+   */
+  function startSpokenTurn(tabId: number, lines: string[]): SwResponseMap['turn.speak'] {
+    if (!manager.isOpen) {
+      void manager.ensureConnected('tour');
+      return { ok: false, error: `Not connected to the backend (${manager.conn.state}).` };
+    }
+    cancelTabTurns(tabId);
+    toOffscreenInOrder({ target: 'offscreen', type: 'play.stop' });
+    const record: VoiceTurnRecord = { turnId: crypto.randomUUID(), tabId, pressedAt: Date.now(), chunks: 0, scripted: true };
+    voiceRecords.push(record);
+    if (voiceRecords.length > MAX_VOICE_RECORDS) voiceRecords.shift();
+    tabTurns.set(record.turnId, tabId);
+    if (!manager.send({ type: 'turn.start', turn_id: record.turnId, mode: 'speak', lines, tab_id: tabId })) {
+      tabTurns.delete(record.turnId);
+      return { ok: false, error: 'The connection dropped.' };
+    }
+    return { ok: true, turn_id: record.turnId };
+  }
+
   function stopVoiceTurn(tabId: number, reason: PttReleaseReason): void {
     const turnId = recordingTurn;
     const live = turnId ? liveVoice.get(turnId) : undefined;
@@ -911,6 +937,9 @@ export default defineBackground(() => {
       case 'turn.text':
         if (tabId === undefined) return { ok: false, error: 'no tab' } satisfies SwResponseMap['turn.text'];
         return startTabTurn(tabId, request.text);
+      case 'turn.speak':
+        if (tabId === undefined) return { ok: false, error: 'no tab' } satisfies SwResponseMap['turn.speak'];
+        return startSpokenTurn(tabId, request.lines);
       case 'turn.stop':
         if (tabId !== undefined) cancelTabTurns(tabId);
         return { ok: true } satisfies Ack;
