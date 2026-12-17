@@ -359,6 +359,12 @@ export class SocketManager {
         ...(event.page_budget ? { pageBudget: event.page_budget } : {}),
       });
     }
+    if (event.type === 'capability.status' && typeof event.status?.capability === 'string') {
+      // A capability's health changed (e.g. the realtime engine came up): voice turns choose their engine from this.
+      const { updatedAt: _updatedAt, ...current } = this.info;
+      const others = (current.capabilities ?? []).filter((entry) => entry.capability !== event.status.capability);
+      this.publish({ ...current, capabilities: [...others, event.status] });
+    }
     this.deps.onServerEvent(event);
   }
 

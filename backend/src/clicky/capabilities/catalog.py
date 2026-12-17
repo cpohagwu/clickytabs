@@ -14,7 +14,7 @@ from clicky.capabilities.kinds import Capability as C
 from clicky.capabilities.kinds import Kind as K
 from clicky.capabilities.kinds import Source as S
 
-_CHAT_CAPABILITIES = (C.BRAIN, C.CODEGEN, C.SUMMARIZER)
+_CHAT_CAPABILITIES = (C.BRAIN, C.CODEGEN, C.SUMMARIZER, C.AGENT_LLM)
 
 
 def _chat_rows() -> Iterator[ProviderSpec]:
@@ -30,13 +30,13 @@ def _chat_rows() -> Iterator[ProviderSpec]:
 
 CATALOG: tuple[ProviderSpec, ...] = (
     *_chat_rows(),
-    # --- browser-use agent LLM (built inside the automation worker; these rows only describe + health-check it)
-    ProviderSpec(C.AGENT_LLM, "anthropic", K.PAID, S.API, "clicky.capabilities.agent_llm:AnthropicAgentLLM",
-                 secret="anthropic_api_key"),
-    ProviderSpec(C.AGENT_LLM, "openai_compat", K.PAID, S.API, "clicky.capabilities.agent_llm:OpenAICompatAgentLLM",
-                 secret="openai_api_key"),
-    ProviderSpec(C.AGENT_LLM, "ollama", K.OPEN, S.OLLAMA, "clicky.capabilities.agent_llm:OllamaAgentLLM"),
-    ProviderSpec(C.AGENT_LLM, "fake", K.TEST, S.LOCAL, "clicky.capabilities.fake:FakeAgentLLM"),
+    # --- speech-to-speech (one model hears and answers; experimental, chosen per voice turn)
+    ProviderSpec(C.REALTIME, "openai_realtime", K.PAID, S.API,
+                 "clicky.capabilities.realtime.openai:OpenAIRealtime", secret="openai_api_key",
+                 requires=("websockets",)),
+    ProviderSpec(C.REALTIME, "llama_realtime", K.OPEN, S.LOCAL,          # a llama.cpp server the user runs
+                 "clicky.capabilities.realtime.llama:LlamaRealtime", requires=("websockets",)),
+    ProviderSpec(C.REALTIME, "fake", K.TEST, S.LOCAL, "clicky.capabilities.fake:FakeRealtime"),
     # --- speech-to-text (+ endpointing)
     # Speech APIs are called over httpx / websockets (core dependencies): no vendor SDK needed.
     ProviderSpec(C.STT, "deepgram", K.PAID, S.API, "clicky.capabilities.stt.deepgram:DeepgramSTT",

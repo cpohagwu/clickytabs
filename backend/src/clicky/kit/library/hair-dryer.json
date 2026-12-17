@@ -1,0 +1,592 @@
+{
+ "id": "hair-dryer",
+ "title": "Hair dryer",
+ "aliases": [
+  "hairdryer",
+  "hair drier",
+  "blow dryer",
+  "blow-dryer",
+  "blowdryer",
+  "hair blower"
+ ],
+ "parts": [
+  {
+   "name": "housing",
+   "shape": "cylinder",
+   "size": [
+    0.95,
+    3.6
+   ],
+   "at": [
+    0.15,
+    1.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Housing",
+   "aliases": [
+    "barrel",
+    "casing",
+    "shell",
+    "body shell"
+   ]
+  },
+  {
+   "name": "rear-cap",
+   "shape": "cylinder",
+   "size": [
+    0.96,
+    0.2
+   ],
+   "at": [
+    0.0,
+    -1.9,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "housing"
+  },
+  {
+   "name": "intake",
+   "shape": "ring",
+   "size": [
+    0.22,
+    0.88
+   ],
+   "at": [
+    2.17,
+    1.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "plastic-black",
+   "label": "Air intake",
+   "aliases": [
+    "intake",
+    "intake grille",
+    "air inlet",
+    "rear grille",
+    "lint filter"
+   ]
+  },
+  {
+   "name": "grille-1",
+   "shape": "torus",
+   "size": [
+    0.62,
+    0.035
+   ],
+   "at": [
+    0.0,
+    0.01,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "dark-steel",
+   "parent": "intake"
+  },
+  {
+   "name": "grille-2",
+   "shape": "torus",
+   "size": [
+    0.4,
+    0.035
+   ],
+   "at": [
+    0.0,
+    0.01,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "dark-steel",
+   "parent": "intake"
+  },
+  {
+   "name": "cool-air-0",
+   "shape": "arrow",
+   "size": [
+    0.7
+   ],
+   "at": [
+    -0.45,
+    0.78,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "glow-blue",
+   "parent": "intake"
+  },
+  {
+   "name": "cool-air-1",
+   "shape": "arrow",
+   "size": [
+    0.7
+   ],
+   "at": [
+    0.35,
+    0.78,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "glow-blue",
+   "parent": "intake"
+  },
+  {
+   "name": "cool-air",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     2.0,
+     1.45,
+     0
+    ],
+    [
+     1.3,
+     1.52,
+     0
+    ],
+    [
+     0.4,
+     1.52,
+     0
+    ],
+    [
+     -0.3,
+     1.25,
+     0
+    ],
+    [
+     -0.55,
+     1.0,
+     0
+    ]
+   ],
+   "at": [
+    0.9,
+    -1.62,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 1.0
+   },
+   "parent": "intake"
+  },
+  {
+   "name": "fan",
+   "shape": "blades",
+   "size": [
+    0.75,
+    7
+   ],
+   "at": [
+    1.7,
+    1.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-white",
+   "label": "Fan",
+   "aliases": [
+    "impeller",
+    "fan blades"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   }
+  },
+  {
+   "name": "motor",
+   "shape": "cylinder",
+   "size": [
+    0.33,
+    0.65
+   ],
+   "at": [
+    1.1,
+    1.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "dark-steel",
+   "label": "Motor",
+   "aliases": [
+    "electric motor",
+    "fan motor",
+    "dc motor"
+   ]
+  },
+  {
+   "name": "motor-coil",
+   "shape": "cylinder",
+   "size": [
+    0.35,
+    0.3
+   ],
+   "material": "copper",
+   "parent": "motor"
+  },
+  {
+   "name": "heating-coil",
+   "shape": "helix",
+   "size": [
+    0.6,
+    1.8,
+    10
+   ],
+   "at": [
+    -0.6,
+    1.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glow-orange",
+   "label": "Heating coil",
+   "aliases": [
+    "heating element",
+    "nichrome wire",
+    "element",
+    "heater",
+    "coil",
+    "heater coil"
+   ]
+  },
+  {
+   "name": "mica",
+   "shape": "box",
+   "size": [
+    1.9,
+    1.15,
+    0.03
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-white",
+   "parent": "heating-coil"
+  },
+  {
+   "name": "mica-2",
+   "shape": "box",
+   "size": [
+    1.9,
+    1.15,
+    0.03
+   ],
+   "rotate": [
+    90.0,
+    -90.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "heating-coil"
+  },
+  {
+   "name": "nozzle",
+   "shape": "lathe",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.95,
+     0.0,
+     0
+    ],
+    [
+     0.82,
+     0.35,
+     0
+    ],
+    [
+     0.6,
+     0.7,
+     0
+    ]
+   ],
+   "at": [
+    -2.0,
+    1.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-black",
+   "label": "Nozzle",
+   "aliases": [
+    "concentrator",
+    "nozzle attachment",
+    "outlet",
+    "air outlet"
+   ]
+  },
+  {
+   "name": "hot-air",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.5,
+     0.9,
+     0
+    ],
+    [
+     -1.5,
+     0.9,
+     0
+    ],
+    [
+     -2.4,
+     0.9,
+     0
+    ],
+    [
+     -3.0,
+     0.9,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Hot air flow",
+   "aliases": [
+    "hot air",
+    "airflow",
+    "air flow",
+    "heated air",
+    "warm air"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 1.0
+   },
+   "at": [
+    0.55,
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "hot-air-0",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    -3.55,
+    1.25,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.8,
+    "amount": 0.15
+   },
+   "parent": "hot-air"
+  },
+  {
+   "name": "hot-air-1",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    -3.55,
+    0.55,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.8,
+    "amount": 0.15
+   },
+   "parent": "hot-air"
+  },
+  {
+   "name": "hot-air-2",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    -3.8,
+    0.9,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.8,
+    "amount": 0.15
+   },
+   "parent": "hot-air"
+  },
+  {
+   "name": "handle",
+   "shape": "capsule",
+   "size": [
+    0.42,
+    1.9
+   ],
+   "at": [
+    1.45,
+    -0.45,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    15
+   ],
+   "material": "plastic-red",
+   "label": "Handle",
+   "aliases": [
+    "grip",
+    "pistol grip"
+   ]
+  },
+  {
+   "name": "switch",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.6,
+    0.1
+   ],
+   "at": [
+    1.27,
+    0.0,
+    0.42
+   ],
+   "rotate": [
+    0,
+    0,
+    15
+   ],
+   "material": "plastic-white",
+   "label": "Switch",
+   "aliases": [
+    "power switch",
+    "speed switch",
+    "heat switch",
+    "button",
+    "heat setting"
+   ]
+  },
+  {
+   "name": "cord",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.28,
+     -2.2,
+     0
+    ],
+    [
+     1.4,
+     -2.6,
+     0.15
+    ],
+    [
+     1.9,
+     -2.8,
+     0.45
+    ],
+    [
+     2.5,
+     -2.75,
+     0.5
+    ]
+   ],
+   "at": [
+    -0.636,
+    1.102,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -15.0
+   ],
+   "material": "rubber",
+   "parent": "handle"
+  }
+ ]
+}

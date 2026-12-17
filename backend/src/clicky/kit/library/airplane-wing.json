@@ -1,0 +1,566 @@
+{
+ "id": "airplane-wing",
+ "title": "Airplane wing",
+ "aliases": [
+  "aircraft wing",
+  "plane wing",
+  "aeroplane wing",
+  "airliner wing",
+  "jet wing",
+  "wing flaps"
+ ],
+ "parts": [
+  {
+   "name": "fuselage",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    5.2
+   ],
+   "at": [
+    -0.198,
+    0.013,
+    -2.625
+   ],
+   "rotate": [
+    28.0,
+    -8.0,
+    90.0
+   ],
+   "material": "plastic-white",
+   "label": "Fuselage",
+   "aliases": [
+    "body of the plane",
+    "plane body",
+    "cabin"
+   ]
+  },
+  {
+   "name": "fuselage-nose",
+   "shape": "cone",
+   "size": [
+    0.8,
+    1.2
+   ],
+   "at": [
+    0.0,
+    -3.2,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -180.0
+   ],
+   "material": "plastic-white",
+   "parent": "fuselage"
+  },
+  {
+   "name": "fuselage-cut",
+   "shape": "torus",
+   "size": [
+    0.8,
+    0.07
+   ],
+   "at": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "fuselage"
+  },
+  {
+   "name": "wing",
+   "shape": "box",
+   "size": [
+    1.549,
+    0.3,
+    2.473
+   ],
+   "at": [
+    -1.062,
+    -0.854,
+    -0.993
+   ],
+   "rotate": [
+    28.0,
+    -29.543,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Wing",
+   "aliases": [
+    "main wing",
+    "wing box",
+    "airfoil",
+    "aerofoil",
+    "wings"
+   ]
+  },
+  {
+   "name": "wing-outer",
+   "shape": "box",
+   "size": [
+    1.074,
+    0.2,
+    2.473
+   ],
+   "at": [
+    0.0,
+    0.0,
+    2.473
+   ],
+   "material": "steel",
+   "parent": "wing"
+  },
+  {
+   "name": "flaps",
+   "shape": "box",
+   "size": [
+    0.749,
+    0.12,
+    2.207
+   ],
+   "at": [
+    -2.298,
+    -0.826,
+    -1.089
+   ],
+   "rotate": [
+    28.0,
+    -21.071,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Flaps",
+   "aliases": [
+    "flap",
+    "trailing edge flaps",
+    "landing flaps"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.25,
+    "amount": 0.14
+   }
+  },
+  {
+   "name": "aileron",
+   "shape": "box",
+   "size": [
+    0.515,
+    0.1,
+    1.951
+   ],
+   "at": [
+    -3.157,
+    -1.872,
+    0.877
+   ],
+   "rotate": [
+    28.0,
+    -21.071,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Aileron",
+   "aliases": [
+    "ailerons",
+    "roll control"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.25
+   }
+  },
+  {
+   "name": "slats",
+   "shape": "box",
+   "size": [
+    0.306,
+    0.16,
+    4.76
+   ],
+   "at": [
+    -0.865,
+    -1.478,
+    0.136
+   ],
+   "rotate": [
+    28.0,
+    -36.074,
+    0.0
+   ],
+   "material": "plastic-green",
+   "label": "Slats",
+   "aliases": [
+    "slat",
+    "leading edge slats",
+    "leading-edge slats"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.25,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "spoilers",
+   "shape": "box",
+   "size": [
+    0.447,
+    0.05,
+    1.049
+   ],
+   "at": [
+    -1.675,
+    -0.688,
+    -0.945
+   ],
+   "rotate": [
+    28.0,
+    -25.501,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Spoilers",
+   "aliases": [
+    "spoiler",
+    "speed brakes",
+    "lift dumpers",
+    "air brakes"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.2,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "spoiler-2",
+   "shape": "box",
+   "size": [
+    0.381,
+    0.05,
+    1.049
+   ],
+   "at": [
+    0.0,
+    -0.04,
+    1.153
+   ],
+   "material": "plastic-yellow",
+   "parent": "spoilers"
+  },
+  {
+   "name": "winglet",
+   "shape": "box",
+   "size": [
+    1.35,
+    1.0,
+    0.08
+   ],
+   "at": [
+    -3.044,
+    -1.941,
+    2.116
+   ],
+   "rotate": [
+    13.868,
+    -7.761,
+    -1.947
+   ],
+   "material": "steel",
+   "label": "Winglet",
+   "aliases": [
+    "wingtip",
+    "wing tip",
+    "sharklet",
+    "wingtip device"
+   ]
+  },
+  {
+   "name": "pylon",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.6,
+    0.22
+   ],
+   "at": [
+    -0.276,
+    -1.378,
+    -0.861
+   ],
+   "rotate": [
+    28.0,
+    -8.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Pylon",
+   "aliases": [
+    "engine pylon",
+    "strut",
+    "engine mount"
+   ]
+  },
+  {
+   "name": "engine",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    2.1
+   ],
+   "at": [
+    0.07,
+    -1.886,
+    -1.076
+   ],
+   "rotate": [
+    28.0,
+    -8.0,
+    90.0
+   ],
+   "material": "plastic-white",
+   "label": "Engine pod",
+   "aliases": [
+    "engine nacelle",
+    "nacelle",
+    "jet engine",
+    "engine",
+    "engine pod"
+   ]
+  },
+  {
+   "name": "intake-lip",
+   "shape": "torus",
+   "size": [
+    0.55,
+    0.09
+   ],
+   "at": [
+    0.0,
+    -1.05,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "engine"
+  },
+  {
+   "name": "fan",
+   "shape": "blades",
+   "size": [
+    0.5,
+    14
+   ],
+   "at": [
+    0.0,
+    -0.95,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Fan",
+   "aliases": [
+    "fan blades",
+    "engine fan",
+    "front fan"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.8
+   },
+   "parent": "engine"
+  },
+  {
+   "name": "exhaust-cone",
+   "shape": "cone",
+   "size": [
+    0.3,
+    0.6
+   ],
+   "at": [
+    0.0,
+    1.3,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "engine"
+  },
+  {
+   "name": "airflow",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.275,
+     0.15,
+     4.3
+    ],
+    [
+     0.675,
+     0.18,
+     4.3
+    ],
+    [
+     0.075,
+     0.2,
+     4.3
+    ]
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.6
+   ],
+   "rotate": [
+    28.0,
+    -8.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Airflow",
+   "aliases": [
+    "air flow",
+    "streamlines",
+    "air",
+    "wind",
+    "relative wind",
+    "downwash"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "airflow-leave",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -3.332,
+     0.0,
+     4.3
+    ],
+    [
+     -3.832,
+     -0.12,
+     4.3
+    ],
+    [
+     -4.432,
+     -0.3,
+     4.3
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   },
+   "parent": "airflow"
+  },
+  {
+   "name": "airflow-2",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     2.045,
+     0.15,
+     2.9
+    ],
+    [
+     1.445,
+     0.18,
+     2.9
+    ],
+    [
+     0.845,
+     0.2,
+     2.9
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.5
+   },
+   "parent": "airflow"
+  },
+  {
+   "name": "airflow-2-leave",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -3.079,
+     0.0,
+     2.9
+    ],
+    [
+     -3.579,
+     -0.12,
+     2.9
+    ],
+    [
+     -4.179,
+     -0.3,
+     2.9
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.5
+   },
+   "parent": "airflow"
+  },
+  {
+   "name": "lift",
+   "shape": "arrow",
+   "size": [
+    1.6
+   ],
+   "at": [
+    -1.616,
+    -0.08,
+    0.532
+   ],
+   "rotate": [
+    28.0,
+    -8.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Lift",
+   "aliases": [
+    "lift force",
+    "upward force"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.1
+   }
+  }
+ ]
+}

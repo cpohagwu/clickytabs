@@ -1,7 +1,7 @@
 [project]
 name = "clickytabs-backend"
 version = "0.1.0"
-description = "ClickyTabs orchestrator: voice, model-agnostic brain, visuals and browser automation"
+description = "ClickyTabs orchestrator: voice, model-agnostic brain, visuals and the tab agent"
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Collins Patrick Ohagwu" }]
@@ -62,5 +62,4 @@ select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "RUF"]
 ignore = [
   "RUF001", "RUF002", "RUF003",   # typographic characters in strings/comments
   "ASYNC109",                     # explicit timeout parameters are part of our async APIs
-  "ASYNC220",                     # worker_client uses Popen + threads on purpose (see its docstring)
 ]

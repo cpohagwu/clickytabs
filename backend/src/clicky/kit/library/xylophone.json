@@ -1,0 +1,666 @@
+{
+ "id": "xylophone",
+ "title": "Xylophone",
+ "aliases": [
+  "marimba"
+ ],
+ "parts": [
+  {
+   "name": "bars",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.18,
+    3.0
+   ],
+   "at": [
+    -3.15,
+    0.7,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Bars",
+   "aliases": [
+    "wooden bars",
+    "bar",
+    "keys",
+    "tone bars",
+    "long bars",
+    "low notes"
+   ]
+  },
+  {
+   "name": "bar-1",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.18,
+    2.817
+   ],
+   "at": [
+    0.7,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "bars"
+  },
+  {
+   "name": "bar-2",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.18,
+    2.644
+   ],
+   "at": [
+    1.4,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "bars"
+  },
+  {
+   "name": "bar-3",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.18,
+    2.483
+   ],
+   "at": [
+    2.1,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "bars"
+  },
+  {
+   "name": "bar-4",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.18,
+    2.331
+   ],
+   "at": [
+    2.8,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "bars"
+  },
+  {
+   "name": "bar-5",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.18,
+    2.188
+   ],
+   "at": [
+    3.5,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "bars"
+  },
+  {
+   "name": "bar-6",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.18,
+    2.054
+   ],
+   "at": [
+    4.2,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "bars"
+  },
+  {
+   "name": "bar-7",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.18,
+    1.929
+   ],
+   "at": [
+    4.9,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "bars"
+  },
+  {
+   "name": "bar-8",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.18,
+    1.811
+   ],
+   "at": [
+    5.6,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "bars"
+  },
+  {
+   "name": "bar-9",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.18,
+    1.7
+   ],
+   "at": [
+    6.3,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Short bars",
+   "aliases": [
+    "short bar",
+    "high notes",
+    "high note",
+    "small bars"
+   ],
+   "parent": "bars"
+  },
+  {
+   "name": "resonators",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    2.2
+   ],
+   "at": [
+    -3.15,
+    -0.65,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Resonators",
+   "aliases": [
+    "resonator tubes",
+    "resonator",
+    "tubes",
+    "pipes"
+   ]
+  },
+  {
+   "name": "resonator-1",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    1.904
+   ],
+   "at": [
+    0.7,
+    0.148,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "resonators"
+  },
+  {
+   "name": "resonator-2",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    1.648
+   ],
+   "at": [
+    1.4,
+    0.276,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "resonators"
+  },
+  {
+   "name": "resonator-3",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    1.427
+   ],
+   "at": [
+    2.1,
+    0.387,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "resonators"
+  },
+  {
+   "name": "resonator-4",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    1.235
+   ],
+   "at": [
+    2.8,
+    0.483,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "resonators"
+  },
+  {
+   "name": "resonator-5",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    1.069
+   ],
+   "at": [
+    3.5,
+    0.566,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "resonators"
+  },
+  {
+   "name": "resonator-6",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.925
+   ],
+   "at": [
+    4.2,
+    0.637,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "resonators"
+  },
+  {
+   "name": "resonator-7",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.801
+   ],
+   "at": [
+    4.9,
+    0.7,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "resonators"
+  },
+  {
+   "name": "resonator-8",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.693
+   ],
+   "at": [
+    5.6,
+    0.753,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "resonators"
+  },
+  {
+   "name": "resonator-9",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.6
+   ],
+   "at": [
+    6.3,
+    0.8,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "resonators"
+  },
+  {
+   "name": "rails",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -3.55,
+     0.75,
+     0.828
+    ],
+    [
+     3.55,
+     0.75,
+     0.469
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Rails",
+   "aliases": [
+    "rail",
+    "frame",
+    "support rails",
+    "cords"
+   ],
+   "at": [
+    0.0,
+    -0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "rail-back",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -3.55,
+     0.75,
+     -0.828
+    ],
+    [
+     3.55,
+     0.75,
+     -0.469
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "rails"
+  },
+  {
+   "name": "stand",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -3.55,
+     -2.0,
+     1.078
+    ],
+    [
+     -3.55,
+     0.4,
+     0.828
+    ],
+    [
+     -3.55,
+     0.75,
+     0.828
+    ],
+    [
+     -3.55,
+     0.75,
+     -0.828
+    ],
+    [
+     -3.55,
+     0.4,
+     -0.828
+    ],
+    [
+     -3.55,
+     -2.0,
+     -1.078
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Stand",
+   "aliases": [
+    "legs",
+    "frame stand"
+   ],
+   "at": [
+    0.0,
+    -0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "stand-right",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     3.55,
+     -2.0,
+     0.719
+    ],
+    [
+     3.55,
+     0.4,
+     0.469
+    ],
+    [
+     3.55,
+     0.75,
+     0.469
+    ],
+    [
+     3.55,
+     0.75,
+     -0.469
+    ],
+    [
+     3.55,
+     0.4,
+     -0.469
+    ],
+    [
+     3.55,
+     -2.0,
+     -0.719
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "stand"
+  },
+  {
+   "name": "mallets",
+   "shape": "sphere",
+   "size": [
+    0.06
+   ],
+   "at": [
+    1.5,
+    2.1,
+    2.3
+   ],
+   "rotate": [
+    0,
+    102.381,
+    0
+   ],
+   "material": "brass",
+   "label": "Mallets",
+   "aliases": [
+    "mallet",
+    "beaters",
+    "sticks",
+    "hammers"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.6,
+    "amount": 0.17
+   }
+  },
+  {
+   "name": "mallets-handle",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.5,
+     2.3,
+     2.3
+    ],
+    [
+     1.05,
+     1.5,
+     0.25
+    ]
+   ],
+   "at": [
+    2.568,
+    -2.3,
+    -0.972
+   ],
+   "rotate": [
+    -180.0,
+    -77.619,
+    -180.0
+   ],
+   "material": "brass",
+   "parent": "mallets"
+  },
+  {
+   "name": "mallets-head",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    2.099,
+    -0.8,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    -77.619,
+    -180.0
+   ],
+   "material": "plastic-red",
+   "parent": "mallets"
+  },
+  {
+   "name": "mallet-2",
+   "shape": "sphere",
+   "size": [
+    0.06
+   ],
+   "at": [
+    -1.5,
+    2.1,
+    2.3
+   ],
+   "rotate": [
+    0,
+    77.619,
+    0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.6,
+    "amount": 0.17,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "mallet-2-handle",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -1.5,
+     2.3,
+     2.3
+    ],
+    [
+     -1.05,
+     1.5,
+     0.25
+    ]
+   ],
+   "at": [
+    2.568,
+    -2.3,
+    0.972
+   ],
+   "rotate": [
+    0.0,
+    -77.619,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "mallet-2"
+  },
+  {
+   "name": "mallet-2-head",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    2.099,
+    -0.8,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -77.619,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "mallet-2"
+  },
+  {
+   "name": "sound",
+   "shape": "torus",
+   "size": [
+    0.45,
+    0.025
+   ],
+   "at": [
+    1.05,
+    1.05,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Sound waves",
+   "aliases": [
+    "sound",
+    "vibration",
+    "vibrations",
+    "note"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.2,
+    "amount": 0.4
+   }
+  }
+ ]
+}

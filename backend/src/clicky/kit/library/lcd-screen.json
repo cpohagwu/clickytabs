@@ -1,0 +1,1304 @@
+{
+ "id": "lcd-screen",
+ "title": "LCD screen",
+ "aliases": [
+  "lcd",
+  "lcd display",
+  "lcd panel",
+  "liquid crystal display",
+  "lcd monitor",
+  "lcd tv",
+  "lcd layers"
+ ],
+ "parts": [
+  {
+   "name": "backlight",
+   "shape": "box",
+   "size": [
+    4.0,
+    3.0,
+    0.15
+   ],
+   "at": [
+    3.384,
+    -0.576,
+    -1.288
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Backlight",
+   "aliases": [
+    "led backlight",
+    "light guide",
+    "backlight panel",
+    "back light"
+   ]
+  },
+  {
+   "name": "backlight-glow",
+   "shape": "box",
+   "size": [
+    3.8,
+    2.8,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.09
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.02
+   },
+   "parent": "backlight"
+  },
+  {
+   "name": "led-strip",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.14,
+    0.14
+   ],
+   "at": [
+    0.0,
+    -1.55,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "backlight"
+  },
+  {
+   "name": "rear-polarizer",
+   "shape": "box",
+   "size": [
+    4.0,
+    3.0,
+    0.04
+   ],
+   "at": [
+    2.323,
+    -0.384,
+    -0.859
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Rear polarizer",
+   "aliases": [
+    "first polarizer",
+    "back polarizer",
+    "polarizing filter",
+    "polarizer",
+    "polariser"
+   ]
+  },
+  {
+   "name": "rear-slits",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     -1.5,
+     -1.25,
+     0
+    ],
+    [
+     -1.5,
+     -1.15,
+     0
+    ],
+    [
+     -1.5,
+     1.15,
+     0
+    ],
+    [
+     -1.5,
+     1.25,
+     0
+    ],
+    [
+     -1.0,
+     1.25,
+     0
+    ],
+    [
+     -1.0,
+     1.15,
+     0
+    ],
+    [
+     -1.0,
+     -1.15,
+     0
+    ],
+    [
+     -1.0,
+     -1.25,
+     0
+    ],
+    [
+     -0.5,
+     -1.25,
+     0
+    ],
+    [
+     -0.5,
+     -1.15,
+     0
+    ],
+    [
+     -0.5,
+     1.15,
+     0
+    ],
+    [
+     -0.5,
+     1.25,
+     0
+    ],
+    [
+     0,
+     1.25,
+     0
+    ],
+    [
+     0,
+     1.15,
+     0
+    ],
+    [
+     0,
+     -1.15,
+     0
+    ],
+    [
+     0,
+     -1.25,
+     0
+    ],
+    [
+     0.5,
+     -1.25,
+     0
+    ],
+    [
+     0.5,
+     -1.15,
+     0
+    ],
+    [
+     0.5,
+     1.15,
+     0
+    ],
+    [
+     0.5,
+     1.25,
+     0
+    ],
+    [
+     1.0,
+     1.25,
+     0
+    ],
+    [
+     1.0,
+     1.15,
+     0
+    ],
+    [
+     1.0,
+     -1.15,
+     0
+    ],
+    [
+     1.0,
+     -1.25,
+     0
+    ],
+    [
+     1.5,
+     -1.25,
+     0
+    ],
+    [
+     1.5,
+     -1.15,
+     0
+    ],
+    [
+     1.5,
+     1.15,
+     0
+    ],
+    [
+     1.5,
+     1.25,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.03
+   ],
+   "material": "dark-steel",
+   "parent": "rear-polarizer"
+  },
+  {
+   "name": "tft",
+   "shape": "box",
+   "size": [
+    4.0,
+    3.0,
+    0.05
+   ],
+   "at": [
+    1.261,
+    -0.192,
+    -0.429
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "glass",
+   "label": "TFT layer",
+   "aliases": [
+    "thin film transistors",
+    "transistors",
+    "tft glass",
+    "transistor layer",
+    "glass substrate"
+   ]
+  },
+  {
+   "name": "tft-rows",
+   "shape": "tube",
+   "size": [
+    0.018
+   ],
+   "points": [
+    [
+     -1.7,
+     -1.0,
+     0
+    ],
+    [
+     -1.6,
+     -1.0,
+     0
+    ],
+    [
+     1.6,
+     -1.0,
+     0
+    ],
+    [
+     1.7,
+     -1.0,
+     0
+    ],
+    [
+     1.7,
+     -0.5,
+     0
+    ],
+    [
+     1.6,
+     -0.5,
+     0
+    ],
+    [
+     -1.6,
+     -0.5,
+     0
+    ],
+    [
+     -1.7,
+     -0.5,
+     0
+    ],
+    [
+     -1.7,
+     0,
+     0
+    ],
+    [
+     -1.6,
+     0,
+     0
+    ],
+    [
+     1.6,
+     0,
+     0
+    ],
+    [
+     1.7,
+     0,
+     0
+    ],
+    [
+     1.7,
+     0.5,
+     0
+    ],
+    [
+     1.6,
+     0.5,
+     0
+    ],
+    [
+     -1.6,
+     0.5,
+     0
+    ],
+    [
+     -1.7,
+     0.5,
+     0
+    ],
+    [
+     -1.7,
+     1.0,
+     0
+    ],
+    [
+     -1.6,
+     1.0,
+     0
+    ],
+    [
+     1.6,
+     1.0,
+     0
+    ],
+    [
+     1.7,
+     1.0,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.03
+   ],
+   "material": "copper",
+   "parent": "tft"
+  },
+  {
+   "name": "tft-cols",
+   "shape": "tube",
+   "size": [
+    0.018
+   ],
+   "points": [
+    [
+     -1.4,
+     -1.25,
+     0
+    ],
+    [
+     -1.4,
+     -1.15,
+     0
+    ],
+    [
+     -1.4,
+     1.15,
+     0
+    ],
+    [
+     -1.4,
+     1.25,
+     0
+    ],
+    [
+     -0.7,
+     1.25,
+     0
+    ],
+    [
+     -0.7,
+     1.15,
+     0
+    ],
+    [
+     -0.7,
+     -1.15,
+     0
+    ],
+    [
+     -0.7,
+     -1.25,
+     0
+    ],
+    [
+     0,
+     -1.25,
+     0
+    ],
+    [
+     0,
+     -1.15,
+     0
+    ],
+    [
+     0,
+     1.15,
+     0
+    ],
+    [
+     0,
+     1.25,
+     0
+    ],
+    [
+     0.7,
+     1.25,
+     0
+    ],
+    [
+     0.7,
+     1.15,
+     0
+    ],
+    [
+     0.7,
+     -1.15,
+     0
+    ],
+    [
+     0.7,
+     -1.25,
+     0
+    ],
+    [
+     1.4,
+     -1.25,
+     0
+    ],
+    [
+     1.4,
+     -1.15,
+     0
+    ],
+    [
+     1.4,
+     1.15,
+     0
+    ],
+    [
+     1.4,
+     1.25,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.03
+   ],
+   "material": "copper",
+   "parent": "tft"
+  },
+  {
+   "name": "liquid-crystal",
+   "shape": "box",
+   "size": [
+    4.0,
+    3.0,
+    0.25
+   ],
+   "at": [
+    0.2,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "water",
+   "label": "Liquid crystal layer",
+   "aliases": [
+    "liquid crystals",
+    "liquid crystal",
+    "lc layer",
+    "crystal molecules",
+    "molecules"
+   ]
+  },
+  {
+   "name": "rod-0",
+   "shape": "capsule",
+   "size": [
+    0.07,
+    0.5
+   ],
+   "at": [
+    -1.4,
+    0.0,
+    -0.08
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.08
+   },
+   "parent": "liquid-crystal"
+  },
+  {
+   "name": "rod-1",
+   "shape": "capsule",
+   "size": [
+    0.07,
+    0.5
+   ],
+   "at": [
+    -0.7,
+    0.0,
+    -0.04
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    22.5
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.08,
+    "phase": 0.2
+   },
+   "parent": "liquid-crystal"
+  },
+  {
+   "name": "rod-2",
+   "shape": "capsule",
+   "size": [
+    0.07,
+    0.5
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.08,
+    "phase": 0.4
+   },
+   "parent": "liquid-crystal"
+  },
+  {
+   "name": "rod-3",
+   "shape": "capsule",
+   "size": [
+    0.07,
+    0.5
+   ],
+   "at": [
+    0.7,
+    0.0,
+    0.04
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    67.5
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.08,
+    "phase": 0.6
+   },
+   "parent": "liquid-crystal"
+  },
+  {
+   "name": "rod-4",
+   "shape": "capsule",
+   "size": [
+    0.07,
+    0.5
+   ],
+   "at": [
+    1.4,
+    0.0,
+    0.08
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.08,
+    "phase": 0.8
+   },
+   "parent": "liquid-crystal"
+  },
+  {
+   "name": "color-filter",
+   "shape": "box",
+   "size": [
+    4.0,
+    3.0,
+    0.04
+   ],
+   "at": [
+    -0.861,
+    0.192,
+    0.429
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Color filter",
+   "aliases": [
+    "colour filter",
+    "rgb filter",
+    "subpixels",
+    "red green blue filter",
+    "pixels"
+   ]
+  },
+  {
+   "name": "stripes-0",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -1.5,
+     -1.2,
+     0
+    ],
+    [
+     -1.5,
+     -1.1,
+     0
+    ],
+    [
+     -1.5,
+     1.1,
+     0
+    ],
+    [
+     -1.5,
+     1.2,
+     0
+    ],
+    [
+     -0.6,
+     1.2,
+     0
+    ],
+    [
+     -0.6,
+     1.1,
+     0
+    ],
+    [
+     -0.6,
+     -1.1,
+     0
+    ],
+    [
+     -0.6,
+     -1.2,
+     0
+    ],
+    [
+     0.3,
+     -1.2,
+     0
+    ],
+    [
+     0.3,
+     -1.1,
+     0
+    ],
+    [
+     0.3,
+     1.1,
+     0
+    ],
+    [
+     0.3,
+     1.2,
+     0
+    ],
+    [
+     1.2,
+     1.2,
+     0
+    ],
+    [
+     1.2,
+     1.1,
+     0
+    ],
+    [
+     1.2,
+     -1.1,
+     0
+    ],
+    [
+     1.2,
+     -1.2,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.05
+   ],
+   "material": "plastic-red",
+   "parent": "color-filter"
+  },
+  {
+   "name": "stripes-1",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -1.2,
+     -1.2,
+     0
+    ],
+    [
+     -1.2,
+     -1.1,
+     0
+    ],
+    [
+     -1.2,
+     1.1,
+     0
+    ],
+    [
+     -1.2,
+     1.2,
+     0
+    ],
+    [
+     -0.3,
+     1.2,
+     0
+    ],
+    [
+     -0.3,
+     1.1,
+     0
+    ],
+    [
+     -0.3,
+     -1.1,
+     0
+    ],
+    [
+     -0.3,
+     -1.2,
+     0
+    ],
+    [
+     0.6,
+     -1.2,
+     0
+    ],
+    [
+     0.6,
+     -1.1,
+     0
+    ],
+    [
+     0.6,
+     1.1,
+     0
+    ],
+    [
+     0.6,
+     1.2,
+     0
+    ],
+    [
+     1.5,
+     1.2,
+     0
+    ],
+    [
+     1.5,
+     1.1,
+     0
+    ],
+    [
+     1.5,
+     -1.1,
+     0
+    ],
+    [
+     1.5,
+     -1.2,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.05
+   ],
+   "material": "plastic-green",
+   "parent": "color-filter"
+  },
+  {
+   "name": "stripes-2",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     -0.9,
+     -1.2,
+     0
+    ],
+    [
+     -0.9,
+     -1.1,
+     0
+    ],
+    [
+     -0.9,
+     1.1,
+     0
+    ],
+    [
+     -0.9,
+     1.2,
+     0
+    ],
+    [
+     0.0,
+     1.2,
+     0
+    ],
+    [
+     0.0,
+     1.1,
+     0
+    ],
+    [
+     0.0,
+     -1.1,
+     0
+    ],
+    [
+     0.0,
+     -1.2,
+     0
+    ],
+    [
+     0.9,
+     -1.2,
+     0
+    ],
+    [
+     0.9,
+     -1.1,
+     0
+    ],
+    [
+     0.9,
+     1.1,
+     0
+    ],
+    [
+     0.9,
+     1.2,
+     0
+    ],
+    [
+     1.8,
+     1.2,
+     0
+    ],
+    [
+     1.8,
+     1.1,
+     0
+    ],
+    [
+     1.8,
+     -1.1,
+     0
+    ],
+    [
+     1.8,
+     -1.2,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.05
+   ],
+   "material": "plastic-blue",
+   "parent": "color-filter"
+  },
+  {
+   "name": "front-polarizer",
+   "shape": "box",
+   "size": [
+    4.0,
+    3.0,
+    0.04
+   ],
+   "at": [
+    -1.923,
+    0.384,
+    0.859
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Front polarizer",
+   "aliases": [
+    "second polarizer",
+    "top polarizer",
+    "front polariser"
+   ]
+  },
+  {
+   "name": "front-slits",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     -1.7,
+     -1.05,
+     0
+    ],
+    [
+     -1.6,
+     -1.05,
+     0
+    ],
+    [
+     1.6,
+     -1.05,
+     0
+    ],
+    [
+     1.7,
+     -1.05,
+     0
+    ],
+    [
+     1.7,
+     -0.7,
+     0
+    ],
+    [
+     1.6,
+     -0.7,
+     0
+    ],
+    [
+     -1.6,
+     -0.7,
+     0
+    ],
+    [
+     -1.7,
+     -0.7,
+     0
+    ],
+    [
+     -1.7,
+     -0.35,
+     0
+    ],
+    [
+     -1.6,
+     -0.35,
+     0
+    ],
+    [
+     1.6,
+     -0.35,
+     0
+    ],
+    [
+     1.7,
+     -0.35,
+     0
+    ],
+    [
+     1.7,
+     0,
+     0
+    ],
+    [
+     1.6,
+     0,
+     0
+    ],
+    [
+     -1.6,
+     0,
+     0
+    ],
+    [
+     -1.7,
+     0,
+     0
+    ],
+    [
+     -1.7,
+     0.35,
+     0
+    ],
+    [
+     -1.6,
+     0.35,
+     0
+    ],
+    [
+     1.6,
+     0.35,
+     0
+    ],
+    [
+     1.7,
+     0.35,
+     0
+    ],
+    [
+     1.7,
+     0.7,
+     0
+    ],
+    [
+     1.6,
+     0.7,
+     0
+    ],
+    [
+     -1.6,
+     0.7,
+     0
+    ],
+    [
+     -1.7,
+     0.7,
+     0
+    ],
+    [
+     -1.7,
+     1.05,
+     0
+    ],
+    [
+     -1.6,
+     1.05,
+     0
+    ],
+    [
+     1.6,
+     1.05,
+     0
+    ],
+    [
+     1.7,
+     1.05,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.03
+   ],
+   "material": "dark-steel",
+   "parent": "front-polarizer"
+  },
+  {
+   "name": "cover-glass",
+   "shape": "box",
+   "size": [
+    4.0,
+    3.0,
+    0.08
+   ],
+   "at": [
+    -2.984,
+    0.576,
+    1.288
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Cover glass",
+   "aliases": [
+    "front glass",
+    "screen glass",
+    "protective glass",
+    "glass"
+   ]
+  },
+  {
+   "name": "bezel",
+   "shape": "box",
+   "size": [
+    4.2,
+    0.12,
+    0.12
+   ],
+   "at": [
+    0.0,
+    -1.56,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "cover-glass"
+  },
+  {
+   "name": "light",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.35,
+     -0.15,
+     -2.45
+    ],
+    [
+     -2.85,
+     1.25,
+     2.21
+    ]
+   ],
+   "at": [
+    0.2,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Light path",
+   "aliases": [
+    "light",
+    "light rays",
+    "backlight light",
+    "light beam"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "light-1",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     2.55,
+     -1.15,
+     -2.45
+    ],
+    [
+     -1.65,
+     0.25,
+     2.21
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7,
+    "phase": 0.3333333333333333
+   },
+   "parent": "light"
+  },
+  {
+   "name": "light-2",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     3.35,
+     0.05,
+     -2.45
+    ],
+    [
+     -0.85,
+     1.45,
+     2.21
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7,
+    "phase": 0.6666666666666666
+   },
+   "parent": "light"
+  }
+ ]
+}

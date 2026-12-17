@@ -1,0 +1,430 @@
+{
+ "id": "water-molecule",
+ "title": "Water molecule",
+ "aliases": [
+  "water",
+  "h2o",
+  "h2o molecule"
+ ],
+ "parts": [
+  {
+   "name": "o",
+   "shape": "sphere",
+   "size": [
+    0.95
+   ],
+   "at": [
+    0,
+    0.95,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Oxygen atom",
+   "aliases": [
+    "oxygen"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.12
+   }
+  },
+  {
+   "name": "h1",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    -1.502,
+    -1.163,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Hydrogen atoms",
+   "aliases": [
+    "hydrogen",
+    "hydrogens",
+    "hydrogen atom"
+   ],
+   "parent": "o"
+  },
+  {
+   "name": "h2",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    1.502,
+    -1.163,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "o"
+  },
+  {
+   "name": "b1",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    1.9
+   ],
+   "at": [
+    -0.751,
+    -0.582,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    52.25
+   ],
+   "material": "steel",
+   "label": "Covalent bonds",
+   "aliases": [
+    "bond",
+    "bonds",
+    "covalent bond",
+    "o-h bond"
+   ],
+   "parent": "o"
+  },
+  {
+   "name": "b2",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    1.9
+   ],
+   "at": [
+    0.751,
+    -0.582,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -52.25
+   ],
+   "material": "steel",
+   "parent": "o"
+  },
+  {
+   "name": "delta-minus",
+   "shape": "sphere",
+   "size": [
+    0.9
+   ],
+   "at": [
+    0.0,
+    0.9,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Partial negative charge",
+   "aliases": [
+    "delta minus",
+    "negative end",
+    "negative charge",
+    "slightly negative",
+    "polar"
+   ],
+   "parent": "o"
+  },
+  {
+   "name": "delta-plus",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    1.502,
+    -1.163,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Partial positive charge",
+   "aliases": [
+    "delta plus",
+    "positive end",
+    "positive charge",
+    "slightly positive"
+   ],
+   "parent": "o"
+  },
+  {
+   "name": "delta-plus-2",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    -1.502,
+    -1.163,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "o"
+  },
+  {
+   "name": "angle",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.024,
+     0.15,
+     0
+    ],
+    [
+     -0.57,
+     -0.218,
+     0
+    ],
+    [
+     0.0,
+     -0.35,
+     0
+    ],
+    [
+     0.57,
+     -0.218,
+     0
+    ],
+    [
+     1.024,
+     0.15,
+     0
+    ]
+   ],
+   "material": "steel",
+   "label": "104.5 degree angle",
+   "aliases": [
+    "bond angle",
+    "angle",
+    "bent shape",
+    "104.5"
+   ]
+  },
+  {
+   "name": "r-o",
+   "shape": "sphere",
+   "size": [
+    0.95
+   ],
+   "at": [
+    3.005,
+    -1.376,
+    0
+   ],
+   "material": "plastic-red"
+  },
+  {
+   "name": "r-h1",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    -1.502,
+    -1.163,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "r-o"
+  },
+  {
+   "name": "r-h2",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    1.502,
+    -1.163,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "r-o"
+  },
+  {
+   "name": "r-b1",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    1.9
+   ],
+   "at": [
+    -0.751,
+    -0.582,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    52.25
+   ],
+   "material": "steel",
+   "parent": "r-o"
+  },
+  {
+   "name": "r-b2",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    1.9
+   ],
+   "at": [
+    0.751,
+    -0.582,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -52.25
+   ],
+   "material": "steel",
+   "parent": "r-o"
+  },
+  {
+   "name": "l-o",
+   "shape": "sphere",
+   "size": [
+    0.95
+   ],
+   "at": [
+    -3.005,
+    -1.376,
+    0
+   ],
+   "material": "plastic-red"
+  },
+  {
+   "name": "l-h1",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    -1.502,
+    -1.163,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "l-o"
+  },
+  {
+   "name": "l-h2",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    1.502,
+    -1.163,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "l-o"
+  },
+  {
+   "name": "l-b1",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    1.9
+   ],
+   "at": [
+    -0.751,
+    -0.582,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    52.25
+   ],
+   "material": "steel",
+   "parent": "l-o"
+  },
+  {
+   "name": "l-b2",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    1.9
+   ],
+   "at": [
+    0.751,
+    -0.582,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -52.25
+   ],
+   "material": "steel",
+   "parent": "l-o"
+  },
+  {
+   "name": "hbond-r",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     1.502,
+     -0.213,
+     0
+    ],
+    [
+     3.005,
+     -1.376,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Hydrogen bonds",
+   "aliases": [
+    "hydrogen bond",
+    "h-bond",
+    "hydrogen bonding",
+    "attraction between molecules"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "hbond-l",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -1.502,
+     -0.213,
+     0
+    ],
+    [
+     -3.005,
+     -1.376,
+     0
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   }
+  }
+ ]
+}

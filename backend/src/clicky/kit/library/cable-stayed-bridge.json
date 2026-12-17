@@ -1,0 +1,613 @@
+{
+ "id": "cable-stayed-bridge",
+ "title": "Cable-stayed bridge",
+ "aliases": [
+  "cable stayed bridge",
+  "stay cable bridge"
+ ],
+ "parts": [
+  {
+   "name": "river",
+   "shape": "box",
+   "size": [
+    10.0,
+    0.2,
+    3.6
+   ],
+   "at": [
+    0,
+    -2.25,
+    0
+   ],
+   "material": "water",
+   "label": "River",
+   "aliases": [
+    "water"
+   ]
+  },
+  {
+   "name": "pier-c",
+   "shape": "box",
+   "size": [
+    1.0,
+    1.5,
+    1.9
+   ],
+   "at": [
+    0,
+    -1.7,
+    0
+   ],
+   "material": "steel",
+   "label": "Piers",
+   "aliases": [
+    "pier",
+    "foundation",
+    "supports",
+    "piles"
+   ]
+  },
+  {
+   "name": "pier--1",
+   "shape": "box",
+   "size": [
+    0.6,
+    1.5,
+    1.7
+   ],
+   "at": [
+    -4.1,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-c"
+  },
+  {
+   "name": "pier-1",
+   "shape": "box",
+   "size": [
+    0.6,
+    1.5,
+    1.7
+   ],
+   "at": [
+    4.1,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier-c"
+  },
+  {
+   "name": "deck",
+   "shape": "box",
+   "size": [
+    9.0,
+    0.14,
+    1.5
+   ],
+   "at": [
+    0,
+    -1.0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Deck",
+   "aliases": [
+    "roadway",
+    "road",
+    "bridge deck",
+    "girder",
+    "carriageway"
+   ]
+  },
+  {
+   "name": "lane-line",
+   "shape": "box",
+   "size": [
+    8.8,
+    0.02,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "deck"
+  },
+  {
+   "name": "pylon--0p55",
+   "shape": "box",
+   "size": [
+    0.3,
+    4.6,
+    0.3
+   ],
+   "at": [
+    0,
+    0.0,
+    -0.55
+   ],
+   "material": "plastic-white",
+   "label": "Pylon",
+   "aliases": [
+    "tower",
+    "mast",
+    "pylon tower",
+    "central tower"
+   ]
+  },
+  {
+   "name": "pylon-0p55",
+   "shape": "box",
+   "size": [
+    0.3,
+    4.6,
+    0.3
+   ],
+   "at": [
+    0.0,
+    0.0,
+    1.1
+   ],
+   "material": "plastic-white",
+   "parent": "pylon--0p55"
+  },
+  {
+   "name": "cross-0p9",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.16,
+    1.4
+   ],
+   "at": [
+    0.0,
+    -0.1,
+    0.55
+   ],
+   "material": "plastic-white",
+   "parent": "pylon--0p55"
+  },
+  {
+   "name": "cross-3p0",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.16,
+    1.4
+   ],
+   "at": [
+    0.0,
+    2.0,
+    0.55
+   ],
+   "material": "plastic-white",
+   "parent": "pylon--0p55"
+  },
+  {
+   "name": "stay-first",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -0.9,
+     -0.93,
+     -0.55
+    ],
+    [
+     0,
+     1.9,
+     -0.55
+    ]
+   ],
+   "material": "steel",
+   "label": "Stay cables",
+   "aliases": [
+    "stays",
+    "stay",
+    "cables",
+    "cable",
+    "stay cable",
+    "fan of cables",
+    "tension cables"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "stay--1--0p55-1",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -1.8,
+     -0.93,
+     -0.55
+    ],
+    [
+     0,
+     2.15,
+     -0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.2
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay--1--0p55-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -2.7,
+     -0.93,
+     -0.55
+    ],
+    [
+     0,
+     2.4,
+     -0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.4
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay--1--0p55-3",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -3.6,
+     -0.93,
+     -0.55
+    ],
+    [
+     0,
+     2.65,
+     -0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.6000000000000001
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay--1-0p55-0",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -0.9,
+     -0.93,
+     0.55
+    ],
+    [
+     0,
+     1.9,
+     0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay--1-0p55-1",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -1.8,
+     -0.93,
+     0.55
+    ],
+    [
+     0,
+     2.15,
+     0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.2
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay--1-0p55-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -2.7,
+     -0.93,
+     0.55
+    ],
+    [
+     0,
+     2.4,
+     0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.4
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay--1-0p55-3",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -3.6,
+     -0.93,
+     0.55
+    ],
+    [
+     0,
+     2.65,
+     0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.6000000000000001
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay-1--0p55-0",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.9,
+     -0.93,
+     -0.55
+    ],
+    [
+     0,
+     1.9,
+     -0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay-1--0p55-1",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.8,
+     -0.93,
+     -0.55
+    ],
+    [
+     0,
+     2.15,
+     -0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.2
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay-1--0p55-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     2.7,
+     -0.93,
+     -0.55
+    ],
+    [
+     0,
+     2.4,
+     -0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.4
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay-1--0p55-3",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     3.6,
+     -0.93,
+     -0.55
+    ],
+    [
+     0,
+     2.65,
+     -0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.6000000000000001
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay-1-0p55-0",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.9,
+     -0.93,
+     0.55
+    ],
+    [
+     0,
+     1.9,
+     0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay-1-0p55-1",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.8,
+     -0.93,
+     0.55
+    ],
+    [
+     0,
+     2.15,
+     0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.2
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay-1-0p55-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     2.7,
+     -0.93,
+     0.55
+    ],
+    [
+     0,
+     2.4,
+     0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.4
+   },
+   "parent": "stay-first"
+  },
+  {
+   "name": "stay-1-0p55-3",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     3.6,
+     -0.93,
+     0.55
+    ],
+    [
+     0,
+     2.65,
+     0.55
+    ]
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "flow",
+    "speed": 0.4,
+    "phase": 0.6000000000000001
+   },
+   "parent": "stay-first"
+  }
+ ]
+}

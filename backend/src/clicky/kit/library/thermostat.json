@@ -1,0 +1,860 @@
+{
+ "id": "thermostat",
+ "title": "Bimetallic thermostat",
+ "aliases": [
+  "room thermostat",
+  "heating thermostat",
+  "bimetallic thermostat",
+  "wall thermostat",
+  "mechanical thermostat"
+ ],
+ "parts": [
+  {
+   "name": "base",
+   "shape": "cylinder",
+   "size": [
+    2.35,
+    0.3
+   ],
+   "at": [
+    0.0,
+    1.0,
+    -0.35
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Base plate",
+   "aliases": [
+    "base",
+    "sub-base",
+    "wall plate"
+   ]
+  },
+  {
+   "name": "dial",
+   "shape": "torus",
+   "size": [
+    2.2,
+    0.16
+   ],
+   "at": [
+    0.0,
+    1.0,
+    -0.12
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Temperature dial",
+   "aliases": [
+    "dial",
+    "setting dial",
+    "temperature setting",
+    "knob",
+    "scale"
+   ]
+  },
+  {
+   "name": "pointer",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.4,
+    0.06
+   ],
+   "at": [
+    -0.55,
+    0.05,
+    -2.1
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    15.0
+   ],
+   "material": "plastic-red",
+   "parent": "dial"
+  },
+  {
+   "name": "coil",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     0.15,
+     0
+    ],
+    [
+     -0.092,
+     0.142,
+     0
+    ],
+    [
+     -0.173,
+     0.077,
+     0
+    ],
+    [
+     -0.206,
+     -0.033,
+     0
+    ],
+    [
+     -0.17,
+     -0.153,
+     0
+    ],
+    [
+     -0.064,
+     -0.24,
+     0
+    ],
+    [
+     0.083,
+     -0.255,
+     0
+    ],
+    [
+     0.224,
+     -0.181,
+     0
+    ],
+    [
+     0.306,
+     -0.032,
+     0
+    ],
+    [
+     0.291,
+     0.148,
+     0
+    ],
+    [
+     0.173,
+     0.3,
+     0
+    ],
+    [
+     -0.019,
+     0.366,
+     0
+    ],
+    [
+     -0.227,
+     0.312,
+     0
+    ],
+    [
+     -0.379,
+     0.145,
+     0
+    ],
+    [
+     -0.416,
+     -0.088,
+     0
+    ],
+    [
+     -0.315,
+     -0.315,
+     0
+    ],
+    [
+     -0.097,
+     -0.455,
+     0
+    ],
+    [
+     0.174,
+     -0.452,
+     0
+    ],
+    [
+     0.408,
+     -0.296,
+     0
+    ],
+    [
+     0.523,
+     -0.027,
+     0
+    ],
+    [
+     0.471,
+     0.272,
+     0
+    ],
+    [
+     0.256,
+     0.502,
+     0
+    ],
+    [
+     -0.061,
+     0.579,
+     0
+    ],
+    [
+     -0.379,
+     0.468,
+     0
+    ],
+    [
+     -0.592,
+     0.192,
+     0
+    ],
+    [
+     -0.62,
+     -0.166,
+     0
+    ],
+    [
+     -0.443,
+     -0.491,
+     0
+    ],
+    [
+     -0.107,
+     -0.673,
+     0
+    ],
+    [
+     0.285,
+     -0.64,
+     0
+    ],
+    [
+     0.604,
+     -0.392,
+     0
+    ],
+    [
+     0.74,
+     0.0,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    1.0,
+    0.05
+   ],
+   "material": "brass",
+   "label": "Bimetallic coil",
+   "aliases": [
+    "bimetallic strip",
+    "bimetal coil",
+    "coil",
+    "bimetal",
+    "spiral"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.25,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "coil-steel",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     0.22,
+     0
+    ],
+    [
+     -0.131,
+     0.201,
+     0
+    ],
+    [
+     -0.237,
+     0.105,
+     0
+    ],
+    [
+     -0.276,
+     -0.044,
+     0
+    ],
+    [
+     -0.222,
+     -0.2,
+     0
+    ],
+    [
+     -0.082,
+     -0.307,
+     0
+    ],
+    [
+     0.104,
+     -0.321,
+     0
+    ],
+    [
+     0.278,
+     -0.225,
+     0
+    ],
+    [
+     0.375,
+     -0.039,
+     0
+    ],
+    [
+     0.354,
+     0.18,
+     0
+    ],
+    [
+     0.208,
+     0.361,
+     0
+    ],
+    [
+     -0.023,
+     0.436,
+     0
+    ],
+    [
+     -0.268,
+     0.369,
+     0
+    ],
+    [
+     -0.444,
+     0.17,
+     0
+    ],
+    [
+     -0.485,
+     -0.103,
+     0
+    ],
+    [
+     -0.364,
+     -0.364,
+     0
+    ],
+    [
+     -0.111,
+     -0.523,
+     0
+    ],
+    [
+     0.199,
+     -0.518,
+     0
+    ],
+    [
+     0.464,
+     -0.337,
+     0
+    ],
+    [
+     0.593,
+     -0.031,
+     0
+    ],
+    [
+     0.531,
+     0.307,
+     0
+    ],
+    [
+     0.287,
+     0.564,
+     0
+    ],
+    [
+     -0.068,
+     0.649,
+     0
+    ],
+    [
+     -0.423,
+     0.523,
+     0
+    ],
+    [
+     -0.658,
+     0.214,
+     0
+    ],
+    [
+     -0.687,
+     -0.184,
+     0
+    ],
+    [
+     -0.489,
+     -0.543,
+     0
+    ],
+    [
+     -0.117,
+     -0.742,
+     0
+    ],
+    [
+     0.313,
+     -0.704,
+     0
+    ],
+    [
+     0.663,
+     -0.43,
+     0
+    ],
+    [
+     0.81,
+     0.0,
+     0
+    ]
+   ],
+   "material": "steel",
+   "parent": "coil"
+  },
+  {
+   "name": "shaft",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.35
+   ],
+   "at": [
+    0.0,
+    0.12,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "dial"
+  },
+  {
+   "name": "contact-arm",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.08,
+    0.06
+   ],
+   "at": [
+    1.03,
+    1.0,
+    0.08
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "moving-contact",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    1.33,
+    1.0,
+    0.08
+   ],
+   "material": "steel",
+   "label": "Moving contact",
+   "aliases": [
+    "contacts",
+    "switch contacts",
+    "contact"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "fixed-contact",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    0.3
+   ],
+   "at": [
+    1.57,
+    1.0,
+    0.08
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "copper",
+   "label": "Fixed contact",
+   "aliases": [
+    "adjustable contact",
+    "stationary contact"
+   ]
+  },
+  {
+   "name": "contact-post",
+   "shape": "box",
+   "size": [
+    0.18,
+    0.4,
+    0.18
+   ],
+   "at": [
+    0.0,
+    -0.22,
+    -0.08
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "fixed-contact"
+  },
+  {
+   "name": "terminals",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.32,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    -0.05
+   ],
+   "material": "plastic-black",
+   "label": "Terminals",
+   "aliases": [
+    "terminal block",
+    "screw terminals",
+    "connections"
+   ]
+  },
+  {
+   "name": "screw-0",
+   "shape": "cylinder",
+   "size": [
+    0.11,
+    0.08
+   ],
+   "at": [
+    -0.4,
+    0.0,
+    0.18
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "terminals"
+  },
+  {
+   "name": "screw-1",
+   "shape": "cylinder",
+   "size": [
+    0.11,
+    0.08
+   ],
+   "at": [
+    0.4,
+    0.0,
+    0.18
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "terminals"
+  },
+  {
+   "name": "inner-wires",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.79,
+     0.8,
+     0.1
+    ],
+    [
+     1.71,
+     0.1,
+     0.1
+    ],
+    [
+     0.4,
+     -0.3,
+     0.15
+    ]
+   ],
+   "at": [
+    0.0,
+    0.35,
+    0.05
+   ],
+   "material": "copper",
+   "parent": "terminals"
+  },
+  {
+   "name": "inner-wire-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.0,
+     1.0,
+     0.12
+    ],
+    [
+     -0.25,
+     0.4,
+     0.15
+    ],
+    [
+     -0.4,
+     -0.3,
+     0.15
+    ]
+   ],
+   "at": [
+    0.0,
+    0.35,
+    0.05
+   ],
+   "material": "copper",
+   "parent": "terminals"
+  },
+  {
+   "name": "wires",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -3.4,
+     -1.0,
+     0.0
+    ],
+    [
+     -2.6,
+     -1.0,
+     0.0
+    ],
+    [
+     -0.4,
+     -0.45,
+     0.1
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Wires",
+   "aliases": [
+    "wire",
+    "wiring",
+    "power supply",
+    "mains",
+    "current"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "wire-heater",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     0.4,
+     -0.45,
+     0.1
+    ],
+    [
+     1.0,
+     -1.1,
+     0.0
+    ],
+    [
+     1.0,
+     -1.85,
+     0.0
+    ]
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "wires"
+  },
+  {
+   "name": "heater",
+   "shape": "box",
+   "size": [
+    3.6,
+    1.2,
+    0.6
+   ],
+   "at": [
+    0.4,
+    -2.55,
+    -0.2
+   ],
+   "material": "steel",
+   "label": "Heater",
+   "aliases": [
+    "radiator",
+    "heater connection",
+    "furnace",
+    "boiler",
+    "heating"
+   ]
+  },
+  {
+   "name": "element",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.2,
+     -2.55,
+     0.15
+    ],
+    [
+     -1.0,
+     -2.2,
+     0.15
+    ],
+    [
+     -0.8,
+     -2.9,
+     0.15
+    ],
+    [
+     -0.6,
+     -2.2,
+     0.15
+    ],
+    [
+     -0.4,
+     -2.9,
+     0.15
+    ],
+    [
+     -0.2,
+     -2.2,
+     0.15
+    ],
+    [
+     0.0,
+     -2.9,
+     0.15
+    ],
+    [
+     0.2,
+     -2.2,
+     0.15
+    ],
+    [
+     0.4,
+     -2.9,
+     0.15
+    ],
+    [
+     0.6,
+     -2.2,
+     0.15
+    ],
+    [
+     0.8,
+     -2.9,
+     0.15
+    ],
+    [
+     1.0,
+     -2.2,
+     0.15
+    ],
+    [
+     1.2,
+     -2.9,
+     0.15
+    ],
+    [
+     1.4,
+     -2.2,
+     0.15
+    ],
+    [
+     1.6,
+     -2.9,
+     0.15
+    ],
+    [
+     1.8,
+     -2.2,
+     0.15
+    ],
+    [
+     2.0,
+     -2.55,
+     0.15
+    ]
+   ],
+   "at": [
+    -0.4,
+    2.55,
+    0.2
+   ],
+   "material": "glow-orange",
+   "label": "Heating element",
+   "aliases": [
+    "element",
+    "heating coil"
+   ],
+   "parent": "heater"
+  }
+ ]
+}

@@ -25,7 +25,7 @@ jobs:
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync pytest -q
       - run: uv run --no-sync python -m clicky.protocol.export --check
-      - run: uv lock --check --directory automation-worker
+      - run: uv run --no-sync python -m clicky.kit.export --check
 
   extension:
     runs-on: ubuntu-latest
@@ -49,6 +49,7 @@ jobs:
         working-directory: extension
         run: |
           npm run gen:protocol:check
+          npm run gen:catalog:check
           npm run check
           npm run test
           npm run build

@@ -1,0 +1,636 @@
+{
+ "id": "space-station",
+ "title": "International Space Station",
+ "aliases": [
+  "iss",
+  "international space station",
+  "orbital station",
+  "orbiting laboratory"
+ ],
+ "parts": [
+  {
+   "name": "truss",
+   "shape": "box",
+   "size": [
+    8.0,
+    0.28,
+    0.28
+   ],
+   "rotate": [
+    14.0,
+    -28.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Integrated truss",
+   "aliases": [
+    "truss",
+    "backbone",
+    "main truss",
+    "girder"
+   ]
+  },
+  {
+   "name": "truss-mount",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -0.2,
+    0.6
+   ],
+   "material": "steel",
+   "parent": "truss"
+  },
+  {
+   "name": "joint-port",
+   "shape": "cylinder",
+   "size": [
+    0.21,
+    0.2
+   ],
+   "at": [
+    -2.252,
+    0.29,
+    -1.162
+   ],
+   "rotate": [
+    14.0,
+    -28.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "array-port-30-up",
+   "shape": "box",
+   "size": [
+    0.62,
+    2.9,
+    0.03
+   ],
+   "at": [
+    1.68,
+    0.45,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "brass",
+   "label": "Port solar arrays",
+   "aliases": [
+    "solar arrays",
+    "solar panels",
+    "solar wings",
+    "solar cells"
+   ],
+   "parent": "joint-port"
+  },
+  {
+   "name": "array-port-30-down",
+   "shape": "box",
+   "size": [
+    0.62,
+    2.9,
+    0.03
+   ],
+   "at": [
+    0.0,
+    -3.36,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "array-port-30-up"
+  },
+  {
+   "name": "array-port-372-up",
+   "shape": "box",
+   "size": [
+    0.62,
+    2.9,
+    0.03
+   ],
+   "at": [
+    -0.72,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "array-port-30-up"
+  },
+  {
+   "name": "array-port-372-down",
+   "shape": "box",
+   "size": [
+    0.62,
+    2.9,
+    0.03
+   ],
+   "at": [
+    -0.72,
+    -3.36,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "array-port-30-up"
+  },
+  {
+   "name": "joint-starboard",
+   "shape": "cylinder",
+   "size": [
+    0.21,
+    0.2
+   ],
+   "at": [
+    2.252,
+    -0.29,
+    1.162
+   ],
+   "rotate": [
+    14.0,
+    -28.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "label": "Rotary joint",
+   "aliases": [
+    "alpha joint",
+    "sarj",
+    "solar alpha rotary joint",
+    "gimbal"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "array-starboard-30-up",
+   "shape": "box",
+   "size": [
+    0.62,
+    2.9,
+    0.03
+   ],
+   "at": [
+    1.68,
+    -0.45,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "brass",
+   "label": "Starboard solar arrays",
+   "aliases": [
+    "solar arrays",
+    "solar panels",
+    "solar wings",
+    "solar cells"
+   ],
+   "parent": "joint-starboard"
+  },
+  {
+   "name": "array-starboard-30-down",
+   "shape": "box",
+   "size": [
+    0.62,
+    2.9,
+    0.03
+   ],
+   "at": [
+    0.0,
+    -3.36,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "array-starboard-30-up"
+  },
+  {
+   "name": "array-starboard-372-up",
+   "shape": "box",
+   "size": [
+    0.62,
+    2.9,
+    0.03
+   ],
+   "at": [
+    0.72,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "array-starboard-30-up"
+  },
+  {
+   "name": "array-starboard-372-down",
+   "shape": "box",
+   "size": [
+    0.62,
+    2.9,
+    0.03
+   ],
+   "at": [
+    0.72,
+    -3.36,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "array-starboard-30-up"
+  },
+  {
+   "name": "radiators",
+   "shape": "box",
+   "size": [
+    0.78,
+    0.03,
+    2.1
+   ],
+   "at": [
+    1.932,
+    0.08,
+    -0.322
+   ],
+   "rotate": [
+    14.0,
+    -28.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Radiators",
+   "aliases": [
+    "radiator",
+    "cooling panels",
+    "heat radiators"
+   ]
+  },
+  {
+   "name": "radiator-2",
+   "shape": "box",
+   "size": [
+    0.78,
+    0.03,
+    2.1
+   ],
+   "at": [
+    -3.1,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "radiators"
+  },
+  {
+   "name": "unity",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.75
+   ],
+   "at": [
+    0.0,
+    -0.534,
+    -0.133
+   ],
+   "rotate": [
+    104.0,
+    0.0,
+    28.0
+   ],
+   "material": "plastic-white",
+   "label": "Unity node",
+   "aliases": [
+    "unity",
+    "node 1"
+   ]
+  },
+  {
+   "name": "destiny",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    1.3
+   ],
+   "at": [
+    -0.493,
+    -0.758,
+    0.766
+   ],
+   "rotate": [
+    104.0,
+    0.0,
+    28.0
+   ],
+   "material": "plastic-white",
+   "label": "Destiny lab",
+   "aliases": [
+    "destiny",
+    "us lab",
+    "laboratory",
+    "lab module"
+   ]
+  },
+  {
+   "name": "harmony",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.75
+   ],
+   "at": [
+    -0.986,
+    -0.982,
+    1.666
+   ],
+   "rotate": [
+    104.0,
+    0.0,
+    28.0
+   ],
+   "material": "plastic-white",
+   "label": "Harmony node",
+   "aliases": [
+    "harmony",
+    "node 2"
+   ]
+  },
+  {
+   "name": "kibo",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    1.15
+   ],
+   "at": [
+    -0.209,
+    -1.082,
+    2.067
+   ],
+   "rotate": [
+    14.0,
+    -28.0,
+    90.0
+   ],
+   "material": "plastic-white",
+   "label": "Kibo",
+   "aliases": [
+    "japanese module",
+    "jem"
+   ]
+  },
+  {
+   "name": "columbus",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.8
+   ],
+   "at": [
+    -1.604,
+    -0.903,
+    1.347
+   ],
+   "rotate": [
+    14.0,
+    -28.0,
+    90.0
+   ],
+   "material": "plastic-white",
+   "label": "Columbus",
+   "aliases": [
+    "european lab",
+    "esa module"
+   ]
+  },
+  {
+   "name": "zarya",
+   "shape": "cylinder",
+   "size": [
+    0.28,
+    1.2
+   ],
+   "at": [
+    0.455,
+    -0.326,
+    -0.964
+   ],
+   "rotate": [
+    104.0,
+    0.0,
+    28.0
+   ],
+   "material": "plastic-white",
+   "label": "Zarya",
+   "aliases": [
+    "functional cargo block",
+    "fgb"
+   ]
+  },
+  {
+   "name": "zvezda",
+   "shape": "cylinder",
+   "size": [
+    0.28,
+    1.3
+   ],
+   "at": [
+    1.047,
+    -0.057,
+    -2.044
+   ],
+   "rotate": [
+    104.0,
+    0.0,
+    28.0
+   ],
+   "material": "plastic-white",
+   "label": "Zvezda",
+   "aliases": [
+    "service module",
+    "russian module",
+    "living quarters"
+   ]
+  },
+  {
+   "name": "zvezda-array-0",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.03,
+    0.42
+   ],
+   "at": [
+    1.08,
+    -0.12,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "zvezda"
+  },
+  {
+   "name": "zvezda-array-1",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.03,
+    0.42
+   ],
+   "at": [
+    -1.08,
+    -0.12,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "zvezda"
+  },
+  {
+   "name": "docking-ports",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.3
+   ],
+   "at": [
+    -1.221,
+    -1.089,
+    2.094
+   ],
+   "rotate": [
+    104.0,
+    0.0,
+    28.0
+   ],
+   "material": "brass",
+   "label": "Docking ports",
+   "aliases": [
+    "docking port",
+    "docking adapter",
+    "hatch",
+    "airlock port",
+    "berthing port"
+   ]
+  },
+  {
+   "name": "aft-port",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.22
+   ],
+   "at": [
+    0.0,
+    -5.58,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "docking-ports"
+  },
+  {
+   "name": "robotic-arm",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     1.0,
+     0.16,
+     0.3
+    ],
+    [
+     1.25,
+     1.35,
+     1.2
+    ]
+   ],
+   "rotate": [
+    14.0,
+    -28.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Robotic arm",
+   "aliases": [
+    "canadarm",
+    "canadarm2",
+    "arm",
+    "crane"
+   ]
+  },
+  {
+   "name": "arm-elbow",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    1.25,
+    1.35,
+    1.2
+   ],
+   "material": "dark-steel",
+   "parent": "robotic-arm"
+  },
+  {
+   "name": "arm-forearm",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     1.25,
+     1.35,
+     1.2
+    ],
+    [
+     1.35,
+     0.55,
+     2.25
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "robotic-arm"
+  },
+  {
+   "name": "arm-hand",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.22
+   ],
+   "at": [
+    1.35,
+    0.45,
+    2.25
+   ],
+   "material": "dark-steel",
+   "parent": "robotic-arm"
+  }
+ ]
+}

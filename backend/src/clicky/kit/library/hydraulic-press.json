@@ -1,0 +1,396 @@
+{
+ "id": "hydraulic-press",
+ "title": "Hydraulic press",
+ "aliases": [
+  "hydraulic system",
+  "hydraulic jack principle",
+  "pascal's principle",
+  "hydraulics",
+  "hydraulic lift"
+ ],
+ "parts": [
+  {
+   "name": "base",
+   "shape": "box",
+   "size": [
+    8.2,
+    0.3,
+    2.6
+   ],
+   "at": [
+    0.2,
+    -2.75,
+    0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "small-cylinder",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    3.0
+   ],
+   "at": [
+    -2.8,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Small cylinder",
+   "aliases": [
+    "narrow cylinder",
+    "input cylinder",
+    "pump cylinder",
+    "master cylinder",
+    "small tube"
+   ]
+  },
+  {
+   "name": "large-cylinder",
+   "shape": "cylinder",
+   "size": [
+    1.3,
+    3.0
+   ],
+   "at": [
+    1.8,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Large cylinder",
+   "aliases": [
+    "wide cylinder",
+    "output cylinder",
+    "slave cylinder",
+    "big cylinder",
+    "ram cylinder"
+   ]
+  },
+  {
+   "name": "fluid-small",
+   "shape": "cylinder",
+   "size": [
+    0.46,
+    1.9
+   ],
+   "at": [
+    -2.8,
+    -0.55,
+    0
+   ],
+   "material": "water",
+   "label": "Hydraulic fluid",
+   "aliases": [
+    "fluid",
+    "oil",
+    "liquid",
+    "hydraulic oil",
+    "water"
+   ]
+  },
+  {
+   "name": "fluid-large",
+   "shape": "cylinder",
+   "size": [
+    1.196,
+    1.9
+   ],
+   "at": [
+    4.6,
+    0.0,
+    0.0
+   ],
+   "material": "water",
+   "parent": "fluid-small"
+  },
+  {
+   "name": "pipe",
+   "shape": "tube",
+   "size": [
+    0.3
+   ],
+   "points": [
+    [
+     -2.8,
+     -1.3,
+     0
+    ],
+    [
+     -2.8,
+     -2.1,
+     0
+    ],
+    [
+     1.8,
+     -2.1,
+     0
+    ],
+    [
+     1.8,
+     -1.3,
+     0
+    ]
+   ],
+   "material": "water",
+   "label": "Connecting pipe",
+   "aliases": [
+    "pipe",
+    "tube",
+    "channel",
+    "connecting tube",
+    "hose"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "small-piston",
+   "shape": "cylinder",
+   "size": [
+    0.475,
+    0.4
+   ],
+   "at": [
+    -2.8,
+    0.55,
+    0
+   ],
+   "material": "steel",
+   "label": "Small piston",
+   "aliases": [
+    "input piston",
+    "pump piston",
+    "plunger"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 0.4
+   }
+  },
+  {
+   "name": "small-rod",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    1.6
+   ],
+   "at": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "small-piston"
+  },
+  {
+   "name": "small-head",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.2,
+    0.9
+   ],
+   "at": [
+    0.0,
+    1.85,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "small-piston"
+  },
+  {
+   "name": "force-in",
+   "shape": "arrow",
+   "size": [
+    1.3
+   ],
+   "at": [
+    0.0,
+    2.75,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Small force",
+   "aliases": [
+    "input force",
+    "force",
+    "push",
+    "effort",
+    "applied force"
+   ],
+   "parent": "small-piston"
+  },
+  {
+   "name": "large-piston",
+   "shape": "cylinder",
+   "size": [
+    1.235,
+    0.4
+   ],
+   "at": [
+    1.8,
+    0.55,
+    0
+   ],
+   "material": "steel",
+   "label": "Large piston",
+   "aliases": [
+    "output piston",
+    "ram",
+    "main piston"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 0.1,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "large-rod",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    1.0
+   ],
+   "at": [
+    0.0,
+    0.7,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "large-piston"
+  },
+  {
+   "name": "platen",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.3,
+    1.8
+   ],
+   "at": [
+    0.0,
+    1.35,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Platen",
+   "aliases": [
+    "table",
+    "plate",
+    "press plate"
+   ],
+   "parent": "large-piston"
+  },
+  {
+   "name": "object",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.7,
+    1.0
+   ],
+   "at": [
+    0.0,
+    1.85,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Load",
+   "aliases": [
+    "work piece",
+    "workpiece",
+    "object",
+    "object being pressed",
+    "crushed object"
+   ],
+   "parent": "large-piston"
+  },
+  {
+   "name": "force-out",
+   "shape": "arrow",
+   "size": [
+    1.8
+   ],
+   "at": [
+    2.1,
+    0.85,
+    0.0
+   ],
+   "material": "plastic-green",
+   "label": "Large force",
+   "aliases": [
+    "output force",
+    "big force",
+    "lifting force"
+   ],
+   "parent": "large-piston"
+  },
+  {
+   "name": "post-l",
+   "shape": "box",
+   "size": [
+    0.3,
+    3.3,
+    0.5
+   ],
+   "at": [
+    0.3,
+    1.4,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Frame",
+   "aliases": [
+    "press frame",
+    "arch",
+    "yoke"
+   ]
+  },
+  {
+   "name": "post-r",
+   "shape": "box",
+   "size": [
+    0.3,
+    3.3,
+    0.5
+   ],
+   "at": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "post-l"
+  },
+  {
+   "name": "top-bar",
+   "shape": "box",
+   "size": [
+    3.3,
+    0.4,
+    0.5
+   ],
+   "at": [
+    1.5,
+    1.75,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "post-l"
+  }
+ ]
+}

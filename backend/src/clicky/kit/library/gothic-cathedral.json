@@ -1,0 +1,1031 @@
+{
+ "id": "gothic-cathedral",
+ "title": "Gothic cathedral",
+ "aliases": [
+  "cathedral",
+  "notre dame",
+  "medieval cathedral",
+  "gothic church"
+ ],
+ "parts": [
+  {
+   "name": "plinth",
+   "shape": "box",
+   "size": [
+    5.4,
+    0.15,
+    7.4
+   ],
+   "at": [
+    0,
+    -3.075,
+    0.1
+   ],
+   "material": "dark-steel",
+   "label": "Floor plan",
+   "aliases": [
+    "plinth",
+    "ground",
+    "foundation",
+    "floor"
+   ]
+  },
+  {
+   "name": "nave-wall--1",
+   "shape": "box",
+   "size": [
+    0.12,
+    2.7,
+    6.2
+   ],
+   "at": [
+    -1.3,
+    -1.65,
+    0
+   ],
+   "material": "glass",
+   "label": "Nave",
+   "aliases": [
+    "nave walls",
+    "main hall",
+    "central aisle",
+    "clerestory",
+    "walls"
+   ]
+  },
+  {
+   "name": "nave-wall-1",
+   "shape": "box",
+   "size": [
+    0.12,
+    2.7,
+    6.2
+   ],
+   "at": [
+    2.6,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "nave-wall--1"
+  },
+  {
+   "name": "roof--1",
+   "shape": "box",
+   "size": [
+    1.95,
+    0.05,
+    6.2
+   ],
+   "at": [
+    -0.7,
+    0.38,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    42.879
+   ],
+   "material": "glass",
+   "label": "Roof",
+   "aliases": [
+    "nave roof",
+    "roof panels",
+    "slate roof",
+    "pitched roof"
+   ]
+  },
+  {
+   "name": "roof-1",
+   "shape": "box",
+   "size": [
+    1.95,
+    0.05,
+    6.2
+   ],
+   "at": [
+    1.026,
+    -0.953,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -85.758
+   ],
+   "material": "glass",
+   "parent": "roof--1"
+  },
+  {
+   "name": "ridge",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.12,
+    6.2
+   ],
+   "at": [
+    0.969,
+    0.015,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -42.879
+   ],
+   "material": "dark-steel",
+   "parent": "roof--1"
+  },
+  {
+   "name": "rib-0",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.2,
+     -0.3,
+     -2.4
+    ],
+    [
+     -1.2,
+     -0.3,
+     -2.4
+    ],
+    [
+     -1.118,
+     -0.02,
+     -2.4
+    ],
+    [
+     -0.878,
+     0.24,
+     -2.4
+    ],
+    [
+     -0.497,
+     0.464,
+     -2.4
+    ],
+    [
+     0.0,
+     0.635,
+     -2.4
+    ],
+    [
+     0.497,
+     0.464,
+     -2.4
+    ],
+    [
+     0.878,
+     0.24,
+     -2.4
+    ],
+    [
+     1.118,
+     -0.02,
+     -2.4
+    ],
+    [
+     1.2,
+     -0.3,
+     -2.4
+    ],
+    [
+     1.2,
+     -0.3,
+     -2.4
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Ribbed vault",
+   "aliases": [
+    "vault",
+    "ribs",
+    "rib vault",
+    "rib",
+    "vaulting",
+    "ceiling",
+    "groin vault",
+    "vaulted ceiling"
+   ]
+  },
+  {
+   "name": "rib-1",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.2,
+     -0.3,
+     -0.8
+    ],
+    [
+     -1.2,
+     -0.3,
+     -0.8
+    ],
+    [
+     -1.118,
+     -0.02,
+     -0.8
+    ],
+    [
+     -0.878,
+     0.24,
+     -0.8
+    ],
+    [
+     -0.497,
+     0.464,
+     -0.8
+    ],
+    [
+     0.0,
+     0.635,
+     -0.8
+    ],
+    [
+     0.497,
+     0.464,
+     -0.8
+    ],
+    [
+     0.878,
+     0.24,
+     -0.8
+    ],
+    [
+     1.118,
+     -0.02,
+     -0.8
+    ],
+    [
+     1.2,
+     -0.3,
+     -0.8
+    ],
+    [
+     1.2,
+     -0.3,
+     -0.8
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "rib-0"
+  },
+  {
+   "name": "rib-2",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.2,
+     -0.3,
+     0.8
+    ],
+    [
+     -1.2,
+     -0.3,
+     0.8
+    ],
+    [
+     -1.118,
+     -0.02,
+     0.8
+    ],
+    [
+     -0.878,
+     0.24,
+     0.8
+    ],
+    [
+     -0.497,
+     0.464,
+     0.8
+    ],
+    [
+     0.0,
+     0.635,
+     0.8
+    ],
+    [
+     0.497,
+     0.464,
+     0.8
+    ],
+    [
+     0.878,
+     0.24,
+     0.8
+    ],
+    [
+     1.118,
+     -0.02,
+     0.8
+    ],
+    [
+     1.2,
+     -0.3,
+     0.8
+    ],
+    [
+     1.2,
+     -0.3,
+     0.8
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "rib-0"
+  },
+  {
+   "name": "rib-3",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.2,
+     -0.3,
+     2.4
+    ],
+    [
+     -1.2,
+     -0.3,
+     2.4
+    ],
+    [
+     -1.118,
+     -0.02,
+     2.4
+    ],
+    [
+     -0.878,
+     0.24,
+     2.4
+    ],
+    [
+     -0.497,
+     0.464,
+     2.4
+    ],
+    [
+     0.0,
+     0.635,
+     2.4
+    ],
+    [
+     0.497,
+     0.464,
+     2.4
+    ],
+    [
+     0.878,
+     0.24,
+     2.4
+    ],
+    [
+     1.118,
+     -0.02,
+     2.4
+    ],
+    [
+     1.2,
+     -0.3,
+     2.4
+    ],
+    [
+     1.2,
+     -0.3,
+     2.4
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "rib-0"
+  },
+  {
+   "name": "rib-ridge",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     0,
+     0.69,
+     -3.0
+    ],
+    [
+     0,
+     0.69,
+     0
+    ],
+    [
+     0,
+     0.69,
+     3.0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "rib-0"
+  },
+  {
+   "name": "facade",
+   "shape": "box",
+   "size": [
+    2.7,
+    3.7,
+    0.25
+   ],
+   "at": [
+    0,
+    -1.15,
+    3.15
+   ],
+   "material": "steel",
+   "label": "West front",
+   "aliases": [
+    "facade",
+    "front",
+    "west facade",
+    "front wall",
+    "frontage",
+    "main entrance"
+   ]
+  },
+  {
+   "name": "portal-door",
+   "shape": "box",
+   "size": [
+    0.85,
+    1.15,
+    0.03
+   ],
+   "at": [
+    0.0,
+    -1.25,
+    0.14
+   ],
+   "material": "plastic-black",
+   "parent": "facade"
+  },
+  {
+   "name": "portal-arch",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -0.5,
+     -1.9,
+     3.31
+    ],
+    [
+     -0.5,
+     -1.9,
+     3.31
+    ],
+    [
+     -0.466,
+     -1.667,
+     3.31
+    ],
+    [
+     -0.366,
+     -1.45,
+     3.31
+    ],
+    [
+     -0.207,
+     -1.264,
+     3.31
+    ],
+    [
+     0.0,
+     -1.121,
+     3.31
+    ],
+    [
+     0.207,
+     -1.264,
+     3.31
+    ],
+    [
+     0.366,
+     -1.45,
+     3.31
+    ],
+    [
+     0.466,
+     -1.667,
+     3.31
+    ],
+    [
+     0.5,
+     -1.9,
+     3.31
+    ],
+    [
+     0.5,
+     -1.9,
+     3.31
+    ]
+   ],
+   "material": "steel",
+   "label": "Pointed arch",
+   "aliases": [
+    "pointed arches",
+    "gothic arch",
+    "arch",
+    "arches",
+    "portal",
+    "ogive"
+   ]
+  },
+  {
+   "name": "rose-ring",
+   "shape": "torus",
+   "size": [
+    0.62,
+    0.07
+   ],
+   "at": [
+    0,
+    -0.4,
+    3.3
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Rose window",
+   "aliases": [
+    "round window",
+    "stained glass",
+    "stained glass window",
+    "circular window",
+    "window"
+   ]
+  },
+  {
+   "name": "rose-glass",
+   "shape": "disc",
+   "size": [
+    0.62
+   ],
+   "at": [
+    0.0,
+    -0.01,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "rose-ring"
+  },
+  {
+   "name": "rose-spoke-0",
+   "shape": "box",
+   "size": [
+    1.24,
+    0.05,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.01,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "rose-ring"
+  },
+  {
+   "name": "rose-spoke-1",
+   "shape": "box",
+   "size": [
+    1.24,
+    0.05,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.01,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    60.0
+   ],
+   "material": "steel",
+   "parent": "rose-ring"
+  },
+  {
+   "name": "rose-spoke-2",
+   "shape": "box",
+   "size": [
+    1.24,
+    0.05,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.01,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    120.0
+   ],
+   "material": "steel",
+   "parent": "rose-ring"
+  },
+  {
+   "name": "tower--1",
+   "shape": "box",
+   "size": [
+    0.9,
+    4.6,
+    0.9
+   ],
+   "at": [
+    -1.55,
+    -0.7,
+    3.15
+   ],
+   "material": "steel",
+   "label": "Towers",
+   "aliases": [
+    "tower",
+    "bell tower",
+    "twin towers",
+    "west towers"
+   ]
+  },
+  {
+   "name": "spire--1",
+   "shape": "cone",
+   "size": [
+    0.6,
+    1.9
+   ],
+   "at": [
+    -1.55,
+    2.55,
+    3.15
+   ],
+   "material": "plastic-blue",
+   "label": "Spires",
+   "aliases": [
+    "spire",
+    "steeple",
+    "steeples",
+    "pinnacle",
+    "pinnacles"
+   ]
+  },
+  {
+   "name": "tower-1",
+   "shape": "box",
+   "size": [
+    0.9,
+    4.6,
+    0.9
+   ],
+   "at": [
+    3.1,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "tower--1"
+  },
+  {
+   "name": "spire-1",
+   "shape": "cone",
+   "size": [
+    0.6,
+    1.9
+   ],
+   "at": [
+    3.1,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "spire--1"
+  },
+  {
+   "name": "pier--1-0",
+   "shape": "box",
+   "size": [
+    0.38,
+    2.4,
+    0.42
+   ],
+   "at": [
+    -2.35,
+    -1.8,
+    -2.4
+   ],
+   "material": "steel",
+   "label": "Buttress piers",
+   "aliases": [
+    "buttress",
+    "buttresses",
+    "piers",
+    "pier",
+    "pillars"
+   ]
+  },
+  {
+   "name": "flyer--1-0",
+   "shape": "tube",
+   "size": [
+    0.16
+   ],
+   "points": [
+    [
+     -2.25,
+     -0.8,
+     -2.4
+    ],
+    [
+     -1.9,
+     -0.45,
+     -2.4
+    ],
+    [
+     -1.55,
+     -0.22,
+     -2.4
+    ],
+    [
+     -1.33,
+     -0.2,
+     -2.4
+    ]
+   ],
+   "material": "steel",
+   "label": "Flying buttresses",
+   "aliases": [
+    "flying buttress",
+    "flyers",
+    "buttress arch",
+    "external support",
+    "supports"
+   ]
+  },
+  {
+   "name": "pier--1-1",
+   "shape": "box",
+   "size": [
+    0.38,
+    2.4,
+    0.42
+   ],
+   "at": [
+    0.0,
+    0.0,
+    1.6
+   ],
+   "material": "steel",
+   "parent": "pier--1-0"
+  },
+  {
+   "name": "flyer--1-1",
+   "shape": "tube",
+   "size": [
+    0.16
+   ],
+   "points": [
+    [
+     -2.25,
+     -0.8,
+     -0.8
+    ],
+    [
+     -1.9,
+     -0.45,
+     -0.8
+    ],
+    [
+     -1.55,
+     -0.22,
+     -0.8
+    ],
+    [
+     -1.33,
+     -0.2,
+     -0.8
+    ]
+   ],
+   "material": "steel",
+   "parent": "flyer--1-0"
+  },
+  {
+   "name": "pier--1-2",
+   "shape": "box",
+   "size": [
+    0.38,
+    2.4,
+    0.42
+   ],
+   "at": [
+    0.0,
+    0.0,
+    3.2
+   ],
+   "material": "steel",
+   "parent": "pier--1-0"
+  },
+  {
+   "name": "flyer--1-2",
+   "shape": "tube",
+   "size": [
+    0.16
+   ],
+   "points": [
+    [
+     -2.25,
+     -0.8,
+     0.8
+    ],
+    [
+     -1.9,
+     -0.45,
+     0.8
+    ],
+    [
+     -1.55,
+     -0.22,
+     0.8
+    ],
+    [
+     -1.33,
+     -0.2,
+     0.8
+    ]
+   ],
+   "material": "steel",
+   "parent": "flyer--1-0"
+  },
+  {
+   "name": "pier-1-0",
+   "shape": "box",
+   "size": [
+    0.38,
+    2.4,
+    0.42
+   ],
+   "at": [
+    4.7,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "pier--1-0"
+  },
+  {
+   "name": "flyer-1-0",
+   "shape": "tube",
+   "size": [
+    0.16
+   ],
+   "points": [
+    [
+     2.25,
+     -0.8,
+     -2.4
+    ],
+    [
+     1.9,
+     -0.45,
+     -2.4
+    ],
+    [
+     1.55,
+     -0.22,
+     -2.4
+    ],
+    [
+     1.33,
+     -0.2,
+     -2.4
+    ]
+   ],
+   "material": "steel",
+   "parent": "flyer--1-0"
+  },
+  {
+   "name": "pier-1-1",
+   "shape": "box",
+   "size": [
+    0.38,
+    2.4,
+    0.42
+   ],
+   "at": [
+    4.7,
+    0.0,
+    1.6
+   ],
+   "material": "steel",
+   "parent": "pier--1-0"
+  },
+  {
+   "name": "flyer-1-1",
+   "shape": "tube",
+   "size": [
+    0.16
+   ],
+   "points": [
+    [
+     2.25,
+     -0.8,
+     -0.8
+    ],
+    [
+     1.9,
+     -0.45,
+     -0.8
+    ],
+    [
+     1.55,
+     -0.22,
+     -0.8
+    ],
+    [
+     1.33,
+     -0.2,
+     -0.8
+    ]
+   ],
+   "material": "steel",
+   "parent": "flyer--1-0"
+  },
+  {
+   "name": "pier-1-2",
+   "shape": "box",
+   "size": [
+    0.38,
+    2.4,
+    0.42
+   ],
+   "at": [
+    4.7,
+    0.0,
+    3.2
+   ],
+   "material": "steel",
+   "parent": "pier--1-0"
+  },
+  {
+   "name": "flyer-1-2",
+   "shape": "tube",
+   "size": [
+    0.16
+   ],
+   "points": [
+    [
+     2.25,
+     -0.8,
+     0.8
+    ],
+    [
+     1.9,
+     -0.45,
+     0.8
+    ],
+    [
+     1.55,
+     -0.22,
+     0.8
+    ],
+    [
+     1.33,
+     -0.2,
+     0.8
+    ]
+   ],
+   "material": "steel",
+   "parent": "flyer--1-0"
+  }
+ ]
+}

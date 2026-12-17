@@ -1,0 +1,583 @@
+{
+ "id": "lawn-mower",
+ "title": "Rotary lawn mower",
+ "aliases": [
+  "mower",
+  "lawnmower",
+  "push mower",
+  "petrol mower",
+  "gas mower"
+ ],
+ "parts": [
+  {
+   "name": "deck",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.1,
+    3.2
+   ],
+   "at": [
+    0,
+    0.35,
+    1.2
+   ],
+   "material": "glass",
+   "label": "Deck",
+   "aliases": [
+    "mower deck",
+    "cutting deck",
+    "housing",
+    "shell",
+    "mower housing"
+   ]
+  },
+  {
+   "name": "deck-left",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.7,
+    3.2
+   ],
+   "at": [
+    -1.6,
+    -0.35,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "deck"
+  },
+  {
+   "name": "deck-right",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.7,
+    3.2
+   ],
+   "at": [
+    1.6,
+    -0.35,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "deck"
+  },
+  {
+   "name": "deck-front",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.7,
+    0.12
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    1.6
+   ],
+   "material": "plastic-red",
+   "parent": "deck"
+  },
+  {
+   "name": "deck-back",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.7,
+    0.12
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    -1.6
+   ],
+   "material": "plastic-red",
+   "parent": "deck"
+  },
+  {
+   "name": "shaft",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    1.2
+   ],
+   "at": [
+    0,
+    0.25,
+    1.2
+   ],
+   "material": "steel",
+   "label": "Crankshaft",
+   "aliases": [
+    "shaft",
+    "drive shaft",
+    "engine shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   }
+  },
+  {
+   "name": "blade",
+   "shape": "box",
+   "size": [
+    2.7,
+    0.06,
+    0.34
+   ],
+   "at": [
+    0.0,
+    -0.23,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Cutting blade",
+   "aliases": [
+    "blade",
+    "spinning blade",
+    "mower blade",
+    "rotary blade",
+    "knife"
+   ],
+   "parent": "shaft"
+  },
+  {
+   "name": "blade-tip-1",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.2,
+    0.34
+   ],
+   "at": [
+    1.25,
+    -0.13,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    25.0
+   ],
+   "material": "dark-steel",
+   "parent": "shaft"
+  },
+  {
+   "name": "blade-tip-2",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.2,
+    0.34
+   ],
+   "at": [
+    -1.25,
+    -0.13,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -25.0
+   ],
+   "material": "dark-steel",
+   "parent": "shaft"
+  },
+  {
+   "name": "engine",
+   "shape": "cylinder",
+   "size": [
+    0.75,
+    0.9
+   ],
+   "at": [
+    0,
+    1.15,
+    1.2
+   ],
+   "material": "dark-steel",
+   "label": "Engine",
+   "aliases": [
+    "motor",
+    "petrol engine",
+    "gas engine",
+    "mower engine"
+   ]
+  },
+  {
+   "name": "engine-cover",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    0.35
+   ],
+   "at": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "engine"
+  },
+  {
+   "name": "fuel-tank",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.45,
+    0.8
+   ],
+   "at": [
+    0,
+    1.95,
+    1.1
+   ],
+   "material": "plastic-yellow",
+   "label": "Fuel tank",
+   "aliases": [
+    "tank",
+    "petrol tank",
+    "gas tank",
+    "fuel"
+   ]
+  },
+  {
+   "name": "pull-cord",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.25,
+    0.3
+   ],
+   "at": [
+    0.9,
+    1.5,
+    1.5
+   ],
+   "material": "plastic-black",
+   "label": "Pull cord",
+   "aliases": [
+    "starter cord",
+    "starter",
+    "recoil starter"
+   ]
+  },
+  {
+   "name": "wheels",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.3
+   ],
+   "at": [
+    -1.85,
+    -0.2,
+    2.4
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "rubber",
+   "label": "Wheels",
+   "aliases": [
+    "wheel",
+    "tyre",
+    "tire"
+   ]
+  },
+  {
+   "name": "hub-0",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.34
+   ],
+   "material": "plastic-white",
+   "parent": "wheels"
+  },
+  {
+   "name": "wheel-1",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -3.7,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "wheels"
+  },
+  {
+   "name": "hub-1",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.34
+   ],
+   "at": [
+    0.0,
+    -3.7,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "wheels"
+  },
+  {
+   "name": "wheel-2",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    0.3
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.4
+   ],
+   "material": "rubber",
+   "parent": "wheels"
+  },
+  {
+   "name": "hub-2",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.34
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.4
+   ],
+   "material": "plastic-white",
+   "parent": "wheels"
+  },
+  {
+   "name": "wheel-3",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -3.7,
+    -2.4
+   ],
+   "material": "rubber",
+   "parent": "wheels"
+  },
+  {
+   "name": "hub-3",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.34
+   ],
+   "at": [
+    0.0,
+    -3.7,
+    -2.4
+   ],
+   "material": "plastic-white",
+   "parent": "wheels"
+  },
+  {
+   "name": "chute",
+   "shape": "tube",
+   "size": [
+    0.28
+   ],
+   "points": [
+    [
+     0,
+     0.1,
+     -0.4
+    ],
+    [
+     0,
+     0.35,
+     -1.0
+    ],
+    [
+     0,
+     0.8,
+     -1.5
+    ]
+   ],
+   "material": "plastic-green",
+   "label": "Discharge chute",
+   "aliases": [
+    "chute",
+    "grass chute",
+    "outlet"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "grass-bag",
+   "shape": "box",
+   "size": [
+    2.2,
+    1.4,
+    1.5
+   ],
+   "at": [
+    0,
+    1.1,
+    -2.2
+   ],
+   "material": "plastic-green",
+   "label": "Grass bag",
+   "aliases": [
+    "grass catcher",
+    "bag",
+    "catcher",
+    "clippings bag"
+   ]
+  },
+  {
+   "name": "bag-frame",
+   "shape": "box",
+   "size": [
+    2.3,
+    0.1,
+    1.6
+   ],
+   "at": [
+    0.0,
+    0.75,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "grass-bag"
+  },
+  {
+   "name": "handle",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -1.4,
+     0.4,
+     -0.3
+    ],
+    [
+     -1.45,
+     1.6,
+     -1.8
+    ],
+    [
+     -1.4,
+     2.9,
+     -3.2
+    ]
+   ],
+   "material": "steel",
+   "label": "Handle",
+   "aliases": [
+    "handlebar",
+    "push handle",
+    "handles"
+   ]
+  },
+  {
+   "name": "handle-right",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     1.4,
+     0.4,
+     -0.3
+    ],
+    [
+     1.45,
+     1.6,
+     -1.8
+    ],
+    [
+     1.4,
+     2.9,
+     -3.2
+    ]
+   ],
+   "material": "steel",
+   "parent": "handle"
+  },
+  {
+   "name": "grip-bar",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     -1.4,
+     2.9,
+     -3.2
+    ],
+    [
+     0,
+     2.95,
+     -3.25
+    ],
+    [
+     1.4,
+     2.9,
+     -3.2
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "handle"
+  },
+  {
+   "name": "safety-bar",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     -1.3,
+     2.6,
+     -2.9
+    ],
+    [
+     0,
+     2.5,
+     -2.5
+    ],
+    [
+     1.3,
+     2.6,
+     -2.9
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Safety bar",
+   "aliases": [
+    "deadman bar",
+    "dead man bar",
+    "blade control bar",
+    "control bar"
+   ]
+  }
+ ]
+}

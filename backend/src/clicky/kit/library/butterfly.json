@@ -1,0 +1,726 @@
+{
+ "id": "butterfly",
+ "title": "Butterfly",
+ "aliases": [
+  "butterfly anatomy",
+  "butterflies",
+  "monarch butterfly"
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "shape": "capsule",
+   "size": [
+    0.24,
+    2.3
+   ],
+   "at": [
+    0,
+    -0.4,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Body",
+   "aliases": [
+    "thorax",
+    "abdomen",
+    "butterfly body"
+   ]
+  },
+  {
+   "name": "head",
+   "shape": "sphere",
+   "size": [
+    0.34
+   ],
+   "at": [
+    0,
+    1.2,
+    0.05
+   ],
+   "material": "plastic-black",
+   "label": "Head",
+   "aliases": [
+    "butterfly head"
+   ]
+  },
+  {
+   "name": "eye-a",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    0.2,
+    0.1,
+    0.2
+   ],
+   "material": "plastic-white",
+   "label": "Eyes",
+   "aliases": [
+    "eye",
+    "compound eyes"
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "eye-b",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    -0.2,
+    0.1,
+    0.2
+   ],
+   "material": "plastic-white",
+   "parent": "head"
+  },
+  {
+   "name": "antennae",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.1,
+     1.5,
+     0.05
+    ],
+    [
+     0.45,
+     2.3,
+     0.0
+    ],
+    [
+     0.9,
+     2.9,
+     0.0
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Antennae",
+   "aliases": [
+    "antenna",
+    "feelers",
+    "sensors"
+   ]
+  },
+  {
+   "name": "club-1",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.9,
+    2.95,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "antennae"
+  },
+  {
+   "name": "antenna-b",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.1,
+     1.5,
+     0.05
+    ],
+    [
+     -0.45,
+     2.3,
+     0.0
+    ],
+    [
+     -0.9,
+     2.9,
+     0.0
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "antennae"
+  },
+  {
+   "name": "club--1",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -0.9,
+    2.95,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "antennae"
+  },
+  {
+   "name": "proboscis",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0,
+     1.1,
+     0.3
+    ],
+    [
+     0,
+     0.85,
+     0.7
+    ],
+    [
+     0.1,
+     0.55,
+     0.9
+    ],
+    [
+     0.25,
+     0.5,
+     0.75
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Proboscis",
+   "aliases": [
+    "tongue",
+    "straw",
+    "mouth",
+    "feeding tube"
+   ]
+  },
+  {
+   "name": "legs",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.15,
+     0.75,
+     0.15
+    ],
+    [
+     0.55,
+     0.55,
+     0.5
+    ],
+    [
+     0.7,
+     0.0,
+     0.55
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Legs",
+   "aliases": [
+    "leg",
+    "six legs",
+    "feet"
+   ]
+  },
+  {
+   "name": "leg-0-b",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.15,
+     0.75,
+     0.15
+    ],
+    [
+     -0.55,
+     0.55,
+     0.5
+    ],
+    [
+     -0.7,
+     0.0,
+     0.55
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-1-a",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.15,
+     0.45,
+     0.15
+    ],
+    [
+     0.55,
+     0.25,
+     0.5
+    ],
+    [
+     0.7,
+     -0.3,
+     0.55
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-1-b",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.15,
+     0.45,
+     0.15
+    ],
+    [
+     -0.55,
+     0.25,
+     0.5
+    ],
+    [
+     -0.7,
+     -0.3,
+     0.55
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-2-a",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.15,
+     0.15,
+     0.15
+    ],
+    [
+     0.55,
+     -0.05,
+     0.5
+    ],
+    [
+     0.7,
+     -0.6,
+     0.55
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "legs"
+  },
+  {
+   "name": "leg-2-b",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.15,
+     0.15,
+     0.15
+    ],
+    [
+     -0.55,
+     -0.05,
+     0.5
+    ],
+    [
+     -0.7,
+     -0.6,
+     0.55
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "legs"
+  },
+  {
+   "name": "wing-pivot",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.15,
+    0.35,
+    0
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.9,
+    "amount": 0.55
+   }
+  },
+  {
+   "name": "forewing",
+   "shape": "disc",
+   "size": [
+    1.9
+   ],
+   "at": [
+    1.85,
+    0.55,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Forewings",
+   "aliases": [
+    "front wings",
+    "wings",
+    "wing",
+    "forewing",
+    "upper wings"
+   ],
+   "parent": "wing-pivot"
+  },
+  {
+   "name": "fore-edge",
+   "shape": "ring",
+   "size": [
+    1.6,
+    1.9
+   ],
+   "at": [
+    1.85,
+    0.55,
+    0.02
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "wing-pivot"
+  },
+  {
+   "name": "hindwing",
+   "shape": "disc",
+   "size": [
+    1.3
+   ],
+   "at": [
+    1.35,
+    -1.55,
+    -0.03
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Hindwings",
+   "aliases": [
+    "back wings",
+    "hind wings",
+    "lower wings",
+    "hindwing"
+   ],
+   "parent": "wing-pivot"
+  },
+  {
+   "name": "hind-edge",
+   "shape": "ring",
+   "size": [
+    1.05,
+    1.3
+   ],
+   "at": [
+    1.35,
+    -1.55,
+    -0.01
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "wing-pivot"
+  },
+  {
+   "name": "spot-0",
+   "shape": "disc",
+   "size": [
+    0.22
+   ],
+   "at": [
+    2.15,
+    1.15,
+    0.04
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "wing-pivot"
+  },
+  {
+   "name": "spot-1",
+   "shape": "disc",
+   "size": [
+    0.18
+   ],
+   "at": [
+    2.75,
+    0.45,
+    0.04
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "wing-pivot"
+  },
+  {
+   "name": "spot-2",
+   "shape": "disc",
+   "size": [
+    0.17
+   ],
+   "at": [
+    1.65,
+    -0.05,
+    0.04
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "wing-pivot"
+  },
+  {
+   "name": "hind-spot",
+   "shape": "disc",
+   "size": [
+    0.2
+   ],
+   "at": [
+    1.55,
+    -1.75,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "wing-pivot"
+  },
+  {
+   "name": "wing-pivot-b",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -0.15,
+    0.75,
+    0.0
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": -0.9,
+    "amount": 0.55
+   },
+   "parent": "body"
+  },
+  {
+   "name": "forewing-b",
+   "shape": "disc",
+   "size": [
+    1.9
+   ],
+   "at": [
+    -1.85,
+    0.55,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "wing-pivot-b"
+  },
+  {
+   "name": "fore-edge-b",
+   "shape": "ring",
+   "size": [
+    1.6,
+    1.9
+   ],
+   "at": [
+    -1.85,
+    0.55,
+    0.02
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "wing-pivot-b"
+  },
+  {
+   "name": "hindwing-b",
+   "shape": "disc",
+   "size": [
+    1.3
+   ],
+   "at": [
+    -1.35,
+    -1.55,
+    -0.03
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "wing-pivot-b"
+  },
+  {
+   "name": "hind-edge-b",
+   "shape": "ring",
+   "size": [
+    1.05,
+    1.3
+   ],
+   "at": [
+    -1.35,
+    -1.55,
+    -0.01
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "wing-pivot-b"
+  },
+  {
+   "name": "spot-b-0",
+   "shape": "disc",
+   "size": [
+    0.22
+   ],
+   "at": [
+    -2.15,
+    1.15,
+    0.04
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "wing-pivot-b"
+  },
+  {
+   "name": "spot-b-1",
+   "shape": "disc",
+   "size": [
+    0.18
+   ],
+   "at": [
+    -2.75,
+    0.45,
+    0.04
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "wing-pivot-b"
+  },
+  {
+   "name": "spot-b-2",
+   "shape": "disc",
+   "size": [
+    0.17
+   ],
+   "at": [
+    -1.65,
+    -0.05,
+    0.04
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "wing-pivot-b"
+  },
+  {
+   "name": "hind-spot-b",
+   "shape": "disc",
+   "size": [
+    0.2
+   ],
+   "at": [
+    -1.55,
+    -1.75,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "wing-pivot-b"
+  }
+ ]
+}

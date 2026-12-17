@@ -1,0 +1,485 @@
+{
+ "id": "submarine",
+ "title": "Submarine",
+ "aliases": [
+  "sub",
+  "submarine",
+  "u-boat",
+  "attack submarine",
+  "nuclear submarine",
+  "submersible"
+ ],
+ "parts": [
+  {
+   "name": "hull",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.05,
+     -4.0,
+     0
+    ],
+    [
+     0.22,
+     -3.6,
+     0
+    ],
+    [
+     0.45,
+     -2.8,
+     0
+    ],
+    [
+     0.68,
+     -1.7,
+     0
+    ],
+    [
+     0.75,
+     -0.6,
+     0
+    ],
+    [
+     0.75,
+     2.0,
+     0
+    ],
+    [
+     0.7,
+     2.8,
+     0
+    ],
+    [
+     0.56,
+     3.4,
+     0
+    ],
+    [
+     0.33,
+     3.8,
+     0
+    ],
+    [
+     0.05,
+     3.98,
+     0
+    ]
+   ],
+   "at": [
+    -0.01,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "dark-steel",
+   "label": "Hull",
+   "aliases": [
+    "pressure hull",
+    "outer hull",
+    "submarine hull"
+   ]
+  },
+  {
+   "name": "sail",
+   "shape": "box",
+   "size": [
+    1.3,
+    1.0,
+    0.3
+   ],
+   "at": [
+    1.25,
+    1.1,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Sail",
+   "aliases": [
+    "conning tower",
+    "tower",
+    "fin",
+    "bridge fin"
+   ]
+  },
+  {
+   "name": "sail-front",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    1.0
+   ],
+   "at": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "sail"
+  },
+  {
+   "name": "dive-planes",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.05,
+    1.5
+   ],
+   "at": [
+    1.45,
+    1.2,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Dive planes",
+   "aliases": [
+    "diving planes",
+    "hydroplanes",
+    "fairwater planes",
+    "sail planes",
+    "bow planes"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "periscope",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    1.0
+   ],
+   "at": [
+    1.0,
+    1.75,
+    0
+   ],
+   "material": "steel",
+   "label": "Periscope",
+   "aliases": [
+    "scope",
+    "periscope mast"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 0.18
+   }
+  },
+  {
+   "name": "periscope-head",
+   "shape": "box",
+   "size": [
+    0.18,
+    0.12,
+    0.1
+   ],
+   "at": [
+    0.04,
+    0.52,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "periscope"
+  },
+  {
+   "name": "stern-planes",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.05,
+    2.0
+   ],
+   "at": [
+    -3.25,
+    0,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Stern planes",
+   "aliases": [
+    "stern hydroplanes",
+    "rear planes",
+    "tail planes",
+    "stern plane"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.25,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "rudder",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.7,
+    0.05
+   ],
+   "at": [
+    -3.3,
+    0,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Rudder",
+   "aliases": [
+    "rudders",
+    "vertical fin",
+    "steering"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "propeller",
+   "shape": "blades",
+   "size": [
+    0.62,
+    7
+   ],
+   "at": [
+    -4.12,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "brass",
+   "label": "Propeller",
+   "aliases": [
+    "screw",
+    "prop",
+    "propulsor"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "prop-hub",
+   "shape": "cone",
+   "size": [
+    0.12,
+    0.25
+   ],
+   "at": [
+    0.0,
+    0.18,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "propeller"
+  },
+  {
+   "name": "engine",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.7,
+    0.7
+   ],
+   "at": [
+    -1.3,
+    -0.05,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Engine room",
+   "aliases": [
+    "engine",
+    "motor",
+    "reactor",
+    "propulsion",
+    "nuclear reactor",
+    "electric motor"
+   ]
+  },
+  {
+   "name": "shaft",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    2.2
+   ],
+   "at": [
+    -2.95,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Propeller shaft",
+   "aliases": [
+    "shaft",
+    "drive shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "control-room",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.8,
+    0.8
+   ],
+   "at": [
+    0.9,
+    0.05,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Control room",
+   "aliases": [
+    "command center",
+    "crew",
+    "crew quarters"
+   ]
+  },
+  {
+   "name": "ballast-tanks",
+   "shape": "capsule",
+   "size": [
+    0.55,
+    0.5
+   ],
+   "at": [
+    2.55,
+    -0.05,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Ballast tanks",
+   "aliases": [
+    "ballast tank",
+    "main ballast tanks",
+    "ballast",
+    "tanks"
+   ]
+  },
+  {
+   "name": "ballast-aft",
+   "shape": "capsule",
+   "size": [
+    0.42,
+    0.3
+   ],
+   "at": [
+    0.05,
+    5.0,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "ballast-tanks"
+  },
+  {
+   "name": "ballast-water",
+   "shape": "capsule",
+   "size": [
+    0.4,
+    0.4
+   ],
+   "at": [
+    -0.13,
+    0.0,
+    0.0
+   ],
+   "material": "water",
+   "label": "Ballast water",
+   "aliases": [
+    "seawater",
+    "water",
+    "sea water"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.25,
+    "amount": 0.25
+   },
+   "parent": "ballast-tanks"
+  },
+  {
+   "name": "ballast-water-aft",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    0.2
+   ],
+   "at": [
+    -0.1,
+    0.0,
+    0.0
+   ],
+   "material": "water",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.25,
+    "amount": 0.25
+   },
+   "parent": "ballast-aft"
+  },
+  {
+   "name": "air-flasks",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    1.0
+   ],
+   "at": [
+    0.1,
+    -0.45,
+    0.3
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Compressed air",
+   "aliases": [
+    "air flasks",
+    "air tanks",
+    "high-pressure air",
+    "compressed air tanks"
+   ]
+  }
+ ]
+}

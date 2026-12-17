@@ -1,0 +1,560 @@
+{
+ "id": "water-cycle",
+ "title": "Water cycle",
+ "aliases": [
+  "hydrologic cycle",
+  "hydrological cycle",
+  "rain cycle",
+  "evaporation",
+  "precipitation"
+ ],
+ "parts": [
+  {
+   "name": "soil",
+   "shape": "box",
+   "size": [
+    9.0,
+    1.2,
+    3.0
+   ],
+   "at": [
+    0,
+    -2.4,
+    0
+   ],
+   "material": "copper",
+   "label": "Soil and rock",
+   "aliases": [
+    "soil",
+    "underground",
+    "bedrock",
+    "aquifer"
+   ]
+  },
+  {
+   "name": "sea",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.9,
+    3.0
+   ],
+   "at": [
+    -2.9,
+    -1.35,
+    0
+   ],
+   "material": "water",
+   "label": "Sea",
+   "aliases": [
+    "ocean",
+    "lake",
+    "water body"
+   ]
+  },
+  {
+   "name": "land",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.3,
+    3.0
+   ],
+   "at": [
+    1.7,
+    -1.65,
+    0
+   ],
+   "material": "leaf",
+   "label": "Land",
+   "aliases": [
+    "ground",
+    "grass"
+   ]
+  },
+  {
+   "name": "mountain",
+   "shape": "cone",
+   "size": [
+    1.8,
+    2.4
+   ],
+   "at": [
+    2.9,
+    -0.45,
+    0
+   ],
+   "material": "steel",
+   "label": "Mountain",
+   "aliases": [
+    "hill",
+    "peak",
+    "highland"
+   ]
+  },
+  {
+   "name": "snow",
+   "shape": "cone",
+   "size": [
+    0.62,
+    0.85
+   ],
+   "at": [
+    0.0,
+    1.23,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "mountain"
+  },
+  {
+   "name": "sun",
+   "shape": "sphere",
+   "size": [
+    0.65
+   ],
+   "at": [
+    -3.8,
+    3.1,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Sun",
+   "aliases": [
+    "sunlight",
+    "solar heat",
+    "heat"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "ray-0",
+   "shape": "arrow",
+   "size": [
+    0.4
+   ],
+   "at": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-orange",
+   "parent": "sun"
+  },
+  {
+   "name": "ray-1",
+   "shape": "arrow",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.5,
+    0.866,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "material": "glow-orange",
+   "parent": "sun"
+  },
+  {
+   "name": "ray-2",
+   "shape": "arrow",
+   "size": [
+    0.4
+   ],
+   "at": [
+    -0.5,
+    0.866,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "material": "glow-orange",
+   "parent": "sun"
+  },
+  {
+   "name": "ray-3",
+   "shape": "arrow",
+   "size": [
+    0.4
+   ],
+   "at": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-orange",
+   "parent": "sun"
+  },
+  {
+   "name": "ray-4",
+   "shape": "arrow",
+   "size": [
+    0.4
+   ],
+   "at": [
+    -0.5,
+    -0.866,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    30.0
+   ],
+   "material": "glow-orange",
+   "parent": "sun"
+  },
+  {
+   "name": "ray-5",
+   "shape": "arrow",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.5,
+    -0.866,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    -30.0
+   ],
+   "material": "glow-orange",
+   "parent": "sun"
+  },
+  {
+   "name": "evap-0",
+   "shape": "arrow",
+   "size": [
+    1.75
+   ],
+   "at": [
+    -3.6,
+    0.025,
+    0.8
+   ],
+   "material": "glow-orange",
+   "label": "Evaporation",
+   "aliases": [
+    "evaporate",
+    "water vapor",
+    "vapour",
+    "water vapour",
+    "rising vapor"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "evap-1",
+   "shape": "arrow",
+   "size": [
+    1.75
+   ],
+   "at": [
+    0.9,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "evap-0"
+  },
+  {
+   "name": "evap-2",
+   "shape": "arrow",
+   "size": [
+    1.75
+   ],
+   "at": [
+    1.8,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "evap-0"
+  },
+  {
+   "name": "cloud",
+   "shape": "sphere",
+   "size": [
+    0.78
+   ],
+   "at": [
+    -0.2,
+    2.0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Clouds",
+   "aliases": [
+    "cloud",
+    "condensation",
+    "condense"
+   ]
+  },
+  {
+   "name": "cloud-l",
+   "shape": "sphere",
+   "size": [
+    0.585
+   ],
+   "at": [
+    -0.845,
+    -0.156,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "cloud"
+  },
+  {
+   "name": "cloud-r",
+   "shape": "sphere",
+   "size": [
+    0.65
+   ],
+   "at": [
+    0.91,
+    -0.13,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "cloud"
+  },
+  {
+   "name": "cloud-t",
+   "shape": "sphere",
+   "size": [
+    0.585
+   ],
+   "at": [
+    0.13,
+    0.52,
+    -0.13
+   ],
+   "material": "plastic-white",
+   "parent": "cloud"
+  },
+  {
+   "name": "condense",
+   "shape": "torus",
+   "size": [
+    0.7,
+    0.06
+   ],
+   "at": [
+    0.0,
+    1.5,
+    0.9
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "glow-blue",
+   "label": "Condensation",
+   "aliases": [
+    "condensing",
+    "vapor cooling"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "rain-0",
+   "shape": "arrow",
+   "size": [
+    1.204
+   ],
+   "at": [
+    1.35,
+    0.6,
+    1.0
+   ],
+   "rotate": [
+    180.0,
+    0,
+    -4.764
+   ],
+   "material": "glow-blue",
+   "label": "Precipitation",
+   "aliases": [
+    "rain",
+    "snow",
+    "rainfall",
+    "snowfall",
+    "falling rain"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "rain-1",
+   "shape": "arrow",
+   "size": [
+    1.204
+   ],
+   "at": [
+    0.598,
+    0.05,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "rain-0"
+  },
+  {
+   "name": "rain-2",
+   "shape": "arrow",
+   "size": [
+    1.204
+   ],
+   "at": [
+    1.196,
+    0.1,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "rain-0"
+  },
+  {
+   "name": "river",
+   "shape": "tube",
+   "size": [
+    0.16
+   ],
+   "points": [
+    [
+     2.1,
+     0.0,
+     1.55
+    ],
+    [
+     1.6,
+     -1.2,
+     1.65
+    ],
+    [
+     0.6,
+     -1.5,
+     1.65
+    ],
+    [
+     -1.2,
+     -1.45,
+     1.6
+    ],
+    [
+     -1.7,
+     -1.1,
+     1.55
+    ]
+   ],
+   "material": "water",
+   "label": "River runoff",
+   "aliases": [
+    "river",
+    "runoff",
+    "stream",
+    "surface runoff"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "groundwater",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     3.2,
+     -2.2,
+     1.55
+    ],
+    [
+     1.0,
+     -2.4,
+     1.55
+    ],
+    [
+     -1.0,
+     -2.3,
+     1.55
+    ],
+    [
+     -2.0,
+     -1.9,
+     1.55
+    ]
+   ],
+   "material": "water",
+   "label": "Groundwater",
+   "aliases": [
+    "ground water",
+    "underground water",
+    "seepage",
+    "infiltration"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "seep",
+   "shape": "arrow",
+   "size": [
+    0.4
+   ],
+   "at": [
+    2.5,
+    -1.9,
+    1.55
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "groundwater"
+  }
+ ]
+}

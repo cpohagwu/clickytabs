@@ -15,6 +15,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 import { type AsyncFunctionConstructor, compile, describeError, makeShims } from './compat';
+import { type KitRuntime, startKit } from '../kit/runtime';
+import { parseKitOp } from '../kit/types';
+import { ElementProxy } from './element-proxy';
 import type { ForwardedEvent, RenderStats, WorkerReply, WorkerRequest } from './types';
 
 const FRAMES_TO_SETTLE = 20;
@@ -46,61 +49,6 @@ function fail(phase: 'compile' | 'setup' | 'frame' | 'blank', error: unknown, co
   if (failed) return;
   failed = true;
   send({ type: 'error', phase, message: typeof error === 'string' ? error : describeError(error, code) });
-}
-
-// ------------------------------------------------------------------------------------------ OrbitControls proxy
-
-/**
- * Stands in for the canvas element OrbitControls listens to: it receives the pointer, wheel and key events the
- * sandbox page forwards, and acts as its own ownerDocument (OrbitControls adds pointermove/up listeners there).
- */
-class ElementProxy extends THREE.EventDispatcher<Record<string, Record<string, unknown>>> {
-  clientWidth = 1;
-  clientHeight = 1;
-  readonly style: { cursor: string; touchAction: string };
-  readonly ownerDocument = this;
-
-  constructor() {
-    super();
-    let cursor = 'auto';
-    this.style = {
-      get cursor() {
-        return cursor;
-      },
-      set cursor(value: string) {
-        cursor = value;
-        send({ type: 'cursor', value });
-      },
-      touchAction: 'none',
-    };
-  }
-
-  getRootNode(): this {
-    return this;
-  }
-
-  getBoundingClientRect(): DOMRect {
-    const { clientWidth: width, clientHeight: height } = this;
-    return { left: 0, top: 0, x: 0, y: 0, width, height, right: width, bottom: height, toJSON: () => ({}) } as DOMRect;
-  }
-
-  setPointerCapture(): void {}
-  releasePointerCapture(): void {}
-  hasPointerCapture(): boolean {
-    return false;
-  }
-  focus(): void {}
-
-  forward(event: ForwardedEvent): void {
-    const synthetic = {
-      ...event,
-      pageX: event.clientX,
-      pageY: event.clientY,
-      preventDefault() {},
-      stopPropagation() {},
-    };
-    this.dispatchEvent(synthetic as never);
-  }
 }
 
 // ------------------------------------------------------------------------------------------------------ labels
@@ -276,7 +224,7 @@ async function startThree(request: Extract<WorkerRequest, { type: 'init' }>): Pr
   key.position.set(5, 8, 6);
   scene.add(key);
 
-  const element = new ElementProxy();
+  const element = new ElementProxy((value) => send({ type: 'cursor', value }));
   element.clientWidth = width;
   element.clientHeight = height;
   const controls = new OrbitControls(camera, element as unknown as HTMLElement);
@@ -506,11 +454,35 @@ self.addEventListener('message', (event: MessageEvent<WorkerRequest>) => {
     started = true;
     token = message.token;
     send({ type: 'heartbeat' });
+    if (message.kind === 'kit') {
+      startKitView(message);
+      return;
+    }
     const run = message.kind === 'three' ? startThree(message) : startCanvas(message);
     void run.catch((error: unknown) => fail('setup', error, message.code));
   } else if (message.type === 'resize') {
     onResize?.(message.width, message.height, message.dpr);
   } else if (message.type === 'event') {
     onPointer?.(message.event);
+  } else if (message.type === 'kit') {
+    const op = parseKitOp(message.op);
+    if (op) kit?.handle(op);
   }
 });
+
+// ---------------------------------------------------------------------------------------------------------- kit
+
+let kit: KitRuntime | null = null;
+
+/** The kit: our own model renderer, long-lived. The heartbeat is a timer, since it renders only while a model shows. */
+function startKitView(request: Extract<WorkerRequest, { type: 'init' }>): void {
+  try {
+    kit = startKit(request, (reply) => send(reply));
+  } catch (error) {
+    send({ type: 'kit.error', modelId: null, message: describeError(error, '') });
+    return;
+  }
+  onResize = (width, height, dpr) => kit?.resize(width, height, dpr);
+  onPointer = (event) => kit?.pointer(event);
+  setInterval(() => send({ type: 'heartbeat' }), HEARTBEAT_MS);
+}

@@ -1,0 +1,626 @@
+{
+ "id": "knee-joint",
+ "title": "Knee joint",
+ "aliases": [
+  "knee",
+  "human knee",
+  "knee anatomy",
+  "knee ligaments"
+ ],
+ "parts": [
+  {
+   "name": "femur",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0,
+     0.83,
+     0
+    ],
+    [
+     0.78,
+     0.86,
+     0
+    ],
+    [
+     0.82,
+     1.18,
+     0
+    ],
+    [
+     0.62,
+     1.88,
+     0
+    ],
+    [
+     0.55,
+     3.18,
+     0
+    ],
+    [
+     0,
+     3.18,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.165,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Femur",
+   "aliases": [
+    "thigh bone",
+    "thighbone"
+   ]
+  },
+  {
+   "name": "lateral-condyle",
+   "shape": "sphere",
+   "size": [
+    0.6
+   ],
+   "at": [
+    -0.62,
+    -1.305,
+    -0.02
+   ],
+   "material": "plastic-white",
+   "parent": "femur"
+  },
+  {
+   "name": "medial-condyle",
+   "shape": "sphere",
+   "size": [
+    0.6
+   ],
+   "at": [
+    0.62,
+    -1.305,
+    -0.02
+   ],
+   "material": "plastic-white",
+   "parent": "femur"
+  },
+  {
+   "name": "tibia",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0,
+     -3.5,
+     0
+    ],
+    [
+     0.45,
+     -3.5,
+     0
+    ],
+    [
+     0.45,
+     -1.7,
+     0
+    ],
+    [
+     0.62,
+     -1.0,
+     0
+    ],
+    [
+     0.72,
+     -0.55,
+     0
+    ],
+    [
+     0.68,
+     -0.3,
+     0
+    ],
+    [
+     0,
+     -0.3,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -1.74,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Tibia",
+   "aliases": [
+    "shin bone",
+    "shinbone",
+    "tibial plateau"
+   ]
+  },
+  {
+   "name": "tibial-plateau",
+   "shape": "capsule",
+   "size": [
+    0.42,
+    1.2
+   ],
+   "at": [
+    0.0,
+    1.28,
+    -0.02
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-white",
+   "parent": "tibia"
+  },
+  {
+   "name": "fibula",
+   "shape": "capsule",
+   "size": [
+    0.2,
+    2.2
+   ],
+   "at": [
+    -0.9,
+    -1.99,
+    -0.25
+   ],
+   "rotate": [
+    0,
+    0,
+    -1.5
+   ],
+   "material": "plastic-white",
+   "label": "Fibula",
+   "aliases": [
+    "calf bone",
+    "fibular head"
+   ]
+  },
+  {
+   "name": "fibula-head",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "at": [
+    -0.065,
+    1.329,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "material": "plastic-white",
+   "parent": "fibula"
+  },
+  {
+   "name": "cartilage",
+   "shape": "sphere",
+   "size": [
+    0.615
+   ],
+   "at": [
+    -0.62,
+    0.8,
+    0.05
+   ],
+   "material": "plastic-blue",
+   "label": "Cartilage",
+   "aliases": [
+    "articular cartilage",
+    "joint cartilage",
+    "joint surface"
+   ]
+  },
+  {
+   "name": "cartilage-medial",
+   "shape": "sphere",
+   "size": [
+    0.615
+   ],
+   "at": [
+    1.24,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "cartilage"
+  },
+  {
+   "name": "cartilage-tibia",
+   "shape": "box",
+   "size": [
+    1.95,
+    0.07,
+    0.9
+   ],
+   "at": [
+    0.62,
+    -0.84,
+    -0.07
+   ],
+   "material": "plastic-blue",
+   "parent": "cartilage"
+  },
+  {
+   "name": "menisci",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     0.311,
+     0,
+     -0.218
+    ],
+    [
+     0.182,
+     0,
+     -0.334
+    ],
+    [
+     0.015,
+     0,
+     -0.38
+    ],
+    [
+     -0.155,
+     0,
+     -0.347
+    ],
+    [
+     -0.293,
+     0,
+     -0.242
+    ],
+    [
+     -0.37,
+     0,
+     -0.087
+    ],
+    [
+     -0.37,
+     0,
+     0.087
+    ],
+    [
+     -0.293,
+     0,
+     0.242
+    ],
+    [
+     -0.155,
+     0,
+     0.347
+    ],
+    [
+     0.015,
+     0,
+     0.38
+    ],
+    [
+     0.182,
+     0,
+     0.334
+    ],
+    [
+     0.311,
+     0,
+     0.218
+    ]
+   ],
+   "at": [
+    -0.52,
+    0.08,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Menisci",
+   "aliases": [
+    "meniscus",
+    "knee cushions",
+    "lateral meniscus",
+    "medial meniscus"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "meniscus-medial",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     -0.328,
+     0,
+     0.229
+    ],
+    [
+     -0.192,
+     0,
+     0.351
+    ],
+    [
+     -0.016,
+     0,
+     0.4
+    ],
+    [
+     0.163,
+     0,
+     0.365
+    ],
+    [
+     0.308,
+     0,
+     0.255
+    ],
+    [
+     0.389,
+     0,
+     0.091
+    ],
+    [
+     0.389,
+     0,
+     -0.091
+    ],
+    [
+     0.308,
+     0,
+     -0.255
+    ],
+    [
+     0.163,
+     0,
+     -0.365
+    ],
+    [
+     -0.016,
+     0,
+     -0.4
+    ],
+    [
+     -0.192,
+     0,
+     -0.351
+    ],
+    [
+     -0.328,
+     0,
+     -0.229
+    ]
+   ],
+   "at": [
+    1.04,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.2
+   },
+   "parent": "menisci"
+  },
+  {
+   "name": "acl",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -0.32,
+     0.26,
+     -0.32
+    ],
+    [
+     -0.1,
+     0.1,
+     -0.02
+    ],
+    [
+     0.14,
+     -0.18,
+     0.3
+    ]
+   ],
+   "at": [
+    0,
+    0.16,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "ACL",
+   "aliases": [
+    "anterior cruciate ligament",
+    "anterior cruciate",
+    "cruciate ligaments"
+   ]
+  },
+  {
+   "name": "pcl",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     0.3,
+     0.33,
+     0.18
+    ],
+    [
+     0.12,
+     0.1,
+     -0.15
+    ],
+    [
+     -0.05,
+     -0.22,
+     -0.52
+    ]
+   ],
+   "at": [
+    0,
+    0.16,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "PCL",
+   "aliases": [
+    "posterior cruciate ligament",
+    "posterior cruciate"
+   ]
+  },
+  {
+   "name": "mcl",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     1.13,
+     1.13,
+     0
+    ],
+    [
+     1.16,
+     0.4,
+     0.05
+    ],
+    [
+     1.04,
+     -0.9,
+     0.05
+    ]
+   ],
+   "at": [
+    0,
+    0.16,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "MCL",
+   "aliases": [
+    "medial collateral ligament",
+    "collateral ligaments",
+    "collateral ligament"
+   ]
+  },
+  {
+   "name": "lcl",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     -1.16,
+     1.08,
+     0
+    ],
+    [
+     -1.2,
+     0.2,
+     -0.12
+    ],
+    [
+     -1.0,
+     -0.62,
+     -0.25
+    ]
+   ],
+   "at": [
+    0,
+    0.16,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "LCL",
+   "aliases": [
+    "lateral collateral ligament"
+   ]
+  },
+  {
+   "name": "patella",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0,
+    1.06,
+    0.78
+   ],
+   "material": "plastic-white",
+   "label": "Patella",
+   "aliases": [
+    "kneecap",
+    "knee cap"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "patellar-ligament",
+   "shape": "tube",
+   "size": [
+    0.13
+   ],
+   "points": [
+    [
+     0,
+     0.56,
+     0.8
+    ],
+    [
+     0,
+     -0.3,
+     0.76
+    ],
+    [
+     0,
+     -1.15,
+     0.52
+    ]
+   ],
+   "at": [
+    0,
+    0.16,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Patellar ligament",
+   "aliases": [
+    "patellar tendon",
+    "tendon"
+   ]
+  }
+ ]
+}

@@ -11,11 +11,12 @@ from enum import StrEnum
 class Capability(StrEnum):
     BRAIN = "brain"              # conversation + vision + pointing directives
     CODEGEN = "codegen"          # Three.js / canvas / SVG scene code
-    AGENT_LLM = "agent_llm"      # LLM driving the browser-use automation worker
+    AGENT_LLM = "agent_llm"      # LLM deciding the tab agent's next action (structured JSON)
     STT = "stt"                  # speech-to-text, including endpointing (VAD)
     TTS = "tts"                  # text-to-speech
     SUMMARIZER = "summarizer"    # conversation-history compaction
     EMBEDDINGS = "embeddings"    # optional semantic memory
+    REALTIME = "realtime"        # speech-to-speech: one model hears the question and speaks the answer
 
 
 class Kind(StrEnum):

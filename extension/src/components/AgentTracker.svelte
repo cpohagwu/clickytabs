@@ -1,8 +1,8 @@
 <script lang="ts">
   /**
-   * The browser-task tracker: what the agent is doing in its own browser, its questions before irreversible
-   * steps (Approve / Decline need a real click), Stop, and "Open in my tab" when it is done. Top-right, out of the
-   * way of the orb, the HUD and the scene stage.
+   * The task tracker: what the companion is doing in this tab (or another tab of the task), its questions before
+   * irreversible steps (Approve / Decline need a real click), and Stop. Top-right, out of the way of the orb, the HUD
+   * and the scene stage. The service worker keeps the state, so it is back after every navigation.
    */
   import type { TrackerState } from '@/lib/task/tracker';
 
@@ -10,24 +10,21 @@
     tracker: TrackerState;
     onStop: () => void;
     onAnswer: (approved: boolean) => void;
-    onOpen: () => void;
     onClose: () => void;
   }
 
-  let { tracker, onStop, onAnswer, onOpen, onClose }: Props = $props();
+  let { tracker, onStop, onAnswer, onClose }: Props = $props();
 
   const finished = $derived(tracker.status === 'done' || tracker.status === 'failed');
   const statusText = $derived(
     tracker.status === 'consent' ? 'Waiting for your OK in the consent window'
-      : tracker.status === 'starting' ? 'Starting a browser…'
-        : tracker.status === 'running' ? 'Working…'
-          : tracker.status === 'confirm' ? 'Needs your OK'
-            : tracker.status === 'done' ? 'Done' : 'Stopped',
+      : tracker.askingSite ? `Waiting for your OK to use ${tracker.askingSite}`
+        : tracker.status === 'starting' ? (tracker.newTab ? 'Opening a new tab…' : 'Starting…')
+          : tracker.status === 'running' ? (tracker.here ? 'Working in this tab…' : 'Working in another tab…')
+            : tracker.status === 'confirm' ? 'Needs your OK'
+              : tracker.status === 'done' ? 'Done' : 'Stopped',
   );
-  const access = $derived(
-    tracker.session ? `${tracker.sites.join(', ')} · using your login${tracker.cookies ? ` (${tracker.cookies} ${tracker.cookies === 1 ? 'cookie' : 'cookies'})` : ''}`
-      : `${tracker.sites.join(', ')} · without your login`,
-  );
+  const access = $derived(`${tracker.sites.join(', ')} · clicks and types as you, asks before anything final`);
 
   /** Only real clicks count: a page script can't approve an order through the shadow root, but be strict anyway. */
   function trusted(handler: () => void) {
@@ -37,9 +34,9 @@
   }
 </script>
 
-<section class="cc-task" data-status={tracker.status} aria-label="Browser task" aria-live="polite">
+<section class="cc-task" data-status={tracker.status} aria-label="Task" aria-live="polite">
   <header>
-    <span class="cc-chip-agent">Browser task</span>
+    <span class="cc-chip-agent">Task</span>
     <span class="cc-task-status" data-busy={!finished && tracker.status !== 'confirm'}>{statusText}</span>
     {#if finished}
       <button type="button" class="cc-icon" aria-label="Close the task tracker" onclick={onClose}>×</button>
@@ -52,7 +49,7 @@
   {/if}
 
   {#if tracker.thumb}
-    <img class="cc-task-thumb" alt="What the agent's browser shows" src={`data:image/jpeg;base64,${tracker.thumb}`} />
+    <img class="cc-task-thumb" alt="The task's tab after the last step" src={`data:image/jpeg;base64,${tracker.thumb}`} />
   {/if}
 
   {#if tracker.steps.length}
@@ -77,13 +74,6 @@
 
   {#if finished}
     <p class="cc-task-summary" data-success={tracker.status === 'done'}>{tracker.summary}</p>
-    {#if tracker.finalUrl && tracker.status === 'done'}
-      <div class="cc-task-actions">
-        <button type="button" class="cc-btn cc-approve" onclick={trusted(onOpen)}>Open in my tab</button>
-      </div>
-      <p class="cc-task-note">The agent used a copy of your login. What it changed on the site is there; cookies it got
-        stay in its browser.</p>
-    {/if}
   {:else}
     <div class="cc-task-actions">
       <button type="button" class="cc-btn cc-stop" onclick={trusted(onStop)}>Stop</button>
@@ -149,8 +139,7 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .cc-task-access,
-  .cc-task-note {
+  .cc-task-access {
     color: var(--cc-text-dim);
     font-size: 11.5px;
   }

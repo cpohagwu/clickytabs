@@ -25,7 +25,7 @@ from clicky.protocol.events import (
     TurnState,
     VisualDirectiveEvent,
 )
-from clicky.session.brain_turn import BrainTurn, SceneStarter, TaskStarter
+from clicky.session.brain_turn import BrainTurn, BuildStarter, SceneStarter, TaskStarter
 from clicky.session.turn import TurnContext
 
 log = logging.getLogger(__name__)
@@ -44,7 +44,7 @@ def _emit(ctx: TurnContext, event: ReplyEvent) -> None:
 
 async def run_text_turn(event: TurnStart, ctx: TurnContext, capabilities: Capabilities,
                         conversation: Conversation, *, on_scene: SceneStarter | None = None,
-                        on_task: TaskStarter | None = None) -> None:
+                        on_task: TaskStarter | None = None, on_build: BuildStarter | None = None) -> None:
     """Never raises (except CancelledError): every failure becomes an `error` event plus turn.done(error)."""
     brain: BrainTurn | None = None
     try:
@@ -55,7 +55,8 @@ async def run_text_turn(event: TurnStart, ctx: TurnContext, capabilities: Capabi
         ctx.emit(TurnState(turn_id=ctx.turn_id, state="thinking"))
         await conversation.ready()
         conversation.touch()
-        brain = BrainTurn(conversation, capabilities, text, event.page, on_scene, on_task)
+        brain = BrainTurn(conversation, capabilities, text, event.page, on_scene, on_task, on_build=on_build,
+                          turn_id=ctx.turn_id)
         turn = brain
 
         def on_delta(delta: str) -> None:

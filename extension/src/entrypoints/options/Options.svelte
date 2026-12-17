@@ -11,6 +11,9 @@
     PTT_CHORD_LABELS,
     PTT_CHORDS,
     type PttChord,
+    VOICE_ENGINE_LABELS,
+    VOICE_ENGINES,
+    type VoiceEngine,
   } from '@/lib/prefs';
   import { request } from '@/lib/sw-client';
 
@@ -18,6 +21,9 @@
   let mode: CompanionMode = $state('dock');
   let sites = $state('');
   let devTimeline = $state(false);
+  let newTabPage = $state(true);
+  let groupTabs = $state(true);
+  let voiceEngine: VoiceEngine = $state('pipeline');
   let message: { ok: boolean; text: string } | null = $state(null);
   let grants: [string, { session: boolean; at: number; used?: number }][] = $state([]);
 
@@ -47,13 +53,17 @@
       mode = prefs.companionMode;
       sites = prefs.disabledSites.join('\n');
       devTimeline = prefs.devTimeline;
+      newTabPage = prefs.newTabPage;
+      groupTabs = prefs.groupTabs;
+      voiceEngine = prefs.voiceEngine;
     });
   });
 
   async function save(event: SubmitEvent): Promise<void> {
     event.preventDefault();
     const disabledSites = sites.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean);
-    const result = await request({ type: 'settings.set', patch: { pttChord: chord, companionMode: mode, disabledSites, devTimeline } });
+    const result = await request({ type: 'settings.set', patch: { pttChord: chord, companionMode: mode, disabledSites, devTimeline, newTabPage,
+      groupTabs, voiceEngine } });
     message = result.ok ? { ok: true, text: 'Saved.' } : { ok: false, text: result.error };
     if (result.ok) sites = result.prefs.disabledSites.join('\n');
   }
@@ -88,8 +98,28 @@
       cursor and never blocks a click; open the panel from the orb in docked mode.
     </p>
     <label>
+      Voice engine
+      <select data-testid="voice-engine" bind:value={voiceEngine}>
+        {#each VOICE_ENGINES as value (value)}
+          <option {value}>{VOICE_ENGINE_LABELS[value]}</option>
+        {/each}
+      </select>
+    </label>
+    <p class="cc-muted">
+      Realtime: one model hears and answers, so it is much faster, but it can't see the screenshot and may point less
+      well. It needs a realtime engine on the backend (see the README); without one, voice uses Standard.
+    </p>
+    <label>
       Disabled sites <span class="cc-muted">(one per line, e.g. <code>bank.example.com</code>)</span>
       <textarea rows="5" bind:value={sites} spellcheck="false"></textarea>
+    </label>
+    <label class="cc-check">
+      <input type="checkbox" data-testid="new-tab-page" bind:checked={newTabPage} />
+      Open new tabs with {APP_NAME} (a search box and the companion). Off: Chrome's own new tab page.
+    </label>
+    <label class="cc-check">
+      <input type="checkbox" data-testid="group-tabs" bind:checked={groupTabs} />
+      Put the tabs you use {APP_NAME} in, and the tabs a task works in, in a "{APP_NAME}" tab group.
     </label>
     <label class="cc-check">
       <input type="checkbox" data-testid="dev-timeline" bind:checked={devTimeline} />
@@ -101,15 +131,16 @@
   <section class="cc-card" aria-labelledby="grants-title">
     <h2 id="grants-title">Browser tasks you always allow</h2>
     <p class="cc-muted">
-      On these sites, a browser task that stays on the site starts without the consent window (it still asks you
-      before anything that can't be undone). A task that goes to another site always asks.
+      On these sites, a task that stays on the site starts without the consent window: {APP_NAME} clicks and types in
+      your tab as you, and still asks you before anything that can't be undone. A task that goes to another site
+      always asks.
     </p>
     {#if grants.length}
       <ul class="cc-grants" data-testid="grants">
         {#each grants as [site, grant] (site)}
           <li>
             <span>
-              <strong>{site}</strong>{grant.session ? ' · with your login' : ' · without your login'}
+              <strong>{site}</strong>
               <span class="cc-muted"> · allowed {day(grant.at)}{grant.used ? `, last used ${day(grant.used)}` : ''}</span>
             </span>
             <button type="button" onclick={() => forget(site)}>Forget</button>

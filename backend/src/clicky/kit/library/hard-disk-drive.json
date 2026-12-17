@@ -1,0 +1,522 @@
+{
+ "id": "hard-disk-drive",
+ "title": "Hard disk drive",
+ "aliases": [
+  "hard drive",
+  "hard disk",
+  "hdd",
+  "disk drive",
+  "hard disc drive",
+  "hard disc"
+ ],
+ "parts": [
+  {
+   "name": "case",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.15,
+    5.8
+   ],
+   "at": [
+    0.0,
+    -0.077,
+    -0.355
+   ],
+   "rotate": [
+    52.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Case",
+   "aliases": [
+    "casing",
+    "housing",
+    "enclosure",
+    "base casting",
+    "chassis"
+   ]
+  },
+  {
+   "name": "wall-l",
+   "shape": "box",
+   "size": [
+    0.15,
+    0.8,
+    5.8
+   ],
+   "at": [
+    -1.93,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "case"
+  },
+  {
+   "name": "wall-r",
+   "shape": "box",
+   "size": [
+    0.15,
+    0.8,
+    5.8
+   ],
+   "at": [
+    1.93,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "case"
+  },
+  {
+   "name": "wall-f",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.8,
+    0.15
+   ],
+   "at": [
+    0.0,
+    0.4,
+    2.83
+   ],
+   "material": "steel",
+   "parent": "case"
+  },
+  {
+   "name": "wall-b",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.8,
+    0.15
+   ],
+   "at": [
+    0.0,
+    0.4,
+    -2.83
+   ],
+   "material": "steel",
+   "parent": "case"
+  },
+  {
+   "name": "platters",
+   "shape": "cylinder",
+   "size": [
+    1.82,
+    0.05
+   ],
+   "at": [
+    0.0,
+    1.055,
+    -0.287
+   ],
+   "rotate": [
+    52.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Platters",
+   "aliases": [
+    "platter",
+    "disk",
+    "disks",
+    "magnetic disk",
+    "plates",
+    "discs"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.9
+   }
+  },
+  {
+   "name": "platter-2",
+   "shape": "cylinder",
+   "size": [
+    1.82,
+    0.05
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "platters"
+  },
+  {
+   "name": "track",
+   "shape": "torus",
+   "size": [
+    1.15,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Data tracks",
+   "aliases": [
+    "tracks",
+    "data",
+    "magnetic coating",
+    "sectors",
+    "bits"
+   ],
+   "parent": "platters"
+  },
+  {
+   "name": "sector",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.02,
+    0.1
+   ],
+   "at": [
+    1.15,
+    0.005,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "track"
+  },
+  {
+   "name": "spindle",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.75
+   ],
+   "at": [
+    0.0,
+    0.901,
+    -0.484
+   ],
+   "rotate": [
+    52.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Spindle motor",
+   "aliases": [
+    "spindle",
+    "motor",
+    "hub",
+    "spindle hub"
+   ]
+  },
+  {
+   "name": "clamp",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    0.07
+   ],
+   "at": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "platters"
+  },
+  {
+   "name": "pivot",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.8
+   ],
+   "at": [
+    1.35,
+    -1.087,
+    1.196
+   ],
+   "rotate": [
+    52.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Actuator pivot",
+   "aliases": [
+    "pivot",
+    "bearing",
+    "pivot bearing"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.22
+   }
+  },
+  {
+   "name": "arm",
+   "shape": "box",
+   "size": [
+    0.36,
+    0.06,
+    2.219
+   ],
+   "at": [
+    -0.275,
+    0.32,
+    -1.075
+   ],
+   "rotate": [
+    -180.0,
+    -14.349,
+    -180.0
+   ],
+   "material": "dark-steel",
+   "label": "Actuator arm",
+   "aliases": [
+    "arm",
+    "head arm",
+    "head stack",
+    "actuator",
+    "access arm"
+   ],
+   "parent": "pivot"
+  },
+  {
+   "name": "head",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.07,
+    0.22
+   ],
+   "at": [
+    -0.55,
+    0.27,
+    -2.15
+   ],
+   "rotate": [
+    -180.0,
+    -14.349,
+    -180.0
+   ],
+   "material": "brass",
+   "label": "Read/write head",
+   "aliases": [
+    "head",
+    "read head",
+    "write head",
+    "heads",
+    "slider"
+   ],
+   "parent": "pivot"
+  },
+  {
+   "name": "arm-1",
+   "shape": "box",
+   "size": [
+    0.36,
+    0.06,
+    2.219
+   ],
+   "at": [
+    -0.275,
+    0.0,
+    -1.075
+   ],
+   "rotate": [
+    -180.0,
+    -14.349,
+    -180.0
+   ],
+   "material": "dark-steel",
+   "parent": "pivot"
+  },
+  {
+   "name": "head-1",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.07,
+    0.22
+   ],
+   "at": [
+    -0.55,
+    -0.05,
+    -2.15
+   ],
+   "rotate": [
+    -180.0,
+    -14.349,
+    -180.0
+   ],
+   "material": "brass",
+   "parent": "pivot"
+  },
+  {
+   "name": "coil",
+   "shape": "torus",
+   "size": [
+    0.3,
+    0.07
+   ],
+   "at": [
+    0.154,
+    0.0,
+    0.601
+   ],
+   "material": "copper",
+   "label": "Voice coil",
+   "aliases": [
+    "coil",
+    "voice coil motor",
+    "vcm",
+    "actuator coil"
+   ],
+   "parent": "pivot"
+  },
+  {
+   "name": "magnet",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.14,
+    0.75
+   ],
+   "at": [
+    1.454,
+    -1.702,
+    1.384
+   ],
+   "rotate": [
+    52.0,
+    -75.651,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Magnet",
+   "aliases": [
+    "permanent magnet",
+    "magnets",
+    "neodymium magnet"
+   ]
+  },
+  {
+   "name": "flex",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.62,
+     0.25,
+     1.55
+    ],
+    [
+     1.75,
+     0.2,
+     1.0
+    ],
+    [
+     1.72,
+     0.05,
+     0.4
+    ],
+    [
+     1.55,
+     -0.2,
+     0.2
+    ]
+   ],
+   "at": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "rotate": [
+    52.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Flex cable",
+   "aliases": [
+    "ribbon cable",
+    "flex circuit",
+    "cable"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "pcb",
+   "shape": "box",
+   "size": [
+    3.8,
+    0.08,
+    5.2
+   ],
+   "at": [
+    0.0,
+    -0.236,
+    -0.395
+   ],
+   "rotate": [
+    52.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-green",
+   "label": "Circuit board",
+   "aliases": [
+    "pcb",
+    "controller board",
+    "logic board",
+    "controller"
+   ]
+  },
+  {
+   "name": "connector",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.28,
+    0.22
+   ],
+   "at": [
+    -0.6,
+    -2.44,
+    1.428
+   ],
+   "rotate": [
+    52.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "SATA connector",
+   "aliases": [
+    "connector",
+    "data connector",
+    "power connector",
+    "port"
+   ]
+  }
+ ]
+}

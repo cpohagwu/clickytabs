@@ -9,11 +9,15 @@ text change the script, so e2e tests can drive edge cases through the real UI:
 - `[page]`     describes the page context that arrived
 - `[point]`    points at the page's first button or link with a <point/> tag split across deltas
 - `[history]`  says how many earlier turns the request carried
-- `[task]`     proposes a browser task (session="yes") with the rest of the message as its goal
+- `[task]`     proposes a browser task with the rest of the message as its goal
 - `[scene]`, `[scene:svg]`, `[scene:html|A title]`  asks for a scene of that kind (default three) with a <scene> tag
                whose brief is the rest of the message (the scene eval drives real codegen models this way); as the
                codegen model (purpose "codegen") it writes a small working scene of the requested kind, or - with
                `[broken]` in the brief - code that fails at runtime until the repair turn
+
+As the tab agent's model (purpose "agent") it plays a shopping run, one JSON action per request, from the newest
+page and its own step history: type "blue mug" in the search box, click "Add to cart", ask before ordering, click
+"Place order" when the user said yes, then report (FAKE_AGENT_STEPS; the e2e shop fixture has those elements).
 """
 
 from __future__ import annotations
@@ -21,6 +25,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import io
+import json
 import math
 import re
 import wave
@@ -29,8 +34,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from clicky.capabilities.base import (
-    AgentLLMConfigOut,
     AudioChunk,
+    AudioDelta,
     ChatEvent,
     ChatRequest,
     Finish,
@@ -39,20 +44,24 @@ from clicky.capabilities.base import (
     ModelInfo,
     Partial,
     ProviderSpec,
+    RealtimeConfig,
+    RealtimeEvent,
+    RealtimeInfo,
     SpeechEnded,
     SpeechStarted,
     StopReason,
     STTEvent,
     TextDelta,
     TextPart,
+    ToolCall,
     Transcript,
     Usage,
     UtteranceEnd,
 )
 from clicky.capabilities.options import (
-    FakeAgentOptions,
     FakeChatOptions,
     FakeEmbedOptions,
+    FakeRealtimeOptions,
     FakeSTTOptions,
     FakeTTSOptions,
 )
@@ -67,9 +76,13 @@ PAGE_MARKER = "[page]"          # reply with what arrived of the page context (e
 POINT_MARKER = "[point]"
 HISTORY_MARKER = "[history]"
 SCENE_MARKER = re.compile(r"\[scene(?::(three|canvas|svg|html))?(?:\|([^\]\n]{1,80}))?\]")
-TASK_MARKER = "[task]"          # proposes a browser task (session="yes") whose goal is the rest of the message
+TASK_MARKER = "[task]"          # proposes a browser task whose goal is the rest of the message
 BROKEN_MARKER = "[broken]"
 NOCODE_MARKER = "[nocode]"      # codegen answers with prose instead of code until the repair turn
+NOTE_MARKER = "[note]"          # writes a note: a title, a text line, a formula, a two-row table and a flow
+MODEL_MARKER = re.compile(r"\[model:([a-z0-9-]{1,40})\]")   # shows that catalog model and names two of its parts
+BUILD_MARKER = "[build]"        # asks for a kit build; the fake codegen then streams three parts, one by one
+BUILD_LINE_DELAY_S = 0.25
 _MARKERS = (SLOW_MARKER, ERROR_MARKER, REFUSAL_MARKER)
 _ELEMENT_LINE = re.compile(r'^(e\d+) ([a-z]+)\d? "([^"]*)"', re.MULTILINE)
 _KIND_LINE = re.compile(r"^Kind: (three|canvas|svg|html)$", re.MULTILINE)
@@ -198,10 +211,88 @@ def _point_reply(req: ChatRequest) -> str:
 
 
 def _scene_reply(match: re.Match[str], text: str) -> str:
-    kind = match.group(1) or "three"
+    kind = match.group(1) or "canvas"          # 3D scenes become builds (directives.py)
     title = (match.group(2) or f"Fake {kind} scene").replace('"', "'").strip()
     brief = " ".join(SCENE_MARKER.sub(" ", _utterance(text)).split()) or f"A fake {kind} scene"
     return f'Here you go. <scene kind="{kind}" title="{title}">{brief}</scene> It should appear in a moment.'
+
+
+def _note_reply() -> str:
+    return ('Let me write that down. <note title="Fake note"/> First the idea, <w>Listen, then answer.</w> '
+            'then the formula, <w as="math">\\frac{a}{b} = c^2</w> a small table, <row>Name | Value</row>'
+            '<row>Speed | 3</row> and the steps. <flow>Ask -> Think -> Answer</flow> That is the whole note.')
+
+
+def _model_reply(prefab_id: str) -> str:
+    from clicky.kit.catalog import model_info
+
+    prefab = model_info(prefab_id)                 # a prefab or a library model
+    if prefab is None:
+        return f'Here it is. <show model="{prefab_id}"/> I will build it for you.'
+    first, second = prefab.parts[0], prefab.parts[min(1, len(prefab.parts) - 1)]
+    step = f' It is now in the <step name="{prefab.steps[0]}"/>{prefab.steps[0]} stage.' if prefab.steps else ""
+    return (f'Here is a {prefab.title.lower()}. <show model="{prefab.id}"/> This is the '
+            f'<part name="{first.name}"/>{first.label.lower()}, and here is the <part name="{second.name}"/>'
+            f'{second.label.lower()}.{step} That is the model.')
+
+
+FAKE_BUILD_PARTS = (
+    '{"name": "base", "shape": "box", "size": [3, 0.4, 2], "at": [0, -1, 0], "material": "dark-steel", '
+    '"label": "Base"}',
+    '{"name": "post", "shape": "cylinder", "size": [0.2, 2.4], "at": [0, 0.4, 0], "material": "steel", '
+    '"label": "Post"}',
+    '{"name": "lamp", "shape": "sphere", "size": [0.5], "at": [0, 1.8, 0], "material": "glow-orange", '
+    '"label": "Lamp", "motion": {"type": "pulse", "speed": 1}}',
+)
+
+
+_STEP_LINE = re.compile(r"^\d+\. (\w+)[^\n]*-> ([^\n]*)$", re.MULTILINE)
+
+
+def _agent_reply(req: ChatRequest) -> str:
+    """The fake tab agent's next action (see the module docstring)."""
+    import json
+
+    text = _last_user_text(req)
+    elements = _ELEMENT_LINE.findall(text)
+    steps = _STEP_LINE.findall(text)
+    done = [name for name, _outcome in steps]
+
+    def find(*words: str) -> str | None:
+        return next((ref for ref, role, name in elements
+                     if any(w in name.lower() or w == role for w in words)), None)
+
+    def reply(**action: object) -> str:
+        return json.dumps(action)
+
+    if "type" not in done:
+        ref = find("searchbox", "search")
+        if ref:
+            return reply(why="Searching the shop for the blue mug", action="type", ref=ref, text="blue mug")
+    if done.count("click") == 0:
+        ref = find("add to cart")
+        if ref is None:
+            return reply(why="I couldn't find the mug", action="done", success=False,
+                         summary="I couldn't find an Add to cart button for the Blue Mug.")
+        return reply(why="Adding the Blue Mug to the cart", action="click", ref=ref)
+    if "ask_user" not in done:
+        return reply(why="Checking with you before ordering", action="ask_user",
+                     question="Place the order for the Blue Mug, $12.00?")
+    said_yes = any(name == "ask_user" and outcome.startswith("the user said yes") for name, outcome in steps)
+    if said_yes and done.count("click") == 1:
+        ref = find("place order")
+        if ref:
+            return reply(why="Placing the order", action="click", ref=ref)
+    if said_yes:
+        return reply(why="Finished", action="done", success=True,
+                     summary="I added the Blue Mug to your cart and placed the order for $12.00.")
+    return reply(why="Finished", action="done", success=True,
+                 summary="I added the Blue Mug to your cart and didn't order it, as you asked.")
+
+
+def _is_build(req: ChatRequest) -> bool:
+    first = " ".join(p.text for p in req.messages[0].parts if isinstance(p, TextPart)) if req.messages else ""
+    return "Describe the model now" in first
 
 
 def _codegen_reply(req: ChatRequest) -> str:
@@ -231,6 +322,8 @@ class FakeChat(_FakeBase):
         self.warmed_up = False
         self.warm_system: str | None = None
         self.prewarms: list[str] = []
+        self.prefills: list[ChatRequest] = []
+        self.prefills_cancelled = 0
 
     def info(self) -> ModelInfo:
         return ModelInfo(name=self.model, vision=True, coord_space="image_px", context_window=32_768)
@@ -242,16 +335,38 @@ class FakeChat(_FakeBase):
     async def prewarm(self, system: str) -> None:
         self.prewarms.append(system)
 
+    async def prefill(self, req: ChatRequest) -> None:
+        self.prefills.append(req)
+        try:
+            await asyncio.sleep(self.options.prefill_delay_s)
+        except asyncio.CancelledError:
+            self.prefills_cancelled += 1
+            raise
+        if self.options.prefill_fails:
+            raise RuntimeError("fake prefill failure")
+
     def script_for(self, req: ChatRequest) -> _Script:
         opts = self.options
         text = _last_user_text(req)
         if opts.deltas is not None:
             return _Script(opts.deltas, opts.delay_s, opts.fail_at, opts.stop_reason)
+        if req.purpose == "agent":                          # the tab agent: one JSON action
+            return _Script((_agent_reply(req),), opts.delay_s, opts.fail_at, opts.stop_reason)
+        if req.purpose == "codegen" and _is_build(req):     # one part per delta, so they arrive one by one
+            return _Script(tuple(f"{line}\n" for line in FAKE_BUILD_PARTS), BUILD_LINE_DELAY_S, opts.fail_at,
+                           opts.stop_reason)
         if req.purpose == "codegen":
             return _Script(_words(_codegen_reply(req)), opts.delay_s, opts.fail_at, opts.stop_reason)
+        if NOTE_MARKER in text:
+            return _Script(_words(_note_reply()), opts.delay_s, opts.fail_at, opts.stop_reason)
+        if (model := MODEL_MARKER.search(text)) is not None:
+            return _Script(_words(_model_reply(model.group(1))), opts.delay_s, opts.fail_at, opts.stop_reason)
+        if BUILD_MARKER in text:
+            reply = 'Let me build that. <build title="Fake lamp">A lamp on a post</build> It is coming together.'
+            return _Script(_words(reply), opts.delay_s, opts.fail_at, opts.stop_reason)
         if TASK_MARKER in text:
             goal = " ".join(_utterance(text).replace(TASK_MARKER, " ").split()) or "Add the item to the cart"
-            reply = f'On it. <task session="yes">{goal}</task> I will ask before anything you cannot undo.'
+            reply = f'On it. <task>{goal}</task> I will ask before anything you cannot undo.'
             return _Script(_words(reply), opts.delay_s, opts.fail_at, opts.stop_reason)
         if (scene := SCENE_MARKER.search(text)) is not None:
             return _Script(_words(_scene_reply(scene, text)), opts.delay_s, opts.fail_at, opts.stop_reason)
@@ -306,14 +421,6 @@ class FakeChat(_FakeBase):
 # ------------------------------------------------------------------------------------------------- agent LLM
 
 
-class FakeAgentLLM(_FakeBase):
-    def __init__(self, spec: ProviderSpec, *, model: str | None = None, options: FakeAgentOptions | None = None,
-                 context: ProviderContext | None = None) -> None:
-        super().__init__(spec, model=model, context=context)
-        self.options = options or FakeAgentOptions()
-
-    def worker_config(self) -> AgentLLMConfigOut:
-        return AgentLLMConfigOut(provider="fake", model=self.model)
 
 
 # ------------------------------------------------------------------------------------------------------ speech
@@ -416,3 +523,76 @@ class FakeEmbedder(_FakeBase):
         values = [byte / 127.5 - 1.0 for byte in raw[: self.options.dimensions]]
         norm = math.sqrt(sum(v * v for v in values)) or 1.0
         return [v / norm for v in values]
+
+
+# --------------------------------------------------------------------------------------------- speech-to-speech
+
+FAKE_REALTIME_TRANSCRIPT = "hello from the fake microphone"      # the same words as the fake STT
+FAKE_REALTIME_REPLY = "This is the fake realtime voice answering."
+_FIRST_ELEMENT = re.compile(r"^(e[1-9][0-9]*) ", re.MULTILINE)
+
+
+class FakeRealtimeSession:
+    """Points at the page's first element (a `point` tool call, when the context lists elements), then speaks a short
+    tone with its words, in three audio chunks; says what the user said was FAKE_REALTIME_TRANSCRIPT."""
+
+    def __init__(self, config: RealtimeConfig, options: FakeRealtimeOptions) -> None:
+        self.config = config
+        self.options = options
+        self.context: list[str] = []
+        self.images = 0
+        self.audio = bytearray()
+        self.committed = False
+        self.results: list[tuple[str, str]] = []
+        self.cancelled = False
+        self.closed = False
+
+    async def add_context(self, text: str, image: bytes | None = None) -> None:
+        self.context.append(text)
+        self.images += image is not None
+
+    async def append_audio(self, pcm: bytes) -> None:
+        self.audio += pcm
+
+    async def commit(self) -> None:
+        self.committed = True
+
+    async def respond(self) -> AsyncIterator[RealtimeEvent]:
+        first = _FIRST_ELEMENT.search("\n".join(self.context))
+        if self.options.point and first is not None and any(t.get("name") == "point" for t in self.config.tools):
+            yield ToolCall("fake-call-1", "point", json.dumps({"ref": first.group(1), "label": "here"}))
+        words = FAKE_REALTIME_REPLY.split(" ")
+        pcm = tone_pcm(600, 24_000)
+        third = len(pcm) // 3 // 2 * 2
+        for i in range(3):
+            await asyncio.sleep(self.options.delay_s)
+            yield TextDelta(" ".join(words[i * 2:(i + 1) * 2 if i < 2 else None]) + ("" if i == 2 else " "))
+            yield AudioDelta(pcm[i * third:(i + 1) * third if i < 2 else None], 24_000)
+
+    async def tool_result(self, call_id: str, output: str) -> None:
+        self.results.append((call_id, output))
+
+    async def transcript(self) -> str | None:
+        return FAKE_REALTIME_TRANSCRIPT if self.audio else None
+
+    async def cancel(self) -> None:
+        self.cancelled = True
+
+    async def aclose(self) -> None:
+        self.closed = True
+
+
+class FakeRealtime(_FakeBase):
+    def __init__(self, spec: ProviderSpec, *, model: str | None = None, options: FakeRealtimeOptions | None = None,
+                 context: ProviderContext | None = None) -> None:
+        super().__init__(spec, model=model, context=context)
+        self.options = options or FakeRealtimeOptions()
+        self.sessions: list[FakeRealtimeSession] = []
+
+    def info(self) -> RealtimeInfo:
+        return RealtimeInfo(name="fake", vision=True, transcribes=True)
+
+    async def open(self, config: RealtimeConfig) -> FakeRealtimeSession:
+        session = FakeRealtimeSession(config, self.options)
+        self.sessions.append(session)
+        return session

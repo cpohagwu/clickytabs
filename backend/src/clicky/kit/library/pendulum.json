@@ -1,0 +1,335 @@
+{
+ "id": "pendulum",
+ "title": "Simple pendulum",
+ "aliases": [
+  "swinging pendulum",
+  "bob and string",
+  "simple pendulum"
+ ],
+ "parts": [
+  {
+   "name": "stand-base",
+   "shape": "box",
+   "size": [
+    8.0,
+    0.3,
+    1.6
+   ],
+   "at": [
+    0,
+    -3.8,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Stand",
+   "aliases": [
+    "frame",
+    "support",
+    "retort stand",
+    "base"
+   ]
+  },
+  {
+   "name": "post--1",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    7.2
+   ],
+   "at": [
+    -3.6,
+    3.65,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "stand-base"
+  },
+  {
+   "name": "post-1",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    7.2
+   ],
+   "at": [
+    3.6,
+    3.65,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "stand-base"
+  },
+  {
+   "name": "crossbar",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    7.4
+   ],
+   "at": [
+    0.0,
+    7.3,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Support bar",
+   "aliases": [
+    "bar",
+    "crossbar",
+    "beam",
+    "support"
+   ],
+   "parent": "stand-base"
+  },
+  {
+   "name": "pivot",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    0,
+    3.3,
+    0
+   ],
+   "material": "brass",
+   "label": "Pivot",
+   "aliases": [
+    "hinge",
+    "suspension point",
+    "fixed point",
+    "hook"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.4,
+    "amount": 0.5
+   }
+  },
+  {
+   "name": "string",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0,
+     3.3,
+     0
+    ],
+    [
+     0,
+     -2.2,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -3.3,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "String",
+   "aliases": [
+    "rod",
+    "cord",
+    "thread",
+    "length",
+    "wire"
+   ],
+   "parent": "pivot"
+  },
+  {
+   "name": "bob",
+   "shape": "sphere",
+   "size": [
+    0.52
+   ],
+   "at": [
+    0.0,
+    -5.95,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Bob",
+   "aliases": [
+    "weight",
+    "mass",
+    "ball",
+    "pendulum bob"
+   ],
+   "parent": "pivot"
+  },
+  {
+   "name": "arc",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -2.853,
+     -1.922,
+     0
+    ],
+    [
+     -2.317,
+     -2.18,
+     0
+    ],
+    [
+     -1.758,
+     -2.384,
+     0
+    ],
+    [
+     -1.182,
+     -2.531,
+     0
+    ],
+    [
+     -0.594,
+     -2.62,
+     0
+    ],
+    [
+     0.0,
+     -2.65,
+     0
+    ],
+    [
+     0.594,
+     -2.62,
+     0
+    ],
+    [
+     1.182,
+     -2.531,
+     0
+    ],
+    [
+     1.758,
+     -2.384,
+     0
+    ],
+    [
+     2.317,
+     -2.18,
+     0
+    ],
+    [
+     2.853,
+     -1.922,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Arc of swing",
+   "aliases": [
+    "arc",
+    "path",
+    "swing path",
+    "amplitude",
+    "swing"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "rest-line",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0,
+     3.1,
+     0
+    ],
+    [
+     0,
+     -3.55,
+     0
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Rest position",
+   "aliases": [
+    "vertical",
+    "equilibrium",
+    "resting line",
+    "lowest point",
+    "midpoint",
+    "centre line"
+   ]
+  },
+  {
+   "name": "ghost-1",
+   "shape": "sphere",
+   "size": [
+    0.45
+   ],
+   "at": [
+    2.853,
+    -1.922,
+    0
+   ],
+   "material": "glass",
+   "label": "Extreme position",
+   "aliases": [
+    "highest point",
+    "turning point",
+    "end of swing"
+   ]
+  },
+  {
+   "name": "ghost--1",
+   "shape": "sphere",
+   "size": [
+    0.45
+   ],
+   "at": [
+    -5.705,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "ghost-1"
+  },
+  {
+   "name": "force",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    0.0,
+    -3.05,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Gravity",
+   "aliases": [
+    "weight force",
+    "gravitational force",
+    "mg",
+    "restoring force"
+   ]
+  }
+ ]
+}

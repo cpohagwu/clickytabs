@@ -1,0 +1,663 @@
+{
+ "id": "lunar-eclipse",
+ "title": "Lunar eclipse",
+ "aliases": [
+  "eclipse of the moon",
+  "blood moon",
+  "total lunar eclipse"
+ ],
+ "parts": [
+  {
+   "name": "sun",
+   "shape": "sphere",
+   "size": [
+    0.9
+   ],
+   "at": [
+    -2.65,
+    0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Sun",
+   "aliases": [
+    "the sun"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "earth",
+   "shape": "sphere",
+   "size": [
+    0.7
+   ],
+   "at": [
+    0.75,
+    0,
+    0
+   ],
+   "material": "plastic-blue",
+   "label": "Earth",
+   "aliases": [
+    "our planet"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.12
+   }
+  },
+  {
+   "name": "land-0",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.241,
+     0.663,
+     0
+    ],
+    [
+     0.194,
+     0.678,
+     0
+    ],
+    [
+     0.147,
+     0.69,
+     0
+    ],
+    [
+     0.098,
+     0.699,
+     0
+    ],
+    [
+     0.049,
+     0.704,
+     0
+    ],
+    [
+     0.0,
+     0.706,
+     0
+    ]
+   ],
+   "at": [
+    -0.278,
+    0.347,
+    0.52
+   ],
+   "rotate": [
+    50.985,
+    11.812,
+    24.481
+   ],
+   "material": "leaf",
+   "parent": "earth"
+  },
+  {
+   "name": "land-1",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.241,
+     0.663,
+     0
+    ],
+    [
+     0.194,
+     0.678,
+     0
+    ],
+    [
+     0.147,
+     0.69,
+     0
+    ],
+    [
+     0.098,
+     0.699,
+     0
+    ],
+    [
+     0.049,
+     0.704,
+     0
+    ],
+    [
+     0.0,
+     0.706,
+     0
+    ]
+   ],
+   "at": [
+    0.206,
+    -0.137,
+    0.638
+   ],
+   "rotate": [
+    95.353,
+    -20.534,
+    -18.734
+   ],
+   "material": "leaf",
+   "parent": "earth"
+  },
+  {
+   "name": "land-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.241,
+     0.663,
+     0
+    ],
+    [
+     0.194,
+     0.678,
+     0
+    ],
+    [
+     0.147,
+     0.69,
+     0
+    ],
+    [
+     0.098,
+     0.699,
+     0
+    ],
+    [
+     0.049,
+     0.704,
+     0
+    ],
+    [
+     0.0,
+     0.706,
+     0
+    ]
+   ],
+   "at": [
+    -0.567,
+    -0.319,
+    0.213
+   ],
+   "rotate": [
+    20.767,
+    28.814,
+    109.0
+   ],
+   "material": "leaf",
+   "parent": "earth"
+  },
+  {
+   "name": "land-3",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.241,
+     0.663,
+     0
+    ],
+    [
+     0.194,
+     0.678,
+     0
+    ],
+    [
+     0.147,
+     0.69,
+     0
+    ],
+    [
+     0.098,
+     0.699,
+     0
+    ],
+    [
+     0.049,
+     0.704,
+     0
+    ],
+    [
+     0.0,
+     0.706,
+     0
+    ]
+   ],
+   "at": [
+    0.347,
+    0.417,
+    0.417
+   ],
+   "rotate": [
+    38.373,
+    -11.081,
+    -31.152
+   ],
+   "material": "leaf",
+   "parent": "earth"
+  },
+  {
+   "name": "atmosphere",
+   "shape": "sphere",
+   "size": [
+    0.77
+   ],
+   "at": [
+    0.75,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Atmosphere",
+   "aliases": [
+    "air",
+    "earth's atmosphere"
+   ]
+  },
+  {
+   "name": "umbra",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.7,
+     0,
+     0
+    ],
+    [
+     0.535,
+     2.8,
+     0
+    ]
+   ],
+   "at": [
+    2.15,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "glass",
+   "label": "Umbra",
+   "aliases": [
+    "full shadow",
+    "dark shadow",
+    "earth's shadow"
+   ]
+  },
+  {
+   "name": "penumbra",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.7,
+     0,
+     0
+    ],
+    [
+     2.018,
+     2.8,
+     0
+    ]
+   ],
+   "at": [
+    2.15,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "glass",
+   "label": "Penumbra",
+   "aliases": [
+    "partial shadow",
+    "half shadow"
+   ]
+  },
+  {
+   "name": "moon",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    3.15,
+    0,
+    0
+   ],
+   "material": "copper",
+   "label": "Moon",
+   "aliases": [
+    "the moon",
+    "full moon",
+    "red moon"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.15,
+    "amount": 0.42
+   }
+  },
+  {
+   "name": "rays",
+   "shape": "tube",
+   "size": [
+    0.022
+   ],
+   "points": [
+    [
+     -2.6,
+     0.9,
+     0
+    ],
+    [
+     0.75,
+     0.7,
+     0
+    ],
+    [
+     3.55,
+     0.535,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Sunlight rays",
+   "aliases": [
+    "light rays",
+    "rays",
+    "sunlight"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "ray-1",
+   "shape": "tube",
+   "size": [
+    0.022
+   ],
+   "points": [
+    [
+     -2.6,
+     0.9,
+     0
+    ],
+    [
+     0.75,
+     -0.7,
+     0
+    ],
+    [
+     3.55,
+     -2.018,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "rays"
+  },
+  {
+   "name": "ray-2",
+   "shape": "tube",
+   "size": [
+    0.022
+   ],
+   "points": [
+    [
+     -2.6,
+     -0.9,
+     0
+    ],
+    [
+     0.75,
+     -0.7,
+     0
+    ],
+    [
+     3.55,
+     -0.535,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "rays"
+  },
+  {
+   "name": "ray-3",
+   "shape": "tube",
+   "size": [
+    0.022
+   ],
+   "points": [
+    [
+     -2.6,
+     -0.9,
+     0
+    ],
+    [
+     0.75,
+     0.7,
+     0
+    ],
+    [
+     3.55,
+     2.018,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "rays"
+  },
+  {
+   "name": "red-light",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     -1.55,
+     0.78,
+     0
+    ],
+    [
+     0.45,
+     0.75,
+     0
+    ],
+    [
+     1.15,
+     0.68,
+     0
+    ],
+    [
+     3.15,
+     0.12,
+     0
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Bent red light",
+   "aliases": [
+    "refracted light",
+    "red light",
+    "refraction"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "red-light-2",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     -1.55,
+     -0.78,
+     0
+    ],
+    [
+     0.45,
+     -0.75,
+     0
+    ],
+    [
+     1.15,
+     -0.68,
+     0
+    ],
+    [
+     3.15,
+     -0.12,
+     0
+    ]
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "red-light"
+  },
+  {
+   "name": "orbit",
+   "shape": "tube",
+   "size": [
+    0.014
+   ],
+   "points": [
+    [
+     2.869,
+     0,
+     -1.127
+    ],
+    [
+     2.943,
+     0,
+     -0.976
+    ],
+    [
+     3.005,
+     0,
+     -0.821
+    ],
+    [
+     3.057,
+     0,
+     -0.662
+    ],
+    [
+     3.098,
+     0,
+     -0.499
+    ],
+    [
+     3.127,
+     0,
+     -0.334
+    ],
+    [
+     3.144,
+     0,
+     -0.167
+    ],
+    [
+     3.15,
+     0,
+     0.0
+    ],
+    [
+     3.144,
+     0,
+     0.167
+    ],
+    [
+     3.127,
+     0,
+     0.334
+    ],
+    [
+     3.098,
+     0,
+     0.499
+    ],
+    [
+     3.057,
+     0,
+     0.662
+    ],
+    [
+     3.005,
+     0,
+     0.821
+    ],
+    [
+     2.943,
+     0,
+     0.976
+    ],
+    [
+     2.869,
+     0,
+     1.127
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Moon's orbit",
+   "aliases": [
+    "orbit",
+    "lunar orbit"
+   ]
+  }
+ ]
+}

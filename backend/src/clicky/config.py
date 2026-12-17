@@ -142,10 +142,7 @@ class Settings(BaseSettings):
     profiles: dict[str, ProfileOverrides] = Field(default_factory=dict)
     ollama: OllamaSettings = Field(default_factory=OllamaSettings)
     # Browser tasks: the agent's browser is headed by default (you can watch it work); tests run it headless.
-    automation_headless: bool = False
-    automation_browser: str | None = None          # Chrome/Chromium executable; None = browser-use finds one
-    automation_browser_args: Annotated[list[str], NoDecode] = Field(default_factory=list)   # extra Chromium flags
-    automation_max_steps: int = Field(default=40, ge=1, le=200)
+    automation_max_steps: int = Field(default=30, ge=1, le=200)   # tab agent: actions per task
 
     anthropic_api_key: SecretStr | None = _secret("ANTHROPIC_API_KEY", "anthropic_api_key")
     openai_api_key: SecretStr | None = _secret("OPENAI_API_KEY", "openai_api_key")
@@ -153,7 +150,7 @@ class Settings(BaseSettings):
     deepgram_api_key: SecretStr | None = _secret("DEEPGRAM_API_KEY", "deepgram_api_key")
     elevenlabs_api_key: SecretStr | None = _secret("ELEVENLABS_API_KEY", "elevenlabs_api_key")
 
-    @field_validator("trusted_hosts", "allowed_extension_ids", "automation_browser_args", mode="before")
+    @field_validator("trusted_hosts", "allowed_extension_ids", mode="before")
     @classmethod
     def _split_csv(cls, v: Any) -> Any:
         if isinstance(v, str):

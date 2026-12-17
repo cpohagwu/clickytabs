@@ -1,0 +1,712 @@
+{
+ "id": "diamond-lattice",
+ "title": "Diamond lattice",
+ "aliases": [
+  "diamond",
+  "diamond crystal",
+  "diamond structure"
+ ],
+ "parts": [
+  {
+   "name": "root",
+   "shape": "sphere",
+   "size": [
+    0.05
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.12
+   }
+  },
+  {
+   "name": "c0",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    -2.5,
+    -2.5,
+    -2.5
+   ],
+   "material": "plastic-black",
+   "label": "Carbon atoms",
+   "aliases": [
+    "carbon",
+    "carbon atom",
+    "atoms"
+   ],
+   "parent": "root"
+  },
+  {
+   "name": "c1",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    5.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c2",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    5.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c3",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c4",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    5.0,
+    5.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c5",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    5.0,
+    0.0,
+    5.0
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c6",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    5.0,
+    5.0
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c7",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c8",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    2.5,
+    2.5,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c9",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    2.5,
+    0.0,
+    2.5
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c10",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0.0,
+    2.5,
+    2.5
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c11",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    2.5,
+    2.5,
+    5.0
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c12",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    2.5,
+    5.0,
+    2.5
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c13",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    5.0,
+    2.5,
+    2.5
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c14",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c15",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    3.75,
+    3.75,
+    1.25
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c16",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    3.75,
+    1.25,
+    3.75
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "c17",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    1.25,
+    3.75,
+    3.75
+   ],
+   "material": "plastic-black",
+   "parent": "c0"
+  },
+  {
+   "name": "bond-00",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    -1.875,
+    -1.875,
+    -1.875
+   ],
+   "rotate": [
+    -135.0,
+    0.0,
+    35.264
+   ],
+   "material": "steel",
+   "label": "Covalent bonds",
+   "aliases": [
+    "bond",
+    "bonds",
+    "covalent bond",
+    "tetrahedral bonds",
+    "strong bonds"
+   ]
+  },
+  {
+   "name": "bond-01",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    0.51,
+    -1.443,
+    0.884
+   ],
+   "rotate": [
+    90.0,
+    -35.264,
+    -35.264
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-02",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    0.51,
+    -1.443,
+    -0.884
+   ],
+   "rotate": [
+    -90.0,
+    35.264,
+    -35.264
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-03",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    -1.021,
+    -1.443,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    70.529
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-10",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    1.531,
+    -4.33,
+    2.652
+   ],
+   "rotate": [
+    90.0,
+    -35.264,
+    -35.264
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-11",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    1.021,
+    -2.887,
+    1.768
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-12",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    0.0,
+    -4.33,
+    1.768
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    70.529
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-13",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    1.531,
+    -4.33,
+    0.884
+   ],
+   "rotate": [
+    -90.0,
+    35.264,
+    -35.264
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-20",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    1.531,
+    -4.33,
+    -2.652
+   ],
+   "rotate": [
+    -90.0,
+    35.264,
+    -35.264
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-21",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    1.021,
+    -2.887,
+    -1.768
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-22",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    0.0,
+    -4.33,
+    -1.768
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    70.529
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-23",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    1.531,
+    -4.33,
+    -0.884
+   ],
+   "rotate": [
+    90.0,
+    -35.264,
+    -35.264
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-30",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    -3.062,
+    -4.33,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    70.529
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-31",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    -2.041,
+    -2.887,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-32",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    -1.531,
+    -4.33,
+    -0.884
+   ],
+   "rotate": [
+    -90.0,
+    35.264,
+    -35.264
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "bond-33",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.165
+   ],
+   "at": [
+    -1.531,
+    -4.33,
+    0.884
+   ],
+   "rotate": [
+    90.0,
+    -35.264,
+    -35.264
+   ],
+   "material": "steel",
+   "parent": "bond-00"
+  },
+  {
+   "name": "cell-bottom",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -2.0,
+     -2.5,
+     -2.5
+    ],
+    [
+     2.0,
+     -2.5,
+     -2.5
+    ],
+    [
+     2.5,
+     -2.5,
+     -2.0
+    ],
+    [
+     2.5,
+     -2.5,
+     2.0
+    ],
+    [
+     2.0,
+     -2.5,
+     2.5
+    ],
+    [
+     -2.0,
+     -2.5,
+     2.5
+    ],
+    [
+     -2.5,
+     -2.5,
+     2.0
+    ],
+    [
+     -2.5,
+     -2.5,
+     -2.0
+    ],
+    [
+     -2.0,
+     -2.5,
+     -2.5
+    ]
+   ],
+   "material": "glow-blue",
+   "parent": "root"
+  },
+  {
+   "name": "cell-top",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -2.0,
+     2.5,
+     -2.5
+    ],
+    [
+     2.0,
+     2.5,
+     -2.5
+    ],
+    [
+     2.5,
+     2.5,
+     -2.0
+    ],
+    [
+     2.5,
+     2.5,
+     2.0
+    ],
+    [
+     2.0,
+     2.5,
+     2.5
+    ],
+    [
+     -2.0,
+     2.5,
+     2.5
+    ],
+    [
+     -2.5,
+     2.5,
+     2.0
+    ],
+    [
+     -2.5,
+     2.5,
+     -2.0
+    ],
+    [
+     -2.0,
+     2.5,
+     -2.5
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Unit cell",
+   "aliases": [
+    "cube",
+    "cubic cell",
+    "repeating unit"
+   ],
+   "parent": "root"
+  }
+ ]
+}

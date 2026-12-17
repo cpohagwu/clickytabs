@@ -1,0 +1,727 @@
+{
+ "id": "lighthouse",
+ "title": "Lighthouse",
+ "aliases": [
+  "lighthouse tower",
+  "light house"
+ ],
+ "parts": [
+  {
+   "name": "sea",
+   "shape": "cylinder",
+   "size": [
+    4.3,
+    0.12
+   ],
+   "at": [
+    0,
+    -3.9,
+    0
+   ],
+   "material": "water"
+  },
+  {
+   "name": "rock",
+   "shape": "cone",
+   "size": [
+    2.5,
+    0.8
+   ],
+   "at": [
+    0,
+    -3.55,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Rocky base",
+   "aliases": [
+    "rocks",
+    "foundation",
+    "headland",
+    "base"
+   ]
+  },
+  {
+   "name": "tower-0",
+   "shape": "lathe",
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "points": [
+    [
+     1.9,
+     -3.5,
+     0
+    ],
+    [
+     1.716,
+     -2.3,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    -2.9,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Tower",
+   "aliases": [
+    "lighthouse tower",
+    "stone tower",
+    "shaft",
+    "tapered tower"
+   ]
+  },
+  {
+   "name": "tower-1",
+   "shape": "lathe",
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "points": [
+    [
+     1.716,
+     -2.3,
+     0
+    ],
+    [
+     1.533,
+     -1.1,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    1.2,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "tower-0"
+  },
+  {
+   "name": "tower-2",
+   "shape": "lathe",
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "points": [
+    [
+     1.533,
+     -1.1,
+     0
+    ],
+    [
+     1.349,
+     0.1,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.4,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "tower-0"
+  },
+  {
+   "name": "tower-3",
+   "shape": "lathe",
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "points": [
+    [
+     1.349,
+     0.1,
+     0
+    ],
+    [
+     1.15,
+     1.4,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    3.65,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "tower-0"
+  },
+  {
+   "name": "door",
+   "shape": "box",
+   "size": [
+    0.65,
+    1.2,
+    0.14
+   ],
+   "at": [
+    0,
+    -3.0,
+    1.843
+   ],
+   "material": "rubber",
+   "label": "Door",
+   "aliases": [
+    "entrance",
+    "doorway",
+    "front door"
+   ]
+  },
+  {
+   "name": "window-0",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.35,
+    0.08
+   ],
+   "at": [
+    0.0,
+    1.2,
+    1.624
+   ],
+   "material": "plastic-black",
+   "parent": "tower-0"
+  },
+  {
+   "name": "window-1",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.35,
+    0.08
+   ],
+   "at": [
+    0.0,
+    2.4,
+    1.441
+   ],
+   "material": "plastic-black",
+   "parent": "tower-0"
+  },
+  {
+   "name": "window-2",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.35,
+    0.08
+   ],
+   "at": [
+    0.0,
+    3.7,
+    1.242
+   ],
+   "material": "plastic-black",
+   "parent": "tower-0"
+  },
+  {
+   "name": "gallery",
+   "shape": "cylinder",
+   "size": [
+    1.5,
+    0.18
+   ],
+   "at": [
+    0,
+    1.5,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Gallery",
+   "aliases": [
+    "balcony",
+    "walkway",
+    "observation deck",
+    "platform"
+   ]
+  },
+  {
+   "name": "railing",
+   "shape": "torus",
+   "size": [
+    1.42,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.55,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Railing",
+   "aliases": [
+    "rail",
+    "handrail",
+    "balustrade"
+   ],
+   "parent": "gallery"
+  },
+  {
+   "name": "post-0",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.55
+   ],
+   "at": [
+    1.42,
+    0.3,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "gallery"
+  },
+  {
+   "name": "post-1",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.55
+   ],
+   "at": [
+    1.149,
+    0.3,
+    0.835
+   ],
+   "material": "steel",
+   "parent": "gallery"
+  },
+  {
+   "name": "post-2",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.55
+   ],
+   "at": [
+    0.439,
+    0.3,
+    1.351
+   ],
+   "material": "steel",
+   "parent": "gallery"
+  },
+  {
+   "name": "post-3",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.55
+   ],
+   "at": [
+    -0.439,
+    0.3,
+    1.351
+   ],
+   "material": "steel",
+   "parent": "gallery"
+  },
+  {
+   "name": "post-4",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.55
+   ],
+   "at": [
+    -1.149,
+    0.3,
+    0.835
+   ],
+   "material": "steel",
+   "parent": "gallery"
+  },
+  {
+   "name": "post-5",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.55
+   ],
+   "at": [
+    -1.42,
+    0.3,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "gallery"
+  },
+  {
+   "name": "post-6",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.55
+   ],
+   "at": [
+    -1.149,
+    0.3,
+    -0.835
+   ],
+   "material": "steel",
+   "parent": "gallery"
+  },
+  {
+   "name": "post-7",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.55
+   ],
+   "at": [
+    -0.439,
+    0.3,
+    -1.351
+   ],
+   "material": "steel",
+   "parent": "gallery"
+  },
+  {
+   "name": "post-8",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.55
+   ],
+   "at": [
+    0.439,
+    0.3,
+    -1.351
+   ],
+   "material": "steel",
+   "parent": "gallery"
+  },
+  {
+   "name": "post-9",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.55
+   ],
+   "at": [
+    1.149,
+    0.3,
+    -0.835
+   ],
+   "material": "steel",
+   "parent": "gallery"
+  },
+  {
+   "name": "lantern",
+   "shape": "cylinder",
+   "size": [
+    0.95,
+    1.1
+   ],
+   "at": [
+    0,
+    2.15,
+    0
+   ],
+   "material": "glass",
+   "label": "Lantern room",
+   "aliases": [
+    "lantern",
+    "light room",
+    "glass room",
+    "lamp room",
+    "watch room"
+   ]
+  },
+  {
+   "name": "lamp",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0,
+    2.15,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Lamp",
+   "aliases": [
+    "light",
+    "light source",
+    "bulb",
+    "flame",
+    "lighthouse lamp"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.2,
+    "amount": 0.1
+   }
+  },
+  {
+   "name": "lens-assembly",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    1.0
+   ],
+   "at": [
+    0,
+    2.15,
+    0
+   ],
+   "material": "brass",
+   "label": "Rotating lens",
+   "aliases": [
+    "lens",
+    "fresnel lens",
+    "rotating light",
+    "turntable",
+    "rotating assembly",
+    "lenses"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.25
+   }
+  },
+  {
+   "name": "lens-0",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.9,
+    0.7
+   ],
+   "at": [
+    -0.62,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "lens-assembly"
+  },
+  {
+   "name": "lens-ring-0-2",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.05,
+    0.7
+   ],
+   "at": [
+    -0.68,
+    -0.336,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "lens-assembly"
+  },
+  {
+   "name": "lens-ring-0-30",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.05,
+    0.7
+   ],
+   "at": [
+    -0.68,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "lens-assembly"
+  },
+  {
+   "name": "lens-ring-0-58",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.05,
+    0.7
+   ],
+   "at": [
+    -0.68,
+    0.336,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "lens-assembly"
+  },
+  {
+   "name": "beam-0",
+   "shape": "cone",
+   "size": [
+    1.0,
+    3.2
+   ],
+   "at": [
+    -2.9,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-orange",
+   "parent": "lens-assembly"
+  },
+  {
+   "name": "lens-2",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.9,
+    0.7
+   ],
+   "at": [
+    0.62,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "lens-assembly"
+  },
+  {
+   "name": "lens-ring-2-2",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.05,
+    0.7
+   ],
+   "at": [
+    0.68,
+    -0.336,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "lens-assembly"
+  },
+  {
+   "name": "lens-ring-2-30",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.05,
+    0.7
+   ],
+   "at": [
+    0.68,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "lens-assembly"
+  },
+  {
+   "name": "lens-ring-2-58",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.05,
+    0.7
+   ],
+   "at": [
+    0.68,
+    0.336,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "lens-assembly"
+  },
+  {
+   "name": "beam-2",
+   "shape": "cone",
+   "size": [
+    1.0,
+    3.2
+   ],
+   "at": [
+    2.9,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-orange",
+   "label": "Light beam",
+   "aliases": [
+    "beam",
+    "light beams",
+    "beams",
+    "ray",
+    "rays",
+    "light"
+   ],
+   "parent": "lens-assembly"
+  },
+  {
+   "name": "roof",
+   "shape": "cone",
+   "size": [
+    1.1,
+    0.8
+   ],
+   "at": [
+    0,
+    3.1,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Roof",
+   "aliases": [
+    "dome",
+    "cap",
+    "cupola",
+    "lantern roof"
+   ]
+  },
+  {
+   "name": "finial",
+   "shape": "sphere",
+   "size": [
+    0.14
+   ],
+   "at": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "roof"
+  },
+  {
+   "name": "vane",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.7,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "roof"
+  }
+ ]
+}

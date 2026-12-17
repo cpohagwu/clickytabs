@@ -21,6 +21,8 @@
     "test:e2e": "npm run build && playwright test",
     "gen:protocol": "node scripts/gen-protocol.mjs",
     "gen:protocol:check": "node scripts/gen-protocol.mjs --check",
+    "gen:catalog": "node scripts/gen-catalog.mjs",
+    "gen:catalog:check": "node scripts/gen-catalog.mjs --check",
     "icons": "node scripts/gen-icons.mjs",
     "check:manifest": "node scripts/check-manifest.mjs"
   },

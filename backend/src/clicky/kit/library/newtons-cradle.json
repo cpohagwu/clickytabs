@@ -1,0 +1,502 @@
+{
+ "id": "newtons-cradle",
+ "title": "Newton's cradle",
+ "aliases": [
+  "newton cradle",
+  "newtons cradle",
+  "cradle",
+  "executive toy",
+  "balancing balls",
+  "swinging balls"
+ ],
+ "parts": [
+  {
+   "name": "base",
+   "shape": "box",
+   "size": [
+    7.6,
+    0.3,
+    3.0
+   ],
+   "at": [
+    0,
+    -2.6,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Base",
+   "aliases": [
+    "wooden base",
+    "stand",
+    "platform"
+   ]
+  },
+  {
+   "name": "post--1--1",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    4.45
+   ],
+   "at": [
+    -3.3,
+    2.375,
+    -1.0
+   ],
+   "material": "steel",
+   "parent": "base"
+  },
+  {
+   "name": "post--1-1",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    4.45
+   ],
+   "at": [
+    -3.3,
+    2.375,
+    1.0
+   ],
+   "material": "steel",
+   "parent": "base"
+  },
+  {
+   "name": "post-1--1",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    4.45
+   ],
+   "at": [
+    3.3,
+    2.375,
+    -1.0
+   ],
+   "material": "steel",
+   "parent": "base"
+  },
+  {
+   "name": "post-1-1",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    4.45
+   ],
+   "at": [
+    3.3,
+    2.375,
+    1.0
+   ],
+   "material": "steel",
+   "parent": "base"
+  },
+  {
+   "name": "rail--1",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    6.6
+   ],
+   "at": [
+    0.0,
+    4.6,
+    -1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "parent": "base"
+  },
+  {
+   "name": "rail-1",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    6.6
+   ],
+   "at": [
+    0.0,
+    4.6,
+    1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Frame rail",
+   "aliases": [
+    "frame",
+    "top bar",
+    "rail",
+    "support bar",
+    "frame bar"
+   ],
+   "parent": "base"
+  },
+  {
+   "name": "end-bar--1",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.0
+   ],
+   "at": [
+    -3.3,
+    4.6,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "base"
+  },
+  {
+   "name": "end-bar-1",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    2.0
+   ],
+   "at": [
+    3.3,
+    4.6,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "base"
+  },
+  {
+   "name": "pivot-0",
+   "shape": "sphere",
+   "size": [
+    0.06
+   ],
+   "at": [
+    -2.2,
+    2.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -20.054
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.35,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "string-0",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0,
+     0,
+     1.0
+    ],
+    [
+     0,
+     -3.8,
+     0
+    ],
+    [
+     0,
+     0,
+     -1.0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "pivot-0"
+  },
+  {
+   "name": "ball-0",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    0,
+    -3.8,
+    0
+   ],
+   "material": "steel",
+   "label": "Raised ball",
+   "aliases": [
+    "striking ball",
+    "first ball",
+    "left ball",
+    "swinging ball",
+    "end ball"
+   ],
+   "parent": "pivot-0"
+  },
+  {
+   "name": "pivot-1",
+   "shape": "sphere",
+   "size": [
+    0.06
+   ],
+   "at": [
+    -1.1,
+    2.0,
+    0
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "string-1",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0,
+     0,
+     1.0
+    ],
+    [
+     0,
+     -3.8,
+     0
+    ],
+    [
+     0,
+     0,
+     -1.0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "pivot-1"
+  },
+  {
+   "name": "ball-1",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    0,
+    -3.8,
+    0
+   ],
+   "material": "steel",
+   "parent": "pivot-1"
+  },
+  {
+   "name": "pivot-2",
+   "shape": "sphere",
+   "size": [
+    0.06
+   ],
+   "at": [
+    0.0,
+    2.0,
+    0
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "string-2",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0,
+     0,
+     1.0
+    ],
+    [
+     0,
+     -3.8,
+     0
+    ],
+    [
+     0,
+     0,
+     -1.0
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Strings",
+   "aliases": [
+    "string",
+    "cords",
+    "threads",
+    "wires",
+    "suspension"
+   ],
+   "parent": "pivot-2"
+  },
+  {
+   "name": "ball-2",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    0,
+    -3.8,
+    0
+   ],
+   "material": "steel",
+   "label": "Steel balls",
+   "aliases": [
+    "balls",
+    "ball",
+    "metal balls",
+    "spheres",
+    "middle balls",
+    "steel ball"
+   ],
+   "parent": "pivot-2"
+  },
+  {
+   "name": "pivot-3",
+   "shape": "sphere",
+   "size": [
+    0.06
+   ],
+   "at": [
+    1.1,
+    2.0,
+    0
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "string-3",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0,
+     0,
+     1.0
+    ],
+    [
+     0,
+     -3.8,
+     0
+    ],
+    [
+     0,
+     0,
+     -1.0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "pivot-3"
+  },
+  {
+   "name": "ball-3",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    0,
+    -3.8,
+    0
+   ],
+   "material": "steel",
+   "parent": "pivot-3"
+  },
+  {
+   "name": "pivot-4",
+   "shape": "sphere",
+   "size": [
+    0.06
+   ],
+   "at": [
+    2.2,
+    2.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    20.054
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.35,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "string-4",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0,
+     0,
+     1.0
+    ],
+    [
+     0,
+     -3.8,
+     0
+    ],
+    [
+     0,
+     0,
+     -1.0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "pivot-4"
+  },
+  {
+   "name": "ball-4",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    0,
+    -3.8,
+    0
+   ],
+   "material": "steel",
+   "label": "Ball that flies out",
+   "aliases": [
+    "last ball",
+    "right ball",
+    "far ball",
+    "ejected ball"
+   ],
+   "parent": "pivot-4"
+  }
+ ]
+}

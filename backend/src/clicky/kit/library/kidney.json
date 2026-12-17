@@ -1,0 +1,753 @@
+{
+ "id": "kidney",
+ "title": "Kidney",
+ "aliases": [
+  "human kidney",
+  "renal system",
+  "nephron",
+  "kidney cross section"
+ ],
+ "parts": [
+  {
+   "name": "cortex",
+   "shape": "cylinder",
+   "size": [
+    1.75,
+    0.5
+   ],
+   "at": [
+    -2.0,
+    0,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Renal cortex",
+   "aliases": [
+    "cortex",
+    "outer layer of the kidney",
+    "kidney cortex"
+   ]
+  },
+  {
+   "name": "cortex-top",
+   "shape": "cylinder",
+   "size": [
+    1.3,
+    0.5
+   ],
+   "at": [
+    0.1,
+    0.0,
+    -1.2
+   ],
+   "material": "brass",
+   "parent": "cortex"
+  },
+  {
+   "name": "cortex-bottom",
+   "shape": "cylinder",
+   "size": [
+    1.3,
+    0.5
+   ],
+   "at": [
+    0.1,
+    0.0,
+    1.2
+   ],
+   "material": "brass",
+   "parent": "cortex"
+  },
+  {
+   "name": "medulla",
+   "shape": "cylinder",
+   "size": [
+    1.45,
+    0.1
+   ],
+   "at": [
+    -1.7,
+    0.0,
+    0.27
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Renal medulla",
+   "aliases": [
+    "medulla",
+    "kidney medulla",
+    "inner layer of the kidney"
+   ]
+  },
+  {
+   "name": "pyramid-0",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.85
+   ],
+   "at": [
+    -1.2,
+    0.866,
+    0.45
+   ],
+   "rotate": [
+    0,
+    0,
+    150
+   ],
+   "material": "copper",
+   "label": "Renal pyramids",
+   "aliases": [
+    "pyramids",
+    "renal pyramid",
+    "medullary pyramids"
+   ]
+  },
+  {
+   "name": "pyramid-1",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.85
+   ],
+   "at": [
+    0.643,
+    0.234,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "material": "copper",
+   "parent": "pyramid-0"
+  },
+  {
+   "name": "pyramid-2",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.85
+   ],
+   "at": [
+    0.985,
+    0.826,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "material": "copper",
+   "parent": "pyramid-0"
+  },
+  {
+   "name": "pyramid-3",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.85
+   ],
+   "at": [
+    0.866,
+    1.5,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    120.0
+   ],
+   "material": "copper",
+   "parent": "pyramid-0"
+  },
+  {
+   "name": "pyramid-4",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.85
+   ],
+   "at": [
+    0.342,
+    1.94,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    160.0
+   ],
+   "material": "copper",
+   "parent": "pyramid-0"
+  },
+  {
+   "name": "pyramid-5",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.85
+   ],
+   "at": [
+    -0.342,
+    1.94,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -160.0
+   ],
+   "material": "copper",
+   "parent": "pyramid-0"
+  },
+  {
+   "name": "pyramid-6",
+   "shape": "cone",
+   "size": [
+    0.38,
+    0.85
+   ],
+   "at": [
+    -0.866,
+    1.5,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -120.0
+   ],
+   "material": "copper",
+   "parent": "pyramid-0"
+  },
+  {
+   "name": "pelvis",
+   "shape": "cone",
+   "size": [
+    0.5,
+    0.9
+   ],
+   "at": [
+    -0.45,
+    0.0,
+    0.45
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-yellow",
+   "label": "Renal pelvis",
+   "aliases": [
+    "pelvis",
+    "kidney pelvis",
+    "collecting area"
+   ]
+  },
+  {
+   "name": "ureter",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     -0.8,
+     -0.05,
+     0.45
+    ],
+    [
+     -0.4,
+     -1.2,
+     0.45
+    ],
+    [
+     -0.1,
+     -2.4,
+     0.4
+    ],
+    [
+     0.0,
+     -3.4,
+     0.4
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Ureter",
+   "aliases": [
+    "ureters",
+    "urine tube"
+   ]
+  },
+  {
+   "name": "renal-artery",
+   "shape": "tube",
+   "size": [
+    0.13
+   ],
+   "points": [
+    [
+     -0.7,
+     0.2,
+     0.55
+    ],
+    [
+     0.2,
+     0.7,
+     0.55
+    ],
+    [
+     0.9,
+     1.6,
+     0.55
+    ],
+    [
+     1.1,
+     2.6,
+     0.55
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Renal artery",
+   "aliases": [
+    "artery",
+    "blood coming in"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "renal-vein",
+   "shape": "tube",
+   "size": [
+    0.15
+   ],
+   "points": [
+    [
+     -0.7,
+     -0.3,
+     0.1
+    ],
+    [
+     0.3,
+     -0.4,
+     0.1
+    ],
+    [
+     1.0,
+     -1.0,
+     0.1
+    ],
+    [
+     1.2,
+     -2.2,
+     0.1
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Renal vein",
+   "aliases": [
+    "vein",
+    "blood going out"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": -0.8
+   }
+  },
+  {
+   "name": "capsule",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    3.3,
+    1.7,
+    0.3
+   ],
+   "material": "glass",
+   "label": "Bowman's capsule",
+   "aliases": [
+    "bowmans capsule",
+    "capsule",
+    "filtration capsule"
+   ]
+  },
+  {
+   "name": "glomerulus",
+   "shape": "sphere",
+   "size": [
+    0.32
+   ],
+   "at": [
+    3.3,
+    1.7,
+    0.3
+   ],
+   "material": "plastic-red",
+   "label": "Glomerulus",
+   "aliases": [
+    "glomeruli",
+    "filter",
+    "capillary ball"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.1
+   }
+  },
+  {
+   "name": "proximal",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     3.3,
+     1.15,
+     0.3
+    ],
+    [
+     3.54,
+     1.035,
+     0.3
+    ],
+    [
+     3.12,
+     0.92,
+     0.3
+    ],
+    [
+     3.58,
+     0.805,
+     0.3
+    ],
+    [
+     3.16,
+     0.69,
+     0.3
+    ],
+    [
+     3.62,
+     0.575,
+     0.3
+    ],
+    [
+     3.2,
+     0.46,
+     0.3
+    ],
+    [
+     3.66,
+     0.345,
+     0.3
+    ],
+    [
+     3.24,
+     0.23,
+     0.3
+    ],
+    [
+     3.7,
+     0.115,
+     0.3
+    ],
+    [
+     3.5,
+     0.0,
+     0.3
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Proximal tubule",
+   "aliases": [
+    "proximal convoluted tubule",
+    "tubule",
+    "pct"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "loop",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     3.5,
+     0.0,
+     0.3
+    ],
+    [
+     3.5,
+     -1.3,
+     0.3
+    ],
+    [
+     3.5,
+     -2.2,
+     0.3
+    ],
+    [
+     4.0,
+     -2.3,
+     0.3
+    ],
+    [
+     4.2,
+     -1.3,
+     0.3
+    ],
+    [
+     4.2,
+     -0.1,
+     0.3
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Loop of Henle",
+   "aliases": [
+    "henle",
+    "loop"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "distal",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     4.2,
+     -0.1,
+     0.3
+    ],
+    [
+     4.4,
+     0.038,
+     0.3
+    ],
+    [
+     4.0,
+     0.175,
+     0.3
+    ],
+    [
+     4.4,
+     0.312,
+     0.3
+    ],
+    [
+     4.0,
+     0.45,
+     0.3
+    ],
+    [
+     4.4,
+     0.588,
+     0.3
+    ],
+    [
+     4.0,
+     0.725,
+     0.3
+    ],
+    [
+     4.4,
+     0.863,
+     0.3
+    ],
+    [
+     4.2,
+     1.0,
+     0.3
+    ],
+    [
+     4.6,
+     1.1,
+     0.3
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Distal tubule",
+   "aliases": [
+    "distal convoluted tubule",
+    "dct"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "collecting-duct",
+   "shape": "tube",
+   "size": [
+    0.11
+   ],
+   "points": [
+    [
+     4.7,
+     1.1,
+     0.3
+    ],
+    [
+     4.7,
+     0.0,
+     0.3
+    ],
+    [
+     4.7,
+     -1.5,
+     0.3
+    ],
+    [
+     4.7,
+     -2.6,
+     0.3
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Collecting duct",
+   "aliases": [
+    "collecting tube"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "capillaries",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     3.85,
+     0.2,
+     0.0
+    ],
+    [
+     4.15,
+     0.062,
+     0.0
+    ],
+    [
+     3.55,
+     -0.075,
+     0.0
+    ],
+    [
+     4.15,
+     -0.213,
+     0.0
+    ],
+    [
+     3.55,
+     -0.35,
+     0.0
+    ],
+    [
+     4.15,
+     -0.487,
+     0.0
+    ],
+    [
+     3.55,
+     -0.625,
+     0.0
+    ],
+    [
+     4.15,
+     -0.763,
+     0.0
+    ],
+    [
+     3.55,
+     -0.9,
+     0.0
+    ],
+    [
+     4.15,
+     -1.038,
+     0.0
+    ],
+    [
+     3.55,
+     -1.175,
+     0.0
+    ],
+    [
+     4.15,
+     -1.313,
+     0.0
+    ],
+    [
+     3.55,
+     -1.45,
+     0.0
+    ],
+    [
+     4.15,
+     -1.588,
+     0.0
+    ],
+    [
+     3.55,
+     -1.725,
+     0.0
+    ],
+    [
+     4.15,
+     -1.863,
+     0.0
+    ],
+    [
+     3.85,
+     -2.0,
+     0.0
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Peritubular capillaries",
+   "aliases": [
+    "capillaries",
+    "capillary"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  }
+ ]
+}

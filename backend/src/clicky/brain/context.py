@@ -14,6 +14,7 @@ import re
 import unicodedata
 
 from clicky.capabilities.base import ChatMessage, ImagePart, ModelInfo, TextPart
+from clicky.kit.catalog import model_info
 from clicky.protocol.page import ElementMark, PageContext
 
 log = logging.getLogger(__name__)
@@ -52,6 +53,22 @@ def _element_line(mark: ElementMark) -> str:
     return f'{mark.id} {role} "{_clean(mark.name)}"{states} [{x},{y},{w},{h}]'
 
 
+def render_page_brief(page: PageContext, max_text: int = 2_000) -> str:
+    """The page for a speech-to-speech model: the same fenced, defanged block without coordinates or viewport (a
+    voice model reads numbers like these aloud, and it points by element id only)."""
+    lines = [f"<{FENCE}>", f"URL: {_clean(page.url)}", f"Title: {_clean(page.title)}"]
+    if page.selection:
+        lines.append(f'Selected text: "{_clean(page.selection)}"')
+    if page.elements:
+        lines.append("Elements on screen (id role \"name\"):")
+        lines.extend(f'{mark.id} {mark.role} "{_clean(mark.name)}"' for mark in page.elements)
+    if page.text_excerpt:
+        lines.append("Visible text:")
+        lines.extend(defang(line) for line in page.text_excerpt[:max_text].splitlines() if line.strip())
+    lines.append(f"</{FENCE}>")
+    return "\n".join(lines)
+
+
 def render_page(page: PageContext) -> str:
     vp = page.viewport
     lines = [
@@ -67,6 +84,15 @@ def render_page(page: PageContext) -> str:
     if page.scene is not None:
         lines.append(f'Scene you built, showing in front of the page: "{_clean(page.scene.title)[:120]}" '
                      "(not in the screenshot)")
+    for note in page.notes:                       # oldest first: the last one is the current note
+        lines.append(f'Note you wrote, showing (not in the screenshot): "{_clean(note.title)[:80]}": '
+                     f'{_clean(note.text)[:300]}')
+    if page.model is not None:
+        kind = f"model {page.model.prefab}" if page.model.prefab else "model you built"
+        title = _clean(page.model.title)[:80]
+        info = model_info(page.model.prefab)
+        named = f"; its parts: {', '.join(part.name for part in info.parts)}" if info is not None else ""
+        lines.append(f'3D {kind} showing in front of the page (not in the screenshot): "{title}"{named}')
     if page.elements:
         lines.append("Elements on screen (id role \"name\" [x,y,w,h]):")
         lines.extend(_element_line(mark) for mark in page.elements)
@@ -77,17 +103,26 @@ def render_page(page: PageContext) -> str:
     return "\n".join(lines)
 
 
-def page_message(utterance: str, page: PageContext | None, model: ModelInfo | None) -> ChatMessage:
-    if page is None:
-        return ChatMessage("user", (TextPart(utterance),))
+def page_parts(page: PageContext, model: ModelInfo | None) -> tuple[TextPart | ImagePart, ...]:
+    """The newest user turn up to the question: the screenshot (vision models only) and the fenced page block.
+
+    It is known when push-to-talk starts, so it can be pre-filled while the user is still speaking; the question
+    follows as its own text part (`page_message`). Adapters join adjacent text parts with no separator.
+    """
     parts: list[TextPart | ImagePart] = []
     if page.screenshot and model is not None and model.vision:
         try:
             parts.append(ImagePart(base64.b64decode(page.screenshot.data_b64, validate=True), page.screenshot.mime))
         except (binascii.Error, ValueError):
             log.warning("dropping an undecodable screenshot")
-    parts.append(TextPart(f"{render_page(page)}\n{PAGE_NOTE}\n\nUser: {utterance}"))
-    return ChatMessage("user", tuple(parts))
+    parts.append(TextPart(f"{render_page(page)}\n{PAGE_NOTE}"))
+    return tuple(parts)
+
+
+def page_message(utterance: str, page: PageContext | None, model: ModelInfo | None) -> ChatMessage:
+    if page is None:
+        return ChatMessage("user", (TextPart(utterance),))
+    return ChatMessage("user", (*page_parts(page, model), TextPart(f"\n\nUser: {utterance}")))
 
 
 def page_note(page: PageContext | None) -> str:

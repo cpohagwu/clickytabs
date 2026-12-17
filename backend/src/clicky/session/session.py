@@ -26,12 +26,13 @@ from pydantic import ValidationError
 from starlette.websockets import WebSocketDisconnect, WebSocketState
 
 from clicky.automation.tasks import TaskManager
-from clicky.brain.directives import SceneRequest, TaskRequest
+from clicky.brain.builds import BuildManager
+from clicky.brain.directives import BuildRequest, SceneRequest, TaskRequest
 from clicky.brain.history import Conversation, ConversationStore
-from clicky.brain.prompts import system_prompt
 from clicky.brain.scenes import SceneManager
 from clicky.capabilities.registry import Capabilities
 from clicky.protocol.events import (
+    AgentResult,
     AudioChunkEvent,
     AudioEnd,
     ConfigGet,
@@ -46,9 +47,9 @@ from clicky.protocol.events import (
     PlaybackEvent,
     Pong,
     SceneResult,
-    SessionBundle,
     TaskCancel,
     TaskConfirmResponse,
+    TaskSiteResponse,
     TurnCancel,
     TurnDone,
     TurnStart,
@@ -56,6 +57,8 @@ from clicky.protocol.events import (
 )
 from clicky.protocol.page import PageContext
 from clicky.session.config_service import ConfigService
+from clicky.session.realtime_turn import run_realtime_turn
+from clicky.session.speak_turn import run_speak_turn
 from clicky.session.text_turn import run_text_turn
 from clicky.session.turn import TurnContext
 from clicky.session.voice_turn import AudioItem, run_voice_turn
@@ -93,6 +96,7 @@ class Session:
         self._closed = False
         self._task: asyncio.Task[None] | None = None
         self.scenes = SceneManager(capabilities, self.emit)      # outlives turns: codegen takes a while
+        self.builds = BuildManager(capabilities, self.emit)      # models the catalog lacks, described as kit parts
         self.tasks = TaskManager(capabilities, capabilities.settings, self.emit)   # browser tasks
         self._config = config                                    # options page: config.get / config.set
         self._jobs: set[asyncio.Task[None]] = set()
@@ -135,7 +139,8 @@ class Session:
             job.cancel()
         await self._cancel_turn(reason=None)
         await self.scenes.cancel()
-        await self.tasks.cancel()                  # kills the worker and its browser (the user's cookies with it)
+        await self.builds.cancel()
+        await self.tasks.cancel()                  # the extension detaches from the tab when the socket goes
         if self._ws.application_state == WebSocketState.CONNECTED:
             with contextlib.suppress(Exception):
                 await self._ws.close(code=code, reason=reason)
@@ -197,8 +202,10 @@ class Session:
             self.scenes.on_result(event)
         elif isinstance(event, ConsentResponse):
             self.tasks.on_consent(event)
-        elif isinstance(event, SessionBundle):
-            self.tasks.on_bundle(event)
+        elif isinstance(event, AgentResult):
+            self.tasks.on_result(event)
+        elif isinstance(event, TaskSiteResponse):
+            self.tasks.on_site(event)
         elif isinstance(event, TaskConfirmResponse):
             await self.tasks.on_confirm(event)
         elif isinstance(event, TaskCancel):
@@ -206,6 +213,7 @@ class Session:
         elif isinstance(event, ConversationReset):
             await self._cancel_turn(reason="cancelled")
             await self.scenes.cancel("Stopped: a new conversation started.")
+            await self.builds.cancel("Stopped: a new conversation started.")
             await self.tasks.cancel("Stopped: a new conversation started.")
             self.conversation = self._conversations.new()
             self.emit(ConversationStarted(conversation_id=self.conversation.id))
@@ -234,23 +242,30 @@ class Session:
         await self._cancel_turn(reason="cancelled")          # barge-in: at most one active turn
         ctx = TurnContext(turn_id=event.turn_id, emit=self.emit)
         inbox: asyncio.Queue[AudioItem] | None = None
-        on_scene = on_task = None
-        if event.tab_id is not None:              # scenes and tasks need a tab (not the popup's debug box)
+        on_scene = on_task = on_build = None
+        if event.tab_id is not None:              # scenes, models and tasks need a tab (not the popup's debug box)
             def on_scene(request: SceneRequest, utterance: str, page: PageContext | None) -> str:
                 return self.scenes.start(event.turn_id, request, utterance, page)
+
+            def on_build(request: BuildRequest, utterance: str) -> str:
+                return self.builds.start(event.turn_id, request, utterance)
 
             def on_task(request: TaskRequest, page: PageContext | None) -> str:
                 return self.tasks.start(event.turn_id, request, page.url if page is not None else None)
         if event.mode == "voice":
-            # Speech models load and the brain's prompt cache warms while the user is still speaking.
+            # Speech models load while the user is still speaking (the turn itself prefills the brain).
             self._capabilities.prewarm_speech()
-            self._capabilities.prewarm_brain(system_prompt)
             inbox = asyncio.Queue()
-            work = run_voice_turn(event, ctx, self._capabilities, inbox, self.conversation, on_scene=on_scene,
-                                  on_task=on_task)
+            # A "Realtime" turn: one model hears and answers (it falls back to the pipeline by itself when no engine
+            # is usable, so the extension's choice never costs the user an answer).
+            run = run_realtime_turn if event.voice_engine == "realtime" else run_voice_turn
+            work = run(event, ctx, self._capabilities, inbox, self.conversation, on_scene=on_scene,
+                       on_task=on_task, on_build=on_build)
+        elif event.mode == "speak":       # the page tour: its own lines, only a voice
+            work = run_speak_turn(event, ctx, self._capabilities)
         else:
             work = run_text_turn(event, ctx, self._capabilities, self.conversation, on_scene=on_scene,
-                                 on_task=on_task)
+                                 on_task=on_task, on_build=on_build)
         task = asyncio.create_task(work, name=f"turn-{event.turn_id}")
         self._turn = _ActiveTurn(ctx, task, inbox)
         task.add_done_callback(lambda _t, turn=self._turn: self._on_turn_done(turn))

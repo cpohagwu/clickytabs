@@ -1,0 +1,629 @@
+{
+ "id": "black-hole",
+ "title": "Black hole",
+ "aliases": [
+  "blackhole",
+  "supermassive black hole",
+  "stellar black hole"
+ ],
+ "parts": [
+  {
+   "name": "horizon",
+   "shape": "sphere",
+   "size": [
+    0.9
+   ],
+   "rotate": [
+    14.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Event horizon",
+   "aliases": [
+    "horizon",
+    "point of no return",
+    "shadow",
+    "black hole shadow"
+   ]
+  },
+  {
+   "name": "singularity",
+   "shape": "sphere",
+   "size": [
+    0.07
+   ],
+   "rotate": [
+    14.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Singularity",
+   "aliases": [
+    "center point",
+    "infinitely dense point"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.4
+   }
+  },
+  {
+   "name": "photon-ring",
+   "shape": "torus",
+   "size": [
+    1.08,
+    0.06
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Photon ring",
+   "aliases": [
+    "photon sphere",
+    "ring of light",
+    "light ring"
+   ]
+  },
+  {
+   "name": "lensed-light",
+   "shape": "torus",
+   "size": [
+    1.42,
+    0.14
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Bent light",
+   "aliases": [
+    "gravitational lensing",
+    "lensing",
+    "lensed disk",
+    "bent starlight"
+   ]
+  },
+  {
+   "name": "disk",
+   "shape": "ring",
+   "size": [
+    1.55,
+    3.6
+   ],
+   "rotate": [
+    14.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Accretion disk",
+   "aliases": [
+    "accretion disc",
+    "disk",
+    "disc",
+    "swirling gas",
+    "hot gas"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "inner-edge",
+   "shape": "ring",
+   "size": [
+    1.2,
+    2.3
+   ],
+   "at": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Inner edge",
+   "aliases": [
+    "innermost orbit",
+    "innermost stable orbit",
+    "isco"
+   ],
+   "parent": "disk"
+  },
+  {
+   "name": "streak-0",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     1.7,
+     0.03,
+     0.0
+    ],
+    [
+     1.865,
+     0.03,
+     0.451
+    ],
+    [
+     1.901,
+     0.03,
+     0.978
+    ],
+    [
+     1.783,
+     0.03,
+     1.54
+    ],
+    [
+     1.498,
+     0.03,
+     2.095
+    ],
+    [
+     1.045,
+     0.03,
+     2.591
+    ],
+    [
+     0.438,
+     0.03,
+     2.981
+    ],
+    [
+     -0.296,
+     0.03,
+     3.218
+    ],
+    [
+     -1.115,
+     0.03,
+     3.265
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "disk"
+  },
+  {
+   "name": "streak-1",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     0.525,
+     0.03,
+     1.617
+    ],
+    [
+     0.147,
+     0.03,
+     1.913
+    ],
+    [
+     -0.342,
+     0.03,
+     2.11
+    ],
+    [
+     -0.914,
+     0.03,
+     2.172
+    ],
+    [
+     -1.529,
+     0.03,
+     2.072
+    ],
+    [
+     -2.141,
+     0.03,
+     1.794
+    ],
+    [
+     -2.699,
+     0.03,
+     1.337
+    ],
+    [
+     -3.152,
+     0.03,
+     0.713
+    ],
+    [
+     -3.45,
+     0.03,
+     -0.052
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "disk"
+  },
+  {
+   "name": "streak-2",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     -1.375,
+     0.03,
+     0.999
+    ],
+    [
+     -1.774,
+     0.03,
+     0.731
+    ],
+    [
+     -2.112,
+     0.03,
+     0.326
+    ],
+    [
+     -2.348,
+     0.03,
+     -0.198
+    ],
+    [
+     -2.443,
+     0.03,
+     -0.814
+    ],
+    [
+     -2.368,
+     0.03,
+     -1.482
+    ],
+    [
+     -2.106,
+     0.03,
+     -2.154
+    ],
+    [
+     -1.652,
+     0.03,
+     -2.777
+    ],
+    [
+     -1.017,
+     0.03,
+     -3.297
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "disk"
+  },
+  {
+   "name": "streak-3",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     -1.375,
+     0.03,
+     -0.999
+    ],
+    [
+     -1.243,
+     0.03,
+     -1.461
+    ],
+    [
+     -0.963,
+     0.03,
+     -1.908
+    ],
+    [
+     -0.537,
+     0.03,
+     -2.294
+    ],
+    [
+     0.019,
+     0.03,
+     -2.575
+    ],
+    [
+     0.678,
+     0.03,
+     -2.71
+    ],
+    [
+     1.398,
+     0.03,
+     -2.669
+    ],
+    [
+     2.131,
+     0.03,
+     -2.429
+    ],
+    [
+     2.821,
+     0.03,
+     -1.986
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "disk"
+  },
+  {
+   "name": "streak-4",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     0.525,
+     0.03,
+     -1.617
+    ],
+    [
+     1.006,
+     0.03,
+     -1.634
+    ],
+    [
+     1.517,
+     0.03,
+     -1.506
+    ],
+    [
+     2.016,
+     0.03,
+     -1.22
+    ],
+    [
+     2.455,
+     0.03,
+     -0.777
+    ],
+    [
+     2.787,
+     0.03,
+     -0.193
+    ],
+    [
+     2.97,
+     0.03,
+     0.505
+    ],
+    [
+     2.969,
+     0.03,
+     1.276
+    ],
+    [
+     2.76,
+     0.03,
+     2.07
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "disk"
+  },
+  {
+   "name": "jets",
+   "shape": "cone",
+   "size": [
+    0.3,
+    3.0
+   ],
+   "at": [
+    0.0,
+    2.377,
+    0.593
+   ],
+   "rotate": [
+    -166.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Relativistic jets",
+   "aliases": [
+    "jet",
+    "jets",
+    "plasma jets",
+    "polar jets"
+   ]
+  },
+  {
+   "name": "jets-flow-0",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -0.07,
+     1.0,
+     0
+    ],
+    [
+     -0.126,
+     2.4,
+     0
+    ],
+    [
+     -0.182,
+     3.8,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.45,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "jets"
+  },
+  {
+   "name": "jets-flow-1",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.07,
+     1.0,
+     0
+    ],
+    [
+     0.126,
+     2.4,
+     0
+    ],
+    [
+     0.182,
+     3.8,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.45,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "jets"
+  },
+  {
+   "name": "jet-lower",
+   "shape": "cone",
+   "size": [
+    0.3,
+    3.0
+   ],
+   "at": [
+    0.0,
+    4.9,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "jets"
+  },
+  {
+   "name": "jet-lower-flow-0",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -0.07,
+     -1.0,
+     0
+    ],
+    [
+     -0.126,
+     -2.4,
+     0
+    ],
+    [
+     -0.182,
+     -3.8,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.45,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "jets"
+  },
+  {
+   "name": "jet-lower-flow-1",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.07,
+     -1.0,
+     0
+    ],
+    [
+     0.126,
+     -2.4,
+     0
+    ],
+    [
+     0.182,
+     -3.8,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.45,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "jets"
+  }
+ ]
+}

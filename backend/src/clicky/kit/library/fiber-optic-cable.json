@@ -1,0 +1,542 @@
+{
+ "id": "fiber-optic-cable",
+ "title": "Fiber optic cable",
+ "aliases": [
+  "optical fiber",
+  "optical fibre",
+  "fibre optic cable",
+  "fiber optic",
+  "fibre optic",
+  "fiber optics"
+ ],
+ "parts": [
+  {
+   "name": "core",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    8.4
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Core",
+   "aliases": [
+    "glass core",
+    "fiber core",
+    "fibre core",
+    "inner core"
+   ]
+  },
+  {
+   "name": "cladding",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    6.0
+   ],
+   "at": [
+    1.2,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Cladding",
+   "aliases": [
+    "glass cladding",
+    "outer glass",
+    "reflective layer"
+   ]
+  },
+  {
+   "name": "buffer",
+   "shape": "cylinder",
+   "size": [
+    0.9,
+    4.0
+   ],
+   "at": [
+    2.2,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-yellow",
+   "label": "Buffer coating",
+   "aliases": [
+    "buffer",
+    "coating",
+    "plastic coating",
+    "primary coating",
+    "protective coating"
+   ]
+  },
+  {
+   "name": "jacket",
+   "shape": "cylinder",
+   "size": [
+    1.2,
+    2.0
+   ],
+   "at": [
+    3.2,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-black",
+   "label": "Outer jacket",
+   "aliases": [
+    "jacket",
+    "sheath",
+    "cable jacket",
+    "outer sheath",
+    "outer coat"
+   ]
+  },
+  {
+   "name": "strength-fibres",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.4,
+     1.02,
+     0.0
+    ],
+    [
+     4.0,
+     1.02,
+     0.0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.2,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-white",
+   "label": "Strength fibres",
+   "aliases": [
+    "strength members",
+    "kevlar",
+    "aramid yarn",
+    "yarn"
+   ],
+   "parent": "buffer"
+  },
+  {
+   "name": "strength-1",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.4,
+     0.825,
+     0.6
+    ],
+    [
+     4.0,
+     0.825,
+     0.6
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "strength-fibres"
+  },
+  {
+   "name": "strength-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.4,
+     0.315,
+     0.97
+    ],
+    [
+     4.0,
+     0.315,
+     0.97
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "strength-fibres"
+  },
+  {
+   "name": "strength-3",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.4,
+     -0.315,
+     0.97
+    ],
+    [
+     4.0,
+     -0.315,
+     0.97
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "strength-fibres"
+  },
+  {
+   "name": "strength-4",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.4,
+     -0.825,
+     0.6
+    ],
+    [
+     4.0,
+     -0.825,
+     0.6
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "strength-fibres"
+  },
+  {
+   "name": "strength-5",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.4,
+     -1.02,
+     0.0
+    ],
+    [
+     4.0,
+     -1.02,
+     0.0
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "strength-fibres"
+  },
+  {
+   "name": "strength-6",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.4,
+     -0.825,
+     -0.6
+    ],
+    [
+     4.0,
+     -0.825,
+     -0.6
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "strength-fibres"
+  },
+  {
+   "name": "strength-7",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.4,
+     -0.315,
+     -0.97
+    ],
+    [
+     4.0,
+     -0.315,
+     -0.97
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "strength-fibres"
+  },
+  {
+   "name": "strength-8",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.4,
+     0.315,
+     -0.97
+    ],
+    [
+     4.0,
+     0.315,
+     -0.97
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "strength-fibres"
+  },
+  {
+   "name": "strength-9",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.4,
+     0.825,
+     -0.6
+    ],
+    [
+     4.0,
+     0.825,
+     -0.6
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "strength-fibres"
+  },
+  {
+   "name": "light-path",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -4.1,
+     0.0,
+     0.0
+    ],
+    [
+     -3.758,
+     0.16,
+     0.0
+    ],
+    [
+     -3.417,
+     -0.16,
+     0.0
+    ],
+    [
+     -3.075,
+     0.16,
+     0.0
+    ],
+    [
+     -2.733,
+     -0.16,
+     0.0
+    ],
+    [
+     -2.392,
+     0.16,
+     0.0
+    ],
+    [
+     -2.05,
+     -0.16,
+     0.0
+    ],
+    [
+     -1.708,
+     0.16,
+     0.0
+    ],
+    [
+     -1.367,
+     -0.16,
+     0.0
+    ],
+    [
+     -1.025,
+     0.16,
+     0.0
+    ],
+    [
+     -0.683,
+     -0.16,
+     0.0
+    ],
+    [
+     -0.342,
+     0.16,
+     0.0
+    ],
+    [
+     0.0,
+     -0.16,
+     0.0
+    ],
+    [
+     0.342,
+     0.16,
+     0.0
+    ],
+    [
+     0.683,
+     -0.16,
+     0.0
+    ],
+    [
+     1.025,
+     0.16,
+     0.0
+    ],
+    [
+     1.367,
+     -0.16,
+     0.0
+    ],
+    [
+     1.708,
+     0.16,
+     0.0
+    ],
+    [
+     2.05,
+     -0.16,
+     0.0
+    ],
+    [
+     2.392,
+     0.16,
+     0.0
+    ],
+    [
+     2.733,
+     -0.16,
+     0.0
+    ],
+    [
+     3.075,
+     0.16,
+     0.0
+    ],
+    [
+     3.417,
+     -0.16,
+     0.0
+    ],
+    [
+     3.758,
+     0.16,
+     0.0
+    ],
+    [
+     4.1,
+     0.0,
+     0.0
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Light signal",
+   "aliases": [
+    "light",
+    "light beam",
+    "light ray",
+    "signal",
+    "total internal reflection",
+    "reflection",
+    "data"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.9
+   }
+  },
+  {
+   "name": "light-source",
+   "shape": "cone",
+   "size": [
+    0.45,
+    0.6
+   ],
+   "at": [
+    -4.6,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "glow-blue",
+   "label": "Laser source",
+   "aliases": [
+    "laser",
+    "transmitter",
+    "led",
+    "light source"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "detector",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.7,
+    0.7
+   ],
+   "at": [
+    4.4,
+    0,
+    0
+   ],
+   "material": "plastic-green",
+   "label": "Receiver",
+   "aliases": [
+    "detector",
+    "photodiode",
+    "sensor"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,747 @@
+{
+ "id": "bicycle-derailleur",
+ "title": "Bicycle rear derailleur",
+ "aliases": [
+  "derailleur",
+  "rear derailleur",
+  "bike derailleur",
+  "bicycle derailleur",
+  "bike gears",
+  "bicycle gears",
+  "derailleur gears",
+  "bike cassette"
+ ],
+ "parts": [
+  {
+   "name": "frame",
+   "shape": "tube",
+   "size": [
+    0.13
+   ],
+   "points": [
+    [
+     -2.0,
+     0.65,
+     -0.85
+    ],
+    [
+     2.6,
+     -0.15,
+     -0.85
+    ]
+   ],
+   "at": [
+    -0.25,
+    -0.2,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Frame",
+   "aliases": [
+    "chainstay",
+    "seatstay",
+    "bike frame",
+    "dropout"
+   ]
+  },
+  {
+   "name": "seatstay",
+   "shape": "tube",
+   "size": [
+    0.11
+   ],
+   "points": [
+    [
+     -2.1,
+     1.0,
+     -0.85
+    ],
+    [
+     -0.6,
+     3.1,
+     -0.85
+    ]
+   ],
+   "material": "plastic-blue",
+   "parent": "frame"
+  },
+  {
+   "name": "dropout",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.7,
+    0.1
+   ],
+   "at": [
+    -2.3,
+    0.6,
+    -0.85
+   ],
+   "material": "plastic-blue",
+   "parent": "frame"
+  },
+  {
+   "name": "cassette",
+   "shape": "gear",
+   "size": [
+    1.5,
+    0.07,
+    33
+   ],
+   "at": [
+    -2.55,
+    0.5,
+    -0.6
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Cassette",
+   "aliases": [
+    "sprockets",
+    "cogs",
+    "rear cogs",
+    "rear sprockets",
+    "sprocket",
+    "cassette sprockets",
+    "rear gears"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "sprocket-1",
+   "shape": "gear",
+   "size": [
+    1.36,
+    0.07,
+    30
+   ],
+   "at": [
+    0.0,
+    -0.15,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "cassette"
+  },
+  {
+   "name": "sprocket-2",
+   "shape": "gear",
+   "size": [
+    1.22,
+    0.07,
+    27
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cassette"
+  },
+  {
+   "name": "sprocket-3",
+   "shape": "gear",
+   "size": [
+    1.1,
+    0.07,
+    24
+   ],
+   "at": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "cassette"
+  },
+  {
+   "name": "sprocket-4",
+   "shape": "gear",
+   "size": [
+    0.98,
+    0.07,
+    22
+   ],
+   "at": [
+    0.0,
+    -0.6,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cassette"
+  },
+  {
+   "name": "sprocket-5",
+   "shape": "gear",
+   "size": [
+    0.87,
+    0.07,
+    19
+   ],
+   "at": [
+    0.0,
+    -0.75,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "cassette"
+  },
+  {
+   "name": "sprocket-6",
+   "shape": "gear",
+   "size": [
+    0.76,
+    0.07,
+    17
+   ],
+   "at": [
+    0.0,
+    -0.9,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cassette"
+  },
+  {
+   "name": "sprocket-7",
+   "shape": "gear",
+   "size": [
+    0.65,
+    0.07,
+    14
+   ],
+   "at": [
+    0.0,
+    -1.05,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "cassette"
+  },
+  {
+   "name": "sprocket-8",
+   "shape": "gear",
+   "size": [
+    0.55,
+    0.07,
+    12
+   ],
+   "at": [
+    0.0,
+    -1.2,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cassette"
+  },
+  {
+   "name": "hub",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    1.9
+   ],
+   "at": [
+    -2.55,
+    0.5,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Freehub and axle",
+   "aliases": [
+    "freehub",
+    "hub",
+    "axle",
+    "rear axle",
+    "wheel axle"
+   ]
+  },
+  {
+   "name": "chainring",
+   "shape": "gear",
+   "size": [
+    1.3,
+    0.08,
+    40
+   ],
+   "at": [
+    2.65,
+    -0.4,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Chainring",
+   "aliases": [
+    "front sprocket",
+    "front gear",
+    "front chainring",
+    "crank gear"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.22615384615384612
+   }
+  },
+  {
+   "name": "crank",
+   "shape": "box",
+   "size": [
+    1.7,
+    0.2,
+    0.1
+   ],
+   "at": [
+    0.614,
+    -0.22,
+    -0.43
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    -35.0
+   ],
+   "material": "dark-steel",
+   "parent": "chainring"
+  },
+  {
+   "name": "chain",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -3.7,
+     -0.972,
+     0.0
+    ],
+    [
+     -3.42,
+     -0.972,
+     0.0
+    ],
+    [
+     -3.28,
+     -0.73,
+     0.0
+    ],
+    [
+     -3.28,
+     0.7,
+     0.0
+    ],
+    [
+     -3.149,
+     1.19,
+     0.0
+    ],
+    [
+     -2.79,
+     1.549,
+     0.0
+    ],
+    [
+     -2.3,
+     1.68,
+     0.0
+    ],
+    [
+     2.9,
+     1.1,
+     0.0
+    ],
+    [
+     3.55,
+     0.926,
+     0.0
+    ],
+    [
+     4.026,
+     0.45,
+     0.0
+    ],
+    [
+     4.2,
+     -0.2,
+     0.0
+    ],
+    [
+     4.026,
+     -0.85,
+     0.0
+    ],
+    [
+     3.55,
+     -1.326,
+     0.0
+    ],
+    [
+     2.9,
+     -1.5,
+     0.0
+    ],
+    [
+     -3.46,
+     -2.61,
+     0.0
+    ],
+    [
+     -3.658,
+     -2.528,
+     0.0
+    ],
+    [
+     -3.74,
+     -2.33,
+     0.0
+    ],
+    [
+     -3.658,
+     -2.132,
+     0.0
+    ],
+    [
+     -3.46,
+     -2.05,
+     0.0
+    ],
+    [
+     -3.7,
+     -0.972,
+     0.0
+    ]
+   ],
+   "at": [
+    -0.25,
+    -0.2,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Chain",
+   "aliases": [
+    "bike chain",
+    "bicycle chain",
+    "roller chain"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.17
+   }
+  },
+  {
+   "name": "hanger",
+   "shape": "box",
+   "size": [
+    0.36,
+    0.85,
+    0.1
+   ],
+   "at": [
+    -2.67,
+    -0.05,
+    -0.85
+   ],
+   "material": "dark-steel",
+   "label": "Derailleur hanger",
+   "aliases": [
+    "hanger",
+    "mounting bolt",
+    "b-knuckle",
+    "mount"
+   ]
+  },
+  {
+   "name": "mount-bolt",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    1.6
+   ],
+   "at": [
+    -0.08,
+    -0.25,
+    0.8
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "hanger"
+  },
+  {
+   "name": "parallelogram",
+   "shape": "box",
+   "size": [
+    1.052,
+    0.34,
+    0.06
+   ],
+   "at": [
+    -3.27,
+    -0.38,
+    0.72
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -171.254
+   ],
+   "material": "steel",
+   "label": "Parallelogram",
+   "aliases": [
+    "derailleur body",
+    "linkage",
+    "parallelogram linkage",
+    "derailleur",
+    "derailleur arm"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.25,
+    "amount": 0.1
+   }
+  },
+  {
+   "name": "inner-link",
+   "shape": "box",
+   "size": [
+    1.052,
+    0.14,
+    0.22
+   ],
+   "at": [
+    0.018,
+    0.119,
+    -0.22
+   ],
+   "material": "dark-steel",
+   "parent": "parallelogram"
+  },
+  {
+   "name": "knuckle",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.42,
+    0.45
+   ],
+   "at": [
+    0.526,
+    0.0,
+    -0.27
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    171.254
+   ],
+   "material": "dark-steel",
+   "parent": "parallelogram"
+  },
+  {
+   "name": "cage",
+   "shape": "box",
+   "size": [
+    0.24,
+    1.85,
+    0.04
+   ],
+   "at": [
+    0.69,
+    1.26,
+    -0.59
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    174.83
+   ],
+   "material": "steel",
+   "label": "Cage",
+   "aliases": [
+    "derailleur cage",
+    "pulley cage",
+    "cage plates"
+   ],
+   "parent": "parallelogram"
+  },
+  {
+   "name": "cage-inner",
+   "shape": "box",
+   "size": [
+    0.24,
+    1.85,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.26
+   ],
+   "material": "steel",
+   "parent": "cage"
+  },
+  {
+   "name": "guide-pulley",
+   "shape": "gear",
+   "size": [
+    0.28,
+    0.1,
+    11
+   ],
+   "at": [
+    0.0,
+    0.802,
+    -0.13
+   ],
+   "rotate": [
+    90.0,
+    -3.576,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Guide pulley",
+   "aliases": [
+    "upper jockey wheel",
+    "top jockey wheel",
+    "jockey wheel",
+    "jockey wheels",
+    "upper pulley",
+    "guide wheel"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0499999999999998
+   },
+   "parent": "cage"
+  },
+  {
+   "name": "tension-pulley",
+   "shape": "gear",
+   "size": [
+    0.28,
+    0.1,
+    11
+   ],
+   "at": [
+    0.0,
+    -0.802,
+    -0.13
+   ],
+   "rotate": [
+    -90.0,
+    3.576,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Tension pulley",
+   "aliases": [
+    "lower jockey wheel",
+    "bottom jockey wheel",
+    "lower pulley",
+    "tension wheel"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0499999999999998
+   },
+   "parent": "cage"
+  },
+  {
+   "name": "cable",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     1.0,
+     0.1,
+     -1.0
+    ],
+    [
+     -1.2,
+     0.45,
+     -1.0
+    ],
+    [
+     -1.7,
+     -0.6,
+     -0.7
+    ],
+    [
+     -2.0,
+     -0.85,
+     0.3
+    ],
+    [
+     -2.65,
+     0.0,
+     0.85
+    ]
+   ],
+   "at": [
+    -0.25,
+    -0.2,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Shift cable",
+   "aliases": [
+    "cable",
+    "gear cable",
+    "derailleur cable",
+    "cable housing",
+    "inner wire",
+    "shifter cable"
+   ]
+  },
+  {
+   "name": "inner-wire",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -2.65,
+     0.0,
+     0.85
+    ],
+    [
+     -3.09,
+     -0.14,
+     0.8
+    ]
+   ],
+   "material": "steel",
+   "parent": "cable"
+  }
+ ]
+}

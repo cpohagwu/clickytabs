@@ -1,0 +1,1132 @@
+{
+ "id": "moon-phases",
+ "title": "Phases of the Moon",
+ "aliases": [
+  "moon",
+  "lunar phases",
+  "moon phase",
+  "phases of the moon",
+  "lunar cycle"
+ ],
+ "parts": [
+  {
+   "name": "earth",
+   "shape": "sphere",
+   "size": [
+    0.75
+   ],
+   "at": [
+    1.445,
+    0,
+    0
+   ],
+   "material": "plastic-blue",
+   "label": "Earth",
+   "aliases": [
+    "our planet",
+    "observer"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "z",
+    "speed": 0.25
+   }
+  },
+  {
+   "name": "land-0",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.259,
+     0.71,
+     0
+    ],
+    [
+     0.208,
+     0.727,
+     0
+    ],
+    [
+     0.157,
+     0.739,
+     0
+    ],
+    [
+     0.105,
+     0.749,
+     0
+    ],
+    [
+     0.053,
+     0.754,
+     0
+    ],
+    [
+     0.0,
+     0.756,
+     0
+    ]
+   ],
+   "at": [
+    0.22,
+    0.33,
+    0.616
+   ],
+   "rotate": [
+    58.631,
+    -10.025,
+    -17.755
+   ],
+   "material": "leaf",
+   "parent": "earth"
+  },
+  {
+   "name": "land-1",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.259,
+     0.71,
+     0
+    ],
+    [
+     0.208,
+     0.727,
+     0
+    ],
+    [
+     0.157,
+     0.739,
+     0
+    ],
+    [
+     0.105,
+     0.749,
+     0
+    ],
+    [
+     0.053,
+     0.754,
+     0
+    ],
+    [
+     0.0,
+     0.756,
+     0
+    ]
+   ],
+   "at": [
+    -0.404,
+    -0.11,
+    0.602
+   ],
+   "rotate": [
+    75.87,
+    32.147,
+    40.575
+   ],
+   "material": "leaf",
+   "parent": "earth"
+  },
+  {
+   "name": "land-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.259,
+     0.71,
+     0
+    ],
+    [
+     0.208,
+     0.727,
+     0
+    ],
+    [
+     0.157,
+     0.739,
+     0
+    ],
+    [
+     0.105,
+     0.749,
+     0
+    ],
+    [
+     0.053,
+     0.754,
+     0
+    ],
+    [
+     0.0,
+     0.756,
+     0
+    ]
+   ],
+   "at": [
+    0.331,
+    -0.404,
+    0.515
+   ],
+   "rotate": [
+    97.928,
+    -44.885,
+    -39.547
+   ],
+   "material": "leaf",
+   "parent": "earth"
+  },
+  {
+   "name": "night-side",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.8,
+     0.0,
+     0
+    ],
+    [
+     0.79,
+     0.125,
+     0
+    ],
+    [
+     0.761,
+     0.247,
+     0
+    ],
+    [
+     0.713,
+     0.363,
+     0
+    ],
+    [
+     0.647,
+     0.47,
+     0
+    ],
+    [
+     0.566,
+     0.566,
+     0
+    ],
+    [
+     0.47,
+     0.647,
+     0
+    ],
+    [
+     0.363,
+     0.713,
+     0
+    ],
+    [
+     0.247,
+     0.761,
+     0
+    ],
+    [
+     0.125,
+     0.79,
+     0
+    ],
+    [
+     0.0,
+     0.8,
+     0
+    ]
+   ],
+   "at": [
+    1.845,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "glass",
+   "label": "Night side",
+   "aliases": [
+    "dark side of earth",
+    "earth's shadow side"
+   ]
+  },
+  {
+   "name": "orbit",
+   "shape": "torus",
+   "size": [
+    2.6,
+    0.014
+   ],
+   "at": [
+    1.445,
+    0,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Moon's orbit",
+   "aliases": [
+    "orbit",
+    "lunar orbit",
+    "path of the moon"
+   ]
+  },
+  {
+   "name": "moon-new",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    -1.155,
+    0.0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "New moon",
+   "aliases": [
+    "new"
+   ]
+  },
+  {
+   "name": "lit-new",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.374,
+     0.0,
+     0
+    ],
+    [
+     0.37,
+     0.059,
+     0
+    ],
+    [
+     0.356,
+     0.116,
+     0
+    ],
+    [
+     0.334,
+     0.17,
+     0
+    ],
+    [
+     0.303,
+     0.22,
+     0
+    ],
+    [
+     0.265,
+     0.265,
+     0
+    ],
+    [
+     0.22,
+     0.303,
+     0
+    ],
+    [
+     0.17,
+     0.334,
+     0
+    ],
+    [
+     0.116,
+     0.356,
+     0
+    ],
+    [
+     0.059,
+     0.37,
+     0
+    ],
+    [
+     0.0,
+     0.374,
+     0
+    ]
+   ],
+   "at": [
+    -0.187,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "moon-new"
+  },
+  {
+   "name": "moon-waxing-crescent",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    -0.393,
+    -1.838,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Waxing crescent",
+   "aliases": [
+    "crescent",
+    "waxing crescent moon"
+   ]
+  },
+  {
+   "name": "lit-waxing-crescent",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.374,
+     0.0,
+     0
+    ],
+    [
+     0.37,
+     0.059,
+     0
+    ],
+    [
+     0.356,
+     0.116,
+     0
+    ],
+    [
+     0.334,
+     0.17,
+     0
+    ],
+    [
+     0.303,
+     0.22,
+     0
+    ],
+    [
+     0.265,
+     0.265,
+     0
+    ],
+    [
+     0.22,
+     0.303,
+     0
+    ],
+    [
+     0.17,
+     0.334,
+     0
+    ],
+    [
+     0.116,
+     0.356,
+     0
+    ],
+    [
+     0.059,
+     0.37,
+     0
+    ],
+    [
+     0.0,
+     0.374,
+     0
+    ]
+   ],
+   "at": [
+    -0.187,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "moon-waxing-crescent"
+  },
+  {
+   "name": "moon-first-quarter",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    1.445,
+    -2.6,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "First quarter",
+   "aliases": [
+    "first quarter moon",
+    "half moon"
+   ]
+  },
+  {
+   "name": "lit-first-quarter",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.374,
+     0.0,
+     0
+    ],
+    [
+     0.37,
+     0.059,
+     0
+    ],
+    [
+     0.356,
+     0.116,
+     0
+    ],
+    [
+     0.334,
+     0.17,
+     0
+    ],
+    [
+     0.303,
+     0.22,
+     0
+    ],
+    [
+     0.265,
+     0.265,
+     0
+    ],
+    [
+     0.22,
+     0.303,
+     0
+    ],
+    [
+     0.17,
+     0.334,
+     0
+    ],
+    [
+     0.116,
+     0.356,
+     0
+    ],
+    [
+     0.059,
+     0.37,
+     0
+    ],
+    [
+     0.0,
+     0.374,
+     0
+    ]
+   ],
+   "at": [
+    -0.187,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "moon-first-quarter"
+  },
+  {
+   "name": "moon-waxing-gibbous",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    3.283,
+    -1.838,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Waxing gibbous",
+   "aliases": [
+    "gibbous"
+   ]
+  },
+  {
+   "name": "lit-waxing-gibbous",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.374,
+     0.0,
+     0
+    ],
+    [
+     0.37,
+     0.059,
+     0
+    ],
+    [
+     0.356,
+     0.116,
+     0
+    ],
+    [
+     0.334,
+     0.17,
+     0
+    ],
+    [
+     0.303,
+     0.22,
+     0
+    ],
+    [
+     0.265,
+     0.265,
+     0
+    ],
+    [
+     0.22,
+     0.303,
+     0
+    ],
+    [
+     0.17,
+     0.334,
+     0
+    ],
+    [
+     0.116,
+     0.356,
+     0
+    ],
+    [
+     0.059,
+     0.37,
+     0
+    ],
+    [
+     0.0,
+     0.374,
+     0
+    ]
+   ],
+   "at": [
+    -0.187,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "moon-waxing-gibbous"
+  },
+  {
+   "name": "moon-full",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    4.045,
+    0.0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Full moon",
+   "aliases": [
+    "full"
+   ]
+  },
+  {
+   "name": "lit-full",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.374,
+     0.0,
+     0
+    ],
+    [
+     0.37,
+     0.059,
+     0
+    ],
+    [
+     0.356,
+     0.116,
+     0
+    ],
+    [
+     0.334,
+     0.17,
+     0
+    ],
+    [
+     0.303,
+     0.22,
+     0
+    ],
+    [
+     0.265,
+     0.265,
+     0
+    ],
+    [
+     0.22,
+     0.303,
+     0
+    ],
+    [
+     0.17,
+     0.334,
+     0
+    ],
+    [
+     0.116,
+     0.356,
+     0
+    ],
+    [
+     0.059,
+     0.37,
+     0
+    ],
+    [
+     0.0,
+     0.374,
+     0
+    ]
+   ],
+   "at": [
+    -0.187,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "moon-full"
+  },
+  {
+   "name": "moon-waning-gibbous",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    3.283,
+    1.838,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Waning gibbous",
+   "aliases": [
+    "waning gibbous moon"
+   ]
+  },
+  {
+   "name": "lit-waning-gibbous",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.374,
+     0.0,
+     0
+    ],
+    [
+     0.37,
+     0.059,
+     0
+    ],
+    [
+     0.356,
+     0.116,
+     0
+    ],
+    [
+     0.334,
+     0.17,
+     0
+    ],
+    [
+     0.303,
+     0.22,
+     0
+    ],
+    [
+     0.265,
+     0.265,
+     0
+    ],
+    [
+     0.22,
+     0.303,
+     0
+    ],
+    [
+     0.17,
+     0.334,
+     0
+    ],
+    [
+     0.116,
+     0.356,
+     0
+    ],
+    [
+     0.059,
+     0.37,
+     0
+    ],
+    [
+     0.0,
+     0.374,
+     0
+    ]
+   ],
+   "at": [
+    -0.187,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "moon-waning-gibbous"
+  },
+  {
+   "name": "moon-third-quarter",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    1.445,
+    2.6,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Third quarter",
+   "aliases": [
+    "last quarter",
+    "third quarter moon"
+   ]
+  },
+  {
+   "name": "lit-third-quarter",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.374,
+     0.0,
+     0
+    ],
+    [
+     0.37,
+     0.059,
+     0
+    ],
+    [
+     0.356,
+     0.116,
+     0
+    ],
+    [
+     0.334,
+     0.17,
+     0
+    ],
+    [
+     0.303,
+     0.22,
+     0
+    ],
+    [
+     0.265,
+     0.265,
+     0
+    ],
+    [
+     0.22,
+     0.303,
+     0
+    ],
+    [
+     0.17,
+     0.334,
+     0
+    ],
+    [
+     0.116,
+     0.356,
+     0
+    ],
+    [
+     0.059,
+     0.37,
+     0
+    ],
+    [
+     0.0,
+     0.374,
+     0
+    ]
+   ],
+   "at": [
+    -0.187,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "moon-third-quarter"
+  },
+  {
+   "name": "moon-waning-crescent",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    -0.393,
+    1.838,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Waning crescent",
+   "aliases": [
+    "waning crescent moon",
+    "old moon"
+   ]
+  },
+  {
+   "name": "lit-waning-crescent",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.374,
+     0.0,
+     0
+    ],
+    [
+     0.37,
+     0.059,
+     0
+    ],
+    [
+     0.356,
+     0.116,
+     0
+    ],
+    [
+     0.334,
+     0.17,
+     0
+    ],
+    [
+     0.303,
+     0.22,
+     0
+    ],
+    [
+     0.265,
+     0.265,
+     0
+    ],
+    [
+     0.22,
+     0.303,
+     0
+    ],
+    [
+     0.17,
+     0.334,
+     0
+    ],
+    [
+     0.116,
+     0.356,
+     0
+    ],
+    [
+     0.059,
+     0.37,
+     0
+    ],
+    [
+     0.0,
+     0.374,
+     0
+    ]
+   ],
+   "at": [
+    -0.187,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "moon-waning-crescent"
+  },
+  {
+   "name": "sun",
+   "shape": "sphere",
+   "size": [
+    1.0
+   ],
+   "at": [
+    -3.405,
+    0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Sun",
+   "aliases": [
+    "the sun"
+   ]
+  },
+  {
+   "name": "sunlight",
+   "shape": "arrow",
+   "size": [
+    0.75
+   ],
+   "at": [
+    -2.075,
+    -2.0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "glow-orange",
+   "label": "Sunlight",
+   "aliases": [
+    "light from the sun",
+    "sun rays",
+    "rays",
+    "light rays"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.18
+   }
+  },
+  {
+   "name": "sunlight-1",
+   "shape": "arrow",
+   "size": [
+    0.75
+   ],
+   "at": [
+    -1.15,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "sunlight"
+  },
+  {
+   "name": "sunlight-2",
+   "shape": "arrow",
+   "size": [
+    0.75
+   ],
+   "at": [
+    -2.85,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "sunlight"
+  },
+  {
+   "name": "sunlight-3",
+   "shape": "arrow",
+   "size": [
+    0.75
+   ],
+   "at": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "sunlight"
+  }
+ ]
+}

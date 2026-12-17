@@ -1,19 +1,17 @@
 /**
- * Opt-in acceptance: a real browser task on a scripted local shop (backend/evals/shop/shop.py), with the user's
- * real login cookie, a real browser-use agent and the configured agent model.
+ * Opt-in acceptance: a real browser task on a scripted local shop (backend/evals/shop/shop.py), in the user's own
+ * signed-in tab, with the configured agent model.
  *
  *   python backend/evals/shop/shop.py --port 8123
  *   # a backend whose brain is fake (it proposes "[task] ..." deterministically) and whose agent_llm is the model
- *   # to measure; the agent's browser maps shop.test to the shop:
+ *   # to measure (the test browser maps shop.test to the shop):
  *   $env:CLICKY_HOME = "$env:TEMP\clicky-task-eval"     # clicky.toml: profile = "cloud" + brain provider "fake"
- *   $env:CLICKY_AUTOMATION_HEADLESS = 'true'
- *   $env:CLICKY_AUTOMATION_BROWSER_ARGS = '--host-resolver-rules=MAP shop.test 127.0.0.1:8123'
  *   uv run --directory ../backend clicky serve --port 18766 --profile cloud
  *
  *   $env:CC_TASK_BACKEND = '18766:<token>'; $env:CC_SHOP_PORT = '8123'; npx playwright test task-acceptance
  *
- * Passes when the order exists on the shop for alice (the agent used her session), was placed only after the
- * user approved it in the tracker, and the tracker reports success. Results land in CC_TASK_OUT.
+ * Passes when the order exists on the shop for alice (the agent acted in her signed-in tab), was placed only after
+ * the user approved it in the tracker, and the tracker reports success. Results land in CC_TASK_OUT.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -43,7 +41,7 @@ test.describe('browser task acceptance', () => {
   test.use({ browserArgs: [`--host-resolver-rules=MAP shop.test 127.0.0.1:${SHOP_PORT}`] });
   test.setTimeout(12 * 60_000);
 
-  test('the agent orders with the user login, after asking', async ({ context, sw }) => {
+  test('the agent orders in the signed-in tab, after asking', async ({ context, sw }) => {
     mkdirSync(OUT, { recursive: true });
     await fetch(`http://127.0.0.1:${SHOP_PORT}/_reset`, { method: 'POST' });
     await pair(context, sw, { port: Number(port), token: token! });
@@ -90,7 +88,7 @@ test.describe('browser task acceptance', () => {
     const state = await shopState();
     await page.screenshot({ path: join(OUT, 'done.png') });
     const result = {
-      success: task.status === 'done', summary: task.summary, finalUrl: task.finalUrl, steps: task.steps,
+      success: task.status === 'done', summary: task.summary, steps: task.steps,
       question, ordersAtQuestion, orders: state.alice.orders, cart: state.alice.cart,
       seconds: Math.round((Date.now() - started) / 1000),
     };

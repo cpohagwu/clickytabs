@@ -2,15 +2,16 @@
 
 ClickyTabs has two parts, and you always run both:
 
-- **The backend** (`backend/`), a Python server that does the speech, the thinking and the browser tasks. It holds
-  your API keys and a pairing token, and listens on `ws://127.0.0.1:8765/v1/ws`.
+- **The backend** (`backend/`), a Python server that does the speech, the thinking and the decisions of the browser
+  agent (the clicking itself happens in your Chrome tab). It holds your API keys and a pairing token, and listens on
+  `ws://127.0.0.1:8765/v1/ws`.
 - **The extension** (`extension/`), which lives in Chrome. It only ever talks to *your* backend, paired with that
   token.
 
 | | Use it when | Section |
 |---|---|---|
 | Docker | The easy way: one command builds and starts everything | [1](#1-docker) |
-| From source | You develop on it, have Ollama and models already, use a Mac's GPU, or want to watch the agent's browser | [2](#2-from-source) |
+| From source | You develop on it, have Ollama and models already, or use a Mac's GPU | [2](#2-from-source) |
 | Docker on a server, with TLS | The extension runs on another computer than the backend | [3](#3-host-the-backend-on-a-server) |
 
 ## 1. Docker
@@ -40,7 +41,7 @@ flowchart LR
 
 | Service | What it does |
 |---|---|
-| `backend` | The ClickyTabs server on `127.0.0.1:8765`, with the speech extras, the Claude SDK and the browser-task agent (headless Chromium) |
+| `backend` | The ClickyTabs server on `127.0.0.1:8765`, with the speech extras and the Claude SDK |
 | `ollama` | Its own Ollama for the local models; no published port, so an Ollama you already run is untouched |
 | `extension` | Builds the Chrome extension, copies it to `extension/dist`, and exits |
 
@@ -93,9 +94,8 @@ docker compose -f compose.yaml -f compose.gpu.yaml up -d --build
 **Data:** the models live in the `ollama-models` volume, and the token, settings and Kokoro files in `clicky-data`.
 `docker compose down` keeps both; `docker compose down -v` deletes them, and with them the token.
 
-**Browser tasks** run in a headless Chromium inside the container: you follow them in the tracker (each step has a
-screenshot), not in a window. That Chromium runs without its own sandbox, so the container is the boundary. For a
-visible browser with its sandbox, run the backend from source.
+**Browser tasks** work the same in Docker and from source: the backend only decides each step, and the extension acts
+in your own Chrome tab, so the image has no browser in it. You watch the task in the tab and in the tracker.
 
 ## 2. From source
 
@@ -108,7 +108,6 @@ stop it first (`docker compose down`): both use port 8765.
 ```bash
 cd backend
 uv sync --extra local --extra kokoro          # + --extra anthropic for Claude; --extra cloud for every paid SDK
-uv sync --directory automation-worker         # once, for browser tasks (installs browser-use)
 uv run clicky doctor                          # hardware, Ollama, models, keys: what will work
 uv run clicky models pull --profile local     # local models (several GB; skip for the cloud profile)
 uv run clicky serve                           # ws://127.0.0.1:8765/v1/ws
@@ -122,6 +121,9 @@ uv run clicky serve                           # ws://127.0.0.1:8765/v1/ws
   backend applies it within 2 seconds and disconnects the extension, which then asks to be paired again.
 - `uv sync` installs exactly the extras you list and removes the others, so always list all of the ones you use. On
   Windows, stop `clicky serve` first.
+- **Realtime voice (experimental):** the local engine needs a llama.cpp server next to the backend
+  (`llama serve -hf LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M --reasoning off --temp 0 --port 8080`); then pick **Voice
+  engine: Realtime** on the options page. See [MODELS.md](MODELS.md#realtime-voice-experimental).
 
 ### The extension
 
@@ -168,8 +170,8 @@ flowchart LR
    `npm run build`), load it, and pair it with `wss://clicky.example.com/v1/ws` and the token. The extension refuses
    to send the token over plain `ws://` to anything but your own machine.
 
-**One backend is one person's assistant.** Anyone with its token can use it fully: your API keys, browser tasks with
-the cookies they hand over, and the conversation. Give each person their own backend, or share one only with people
+**One backend is one person's assistant.** Anyone with its token can use it fully: your API keys, browser tasks in
+the tabs you've paired, and the conversation. Give each person their own backend, or share one only with people
 you'd share your API keys with. Rotate the token (`docker compose exec backend clicky token rotate`) whenever someone
 should lose access.
 

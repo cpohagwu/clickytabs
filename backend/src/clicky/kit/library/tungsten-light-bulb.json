@@ -1,0 +1,398 @@
+{
+ "id": "tungsten-light-bulb",
+ "title": "Tungsten light bulb",
+ "aliases": [
+  "light bulb",
+  "lightbulb",
+  "incandescent bulb",
+  "incandescent light bulb",
+  "incandescent lamp",
+  "tungsten bulb",
+  "filament bulb",
+  "filament lamp",
+  "edison bulb",
+  "bulb"
+ ],
+ "parts": [
+  {
+   "name": "screw-base",
+   "shape": "cylinder",
+   "size": [
+    0.72,
+    1.6
+   ],
+   "at": [
+    0,
+    -2.0,
+    0
+   ],
+   "material": "brass",
+   "label": "Screw base",
+   "aliases": [
+    "screw cap",
+    "metal base",
+    "edison screw",
+    "cap",
+    "base"
+   ]
+  },
+  {
+   "name": "threads",
+   "shape": "helix",
+   "size": [
+    0.75,
+    1.4,
+    5
+   ],
+   "at": [
+    0,
+    -2.0,
+    0
+   ],
+   "material": "brass",
+   "label": "Screw thread",
+   "aliases": [
+    "threads",
+    "thread",
+    "screw threads"
+   ]
+  },
+  {
+   "name": "insulator",
+   "shape": "cylinder",
+   "size": [
+    0.52,
+    0.26
+   ],
+   "at": [
+    0,
+    -2.92,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Insulator",
+   "aliases": [
+    "insulation",
+    "black glass",
+    "insulating ring"
+   ]
+  },
+  {
+   "name": "contact-tip",
+   "shape": "cylinder",
+   "size": [
+    0.24,
+    0.2
+   ],
+   "at": [
+    0,
+    -3.14,
+    0
+   ],
+   "material": "steel",
+   "label": "Contact tip",
+   "aliases": [
+    "foot contact",
+    "bottom contact",
+    "contact point",
+    "tip contact"
+   ]
+  },
+  {
+   "name": "glass-stem",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.6,
+     -1.35,
+     0
+    ],
+    [
+     0.34,
+     -0.95,
+     0
+    ],
+    [
+     0.17,
+     -0.5,
+     0
+    ],
+    [
+     0.15,
+     0.25,
+     0
+    ],
+    [
+     0.0,
+     0.32,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    -0.515,
+    0
+   ],
+   "material": "glass",
+   "label": "Glass stem",
+   "aliases": [
+    "stem",
+    "glass mount",
+    "mount",
+    "stem press",
+    "pinch"
+   ]
+  },
+  {
+   "name": "lead-wires",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -0.12,
+     -2.4,
+     0
+    ],
+    [
+     -0.12,
+     -0.6,
+     0
+    ],
+    [
+     -0.4,
+     0.5,
+     0
+    ],
+    [
+     -0.72,
+     1.48,
+     0
+    ]
+   ],
+   "material": "copper",
+   "label": "Lead wires",
+   "aliases": [
+    "lead wire",
+    "lead-in wires",
+    "lead in wires",
+    "leads",
+    "wires",
+    "connecting wires"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 1.2
+   }
+  },
+  {
+   "name": "lead-wire-out",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "parent": "lead-wires",
+   "points": [
+    [
+     0.72,
+     1.48,
+     0
+    ],
+    [
+     0.4,
+     0.5,
+     0
+    ],
+    [
+     0.12,
+     -0.6,
+     0
+    ],
+    [
+     0.12,
+     -2.4,
+     0
+    ]
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "flow",
+    "speed": 1.2
+   }
+  },
+  {
+   "name": "support-wire",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0,
+     0.3,
+     0
+    ],
+    [
+     0,
+     1.0,
+     0
+    ],
+    [
+     0,
+     1.44,
+     0
+    ]
+   ],
+   "material": "steel",
+   "label": "Support wire",
+   "aliases": [
+    "support wires",
+    "supports",
+    "molybdenum wire",
+    "molybdenum",
+    "holder"
+   ]
+  },
+  {
+   "name": "filament",
+   "shape": "helix",
+   "size": [
+    0.09,
+    1.44,
+    12
+   ],
+   "at": [
+    0,
+    1.5,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glow-orange",
+   "label": "Tungsten filament",
+   "aliases": [
+    "tungsten",
+    "coil",
+    "coiled filament",
+    "filament wire",
+    "hot wire"
+   ]
+  },
+  {
+   "name": "inert-gas",
+   "shape": "sphere",
+   "size": [
+    1.2
+   ],
+   "at": [
+    0,
+    1.4,
+    0
+   ],
+   "material": "glass",
+   "label": "Inert gas",
+   "aliases": [
+    "argon",
+    "argon gas",
+    "nitrogen",
+    "fill gas",
+    "gas"
+   ]
+  },
+  {
+   "name": "glass-bulb",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.68,
+     -1.2,
+     0
+    ],
+    [
+     0.72,
+     -0.85,
+     0
+    ],
+    [
+     0.9,
+     -0.45,
+     0
+    ],
+    [
+     1.2,
+     0.05,
+     0
+    ],
+    [
+     1.48,
+     0.6,
+     0
+    ],
+    [
+     1.64,
+     1.15,
+     0
+    ],
+    [
+     1.68,
+     1.6,
+     0
+    ],
+    [
+     1.62,
+     2.05,
+     0
+    ],
+    [
+     1.45,
+     2.45,
+     0
+    ],
+    [
+     1.18,
+     2.78,
+     0
+    ],
+    [
+     0.82,
+     3.0,
+     0
+    ],
+    [
+     0.42,
+     3.12,
+     0
+    ],
+    [
+     0.0,
+     3.15,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    0.975,
+    0
+   ],
+   "material": "glass",
+   "label": "Glass bulb",
+   "aliases": [
+    "glass envelope",
+    "envelope",
+    "glass globe",
+    "globe",
+    "glass"
+   ]
+  }
+ ]
+}

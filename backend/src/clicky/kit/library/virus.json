@@ -1,0 +1,620 @@
+{
+ "id": "virus",
+ "title": "Virus",
+ "aliases": [
+  "virus particle",
+  "virion",
+  "coronavirus",
+  "viruses"
+ ],
+ "parts": [
+  {
+   "name": "envelope",
+   "shape": "sphere",
+   "size": [
+    2.5
+   ],
+   "material": "glass",
+   "label": "Lipid envelope",
+   "aliases": [
+    "envelope",
+    "outer envelope",
+    "membrane",
+    "outer coat",
+    "lipid coat"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "capsid-0",
+   "shape": "torus",
+   "size": [
+    1.55,
+    0.11
+   ],
+   "material": "plastic-yellow",
+   "label": "Capsid",
+   "aliases": [
+    "protein shell",
+    "protein coat",
+    "shell",
+    "capsomeres",
+    "capsid shell"
+   ],
+   "parent": "envelope"
+  },
+  {
+   "name": "capsid-1",
+   "shape": "torus",
+   "size": [
+    1.55,
+    0.11
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "envelope"
+  },
+  {
+   "name": "capsid-2",
+   "shape": "torus",
+   "size": [
+    1.55,
+    0.11
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "envelope"
+  },
+  {
+   "name": "capsid-3",
+   "shape": "torus",
+   "size": [
+    1.55,
+    0.11
+   ],
+   "rotate": [
+    55.0,
+    0.0,
+    55.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "envelope"
+  },
+  {
+   "name": "capsid-4",
+   "shape": "torus",
+   "size": [
+    1.55,
+    0.11
+   ],
+   "rotate": [
+    -55.0,
+    0.0,
+    55.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "envelope"
+  },
+  {
+   "name": "rna",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     0.15,
+     -0.9,
+     0.0
+    ],
+    [
+     0.172,
+     -0.822,
+     0.184
+    ],
+    [
+     -0.024,
+     -0.743,
+     0.352
+    ],
+    [
+     -0.348,
+     -0.665,
+     0.283
+    ],
+    [
+     -0.535,
+     -0.587,
+     -0.073
+    ],
+    [
+     -0.359,
+     -0.509,
+     -0.509
+    ],
+    [
+     0.142,
+     -0.43,
+     -0.684
+    ],
+    [
+     0.652,
+     -0.352,
+     -0.396
+    ],
+    [
+     0.786,
+     -0.274,
+     0.22
+    ],
+    [
+     0.394,
+     -0.196,
+     0.761
+    ],
+    [
+     -0.296,
+     -0.117,
+     0.833
+    ],
+    [
+     -0.824,
+     -0.039,
+     0.358
+    ],
+    [
+     -0.824,
+     0.039,
+     -0.358
+    ],
+    [
+     -0.296,
+     0.117,
+     -0.833
+    ],
+    [
+     0.394,
+     0.196,
+     -0.761
+    ],
+    [
+     0.786,
+     0.274,
+     -0.22
+    ],
+    [
+     0.652,
+     0.352,
+     0.396
+    ],
+    [
+     0.142,
+     0.43,
+     0.684
+    ],
+    [
+     -0.359,
+     0.509,
+     0.509
+    ],
+    [
+     -0.535,
+     0.587,
+     0.073
+    ],
+    [
+     -0.348,
+     0.665,
+     -0.283
+    ],
+    [
+     -0.024,
+     0.743,
+     -0.352
+    ],
+    [
+     0.172,
+     0.822,
+     -0.184
+    ],
+    [
+     0.15,
+     0.9,
+     0.0
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "RNA genome",
+   "aliases": [
+    "rna",
+    "genome",
+    "genetic material",
+    "genetic code",
+    "dna",
+    "nucleic acid"
+   ],
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-0",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    0.953,
+    2.739,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -19.188
+   ],
+   "material": "plastic-blue",
+   "label": "Spike proteins",
+   "aliases": [
+    "spikes",
+    "spike protein",
+    "spike",
+    "surface proteins",
+    "crown",
+    "receptors"
+   ],
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-1",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    -1.182,
+    2.417,
+    1.083
+   ],
+   "rotate": [
+    24.136,
+    0.0,
+    24.054
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-2",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    0.175,
+    2.094,
+    -1.998
+   ],
+   "rotate": [
+    -43.652,
+    0.0,
+    -3.467
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-3",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    1.397,
+    1.772,
+    1.822
+   ],
+   "rotate": [
+    45.789,
+    0.0,
+    -28.79
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-4",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    -2.473,
+    1.45,
+    -0.437
+   ],
+   "rotate": [
+    -16.788,
+    0.0,
+    58.516
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-5",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    2.254,
+    1.128,
+    -1.434
+   ],
+   "rotate": [
+    -51.816,
+    0.0,
+    -51.018
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-6",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    -0.723,
+    0.806,
+    2.69
+   ],
+   "rotate": [
+    73.331,
+    0.0,
+    14.441
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-7",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    -1.318,
+    0.483,
+    -2.538
+   ],
+   "rotate": [
+    -79.216,
+    0.0,
+    27.03
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-8",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    2.72,
+    0.161,
+    0.993
+   ],
+   "rotate": [
+    -90.0,
+    -3.39,
+    -110.03
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-9",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    -2.676,
+    -0.161,
+    1.105
+   ],
+   "rotate": [
+    90.0,
+    3.445,
+    67.606
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-10",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    1.212,
+    -0.483,
+    -2.59
+   ],
+   "rotate": [
+    -100.571,
+    0.0,
+    -24.703
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-11",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    0.834,
+    -0.806,
+    2.658
+   ],
+   "rotate": [
+    106.859,
+    0.0,
+    -16.709
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-12",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    -2.312,
+    -1.128,
+    -1.34
+   ],
+   "rotate": [
+    -130.093,
+    0.0,
+    52.855
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-13",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    2.453,
+    -1.45,
+    -0.539
+   ],
+   "rotate": [
+    -159.6,
+    0.0,
+    -57.761
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-14",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    -1.32,
+    -1.772,
+    1.878
+   ],
+   "rotate": [
+    133.342,
+    0.0,
+    27.08
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-15",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    -0.258,
+    -2.094,
+    -1.989
+   ],
+   "rotate": [
+    -136.477,
+    0.0,
+    5.1
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-16",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    1.226,
+    -2.417,
+    1.033
+   ],
+   "rotate": [
+    156.854,
+    0.0,
+    -25.004
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  },
+  {
+   "name": "spike-17",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.0
+   ],
+   "at": [
+    -0.952,
+    -2.739,
+    0.039
+   ],
+   "rotate": [
+    179.176,
+    0.0,
+    19.171
+   ],
+   "material": "plastic-blue",
+   "parent": "envelope"
+  }
+ ]
+}

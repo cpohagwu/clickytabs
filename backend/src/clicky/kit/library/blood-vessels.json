@@ -1,0 +1,758 @@
+{
+ "id": "blood-vessels",
+ "title": "Blood vessels",
+ "aliases": [
+  "blood vessel",
+  "artery and vein",
+  "arteries and veins",
+  "capillary",
+  "capillaries",
+  "vascular system"
+ ],
+ "parts": [
+  {
+   "name": "artery-wall",
+   "shape": "lathe",
+   "size": [
+    0.3
+   ],
+   "points": [
+    [
+     0.85,
+     -1.2,
+     0
+    ],
+    [
+     0.85,
+     1.2,
+     0
+    ]
+   ],
+   "at": [
+    -3.2,
+    1.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Artery wall",
+   "aliases": [
+    "thick wall",
+    "muscular wall",
+    "thick-walled artery",
+    "elastic wall"
+   ]
+  },
+  {
+   "name": "artery-ring",
+   "shape": "torus",
+   "size": [
+    0.72,
+    0.2
+   ],
+   "at": [
+    0.0,
+    1.15,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Artery",
+   "aliases": [
+    "arteries",
+    "arterial",
+    "artery section",
+    "oxygenated blood vessel"
+   ],
+   "parent": "artery-wall"
+  },
+  {
+   "name": "artery-lumen",
+   "shape": "tube",
+   "size": [
+    0.4
+   ],
+   "points": [
+    [
+     -4.3,
+     1.3,
+     0
+    ],
+    [
+     -3.2,
+     1.3,
+     0
+    ],
+    [
+     -2.0,
+     1.3,
+     0
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Lumen",
+   "aliases": [
+    "blood channel",
+    "inside of the vessel",
+    "bloodstream",
+    "plasma"
+   ]
+  },
+  {
+   "name": "red-blood-cells",
+   "shape": "torus",
+   "size": [
+    0.2,
+    0.075
+   ],
+   "at": [
+    -3.55,
+    1.42,
+    0.5
+   ],
+   "rotate": [
+    75,
+    0,
+    -20
+   ],
+   "material": "plastic-red",
+   "label": "Red blood cells",
+   "aliases": [
+    "red blood cell",
+    "blood cells",
+    "rbc",
+    "erythrocytes"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "rbc-centre-1",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.04
+   ],
+   "material": "plastic-red",
+   "parent": "red-blood-cells"
+  },
+  {
+   "name": "rbc-2",
+   "shape": "torus",
+   "size": [
+    0.2,
+    0.075
+   ],
+   "at": [
+    -2.45,
+    1.18,
+    0.5
+   ],
+   "rotate": [
+    75,
+    0,
+    25
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.2,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "rbc-centre-2",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.04
+   ],
+   "material": "plastic-red",
+   "parent": "rbc-2"
+  },
+  {
+   "name": "rbc-3",
+   "shape": "torus",
+   "size": [
+    0.2,
+    0.075
+   ],
+   "at": [
+    2.55,
+    -1.15,
+    0.8
+   ],
+   "rotate": [
+    75,
+    0,
+    -20
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.2,
+    "phase": 0.15
+   }
+  },
+  {
+   "name": "rbc-centre-3",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.04
+   ],
+   "material": "plastic-red",
+   "parent": "rbc-3"
+  },
+  {
+   "name": "rbc-4",
+   "shape": "torus",
+   "size": [
+    0.2,
+    0.075
+   ],
+   "at": [
+    3.25,
+    -1.6,
+    0.8
+   ],
+   "rotate": [
+    75,
+    0,
+    25
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.2,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "rbc-centre-4",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.04
+   ],
+   "material": "plastic-red",
+   "parent": "rbc-4"
+  },
+  {
+   "name": "rbc-5",
+   "shape": "torus",
+   "size": [
+    0.2,
+    0.075
+   ],
+   "at": [
+    3.9,
+    -1.25,
+    0.8
+   ],
+   "rotate": [
+    75,
+    0,
+    -20
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.3,
+    "amount": 0.2,
+    "phase": 0.85
+   }
+  },
+  {
+   "name": "rbc-centre-5",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.04
+   ],
+   "material": "plastic-red",
+   "parent": "rbc-5"
+  },
+  {
+   "name": "arterioles",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     -2.0,
+     1.3,
+     0
+    ],
+    [
+     -1.5,
+     0.7,
+     0
+    ],
+    [
+     -1.0,
+     0.3,
+     0
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Arteriole",
+   "aliases": [
+    "arterioles",
+    "small artery"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "capillary-in",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.0,
+     0.3,
+     0.0
+    ],
+    [
+     -0.863,
+     0.587,
+     0.0
+    ],
+    [
+     -0.725,
+     -0.175,
+     0.0
+    ],
+    [
+     -0.587,
+     0.462,
+     0.0
+    ],
+    [
+     -0.45,
+     -0.3,
+     0.0
+    ],
+    [
+     -0.312,
+     0.337,
+     0.0
+    ],
+    [
+     -0.175,
+     -0.425,
+     0.0
+    ],
+    [
+     -0.037,
+     0.212,
+     0.0
+    ],
+    [
+     0.1,
+     -0.2,
+     0.0
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Capillary bed",
+   "aliases": [
+    "capillaries",
+    "capillary",
+    "capillary network",
+    "tiny vessels",
+    "exchange vessels"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "capillary-out",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.1,
+     -0.2,
+     0.0
+    ],
+    [
+     0.225,
+     0.087,
+     0.0
+    ],
+    [
+     0.35,
+     -0.675,
+     0.0
+    ],
+    [
+     0.475,
+     -0.037,
+     0.0
+    ],
+    [
+     0.6,
+     -0.8,
+     0.0
+    ],
+    [
+     0.725,
+     -0.162,
+     0.0
+    ],
+    [
+     0.85,
+     -0.925,
+     0.0
+    ],
+    [
+     0.975,
+     -0.287,
+     0.0
+    ],
+    [
+     1.1,
+     -0.7,
+     0.0
+    ]
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "capillary-in"
+  },
+  {
+   "name": "venule",
+   "shape": "tube",
+   "size": [
+    0.16
+   ],
+   "points": [
+    [
+     1.1,
+     -0.7,
+     0
+    ],
+    [
+     1.6,
+     -1.1,
+     0
+    ],
+    [
+     2.0,
+     -1.4,
+     0
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Venule",
+   "aliases": [
+    "venules",
+    "small vein"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "tissue-cells",
+   "shape": "box",
+   "size": [
+    0.62,
+    0.5,
+    0.3
+   ],
+   "at": [
+    -0.6,
+    0.4,
+    -0.5
+   ],
+   "rotate": [
+    0,
+    0,
+    -12
+   ],
+   "material": "plastic-white",
+   "label": "Body tissue",
+   "aliases": [
+    "tissue",
+    "tissue cells",
+    "cells",
+    "organs"
+   ]
+  },
+  {
+   "name": "tissue-1",
+   "shape": "box",
+   "size": [
+    0.62,
+    0.5,
+    0.3
+   ],
+   "at": [
+    1.014,
+    0.522,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    12.0
+   ],
+   "material": "plastic-white",
+   "parent": "tissue-cells"
+  },
+  {
+   "name": "tissue-2",
+   "shape": "box",
+   "size": [
+    0.62,
+    0.5,
+    0.3
+   ],
+   "at": [
+    0.662,
+    -1.188,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    24.0
+   ],
+   "material": "plastic-white",
+   "parent": "tissue-cells"
+  },
+  {
+   "name": "tissue-3",
+   "shape": "box",
+   "size": [
+    0.62,
+    0.5,
+    0.3
+   ],
+   "at": [
+    1.571,
+    -0.177,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "tissue-cells"
+  },
+  {
+   "name": "tissue-4",
+   "shape": "box",
+   "size": [
+    0.62,
+    0.5,
+    0.3
+   ],
+   "at": [
+    -0.498,
+    -1.026,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    12.0
+   ],
+   "material": "plastic-white",
+   "parent": "tissue-cells"
+  },
+  {
+   "name": "vein-wall",
+   "shape": "lathe",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     1.0,
+     -1.2,
+     0
+    ],
+    [
+     1.0,
+     1.2,
+     0
+    ]
+   ],
+   "at": [
+    3.2,
+    -1.4,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Vein wall",
+   "aliases": [
+    "thin wall",
+    "thin-walled vein"
+   ]
+  },
+  {
+   "name": "vein-ring",
+   "shape": "torus",
+   "size": [
+    0.9,
+    0.08
+   ],
+   "at": [
+    0.0,
+    -1.15,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Vein",
+   "aliases": [
+    "veins",
+    "venous",
+    "deoxygenated blood vessel"
+   ],
+   "parent": "vein-wall"
+  },
+  {
+   "name": "vein-lumen",
+   "shape": "tube",
+   "size": [
+    0.7
+   ],
+   "points": [
+    [
+     2.0,
+     -1.4,
+     0
+    ],
+    [
+     3.2,
+     -1.4,
+     0
+    ],
+    [
+     4.3,
+     -1.4,
+     0
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Vein lumen",
+   "aliases": [
+    "wide lumen"
+   ]
+  },
+  {
+   "name": "valve",
+   "shape": "cone",
+   "size": [
+    0.4,
+    0.8
+   ],
+   "at": [
+    2.7,
+    -0.9,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -112
+   ],
+   "material": "plastic-white",
+   "label": "Valves",
+   "aliases": [
+    "valve",
+    "vein valves",
+    "one-way valves",
+    "flaps"
+   ]
+  },
+  {
+   "name": "valve-01",
+   "shape": "cone",
+   "size": [
+    0.4,
+    0.8
+   ],
+   "at": [
+    0.927,
+    0.375,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    44.0
+   ],
+   "material": "plastic-white",
+   "parent": "valve"
+  },
+  {
+   "name": "valve-10",
+   "shape": "cone",
+   "size": [
+    0.4,
+    0.8
+   ],
+   "at": [
+    -0.375,
+    0.927,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "valve"
+  },
+  {
+   "name": "valve-11",
+   "shape": "cone",
+   "size": [
+    0.4,
+    0.8
+   ],
+   "at": [
+    0.553,
+    1.302,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    44.0
+   ],
+   "material": "plastic-white",
+   "parent": "valve"
+  }
+ ]
+}

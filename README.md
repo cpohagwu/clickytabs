@@ -1,18 +1,36 @@
-# ClickyTabs
+<p align="center">
+  <img src="docs/assets/logo.svg" width="112" alt="">
+</p>
 
-[![CI](https://github.com/cpohagwu/clickytabs/actions/workflows/ci.yml/badge.svg)](https://github.com/cpohagwu/clickytabs/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<h1 align="center">ClickyTabs</h1>
 
-**A voice companion that lives in your Chrome tab.** Hold a key and ask about the page you're on. ClickyTabs looks at
-it, answers out loud, and points at, circles or draws over the things it's talking about while it speaks. Ask it to
-show you something and it builds a 3D model, animation or diagram right in front of the page. Ask it to do something
-on the site and, once you allow it, a separate browser does it with your login, checking with you before anything
-that can't be undone.
+<p align="center">
+  <strong>A voice companion that lives in your Chrome tab.</strong><br>
+  Hold a key and ask about the page you're on. It answers out loud and shows you what it means: it points, writes
+  notes, builds 3D models and animations, and does things on the site while you watch.
+</p>
 
-![ClickyTabs on a web page: asked "Show me what you can do", it answers aloud while its pointer circles the main heading, underlines a sentence, points at an image and draws around another](docs/assets/clickytabs-demo.gif)
+<p align="center">
+  <a href="https://github.com/cpohagwu/clickytabs/actions/workflows/ci.yml"><img src="https://github.com/cpohagwu/clickytabs/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/Chrome-MV3-4285F4?logo=googlechrome&logoColor=white" alt="Chrome extension, Manifest V3">
+  <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+</p>
 
-It runs on your own machine. Use open models through [Ollama](https://ollama.com) with no API keys at all, or plug in
-Claude, Deepgram and ElevenLabs, or mix the two. Every model is swappable.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-it-can-do">What it can do</a> ·
+  <a href="docs/MODELS.md">Models</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+<p align="center">
+  <img src="docs/assets/demo/hero.gif" width="800" alt="Six moments with ClickyTabs: it points at GitHub's Code button, writes the chain rule on a sticky note, labels the parts of a 3D jet engine, animates the TCP handshake, filters GitHub issues in the user's own tab, and asks before placing an order">
+</p>
+
+It runs on your own machine. Use open models through [Ollama](https://ollama.com) with no API keys at all, plug in
+Claude, Deepgram and ElevenLabs, or mix the two. Every model can be swapped.
 
 ClickyTabs is inspired by [Clicky](https://github.com/farzaa/clicky), Farza's AI buddy that lives next to your cursor
 on macOS. It's an independent implementation for Chrome, with its own architecture: an MV3 extension plus a
@@ -20,17 +38,79 @@ self-hosted Python backend.
 
 ## What it can do
 
-- **Talk about the page.** Each question carries a screenshot and a map of the page's elements. The answer is spoken
-  and captioned, and the pointer flies to "the Sign in button" as the voice says it.
-- **Show things.** "Show me how a four-stroke engine works", "draw the TCP handshake", "compare these plans in a
-  table": a separate code model writes a three.js, canvas, SVG or HTML scene that runs in a sandbox on a stage
-  labelled *AI-generated*. Follow-ups edit it ("make it spin slower").
-- **Do things.** "Add the blue mug in large to my cart." A consent window shows the task word for word and which
-  site's login it would use. A [browser-use](https://github.com/browser-use/browser-use) agent then works in a fresh
-  browser profile, never leaves the sites you allowed, shows each step, and asks before ordering, paying or sending.
-- **Keep the conversation.** Follow-up questions continue where you left off, across tabs.
-- **Fit your hardware.** From a 4 GB laptop GPU to a 24 GB card or a GPU server, with presets per hardware tier and
-  per-capability overrides. See [docs/MODELS.md](docs/MODELS.md).
+The recordings below are real, unscripted answers from the `cloud` profile: Claude Opus 5.5 thinking, Deepgram
+listening and ElevenLabs speaking. Long waits are sped up (each one is marked), and the consent window, which opens as
+a small window of its own, is shown on top of the page.
+
+### Ask about any page
+
+> 🎙️ *"How do I download this project to my computer?"* on github.com/microsoft/vscode
+
+Each question carries a screenshot and a map of the page's elements. The answer is spoken and captioned, and the
+pointer lands on the thing the voice is talking about, here the green **Code** button.
+
+![On the VS Code repository, ClickyTabs answers the spoken question while its pointer flies to the green Code button](docs/assets/demo/point.gif)
+
+### It writes it down
+
+> 🎙️ *"Can you explain the chain rule with a simple example?"* on Wikipedia
+
+It writes on a sticky note in front of the page while it talks, line by line as the voice gets there: short lines,
+formulas, small tables, and steps joined by arrows. It still points at the page too, here at the formula in the
+article.
+
+![On Wikipedia's Chain rule article, a yellow sticky note fills with a worked example while the answer is spoken](docs/assets/demo/note.gif)
+
+### It shows how things work, in 3D
+
+> 🎙️ *"How does a jet engine work?"* on Wikipedia
+
+A 3D model floats beside the page at once, and each part lights up with a numbered label as the voice names it.
+256 models are ready, in local and cloud mode alike: machines, appliances, vehicles, buildings, the body, cells and
+molecules, animals and plants, weather, space and lab equipment ([docs/LIBRARY.md](docs/LIBRARY.md)). Anything else
+is assembled from simple parts while it talks.
+
+![A 3D jet engine floats over Wikipedia's Jet engine article; fan, compressor, combustion chamber, turbine, shaft and nozzle get numbered labels as the voice names them](docs/assets/demo/model.gif)
+
+### It animates ideas
+
+> 🎙️ *"Can you animate the TCP three-way handshake for me?"* on Wikipedia
+
+A separate code model writes a canvas, SVG or HTML scene that runs in a sandbox, on a card in front of the page.
+Writing it takes a little while (sped up here); follow-ups edit it ("make it slower"). Anything
+physical is shown as a 3D model instead.
+
+![While the answer is spoken, a scene card appears and animates the SYN, SYN-ACK and ACK messages between client and server](docs/assets/demo/scene.gif)
+
+### It does things in your tab
+
+> 🎙️ *"Find the open issues labelled good first issue for me."* on github.com/microsoft/vscode
+
+A consent window shows the task word for word and the site it would work on. Once you allow it, the companion clicks
+and types in your own tab, signed in as you, with its pointer showing where and a tracker listing each step. It never
+leaves the sites you allowed.
+
+![After the user allows the task, ClickyTabs opens the Issues tab and filters it to open good first issues, step by step](docs/assets/demo/task.gif)
+
+### And asks before anything final
+
+> 🎙️ *"Add the blue mug to my cart, then place the order."* on a demo shop ([backend/evals/shop](backend/evals/shop))
+
+Before ordering, paying, sending, booking or deleting, it stops and asks. That check is code in the backend, not a
+line in a prompt, so the model can't talk its way past it.
+
+![In a demo shop, ClickyTabs adds the blue mug to the cart, asks "Place the order for the Blue Mug, total $12.00, as alice?", and places it after the user approves](docs/assets/demo/order.gif)
+
+### And also
+
+- **It keeps the conversation.** Follow-up questions continue where you left off, across tabs.
+- **It's there from the first tab.** New tabs open ClickyTabs' own page: a search box (your usual search engine) and
+  the companion, so you can ask before you've opened a site. One switch on the options page brings Chrome's back.
+- **It fits your hardware.** From a 4 GB laptop GPU to a 24 GB card or a GPU server, with presets per hardware tier
+  and per-capability overrides. See [docs/MODELS.md](docs/MODELS.md).
+- **It can answer almost at once** with an experimental speech-to-speech engine: LFM3-Omni on llama.cpp starts
+  speaking 0.7 s after you let go of the key on a 4 GB GPU, and OpenAI realtime does the same in the cloud. See
+  [Realtime voice](docs/MODELS.md#realtime-voice-experimental).
 
 ## Get started with Claude Code
 
@@ -53,7 +133,7 @@ features, fix bugs, swap models.
 ## Quick start
 
 You need [Docker](https://docs.docker.com/get-docker/) (Docker Desktop on Windows and macOS) and Google Chrome 120+.
-That's all: the backend, its Ollama and the extension are all built by Docker.
+Docker builds everything else: the backend, its own Ollama and the extension.
 
 **1. Clone and start it**
 
@@ -87,13 +167,19 @@ Chrome extension to `extension/dist`.
 
 Open any website and **hold Right Ctrl** while you ask, then let go.
 
-- The orb shows what it's doing: listening, thinking, speaking. Press the key again while it talks to cut it off.
-- Click the orb for the panel: type a question (Enter sends), or play **Tour** to see the pointer without a backend.
+- The bubble shows what it's doing: listening, thinking, speaking. Press the key again while it talks to cut it off.
+- Click the bubble for the panel: type a question (Enter sends), or play **Tour**: it says what it can do while it
+  points (silently, with captions, when no backend is running).
 - The toolbar popup shows the connection, starts a **New conversation** and has a debug text box.
 - The **options page** holds models and voices (switched live), the push-to-talk key, sites where ClickyTabs stays
   off, and the sites you've allowed browser tasks on.
+- **Voice engine: Realtime (experimental)** on the options page lets one speech-to-speech model hear you and answer
+  (LFM3-Omni on llama.cpp locally, OpenAI realtime in the cloud). The answer starts in about a second instead of
+  several, but it points less reliably; see [docs/MODELS.md](docs/MODELS.md#realtime-voice-experimental).
 
-The microphone is only open while you hold the key.
+The microphone is only open while you hold the key. What you say and the pages you ask about go to your own
+backend, and from there only to the model providers your profile uses: with the `local` profile, they stay on your
+machine.
 
 ## GPU and models
 
@@ -109,7 +195,7 @@ The `local` profile picks its models by **hardware tier**:
 
 | Tier | For | Brain |
 |---|---|---|
-| `cpu` (default in Docker) | no GPU | `qwen3.5:2b` (slow: consider `hybrid`) |
+| `cpu` (default in Docker) | no GPU | `qwen3.5:4b` (slow: consider `hybrid`) |
 | `gpu-4gb` | 3-6 GB VRAM | `qwen3.5:4b` |
 | `gpu-8gb` | 6-16 GB VRAM | `qwen3.5:9b` |
 | `gpu-24gb` | 16 GB+ VRAM | `qwen3.6:27b` |
@@ -136,13 +222,12 @@ latency and accuracy.
 ## Run from source
 
 Run the backend outside Docker to develop on it, to use an Ollama you already have (with its models), to use a Mac's
-GPU, or to watch the agent's browser during tasks. You need Python 3.12 with [uv](https://docs.astral.sh/uv/),
+GPU, or to change the code. You need Python 3.12 with [uv](https://docs.astral.sh/uv/),
 Node.js 22+ and [Ollama](https://ollama.com) 0.40.13+.
 
 ```bash
 cd backend
 uv sync --extra local --extra kokoro          # add --extra anthropic for Claude
-uv sync --directory automation-worker         # once, for browser tasks
 uv run clicky doctor                          # detects your GPU and tier; says what's missing
 uv run clicky models pull --profile local     # several GB; --dry-run first
 uv run clicky serve                           # ws://127.0.0.1:8765/v1/ws; `uv run clicky token show` for pairing
@@ -164,8 +249,8 @@ More: Docker details, updating, and hosting the backend on a server with TLS are
 flowchart LR
   subgraph chrome["Chrome"]
     hk["Hotkeys, all frames<br/>push-to-talk"]
-    cs["Content script<br/>orb, captions, overlay,<br/>scene stage"]
-    pages["Welcome, popup, options,<br/>consent window"]
+    cs["Content script<br/>bubble, captions, pointer,<br/>notes, 3D models, scenes"]
+    pages["Welcome, popup, options,<br/>consent window, new tab page"]
     off["Offscreen document<br/>microphone + playback"]
     sw["Service worker<br/>the only link to the backend"]
     hk --> sw
@@ -174,11 +259,9 @@ flowchart LR
     off <--> sw
   end
   subgraph host["Your machine or server"]
-    be["FastAPI backend<br/>STT → brain → TTS,<br/>scenes, browser tasks"]
+    be["FastAPI backend<br/>STT → brain → TTS,<br/>scenes, tab agent"]
     cap["Capability layer<br/>paid APIs · Ollama · Hugging Face"]
-    worker["Automation worker<br/>browser-use + Chromium"]
     be --> cap
-    be --> worker
   end
   sw <-->|"WebSocket + pairing token"| be
 ```
@@ -190,8 +273,9 @@ flowchart LR
   belongs to, so the pointer lands on the audio clock.
 - **Scenes** are written by a separate codegen model and run in a sandboxed extension page: a Worker on an
   OffscreenCanvas, with no network access.
-- **Browser tasks** run in a separate worker process with browser-use, seeded with the consented site's cookies,
-  locked to the approved sites, and gated before irreversible clicks.
+- **Browser tasks** run in your own tab. The backend's tab agent asks the agent model for one JSON action at a time;
+  the extension performs it with real input events through Chrome's debugger, locked to the approved sites and gated
+  before irreversible clicks. No cookies leave the browser.
 - **Security:** only the service worker talks to the backend. The backend binds to `127.0.0.1` and checks a pairing
   token, the extension's Origin and its ID.
 
@@ -203,17 +287,18 @@ message), [docs/SECURITY.md](docs/SECURITY.md) (threat model).
 ```
 clickytabs/
 ├─ backend/                 Python 3.12 (uv), package `clicky`
-│  ├─ src/clicky/           api/ session/ protocol/ capabilities/ speech/ brain/ automation/
-│  ├─ automation-worker/    browser-use in its own environment, driven over JSON lines
-│  ├─ evals/                brain, scene and browser-task evals
+│  ├─ src/clicky/           api/ session/ protocol/ capabilities/ speech/ brain/ kit/ automation/
+│  ├─ evals/                brain and scene evals, the demo shop for browser tasks
 │  ├─ tests/
 │  └─ clicky.toml.example, .env.example, Dockerfile
 ├─ extension/               Chrome MV3: WXT + Svelte 5 + TypeScript
-│  ├─ src/entrypoints/      background, content, hotkeys, offscreen, onboarding, popup, options, consent
-│  ├─ src/lib/              protocol types (generated), socket, push-to-talk, overlay, page context, scenes, tasks
-│  ├─ src/components/       orb, HUD, scene stage, task tracker
+│  ├─ src/entrypoints/      background, content, hotkeys, offscreen, newtab, onboarding, popup, options, consent,
+│  │                        scene harness
+│  ├─ src/lib/              protocol types (generated), socket, push-to-talk, overlay, page context, notes, kit
+│  │                        (3D models), scenes, agent (the tab agent's hands), tasks, audio
+│  ├─ src/components/       bubble, HUD, notes, model float, scene panel, task tracker
 │  └─ tests/                unit (Vitest), e2e (Playwright)
-├─ docs/                    ARCHITECTURE, MODELS, PROTOCOL, RUNNING, SECURITY
+├─ docs/                    ARCHITECTURE, LIBRARY, MODELS, PROTOCOL, RUNNING, SECURITY
 ├─ scripts/                 ci.ps1, dev.ps1, gen-protocol.ps1
 └─ compose.yaml, compose.gpu.yaml, deploy/Caddyfile
 ```
@@ -268,18 +353,22 @@ describes its setup in its header.
 | Slow answers on a small GPU | See [Tips for small GPUs](docs/MODELS.md#tips-for-small-gpus): Chrome on the integrated GPU, flash attention, a smaller context, or the `hybrid` profile. |
 | The local model forgets the page | Ollama's default 4k context is too small; ClickyTabs sets `num_ctx` per model. Check `ollama ps` and `[ollama.runner."<model>"]` in `clicky.toml`. |
 | The mic stops working after closing the welcome page | The permission was "Allow this time". Click **Pairing & mic** in the popup and choose **Allow on every visit**. |
-| No orb on a page | Extensions can't run on `chrome://` pages, the Web Store, the PDF viewer or the New Tab page. |
+| No bubble on a page | Extensions can't run on `chrome://` pages, the Web Store or the PDF viewer. New tabs open ClickyTabs' own page with the companion (unless **Open new tabs with ClickyTabs** is off in the options). |
 | Cloud answers have captions but no voice (ElevenLabs **402**) | Free ElevenLabs accounts can only use default voices through the API. Pick one on the options page. |
-| "Browser tasks need the automation worker" | `uv sync --directory automation-worker` in `backend/`, once. |
-| The agent starts signed out | Some sites tie a login to the browser or device (Google, for one) and reject copied cookies. Do that step yourself. |
+| Chrome shows "ClickyTabs started debugging this browser" during a task | That bar is Chrome's own and stays while the agent acts in your tab. Closing it stops the task. |
+| "Tell me which website to do that on" | The tab isn't a website (the new tab page, `chrome://`). Open the site first, or name it in the request. |
+| The agent stops at a form inside a frame | Elements inside iframes aren't in the page context, so it asks before clicking into one and can't fill embedded forms. Do that step yourself. |
+| The agent stops at a password field | It never types passwords. Type it yourself, then let it continue. |
+| The agent says it can't read the page | The companion is turned off on that site (see the options page). Turn it on there first. |
 | "Could not build this scene" | The scene code failed twice or took too long. Ask again more simply; small local models do best with simple scenes. |
 | `docker compose up`: port 8765 in use | Another backend is running. Stop it, or set `CLICKY_PORT=18765` and pair with that port. |
 
 ## Known limitations
 
-- Chrome only; the page context covers the top document, not iframes.
+- Chrome only; the page context covers the top document, not iframes, so the agent can't fill forms inside them.
+- One browser task per session at a time, and Chrome's debugging bar is visible while it runs.
 - On a 4 GB GPU, spoken answers start about 7 seconds after you let go of the key; the cloud profile takes 2-5 seconds.
-- Small local models point less reliably and are experimental as browser agents.
+- Small local models point less reliably and are slower as browser agents.
 - Conversations live in the backend's memory and are forgotten when it restarts.
 - More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-limitations).
 
@@ -293,7 +382,7 @@ Please report security problems privately: see [docs/SECURITY.md](docs/SECURITY.
 ## Acknowledgements
 
 - [Clicky](https://github.com/farzaa/clicky) by Farza, the idea this project grew from.
-- [browser-use](https://github.com/browser-use/browser-use), [Ollama](https://ollama.com),
+- [Ollama](https://ollama.com),
   [WXT](https://wxt.dev), [Svelte](https://svelte.dev), [three.js](https://threejs.org),
   [FastAPI](https://fastapi.tiangolo.com), [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx),
   [onnx-asr](https://github.com/istupakov/onnx-asr) and [faster-whisper](https://github.com/SYSTRAN/faster-whisper).

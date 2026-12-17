@@ -1,0 +1,835 @@
+{
+ "id": "ear",
+ "title": "Human ear",
+ "aliases": [
+  "human ear",
+  "ear anatomy",
+  "inner ear",
+  "middle ear",
+  "outer ear"
+ ],
+ "parts": [
+  {
+   "name": "pinna",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    0.1
+   ],
+   "at": [
+    -3.1,
+    1.25,
+    -0.12
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Pinna",
+   "aliases": [
+    "outer ear",
+    "auricle",
+    "ear flap",
+    "earlobe"
+   ]
+  },
+  {
+   "name": "pinna-lower",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    0.1
+   ],
+   "at": [
+    0.13,
+    0.0,
+    0.95
+   ],
+   "material": "plastic-red",
+   "parent": "pinna"
+  },
+  {
+   "name": "lobe",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.1
+   ],
+   "at": [
+    0.23,
+    0.0,
+    1.7
+   ],
+   "material": "plastic-red",
+   "parent": "pinna"
+  },
+  {
+   "name": "pinna-rim",
+   "shape": "tube",
+   "size": [
+    0.11
+   ],
+   "points": [
+    [
+     -2.625,
+     1.338,
+     -0.02
+    ],
+    [
+     -2.95,
+     1.693,
+     -0.02
+    ],
+    [
+     -3.42,
+     1.797,
+     -0.02
+    ],
+    [
+     -3.864,
+     1.613,
+     -0.02
+    ],
+    [
+     -4.123,
+     1.207,
+     -0.02
+    ],
+    [
+     -4.123,
+     0.793,
+     -0.02
+    ],
+    [
+     -3.782,
+     -0.212,
+     -0.02
+    ],
+    [
+     -3.576,
+     -0.458,
+     -0.02
+    ],
+    [
+     -3.42,
+     -0.75,
+     -0.02
+    ]
+   ],
+   "at": [
+    3.35,
+    0.12,
+    1.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "pinna"
+  },
+  {
+   "name": "antihelix",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -3.146,
+     1.373,
+     -0.02
+    ],
+    [
+     -3.454,
+     1.373,
+     -0.02
+    ],
+    [
+     -3.69,
+     1.175,
+     -0.02
+    ],
+    [
+     -3.743,
+     0.872,
+     -0.02
+    ],
+    [
+     -3.55,
+     0.15,
+     -0.02
+    ]
+   ],
+   "at": [
+    3.35,
+    0.12,
+    1.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "pinna"
+  },
+  {
+   "name": "concha",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.03
+   ],
+   "at": [
+    0.33,
+    0.07,
+    0.65
+   ],
+   "material": "rubber",
+   "parent": "pinna"
+  },
+  {
+   "name": "ear-canal",
+   "shape": "tube",
+   "size": [
+    0.3
+   ],
+   "points": [
+    [
+     -2.8,
+     0.3,
+     0
+    ],
+    [
+     -2.0,
+     0.36,
+     0
+    ],
+    [
+     -1.3,
+     0.16,
+     0
+    ],
+    [
+     -0.75,
+     0.1,
+     0
+    ]
+   ],
+   "at": [
+    0.25,
+    0.25,
+    0
+   ],
+   "material": "glass",
+   "label": "Ear canal",
+   "aliases": [
+    "auditory canal",
+    "external auditory canal",
+    "earhole"
+   ]
+  },
+  {
+   "name": "sound-waves",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -4.7,
+     0.3,
+     0.35
+    ],
+    [
+     -4.538,
+     0.6,
+     0.35
+    ],
+    [
+     -4.375,
+     0.0,
+     0.35
+    ],
+    [
+     -4.213,
+     0.6,
+     0.35
+    ],
+    [
+     -4.05,
+     0.0,
+     0.35
+    ],
+    [
+     -3.888,
+     0.6,
+     0.35
+    ],
+    [
+     -3.725,
+     0.0,
+     0.35
+    ],
+    [
+     -3.562,
+     0.6,
+     0.35
+    ],
+    [
+     -3.4,
+     0.0,
+     0.35
+    ],
+    [
+     -3.237,
+     0.6,
+     0.35
+    ],
+    [
+     -3.075,
+     0.0,
+     0.35
+    ],
+    [
+     -2.913,
+     0.6,
+     0.35
+    ],
+    [
+     -2.75,
+     0.3,
+     0.35
+    ]
+   ],
+   "at": [
+    0.25,
+    0.25,
+    0
+   ],
+   "material": "glow-blue",
+   "label": "Sound waves",
+   "aliases": [
+    "sound",
+    "sound wave",
+    "vibrations"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "eardrum",
+   "shape": "cylinder",
+   "size": [
+    0.65,
+    0.065
+   ],
+   "at": [
+    -0.424,
+    0.376,
+    0.0
+   ],
+   "rotate": [
+    0,
+    35,
+    90
+   ],
+   "material": "plastic-red",
+   "label": "Eardrum",
+   "aliases": [
+    "tympanic membrane",
+    "ear drum",
+    "tympanum"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 1.0,
+    "amount": 0.035
+   }
+  },
+  {
+   "name": "hammer",
+   "shape": "capsule",
+   "size": [
+    0.117,
+    0.78
+   ],
+   "at": [
+    -0.229,
+    0.714,
+    0.065
+   ],
+   "rotate": [
+    0,
+    0,
+    8
+   ],
+   "material": "plastic-white",
+   "label": "Hammer",
+   "aliases": [
+    "malleus"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 1.0,
+    "amount": 0.03
+   }
+  },
+  {
+   "name": "hammer-head",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "at": [
+    0.193,
+    0.629,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -8.0
+   ],
+   "material": "plastic-white",
+   "parent": "hammer"
+  },
+  {
+   "name": "anvil",
+   "shape": "sphere",
+   "size": [
+    0.273
+   ],
+   "at": [
+    0.356,
+    1.416,
+    0.065
+   ],
+   "material": "plastic-white",
+   "label": "Anvil",
+   "aliases": [
+    "incus"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 1.0,
+    "amount": 0.03
+   }
+  },
+  {
+   "name": "anvil-leg",
+   "shape": "capsule",
+   "size": [
+    0.091,
+    0.546
+   ],
+   "at": [
+    0.104,
+    -0.416,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    15.0
+   ],
+   "material": "plastic-white",
+   "parent": "anvil"
+  },
+  {
+   "name": "stirrup",
+   "shape": "torus",
+   "size": [
+    0.208,
+    0.052
+   ],
+   "at": [
+    0.811,
+    0.688,
+    0.065
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Stirrup",
+   "aliases": [
+    "stapes"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 1.0,
+    "amount": 0.03
+   }
+  },
+  {
+   "name": "stirrup-footplate",
+   "shape": "box",
+   "size": [
+    0.078,
+    0.494,
+    0.325
+   ],
+   "at": [
+    0.234,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "stirrup"
+  },
+  {
+   "name": "eustachian-tube",
+   "shape": "tube",
+   "size": [
+    0.195
+   ],
+   "points": [
+    [
+     0.08,
+     -0.16,
+     0.0
+    ],
+    [
+     0.275,
+     -0.94,
+     0.0
+    ],
+    [
+     0.73,
+     -1.655,
+     0.0
+    ],
+    [
+     1.445,
+     -2.175,
+     0.0
+    ],
+    [
+     2.16,
+     -2.435,
+     0.0
+    ]
+   ],
+   "at": [
+    0.25,
+    0.25,
+    0
+   ],
+   "material": "brass",
+   "label": "Eustachian tube",
+   "aliases": [
+    "auditory tube",
+    "pharyngotympanic tube"
+   ]
+  },
+  {
+   "name": "vestibule",
+   "shape": "sphere",
+   "size": [
+    0.39
+   ],
+   "at": [
+    1.396,
+    0.766,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Vestibule",
+   "aliases": [
+    "oval window",
+    "utricle",
+    "saccule"
+   ]
+  },
+  {
+   "name": "semicircular-canals",
+   "shape": "torus",
+   "size": [
+    0.546,
+    0.091
+   ],
+   "at": [
+    1.63,
+    1.845,
+    0.0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-green",
+   "label": "Semicircular canals",
+   "aliases": [
+    "semicircular canal",
+    "balance organ",
+    "balance canals"
+   ]
+  },
+  {
+   "name": "canal-posterior",
+   "shape": "torus",
+   "size": [
+    0.52,
+    0.091
+   ],
+   "at": [
+    0.52,
+    -0.13,
+    0.26
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-green",
+   "parent": "semicircular-canals"
+  },
+  {
+   "name": "canal-lateral",
+   "shape": "torus",
+   "size": [
+    0.494,
+    0.091
+   ],
+   "at": [
+    0.52,
+    0.13,
+    0.689
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-green",
+   "parent": "semicircular-canals"
+  },
+  {
+   "name": "cochlea",
+   "shape": "tube",
+   "size": [
+    0.169
+   ],
+   "points": [
+    [
+     1.389,
+     -0.03,
+     0.0
+    ],
+    [
+     1.884,
+     0.361,
+     0.029
+    ],
+    [
+     2.488,
+     0.383,
+     0.059
+    ],
+    [
+     2.967,
+     0.06,
+     0.088
+    ],
+    [
+     3.154,
+     -0.459,
+     0.117
+    ],
+    [
+     3.005,
+     -0.963,
+     0.146
+    ],
+    [
+     2.608,
+     -1.265,
+     0.176
+    ],
+    [
+     2.136,
+     -1.274,
+     0.205
+    ],
+    [
+     1.772,
+     -1.016,
+     0.234
+    ],
+    [
+     1.64,
+     -0.618,
+     0.263
+    ],
+    [
+     1.761,
+     -0.244,
+     0.293
+    ],
+    [
+     2.059,
+     -0.031,
+     0.322
+    ],
+    [
+     2.399,
+     -0.036,
+     0.351
+    ],
+    [
+     2.648,
+     -0.227,
+     0.38
+    ],
+    [
+     2.727,
+     -0.504,
+     0.41
+    ],
+    [
+     2.633,
+     -0.748,
+     0.439
+    ],
+    [
+     2.434,
+     -0.873,
+     0.468
+    ],
+    [
+     2.225,
+     -0.854,
+     0.497
+    ],
+    [
+     2.091,
+     -0.729,
+     0.527
+    ],
+    [
+     2.066,
+     -0.574,
+     0.556
+    ],
+    [
+     2.132,
+     -0.459,
+     0.585
+    ]
+   ],
+   "at": [
+    0.25,
+    0.25,
+    0
+   ],
+   "material": "plastic-blue",
+   "label": "Cochlea",
+   "aliases": [
+    "snail",
+    "hair cells",
+    "organ of corti",
+    "cochlear fluid"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "auditory-nerve",
+   "shape": "tube",
+   "size": [
+    0.221
+   ],
+   "points": [
+    [
+     2.29,
+     -0.55,
+     0.455
+    ],
+    [
+     3.2,
+     -0.29,
+     0.195
+    ],
+    [
+     3.72,
+     -0.03,
+     0.0
+    ],
+    [
+     4.11,
+     0.1,
+     0.0
+    ]
+   ],
+   "at": [
+    0.25,
+    0.25,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Auditory nerve",
+   "aliases": [
+    "cochlear nerve",
+    "hearing nerve",
+    "vestibulocochlear nerve",
+    "nerve to the brain"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "vestibular-nerve",
+   "shape": "tube",
+   "size": [
+    0.143
+   ],
+   "points": [
+    [
+     1.38,
+     0.555,
+     0.0
+    ],
+    [
+     2.29,
+     0.425,
+     0.0
+    ],
+    [
+     3.2,
+     -0.095,
+     0.13
+    ]
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "auditory-nerve"
+  }
+ ]
+}

@@ -2,8 +2,8 @@
 
 The self-hosted half of [ClickyTabs](../README.md): a FastAPI server the extension connects to over a WebSocket
 (`/v1/ws`), with a model-agnostic capability layer behind it. Every capability has a paid-API and an open-source
-provider; open models come from Ollama first, Hugging Face runtimes second. Browser tasks run in the separate
-[automation worker](automation-worker/README.md).
+provider; open models come from Ollama first, Hugging Face runtimes second. For browser tasks, the tab agent here
+decides each step and the extension performs it in the user's own tab.
 
 Design: [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md). Choosing models: [docs/MODELS.md](../docs/MODELS.md).
 
@@ -18,8 +18,7 @@ uv run clicky serve                         # ws://127.0.0.1:8765/v1/ws
 uv run clicky token show                    # paste into the extension's welcome page
 ```
 
-For the `cloud` or `hybrid` profile, copy `.env.example` to `.env` and add the keys you need. For browser tasks,
-`uv sync --directory automation-worker` once.
+For the `cloud` or `hybrid` profile, copy `.env.example` to `.env` and add the keys you need.
 
 ## Commands
 
@@ -31,6 +30,7 @@ For the `cloud` or `hybrid` profile, copy `.env.example` to `.env` and add the k
 | `clicky models list` / `pull [--dry-run] [--include-fallbacks] [--only P]` | What the profile needs, and fetching it |
 | `clicky chat "text" [--provider P --model M] [--image PNG]` | One streamed answer, with time to first token, tokens/s and the Ollama CPU/GPU split |
 | `clicky eval brain` | The pointing eval ([evals/brain](evals/brain/README.md)) |
+| `clicky eval realtime` | The same questions asked out loud to the realtime voice engine |
 | `clicky token show` / `rotate` | The pairing token; rotating it disconnects the extension until it's paired again |
 | `clicky schema export [--check]` | Write or check `protocol.schema.json` (then `npm run gen:protocol` in `extension/`) |
 

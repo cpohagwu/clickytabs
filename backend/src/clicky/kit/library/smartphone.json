@@ -1,0 +1,547 @@
+{
+ "id": "smartphone",
+ "title": "Smartphone",
+ "aliases": [
+  "phone",
+  "mobile phone",
+  "cell phone",
+  "cellphone",
+  "iphone",
+  "android phone",
+  "mobile"
+ ],
+ "parts": [
+  {
+   "name": "screen-glass",
+   "shape": "box",
+   "size": [
+    3.0,
+    6.2,
+    0.05
+   ],
+   "at": [
+    -3.146,
+    0.412,
+    0.67
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Screen glass",
+   "aliases": [
+    "cover glass",
+    "front glass",
+    "touchscreen",
+    "glass",
+    "gorilla glass"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "display",
+   "shape": "box",
+   "size": [
+    2.9,
+    6.1,
+    0.08
+   ],
+   "at": [
+    -1.573,
+    0.156,
+    0.335
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Display",
+   "aliases": [
+    "oled",
+    "screen",
+    "display panel",
+    "oled panel",
+    "lcd"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.1
+   }
+  },
+  {
+   "name": "display-glow",
+   "shape": "box",
+   "size": [
+    2.7,
+    5.8,
+    0.02
+   ],
+   "at": [
+    0.0,
+    -0.05,
+    0.05
+   ],
+   "material": "glow-blue",
+   "parent": "display"
+  },
+  {
+   "name": "notch",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.2,
+    0.03
+   ],
+   "at": [
+    0.0,
+    2.7,
+    0.07
+   ],
+   "material": "plastic-black",
+   "parent": "display"
+  },
+  {
+   "name": "frame",
+   "shape": "box",
+   "size": [
+    0.12,
+    6.3,
+    0.35
+   ],
+   "at": [
+    -1.324,
+    -0.002,
+    -0.697
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Frame",
+   "aliases": [
+    "chassis",
+    "midframe",
+    "metal frame",
+    "aluminum frame",
+    "rails"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.0
+   }
+  },
+  {
+   "name": "frame-r",
+   "shape": "box",
+   "size": [
+    0.12,
+    6.3,
+    0.35
+   ],
+   "at": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "frame"
+  },
+  {
+   "name": "frame-t",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.12,
+    0.35
+   ],
+   "at": [
+    1.5,
+    3.1,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "frame"
+  },
+  {
+   "name": "frame-b",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.12,
+    0.35
+   ],
+   "at": [
+    1.5,
+    -3.1,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "frame"
+  },
+  {
+   "name": "side-buttons",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.7,
+    0.18
+   ],
+   "at": [
+    -0.1,
+    1.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "frame"
+  },
+  {
+   "name": "usb-port",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.06,
+    0.16
+   ],
+   "at": [
+    1.5,
+    -3.17,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "frame"
+  },
+  {
+   "name": "battery",
+   "shape": "box",
+   "size": [
+    2.5,
+    3.6,
+    0.24
+   ],
+   "at": [
+    1.617,
+    -1.498,
+    -0.472
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Battery",
+   "aliases": [
+    "lithium battery",
+    "li-ion battery",
+    "lithium-ion battery",
+    "battery pack"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.1,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "battery-tab",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.2,
+    0.05
+   ],
+   "at": [
+    0.55,
+    1.9,
+    0.06
+   ],
+   "material": "brass",
+   "parent": "battery"
+  },
+  {
+   "name": "speaker",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.35,
+    0.22
+   ],
+   "at": [
+    -0.65,
+    -1.75,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Speaker",
+   "aliases": [
+    "speakers",
+    "loudspeaker",
+    "earpiece"
+   ],
+   "parent": "battery"
+  },
+  {
+   "name": "vibration-motor",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.35,
+    0.22
+   ],
+   "at": [
+    0.55,
+    -1.75,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "battery"
+  },
+  {
+   "name": "logic-board",
+   "shape": "box",
+   "size": [
+    2.5,
+    2.2,
+    0.07
+   ],
+   "at": [
+    1.617,
+    1.473,
+    -0.054
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "plastic-green",
+   "label": "Logic board",
+   "aliases": [
+    "motherboard",
+    "mainboard",
+    "circuit board",
+    "pcb"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.1,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "chip",
+   "shape": "box",
+   "size": [
+    0.75,
+    0.75,
+    0.1
+   ],
+   "at": [
+    0.5,
+    -0.25,
+    0.08
+   ],
+   "material": "steel",
+   "label": "Processor",
+   "aliases": [
+    "chip",
+    "chips",
+    "soc",
+    "system on chip",
+    "cpu",
+    "processor chip"
+   ],
+   "parent": "logic-board"
+  },
+  {
+   "name": "memory-chip",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.45,
+    0.08
+   ],
+   "at": [
+    0.5,
+    0.65,
+    0.07
+   ],
+   "material": "plastic-black",
+   "parent": "logic-board"
+  },
+  {
+   "name": "cameras",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.4
+   ],
+   "at": [
+    -0.8,
+    0.6,
+    -0.25
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Cameras",
+   "aliases": [
+    "camera",
+    "camera modules",
+    "rear camera",
+    "lenses",
+    "lens"
+   ],
+   "parent": "logic-board"
+  },
+  {
+   "name": "camera-1",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.4
+   ],
+   "at": [
+    -0.8,
+    -0.25,
+    -0.25
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "logic-board"
+  },
+  {
+   "name": "camera-2",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.4
+   ],
+   "at": [
+    -0.1,
+    0.2,
+    -0.25
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "logic-board"
+  },
+  {
+   "name": "back-glass",
+   "shape": "box",
+   "size": [
+    3.0,
+    6.2,
+    0.06
+   ],
+   "at": [
+    3.146,
+    -0.612,
+    -0.67
+   ],
+   "rotate": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Back glass",
+   "aliases": [
+    "back cover",
+    "back panel",
+    "rear glass",
+    "back"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.2,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "camera-bump",
+   "shape": "box",
+   "size": [
+    1.55,
+    1.55,
+    0.1
+   ],
+   "at": [
+    -0.5,
+    2.05,
+    -0.07
+   ],
+   "material": "dark-steel",
+   "parent": "back-glass"
+  },
+  {
+   "name": "coil",
+   "shape": "torus",
+   "size": [
+    0.75,
+    0.06
+   ],
+   "at": [
+    0.0,
+    -0.7,
+    0.1
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Charging coil",
+   "aliases": [
+    "wireless charging coil",
+    "magsafe coil",
+    "induction coil",
+    "coil"
+   ],
+   "parent": "back-glass"
+  },
+  {
+   "name": "magnet-ring",
+   "shape": "torus",
+   "size": [
+    0.95,
+    0.04
+   ],
+   "material": "dark-steel",
+   "parent": "coil"
+  }
+ ]
+}

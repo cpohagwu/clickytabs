@@ -1,11 +1,110 @@
 {
   "$defs": {
-    "AgentLLMConfig": {
+    "AgentCommand": {
       "additionalProperties": false,
+      "description": "One step of a running task for the extension's executor to perform in the user's tab.",
       "properties": {
-        "base_url": {
+        "command": {
+          "discriminator": {
+            "mapping": {
+              "back": "#/$defs/BackCommand",
+              "click": "#/$defs/ClickCommand",
+              "close_tab": "#/$defs/CloseTabCommand",
+              "hover": "#/$defs/HoverCommand",
+              "key": "#/$defs/KeyCommand",
+              "navigate": "#/$defs/NavigateCommand",
+              "observe": "#/$defs/ObserveCommand",
+              "open_tab": "#/$defs/OpenTabCommand",
+              "scroll": "#/$defs/ScrollCommand",
+              "select": "#/$defs/SelectCommand",
+              "switch_tab": "#/$defs/SwitchTabCommand",
+              "type": "#/$defs/TypeCommand",
+              "wait": "#/$defs/WaitCommand"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ObserveCommand"
+            },
+            {
+              "$ref": "#/$defs/ClickCommand"
+            },
+            {
+              "$ref": "#/$defs/TypeCommand"
+            },
+            {
+              "$ref": "#/$defs/KeyCommand"
+            },
+            {
+              "$ref": "#/$defs/ScrollCommand"
+            },
+            {
+              "$ref": "#/$defs/SelectCommand"
+            },
+            {
+              "$ref": "#/$defs/HoverCommand"
+            },
+            {
+              "$ref": "#/$defs/NavigateCommand"
+            },
+            {
+              "$ref": "#/$defs/BackCommand"
+            },
+            {
+              "$ref": "#/$defs/OpenTabCommand"
+            },
+            {
+              "$ref": "#/$defs/SwitchTabCommand"
+            },
+            {
+              "$ref": "#/$defs/CloseTabCommand"
+            },
+            {
+              "$ref": "#/$defs/WaitCommand"
+            }
+          ],
+          "title": "Command"
+        },
+        "command_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "task_id": {
+          "pattern": "^[A-Za-z0-9_-]{8,64}$",
+          "title": "Task Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "agent.command",
+          "default": "agent.command",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "task_id",
+        "command_id",
+        "command"
+      ],
+      "title": "AgentCommand",
+      "type": "object"
+    },
+    "AgentResult": {
+      "additionalProperties": false,
+      "description": "What one agent.command did, and the page afterwards (protocol/agent.py). `host` names the site a\nsite_not_allowed / left_approved_sites error is about (the host only, never the URL).",
+      "properties": {
+        "command_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "detail": {
           "anyOf": [
             {
+              "maxLength": 300,
               "type": "string"
             },
             {
@@ -13,33 +112,81 @@
             }
           ],
           "default": null,
-          "title": "Base Url"
+          "title": "Detail"
         },
-        "model": {
-          "title": "Model",
+        "error": {
+          "anyOf": [
+            {
+              "enum": [
+                "stale_ref",
+                "target_changed",
+                "not_found",
+                "covered",
+                "site_not_allowed",
+                "left_approved_sites",
+                "not_task_tab",
+                "refused",
+                "dialog_open",
+                "detached",
+                "timeout",
+                "failed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "maxLength": 253,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host"
+        },
+        "observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Observation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "task_id": {
+          "pattern": "^[A-Za-z0-9_-]{8,64}$",
+          "title": "Task Id",
           "type": "string"
         },
-        "options": {
-          "additionalProperties": true,
-          "title": "Options",
-          "type": "object"
-        },
-        "provider": {
-          "enum": [
-            "anthropic",
-            "openai_compat",
-            "ollama",
-            "fake"
-          ],
-          "title": "Provider",
+        "type": {
+          "const": "agent.result",
+          "default": "agent.result",
+          "title": "Type",
           "type": "string"
         }
       },
       "required": [
-        "provider",
-        "model"
+        "type",
+        "task_id",
+        "command_id",
+        "ok"
       ],
-      "title": "AgentLLMConfig",
+      "title": "AgentResult",
       "type": "object"
     },
     "ArrowDirective": {
@@ -165,100 +312,17 @@
       "title": "AudioEnd",
       "type": "object"
     },
-    "BrowserConfig": {
+    "BackCommand": {
       "additionalProperties": false,
       "properties": {
-        "allowed_domains": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Allowed Domains",
-          "type": "array"
-        },
-        "args": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Args",
-          "type": "array"
-        },
-        "executable_path": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Executable Path"
-        },
-        "headless": {
-          "default": false,
-          "title": "Headless",
-          "type": "boolean"
-        },
-        "locale": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Locale"
-        },
-        "timezone": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Timezone"
-        },
-        "user_agent": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "User Agent"
-        },
-        "viewport": {
-          "anyOf": [
-            {
-              "maxItems": 2,
-              "minItems": 2,
-              "prefixItems": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "integer"
-                }
-              ],
-              "type": "array"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Viewport"
+        "op": {
+          "const": "back",
+          "default": "back",
+          "title": "Op",
+          "type": "string"
         }
       },
-      "title": "BrowserConfig",
+      "title": "BackCommand",
       "type": "object"
     },
     "CapabilityConfig": {
@@ -426,6 +490,65 @@
       "title": "ClearDirective",
       "type": "object"
     },
+    "ClickCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_frame": {
+          "default": false,
+          "title": "Allow Frame",
+          "type": "boolean"
+        },
+        "expect_name": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Expect Name",
+          "type": "string"
+        },
+        "obs_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Obs Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "click",
+          "default": "click",
+          "title": "Op",
+          "type": "string"
+        },
+        "ref": {
+          "pattern": "^e[1-9][0-9]{0,3}$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref",
+        "obs_id"
+      ],
+      "title": "ClickCommand",
+      "type": "object"
+    },
+    "CloseTabCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "close_tab",
+          "default": "close_tab",
+          "title": "Op",
+          "type": "string"
+        },
+        "tab_id": {
+          "minimum": 0,
+          "title": "Tab Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tab_id"
+      ],
+      "title": "CloseTabCommand",
+      "type": "object"
+    },
     "ConfigGet": {
       "additionalProperties": false,
       "description": "The options page asks for the profile, every capability's provider and what it could switch to.",
@@ -463,7 +586,8 @@
                 "stt",
                 "tts",
                 "summarizer",
-                "embeddings"
+                "embeddings",
+                "realtime"
               ],
               "type": "string"
             },
@@ -609,16 +733,11 @@
     },
     "ConsentRequest": {
       "additionalProperties": false,
-      "description": "The brain proposed a browser task: ask the user. The extension works out the sites itself (cookie scope =\nthe registrable domain of the turn's real tab; a start URL on another site makes the task cross-site).",
+      "description": "The brain proposed a browser task: ask the user. The extension works out the sites itself (the registrable\ndomain of the turn's real tab; a start URL on another site makes the task cross-site).",
       "properties": {
         "goal": {
           "title": "Goal",
           "type": "string"
-        },
-        "session": {
-          "default": true,
-          "title": "Session",
-          "type": "boolean"
         },
         "start_url": {
           "anyOf": [
@@ -669,6 +788,19 @@
           "title": "Decision",
           "type": "string"
         },
+        "reason": {
+          "anyOf": [
+            {
+              "const": "no_site",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
         "sites": {
           "items": {
             "maxLength": 253,
@@ -677,6 +809,19 @@
           },
           "title": "Sites",
           "type": "array"
+        },
+        "tab_id": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tab Id"
         },
         "tab_url": {
           "anyOf": [
@@ -749,89 +894,30 @@
       "title": "ConversationStarted",
       "type": "object"
     },
-    "CookieRecord": {
+    "DialogInfo": {
       "additionalProperties": false,
       "properties": {
-        "domain": {
-          "title": "Domain",
+        "message": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Message",
           "type": "string"
         },
-        "expires": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
+        "type": {
+          "enum": [
+            "alert",
+            "confirm",
+            "prompt",
+            "beforeunload"
           ],
-          "default": null,
-          "title": "Expires"
-        },
-        "host_only": {
-          "default": false,
-          "title": "Host Only",
-          "type": "boolean"
-        },
-        "http_only": {
-          "default": false,
-          "title": "Http Only",
-          "type": "boolean"
-        },
-        "name": {
-          "title": "Name",
-          "type": "string"
-        },
-        "partition_key": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Partition Key"
-        },
-        "path": {
-          "default": "/",
-          "title": "Path",
-          "type": "string"
-        },
-        "same_site": {
-          "anyOf": [
-            {
-              "enum": [
-                "Strict",
-                "Lax",
-                "None"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Same Site"
-        },
-        "secure": {
-          "default": false,
-          "title": "Secure",
-          "type": "boolean"
-        },
-        "value": {
-          "title": "Value",
+          "title": "Type",
           "type": "string"
         }
       },
       "required": [
-        "name",
-        "value",
-        "domain"
+        "type"
       ],
-      "title": "CookieRecord",
+      "title": "DialogInfo",
       "type": "object"
     },
     "ElementMark": {
@@ -921,6 +1007,23 @@
       "title": "ElementMark",
       "type": "object"
     },
+    "EraseDirective": {
+      "additionalProperties": false,
+      "description": "Remove every note and model the companion made in this tab.",
+      "properties": {
+        "kind": {
+          "const": "erase",
+          "default": "erase",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "EraseDirective",
+      "type": "object"
+    },
     "ErrorEvent": {
       "additionalProperties": false,
       "properties": {
@@ -962,6 +1065,46 @@
         "message"
       ],
       "title": "ErrorEvent",
+      "type": "object"
+    },
+    "FocusInfo": {
+      "additionalProperties": false,
+      "description": "What a key press would act on: the focused element and, inside a form, the labels of its submit buttons.",
+      "properties": {
+        "form_submit_labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Form Submit Labels",
+          "type": "array"
+        },
+        "kind": {
+          "default": "none",
+          "enum": [
+            "none",
+            "field",
+            "search",
+            "message",
+            "password"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "pattern": "^e[1-9][0-9]{0,3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        }
+      },
+      "title": "FocusInfo",
       "type": "object"
     },
     "Hello": {
@@ -1015,6 +1158,74 @@
       "title": "Hello",
       "type": "object"
     },
+    "HoverCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "expect_name": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Expect Name",
+          "type": "string"
+        },
+        "obs_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Obs Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "hover",
+          "default": "hover",
+          "title": "Op",
+          "type": "string"
+        },
+        "ref": {
+          "pattern": "^e[1-9][0-9]{0,3}$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref",
+        "obs_id"
+      ],
+      "title": "HoverCommand",
+      "type": "object"
+    },
+    "KeyCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "enum": [
+            "Enter",
+            "Escape",
+            "Tab",
+            "Backspace",
+            "ArrowUp",
+            "ArrowDown",
+            "ArrowLeft",
+            "ArrowRight",
+            "PageUp",
+            "PageDown",
+            "Home",
+            "End",
+            "Control+A"
+          ],
+          "title": "Key",
+          "type": "string"
+        },
+        "op": {
+          "const": "key",
+          "default": "key",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "title": "KeyCommand",
+      "type": "object"
+    },
     "MarkDirective": {
       "additionalProperties": false,
       "properties": {
@@ -1059,6 +1270,417 @@
       "title": "MarkDirective",
       "type": "object"
     },
+    "ModelBuilding": {
+      "additionalProperties": false,
+      "description": "The brain asked for a model the catalog lacks: the codegen model is describing it as kit parts.",
+      "properties": {
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Title",
+          "type": "string"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "model.building",
+          "default": "model.building",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "model_id"
+      ],
+      "title": "ModelBuilding",
+      "type": "object"
+    },
+    "ModelDirective": {
+      "additionalProperties": false,
+      "description": "Show a model from the catalog (`prefab`), floating in front of the page. A ready-made library model comes with\nits `parts` (kit parts, as in a build), drawn all at once; a prefab has none (the extension draws it).",
+      "properties": {
+        "kind": {
+          "const": "model",
+          "default": "model",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "parts": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/PartSpec"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parts"
+        },
+        "prefab": {
+          "maxLength": 40,
+          "title": "Prefab",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "kind",
+        "model_id",
+        "prefab"
+      ],
+      "title": "ModelDirective",
+      "type": "object"
+    },
+    "ModelDone": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ms"
+        },
+        "parts": {
+          "minimum": 0,
+          "title": "Parts",
+          "type": "integer"
+        },
+        "skipped": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Skipped",
+          "type": "integer"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "model.done",
+          "default": "model.done",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "model_id",
+        "parts"
+      ],
+      "title": "ModelDone",
+      "type": "object"
+    },
+    "ModelFailed": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "maxLength": 500,
+          "title": "Error",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "model.failed",
+          "default": "model.failed",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "model_id",
+        "error"
+      ],
+      "title": "ModelFailed",
+      "type": "object"
+    },
+    "ModelPart": {
+      "additionalProperties": false,
+      "description": "One validated part of a model being built; parts arrive one by one as the codegen model writes them.",
+      "properties": {
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "part": {
+          "$ref": "#/$defs/PartSpec"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "model.part",
+          "default": "model.part",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "model_id",
+        "part"
+      ],
+      "title": "ModelPart",
+      "type": "object"
+    },
+    "NavigateCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "navigate",
+          "default": "navigate",
+          "title": "Op",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 2048,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "NavigateCommand",
+      "type": "object"
+    },
+    "NoteDirective": {
+      "additionalProperties": false,
+      "description": "Start a sticky note; it becomes the current note. `near` places it beside a page element.",
+      "properties": {
+        "kind": {
+          "const": "note",
+          "default": "note",
+          "title": "Kind",
+          "type": "string"
+        },
+        "near": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Near"
+        },
+        "note_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Note Id",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "kind",
+        "note_id"
+      ],
+      "title": "NoteDirective",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "dialog": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DialogInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "focus": {
+          "$ref": "#/$defs/FocusInfo"
+        },
+        "obs_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Obs Id",
+          "type": "string"
+        },
+        "page": {
+          "$ref": "#/$defs/PageContext"
+        },
+        "tab_id": {
+          "minimum": 0,
+          "title": "Tab Id",
+          "type": "integer"
+        },
+        "tabs": {
+          "items": {
+            "$ref": "#/$defs/TabRef"
+          },
+          "title": "Tabs",
+          "type": "array"
+        },
+        "thumb_b64": {
+          "anyOf": [
+            {
+              "maxLength": 400000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thumb B64"
+        }
+      },
+      "required": [
+        "obs_id",
+        "tab_id",
+        "page"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "ObserveCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "observe",
+          "default": "observe",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "title": "ObserveCommand",
+      "type": "object"
+    },
+    "OpenModel": {
+      "additionalProperties": false,
+      "description": "The model floating in front of the page (a catalog prefab, or a build when `prefab` is None).",
+      "properties": {
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "prefab": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prefab"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id"
+      ],
+      "title": "OpenModel",
+      "type": "object"
+    },
+    "OpenNote": {
+      "additionalProperties": false,
+      "description": "A sticky note the companion wrote in this tab, so a follow-up can add to it.",
+      "properties": {
+        "note_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Note Id",
+          "type": "string"
+        },
+        "text": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "note_id"
+      ],
+      "title": "OpenNote",
+      "type": "object"
+    },
     "OpenScene": {
       "additionalProperties": false,
       "description": "The scene the companion is showing in front of the page, so a follow-up can change it.",
@@ -1081,25 +1703,25 @@
       "title": "OpenScene",
       "type": "object"
     },
-    "OriginStorage": {
+    "OpenTabCommand": {
       "additionalProperties": false,
       "properties": {
-        "local_storage": {
-          "additionalProperties": {
-            "type": "string"
-          },
-          "title": "Local Storage",
-          "type": "object"
+        "op": {
+          "const": "open_tab",
+          "default": "open_tab",
+          "title": "Op",
+          "type": "string"
         },
-        "origin": {
-          "title": "Origin",
+        "url": {
+          "maxLength": 2048,
+          "title": "Url",
           "type": "string"
         }
       },
       "required": [
-        "origin"
+        "url"
       ],
-      "title": "OriginStorage",
+      "title": "OpenTabCommand",
       "type": "object"
     },
     "PageBudget": {
@@ -1169,6 +1791,24 @@
           "title": "Elements",
           "type": "array"
         },
+        "model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OpenModel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/$defs/OpenNote"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
         "scene": {
           "anyOf": [
             {
@@ -1204,6 +1844,13 @@
           "default": null,
           "title": "Selection"
         },
+        "tabs": {
+          "items": {
+            "$ref": "#/$defs/TabRef"
+          },
+          "title": "Tabs",
+          "type": "array"
+        },
         "text_excerpt": {
           "anyOf": [
             {
@@ -1237,6 +1884,270 @@
         "viewport"
       ],
       "title": "PageContext",
+      "type": "object"
+    },
+    "PartDirective": {
+      "additionalProperties": false,
+      "description": "Light up and label one part of the current model.",
+      "properties": {
+        "kind": {
+          "const": "part",
+          "default": "part",
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 60,
+          "title": "Label",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 40,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "model_id",
+        "name",
+        "label"
+      ],
+      "title": "PartDirective",
+      "type": "object"
+    },
+    "PartMotion": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "default": 0.5,
+          "maximum": 3.0,
+          "minimum": 0.0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "axis": {
+          "default": "y",
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ],
+          "title": "Axis",
+          "type": "string"
+        },
+        "phase": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Phase",
+          "type": "number"
+        },
+        "speed": {
+          "default": 1.0,
+          "maximum": 5.0,
+          "minimum": -5.0,
+          "title": "Speed",
+          "type": "number"
+        },
+        "type": {
+          "enum": [
+            "spin",
+            "oscillate",
+            "orbit",
+            "pulse",
+            "flow",
+            "swing"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "PartMotion",
+      "type": "object"
+    },
+    "PartSpec": {
+      "additionalProperties": false,
+      "description": "One part. `size` depends on the shape: box [w, h, d]; sphere [r]; cylinder, cone, capsule [r, h]; torus\n[radius, tube]; ring [inner, outer]; disc [r]; gear [radius, thickness, teeth]; blades [radius, count];\nhelix [radius, height, turns]; arrow [length]; tube [thickness] along `points`; lathe [thickness] around the\nprofile `points` (x = radius, y = height).",
+      "properties": {
+        "at": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "At",
+          "type": "array"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "material": {
+          "default": "steel",
+          "enum": [
+            "steel",
+            "dark-steel",
+            "copper",
+            "brass",
+            "glass",
+            "rubber",
+            "plastic-red",
+            "plastic-blue",
+            "plastic-green",
+            "plastic-yellow",
+            "plastic-white",
+            "plastic-black",
+            "glow-blue",
+            "glow-orange",
+            "water",
+            "leaf"
+          ],
+          "title": "Material",
+          "type": "string"
+        },
+        "motion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartMotion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "points": {
+          "anyOf": [
+            {
+              "items": {
+                "maxItems": 3,
+                "minItems": 3,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Points"
+        },
+        "rotate": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rotate",
+          "type": "array"
+        },
+        "shape": {
+          "enum": [
+            "box",
+            "sphere",
+            "cylinder",
+            "cone",
+            "torus",
+            "ring",
+            "disc",
+            "capsule",
+            "tube",
+            "lathe",
+            "gear",
+            "blades",
+            "helix",
+            "arrow"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "size": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Size",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "shape"
+      ],
+      "title": "PartSpec",
       "type": "object"
     },
     "PathDirective": {
@@ -1795,6 +2706,52 @@
       "title": "Screenshot",
       "type": "object"
     },
+    "ScrollCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "dy": {
+          "default": 600,
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "Dy",
+          "type": "integer"
+        },
+        "obs_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Obs Id"
+        },
+        "op": {
+          "const": "scroll",
+          "default": "scroll",
+          "title": "Op",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "pattern": "^e[1-9][0-9]{0,3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        }
+      },
+      "title": "ScrollCommand",
+      "type": "object"
+    },
     "ScrollDirective": {
       "additionalProperties": false,
       "properties": {
@@ -1816,107 +2773,43 @@
       "title": "ScrollDirective",
       "type": "object"
     },
-    "SessionBundle": {
+    "SelectCommand": {
       "additionalProperties": false,
-      "description": "The user's login for the task's site, collected by the extension after consent: cookies of the tab's\nregistrable domain only, plus the tab origin's localStorage.",
       "properties": {
-        "cookies": {
-          "items": {
-            "$ref": "#/$defs/CookieRecord"
-          },
-          "maxItems": 500,
-          "title": "Cookies",
-          "type": "array"
-        },
-        "locale": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Locale"
-        },
-        "origins": {
-          "items": {
-            "$ref": "#/$defs/OriginStorage"
-          },
-          "title": "Origins",
-          "type": "array"
-        },
-        "site": {
-          "maxLength": 253,
-          "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
-          "title": "Site",
+        "expect_name": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Expect Name",
           "type": "string"
         },
-        "task_id": {
-          "pattern": "^[A-Za-z0-9_-]{8,64}$",
-          "title": "Task Id",
+        "obs_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Obs Id",
           "type": "string"
         },
-        "timezone": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Timezone"
-        },
-        "type": {
-          "const": "session.bundle",
-          "default": "session.bundle",
-          "title": "Type",
+        "op": {
+          "const": "select",
+          "default": "select",
+          "title": "Op",
           "type": "string"
         },
-        "user_agent": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "User Agent"
+        "option": {
+          "maxLength": 200,
+          "title": "Option",
+          "type": "string"
         },
-        "viewport": {
-          "anyOf": [
-            {
-              "maxItems": 2,
-              "minItems": 2,
-              "prefixItems": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "integer"
-                }
-              ],
-              "type": "array"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Viewport"
+        "ref": {
+          "pattern": "^e[1-9][0-9]{0,3}$",
+          "title": "Ref",
+          "type": "string"
         }
       },
       "required": [
-        "type",
-        "task_id",
-        "site"
+        "ref",
+        "obs_id",
+        "option"
       ],
-      "title": "SessionBundle",
+      "title": "SelectCommand",
       "type": "object"
     },
     "SetupProgress": {
@@ -2039,6 +2932,11 @@
           "title": "Seq",
           "type": "integer"
         },
+        "streaming": {
+          "default": false,
+          "title": "Streaming",
+          "type": "boolean"
+        },
         "text": {
           "title": "Text",
           "type": "string"
@@ -2110,6 +3008,123 @@
         "duration_ms"
       ],
       "title": "SpeechSegmentEnd",
+      "type": "object"
+    },
+    "SpeechText": {
+      "additionalProperties": false,
+      "description": "The next words of a streaming segment, as the speech-to-speech model writes them (captions append them).",
+      "properties": {
+        "delta": {
+          "maxLength": 4000,
+          "title": "Delta",
+          "type": "string"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "turn_id": {
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "speech.text",
+          "default": "speech.text",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "seq",
+        "delta"
+      ],
+      "title": "SpeechText",
+      "type": "object"
+    },
+    "StepDirective": {
+      "additionalProperties": false,
+      "description": "Switch the current model to one of its named stages (the strokes of an engine).",
+      "properties": {
+        "kind": {
+          "const": "step",
+          "default": "step",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 40,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "model_id",
+        "name"
+      ],
+      "title": "StepDirective",
+      "type": "object"
+    },
+    "SwitchTabCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "switch_tab",
+          "default": "switch_tab",
+          "title": "Op",
+          "type": "string"
+        },
+        "tab_id": {
+          "minimum": 0,
+          "title": "Tab Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tab_id"
+      ],
+      "title": "SwitchTabCommand",
+      "type": "object"
+    },
+    "TabRef": {
+      "additionalProperties": false,
+      "description": "One of the tabs in ClickyTabs' tab group (or a task's tabs), so the brain can talk about open tabs.",
+      "properties": {
+        "active": {
+          "default": false,
+          "title": "Active",
+          "type": "boolean"
+        },
+        "tab_id": {
+          "minimum": 0,
+          "title": "Tab Id",
+          "type": "integer"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 4096,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tab_id",
+        "url"
+      ],
+      "title": "TabRef",
       "type": "object"
     },
     "TaskCancel": {
@@ -2254,36 +3269,74 @@
       "title": "TaskDone",
       "type": "object"
     },
-    "TaskLimits": {
+    "TaskSiteRequest": {
       "additionalProperties": false,
+      "description": "A running task needs one more site: ask the user (the extension's consent window, \"add a site\").",
       "properties": {
-        "confirm_timeout_s": {
-          "default": 120.0,
-          "title": "Confirm Timeout S",
-          "type": "number"
+        "site": {
+          "maxLength": 253,
+          "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+          "title": "Site",
+          "type": "string"
         },
-        "max_steps": {
-          "default": 40,
-          "title": "Max Steps",
-          "type": "integer"
+        "task_id": {
+          "pattern": "^[A-Za-z0-9_-]{8,64}$",
+          "title": "Task Id",
+          "type": "string"
         },
-        "step_timeout_s": {
-          "default": 300.0,
-          "title": "Step Timeout S",
-          "type": "number"
+        "type": {
+          "const": "task.site.request",
+          "default": "task.site.request",
+          "title": "Type",
+          "type": "string"
         }
       },
-      "title": "TaskLimits",
+      "required": [
+        "type",
+        "task_id",
+        "site"
+      ],
+      "title": "TaskSiteRequest",
+      "type": "object"
+    },
+    "TaskSiteResponse": {
+      "additionalProperties": false,
+      "description": "The user's answer to task.site.request (one more site for a running task).",
+      "properties": {
+        "allowed": {
+          "title": "Allowed",
+          "type": "boolean"
+        },
+        "site": {
+          "maxLength": 253,
+          "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+          "title": "Site",
+          "type": "string"
+        },
+        "task_id": {
+          "pattern": "^[A-Za-z0-9_-]{8,64}$",
+          "title": "Task Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "task.site.response",
+          "default": "task.site.response",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "task_id",
+        "site",
+        "allowed"
+      ],
+      "title": "TaskSiteResponse",
       "type": "object"
     },
     "TaskStarted": {
       "additionalProperties": false,
       "properties": {
-        "cookies": {
-          "default": 0,
-          "title": "Cookies",
-          "type": "integer"
-        },
         "goal": {
           "title": "Goal",
           "type": "string"
@@ -2382,10 +3435,16 @@
             "mapping": {
               "arrow": "#/$defs/ArrowDirective",
               "clear": "#/$defs/ClearDirective",
+              "erase": "#/$defs/EraseDirective",
               "mark": "#/$defs/MarkDirective",
+              "model": "#/$defs/ModelDirective",
+              "note": "#/$defs/NoteDirective",
+              "part": "#/$defs/PartDirective",
               "path": "#/$defs/PathDirective",
               "point": "#/$defs/PointDirective",
-              "scroll": "#/$defs/ScrollDirective"
+              "scroll": "#/$defs/ScrollDirective",
+              "step": "#/$defs/StepDirective",
+              "write": "#/$defs/WriteDirective"
             },
             "propertyName": "kind"
           },
@@ -2407,6 +3466,24 @@
             },
             {
               "$ref": "#/$defs/ClearDirective"
+            },
+            {
+              "$ref": "#/$defs/NoteDirective"
+            },
+            {
+              "$ref": "#/$defs/WriteDirective"
+            },
+            {
+              "$ref": "#/$defs/EraseDirective"
+            },
+            {
+              "$ref": "#/$defs/ModelDirective"
+            },
+            {
+              "$ref": "#/$defs/PartDirective"
+            },
+            {
+              "$ref": "#/$defs/StepDirective"
             }
           ],
           "title": "Directive"
@@ -2555,10 +3632,28 @@
     "TurnStart": {
       "additionalProperties": false,
       "properties": {
+        "lines": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lines"
+        },
         "mode": {
           "enum": [
             "text",
-            "voice"
+            "voice",
+            "speak"
           ],
           "title": "Mode",
           "type": "string"
@@ -2607,6 +3702,22 @@
           "default": "turn.start",
           "title": "Type",
           "type": "string"
+        },
+        "voice_engine": {
+          "anyOf": [
+            {
+              "enum": [
+                "pipeline",
+                "realtime"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice Engine"
         }
       },
       "required": [
@@ -2649,6 +3760,55 @@
         "state"
       ],
       "title": "TurnState",
+      "type": "object"
+    },
+    "TypeCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "clear": {
+          "default": true,
+          "title": "Clear",
+          "type": "boolean"
+        },
+        "enter": {
+          "default": false,
+          "title": "Enter",
+          "type": "boolean"
+        },
+        "expect_name": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Expect Name",
+          "type": "string"
+        },
+        "obs_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Obs Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "type",
+          "default": "type",
+          "title": "Op",
+          "type": "string"
+        },
+        "ref": {
+          "pattern": "^e[1-9][0-9]{0,3}$",
+          "title": "Ref",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref",
+        "obs_id",
+        "text"
+      ],
+      "title": "TypeCommand",
       "type": "object"
     },
     "Viewport": {
@@ -2696,10 +3856,16 @@
             "mapping": {
               "arrow": "#/$defs/ArrowDirective",
               "clear": "#/$defs/ClearDirective",
+              "erase": "#/$defs/EraseDirective",
               "mark": "#/$defs/MarkDirective",
+              "model": "#/$defs/ModelDirective",
+              "note": "#/$defs/NoteDirective",
+              "part": "#/$defs/PartDirective",
               "path": "#/$defs/PathDirective",
               "point": "#/$defs/PointDirective",
-              "scroll": "#/$defs/ScrollDirective"
+              "scroll": "#/$defs/ScrollDirective",
+              "step": "#/$defs/StepDirective",
+              "write": "#/$defs/WriteDirective"
             },
             "propertyName": "kind"
           },
@@ -2721,6 +3887,24 @@
             },
             {
               "$ref": "#/$defs/ClearDirective"
+            },
+            {
+              "$ref": "#/$defs/NoteDirective"
+            },
+            {
+              "$ref": "#/$defs/WriteDirective"
+            },
+            {
+              "$ref": "#/$defs/EraseDirective"
+            },
+            {
+              "$ref": "#/$defs/ModelDirective"
+            },
+            {
+              "$ref": "#/$defs/PartDirective"
+            },
+            {
+              "$ref": "#/$defs/StepDirective"
             }
           ],
           "title": "Directive"
@@ -2761,6 +3945,26 @@
         "name"
       ],
       "title": "VoiceOption",
+      "type": "object"
+    },
+    "WaitCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "ms": {
+          "default": 1000,
+          "maximum": 5000,
+          "minimum": 0,
+          "title": "Ms",
+          "type": "integer"
+        },
+        "op": {
+          "const": "wait",
+          "default": "wait",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "title": "WaitCommand",
       "type": "object"
     },
     "Welcome": {
@@ -2829,421 +4033,60 @@
       "title": "Welcome",
       "type": "object"
     },
-    "WorkerConfirmRequest": {
+    "WriteDirective": {
       "additionalProperties": false,
+      "description": "One line on a note: text, a title, a formula (a small TeX subset), a table row or a flow of boxes.",
       "properties": {
-        "question": {
-          "title": "Question",
-          "type": "string"
-        },
-        "request_id": {
-          "title": "Request Id",
-          "type": "string"
-        },
-        "task_id": {
-          "title": "Task Id",
-          "type": "string"
-        },
-        "type": {
-          "const": "confirm.request",
-          "default": "confirm.request",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "task_id",
-        "request_id",
-        "question"
-      ],
-      "title": "WorkerConfirmRequest",
-      "type": "object"
-    },
-    "WorkerConfirmResponse": {
-      "additionalProperties": false,
-      "properties": {
-        "approved": {
-          "title": "Approved",
-          "type": "boolean"
-        },
-        "note": {
+        "cells": {
           "anyOf": [
             {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             },
             {
               "type": "null"
             }
           ],
           "default": null,
-          "title": "Note"
+          "title": "Cells"
         },
-        "request_id": {
-          "title": "Request Id",
+        "kind": {
+          "const": "write",
+          "default": "write",
+          "title": "Kind",
           "type": "string"
         },
-        "task_id": {
-          "title": "Task Id",
+        "note_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Note Id",
           "type": "string"
         },
-        "type": {
-          "const": "confirm.response",
-          "default": "confirm.response",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "task_id",
-        "request_id",
-        "approved"
-      ],
-      "title": "WorkerConfirmResponse",
-      "type": "object"
-    },
-    "WorkerLog": {
-      "additionalProperties": false,
-      "properties": {
-        "level": {
-          "default": "info",
+        "style": {
+          "default": "text",
           "enum": [
-            "debug",
-            "info",
-            "warning",
-            "error"
+            "text",
+            "title",
+            "math",
+            "row",
+            "flow"
           ],
-          "title": "Level",
+          "title": "Style",
           "type": "string"
         },
-        "message": {
-          "title": "Message",
-          "type": "string"
-        },
-        "type": {
-          "const": "log",
-          "default": "log",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "message"
-      ],
-      "title": "WorkerLog",
-      "type": "object"
-    },
-    "WorkerPing": {
-      "additionalProperties": false,
-      "properties": {
-        "nonce": {
-          "title": "Nonce",
-          "type": "string"
-        },
-        "payload": {
+        "text": {
           "default": "",
-          "title": "Payload",
-          "type": "string"
-        },
-        "type": {
-          "const": "ping",
-          "default": "ping",
-          "title": "Type",
+          "maxLength": 300,
+          "title": "Text",
           "type": "string"
         }
       },
       "required": [
-        "type",
-        "nonce"
+        "kind",
+        "note_id"
       ],
-      "title": "WorkerPing",
-      "type": "object"
-    },
-    "WorkerPong": {
-      "additionalProperties": false,
-      "properties": {
-        "nonce": {
-          "title": "Nonce",
-          "type": "string"
-        },
-        "payload": {
-          "default": "",
-          "title": "Payload",
-          "type": "string"
-        },
-        "type": {
-          "const": "pong",
-          "default": "pong",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "nonce"
-      ],
-      "title": "WorkerPong",
-      "type": "object"
-    },
-    "WorkerReady": {
-      "additionalProperties": false,
-      "properties": {
-        "mode": {
-          "enum": [
-            "stub",
-            "live"
-          ],
-          "title": "Mode",
-          "type": "string"
-        },
-        "type": {
-          "const": "ready",
-          "default": "ready",
-          "title": "Type",
-          "type": "string"
-        },
-        "version": {
-          "title": "Version",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "version",
-        "mode"
-      ],
-      "title": "WorkerReady",
-      "type": "object"
-    },
-    "WorkerShutdown": {
-      "additionalProperties": false,
-      "properties": {
-        "type": {
-          "const": "shutdown",
-          "default": "shutdown",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type"
-      ],
-      "title": "WorkerShutdown",
-      "type": "object"
-    },
-    "WorkerTaskCancel": {
-      "additionalProperties": false,
-      "properties": {
-        "task_id": {
-          "title": "Task Id",
-          "type": "string"
-        },
-        "type": {
-          "const": "task.cancel",
-          "default": "task.cancel",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "task_id"
-      ],
-      "title": "WorkerTaskCancel",
-      "type": "object"
-    },
-    "WorkerTaskDone": {
-      "additionalProperties": false,
-      "properties": {
-        "final_url": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Final Url"
-        },
-        "success": {
-          "title": "Success",
-          "type": "boolean"
-        },
-        "summary": {
-          "title": "Summary",
-          "type": "string"
-        },
-        "task_id": {
-          "title": "Task Id",
-          "type": "string"
-        },
-        "type": {
-          "const": "task.done",
-          "default": "task.done",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "task_id",
-        "success",
-        "summary"
-      ],
-      "title": "WorkerTaskDone",
-      "type": "object"
-    },
-    "WorkerTaskError": {
-      "additionalProperties": false,
-      "properties": {
-        "message": {
-          "title": "Message",
-          "type": "string"
-        },
-        "task_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Task Id"
-        },
-        "type": {
-          "const": "task.error",
-          "default": "task.error",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "message"
-      ],
-      "title": "WorkerTaskError",
-      "type": "object"
-    },
-    "WorkerTaskStart": {
-      "additionalProperties": false,
-      "properties": {
-        "browser": {
-          "$ref": "#/$defs/BrowserConfig"
-        },
-        "goal": {
-          "title": "Goal",
-          "type": "string"
-        },
-        "limits": {
-          "$ref": "#/$defs/TaskLimits"
-        },
-        "llm": {
-          "$ref": "#/$defs/AgentLLMConfig"
-        },
-        "start_url": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Start Url"
-        },
-        "storage_state": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Storage State"
-        },
-        "task_id": {
-          "title": "Task Id",
-          "type": "string"
-        },
-        "type": {
-          "const": "task.start",
-          "default": "task.start",
-          "title": "Type",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "task_id",
-        "goal",
-        "llm"
-      ],
-      "title": "WorkerTaskStart",
-      "type": "object"
-    },
-    "WorkerTaskStep": {
-      "additionalProperties": false,
-      "properties": {
-        "action_text": {
-          "title": "Action Text",
-          "type": "string"
-        },
-        "n": {
-          "title": "N",
-          "type": "integer"
-        },
-        "task_id": {
-          "title": "Task Id",
-          "type": "string"
-        },
-        "thumb_b64": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Thumb B64"
-        },
-        "type": {
-          "const": "task.step",
-          "default": "task.step",
-          "title": "Type",
-          "type": "string"
-        },
-        "url": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Url"
-        }
-      },
-      "required": [
-        "type",
-        "task_id",
-        "n",
-        "action_text"
-      ],
-      "title": "WorkerTaskStep",
+      "title": "WriteDirective",
       "type": "object"
     }
   },
@@ -3252,6 +4095,7 @@
     "client": {
       "discriminator": {
         "mapping": {
+          "agent.result": "#/$defs/AgentResult",
           "audio.chunk": "#/$defs/AudioChunkEvent",
           "audio.end": "#/$defs/AudioEnd",
           "config.get": "#/$defs/ConfigGet",
@@ -3262,9 +4106,9 @@
           "ping": "#/$defs/Ping",
           "playback.event": "#/$defs/PlaybackEvent",
           "scene.result": "#/$defs/SceneResult",
-          "session.bundle": "#/$defs/SessionBundle",
           "task.cancel": "#/$defs/TaskCancel",
           "task.confirm.response": "#/$defs/TaskConfirmResponse",
+          "task.site.response": "#/$defs/TaskSiteResponse",
           "turn.cancel": "#/$defs/TurnCancel",
           "turn.start": "#/$defs/TurnStart"
         },
@@ -3299,13 +4143,16 @@
           "$ref": "#/$defs/ConsentResponse"
         },
         {
-          "$ref": "#/$defs/SessionBundle"
-        },
-        {
           "$ref": "#/$defs/TaskConfirmResponse"
         },
         {
           "$ref": "#/$defs/TaskCancel"
+        },
+        {
+          "$ref": "#/$defs/AgentResult"
+        },
+        {
+          "$ref": "#/$defs/TaskSiteResponse"
         },
         {
           "$ref": "#/$defs/ConversationReset"
@@ -3322,12 +4169,17 @@
     "server": {
       "discriminator": {
         "mapping": {
+          "agent.command": "#/$defs/AgentCommand",
           "assistant.text.delta": "#/$defs/AssistantTextDelta",
           "capability.status": "#/$defs/CapabilityStatusEvent",
           "config.state": "#/$defs/ConfigState",
           "consent.request": "#/$defs/ConsentRequest",
           "conversation.started": "#/$defs/ConversationStarted",
           "error": "#/$defs/ErrorEvent",
+          "model.building": "#/$defs/ModelBuilding",
+          "model.done": "#/$defs/ModelDone",
+          "model.failed": "#/$defs/ModelFailed",
+          "model.part": "#/$defs/ModelPart",
           "pong": "#/$defs/Pong",
           "scene.building": "#/$defs/SceneBuilding",
           "scene.failed": "#/$defs/SceneFailed",
@@ -3336,8 +4188,10 @@
           "speech.audio": "#/$defs/SpeechAudio",
           "speech.segment": "#/$defs/SpeechSegment",
           "speech.segment.end": "#/$defs/SpeechSegmentEnd",
+          "speech.text": "#/$defs/SpeechText",
           "task.confirm.request": "#/$defs/TaskConfirmRequest",
           "task.done": "#/$defs/TaskDone",
+          "task.site.request": "#/$defs/TaskSiteRequest",
           "task.started": "#/$defs/TaskStarted",
           "task.step": "#/$defs/TaskStep",
           "transcript.final": "#/$defs/TranscriptFinal",
@@ -3384,6 +4238,9 @@
           "$ref": "#/$defs/SpeechAudio"
         },
         {
+          "$ref": "#/$defs/SpeechText"
+        },
+        {
           "$ref": "#/$defs/SpeechSegmentEnd"
         },
         {
@@ -3397,6 +4254,18 @@
         },
         {
           "$ref": "#/$defs/SceneFailed"
+        },
+        {
+          "$ref": "#/$defs/ModelBuilding"
+        },
+        {
+          "$ref": "#/$defs/ModelPart"
+        },
+        {
+          "$ref": "#/$defs/ModelDone"
+        },
+        {
+          "$ref": "#/$defs/ModelFailed"
         },
         {
           "$ref": "#/$defs/ConsentRequest"
@@ -3414,6 +4283,12 @@
           "$ref": "#/$defs/TaskDone"
         },
         {
+          "$ref": "#/$defs/AgentCommand"
+        },
+        {
+          "$ref": "#/$defs/TaskSiteRequest"
+        },
+        {
           "$ref": "#/$defs/SetupProgress"
         },
         {
@@ -3424,81 +4299,11 @@
         }
       ],
       "title": "Server"
-    },
-    "worker_command": {
-      "discriminator": {
-        "mapping": {
-          "confirm.response": "#/$defs/WorkerConfirmResponse",
-          "ping": "#/$defs/WorkerPing",
-          "shutdown": "#/$defs/WorkerShutdown",
-          "task.cancel": "#/$defs/WorkerTaskCancel",
-          "task.start": "#/$defs/WorkerTaskStart"
-        },
-        "propertyName": "type"
-      },
-      "oneOf": [
-        {
-          "$ref": "#/$defs/WorkerPing"
-        },
-        {
-          "$ref": "#/$defs/WorkerTaskStart"
-        },
-        {
-          "$ref": "#/$defs/WorkerTaskCancel"
-        },
-        {
-          "$ref": "#/$defs/WorkerConfirmResponse"
-        },
-        {
-          "$ref": "#/$defs/WorkerShutdown"
-        }
-      ],
-      "title": "Worker Command"
-    },
-    "worker_event": {
-      "discriminator": {
-        "mapping": {
-          "confirm.request": "#/$defs/WorkerConfirmRequest",
-          "log": "#/$defs/WorkerLog",
-          "pong": "#/$defs/WorkerPong",
-          "ready": "#/$defs/WorkerReady",
-          "task.done": "#/$defs/WorkerTaskDone",
-          "task.error": "#/$defs/WorkerTaskError",
-          "task.step": "#/$defs/WorkerTaskStep"
-        },
-        "propertyName": "type"
-      },
-      "oneOf": [
-        {
-          "$ref": "#/$defs/WorkerReady"
-        },
-        {
-          "$ref": "#/$defs/WorkerPong"
-        },
-        {
-          "$ref": "#/$defs/WorkerTaskStep"
-        },
-        {
-          "$ref": "#/$defs/WorkerConfirmRequest"
-        },
-        {
-          "$ref": "#/$defs/WorkerTaskDone"
-        },
-        {
-          "$ref": "#/$defs/WorkerTaskError"
-        },
-        {
-          "$ref": "#/$defs/WorkerLog"
-        }
-      ],
-      "title": "Worker Event"
     }
   },
   "required": [
     "client",
-    "server",
-    "worker_command",
-    "worker_event"
+    "server"
   ],
   "title": "ClickyTabsProtocol",
   "type": "object"

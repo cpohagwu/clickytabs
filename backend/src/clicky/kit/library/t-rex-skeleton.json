@@ -1,0 +1,1136 @@
+{
+ "id": "t-rex-skeleton",
+ "title": "Tyrannosaurus rex skeleton",
+ "aliases": [
+  "t rex",
+  "t-rex",
+  "trex",
+  "tyrannosaurus",
+  "tyrannosaurus rex",
+  "dinosaur",
+  "dino",
+  "dinosaur skeleton"
+ ],
+ "parts": [
+  {
+   "name": "plinth",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.16,
+    2.0
+   ],
+   "at": [
+    -0.15,
+    -2.63,
+    0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "mount-rod",
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    3.2
+   ],
+   "at": [
+    -0.6,
+    -0.95,
+    0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "tail",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.567
+   ],
+   "at": [
+    -3.975,
+    0.134,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -77.116
+   ],
+   "material": "brass",
+   "label": "Long tail",
+   "aliases": [
+    "tail",
+    "caudal vertebrae",
+    "counterbalance"
+   ]
+  },
+  {
+   "name": "tail-1",
+   "shape": "cylinder",
+   "size": [
+    0.11,
+    0.564
+   ],
+   "at": [
+    0.006,
+    0.666,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -0.966
+   ],
+   "material": "brass",
+   "parent": "tail"
+  },
+  {
+   "name": "tail-2",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    0.562
+   ],
+   "at": [
+    0.023,
+    1.328,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -2.081
+   ],
+   "material": "brass",
+   "parent": "tail"
+  },
+  {
+   "name": "tail-3",
+   "shape": "cylinder",
+   "size": [
+    0.15,
+    0.559
+   ],
+   "at": [
+    0.055,
+    1.988,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -3.423
+   ],
+   "material": "brass",
+   "parent": "tail"
+  },
+  {
+   "name": "tail-4",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.556
+   ],
+   "at": [
+    0.104,
+    2.643,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -5.17
+   ],
+   "material": "brass",
+   "parent": "tail"
+  },
+  {
+   "name": "tail-5",
+   "shape": "cylinder",
+   "size": [
+    0.19,
+    0.552
+   ],
+   "at": [
+    0.18,
+    3.293,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -8.16
+   ],
+   "material": "brass",
+   "parent": "tail"
+  },
+  {
+   "name": "spine",
+   "shape": "cylinder",
+   "size": [
+    0.21,
+    0.456
+   ],
+   "at": [
+    -0.075,
+    0.78,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -81.724
+   ],
+   "material": "brass",
+   "label": "Spine",
+   "aliases": [
+    "backbone",
+    "vertebrae",
+    "vertebral column",
+    "neck",
+    "vertebra"
+   ]
+  },
+  {
+   "name": "spine-1",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.453
+   ],
+   "at": [
+    0.01,
+    0.554,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -2.05
+   ],
+   "material": "brass",
+   "parent": "spine"
+  },
+  {
+   "name": "spine-2",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.451
+   ],
+   "at": [
+    0.04,
+    1.106,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -4.116
+   ],
+   "material": "brass",
+   "parent": "spine"
+  },
+  {
+   "name": "spine-3",
+   "shape": "cylinder",
+   "size": [
+    0.21,
+    0.453
+   ],
+   "at": [
+    0.069,
+    1.657,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -2.05
+   ],
+   "material": "brass",
+   "parent": "spine"
+  },
+  {
+   "name": "neck-0",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.297
+   ],
+   "at": [
+    -0.023,
+    2.136,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    25.414
+   ],
+   "material": "brass",
+   "parent": "spine"
+  },
+  {
+   "name": "neck-1",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.296
+   ],
+   "at": [
+    -0.226,
+    2.473,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    36.724
+   ],
+   "material": "brass",
+   "parent": "spine"
+  },
+  {
+   "name": "neck-2",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.288
+   ],
+   "at": [
+    -0.487,
+    2.764,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    47.216
+   ],
+   "material": "brass",
+   "parent": "spine"
+  },
+  {
+   "name": "skull",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.52,
+    0.42
+   ],
+   "at": [
+    3.55,
+    1.98,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -6
+   ],
+   "material": "brass",
+   "label": "Skull",
+   "aliases": [
+    "head",
+    "cranium",
+    "skull with teeth"
+   ]
+  },
+  {
+   "name": "skull-back",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.82,
+    0.56
+   ],
+   "at": [
+    -0.617,
+    -0.065,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    6.0
+   ],
+   "material": "brass",
+   "parent": "skull"
+  },
+  {
+   "name": "eye-socket",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    0.02
+   ],
+   "at": [
+    -0.556,
+    0.123,
+    0.285
+   ],
+   "rotate": [
+    90.0,
+    6.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Eye socket",
+   "aliases": [
+    "orbit",
+    "eye hole",
+    "eye"
+   ],
+   "parent": "skull"
+  },
+  {
+   "name": "skull-window",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.2,
+    0.02
+   ],
+   "at": [
+    -0.052,
+    0.015,
+    0.215
+   ],
+   "material": "plastic-black",
+   "parent": "skull"
+  },
+  {
+   "name": "teeth",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     3.1,
+     1.73,
+     0.16
+    ],
+    [
+     3.179,
+     1.521,
+     0.16
+    ],
+    [
+     3.257,
+     1.713,
+     0.16
+    ],
+    [
+     3.336,
+     1.504,
+     0.16
+    ],
+    [
+     3.414,
+     1.696,
+     0.16
+    ],
+    [
+     3.493,
+     1.487,
+     0.16
+    ],
+    [
+     3.571,
+     1.679,
+     0.16
+    ],
+    [
+     3.65,
+     1.47,
+     0.16
+    ],
+    [
+     3.729,
+     1.661,
+     0.16
+    ],
+    [
+     3.807,
+     1.453,
+     0.16
+    ],
+    [
+     3.886,
+     1.644,
+     0.16
+    ],
+    [
+     3.964,
+     1.436,
+     0.16
+    ],
+    [
+     4.043,
+     1.627,
+     0.16
+    ],
+    [
+     4.121,
+     1.419,
+     0.16
+    ],
+    [
+     4.2,
+     1.61,
+     0.16
+    ]
+   ],
+   "at": [
+    -3.324,
+    -2.34,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    6.0
+   ],
+   "material": "plastic-white",
+   "label": "Teeth",
+   "aliases": [
+    "tooth",
+    "serrated teeth",
+    "fangs"
+   ],
+   "parent": "skull"
+  },
+  {
+   "name": "jaw-hinge",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    2.77,
+    1.62,
+    0.0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.5,
+    "amount": 0.1
+   }
+  },
+  {
+   "name": "jaw",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.22,
+    0.36
+   ],
+   "at": [
+    0.713,
+    -0.317,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -24.0
+   ],
+   "material": "brass",
+   "label": "Jaw",
+   "aliases": [
+    "lower jaw",
+    "mandible",
+    "jawbone"
+   ],
+   "parent": "jaw-hinge"
+  },
+  {
+   "name": "jaw-teeth",
+   "shape": "tube",
+   "size": [
+    0.028
+   ],
+   "points": [
+    [
+     3.226,
+     1.537,
+     0.14
+    ],
+    [
+     3.386,
+     1.652,
+     0.14
+    ],
+    [
+     3.409,
+     1.456,
+     0.14
+    ],
+    [
+     3.569,
+     1.571,
+     0.14
+    ],
+    [
+     3.591,
+     1.375,
+     0.14
+    ],
+    [
+     3.752,
+     1.489,
+     0.14
+    ],
+    [
+     3.774,
+     1.293,
+     0.14
+    ],
+    [
+     3.934,
+     1.408,
+     0.14
+    ],
+    [
+     3.957,
+     1.212,
+     0.14
+    ],
+    [
+     4.117,
+     1.327,
+     0.14
+    ],
+    [
+     4.139,
+     1.131,
+     0.14
+    ]
+   ],
+   "at": [
+    -2.652,
+    -2.607,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    24.0
+   ],
+   "material": "plastic-white",
+   "parent": "jaw"
+  },
+  {
+   "name": "ribs",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     0.0,
+     0.811,
+     0.12
+    ],
+    [
+     0.1,
+     0.461,
+     0.5
+    ],
+    [
+     0.28,
+     -0.139,
+     0.55
+    ],
+    [
+     0.45,
+     -0.289,
+     0.32
+    ],
+    [
+     0.55,
+     -0.539,
+     0.08
+    ]
+   ],
+   "material": "brass",
+   "label": "Ribs",
+   "aliases": [
+    "rib",
+    "rib cage",
+    "ribcage"
+   ]
+  },
+  {
+   "name": "rib-n130",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     0.45,
+     0.838,
+     0.12
+    ],
+    [
+     0.55,
+     0.488,
+     0.5
+    ],
+    [
+     0.73,
+     -0.112,
+     0.55
+    ],
+    [
+     0.9,
+     -0.612,
+     0.32
+    ],
+    [
+     1.0,
+     -0.862,
+     0.08
+    ]
+   ],
+   "material": "brass",
+   "parent": "ribs"
+  },
+  {
+   "name": "rib-n175",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     0.9,
+     0.865,
+     0.12
+    ],
+    [
+     1.0,
+     0.515,
+     0.5
+    ],
+    [
+     1.18,
+     -0.085,
+     0.55
+    ],
+    [
+     1.35,
+     -0.585,
+     0.32
+    ],
+    [
+     1.45,
+     -0.835,
+     0.08
+    ]
+   ],
+   "material": "brass",
+   "parent": "ribs"
+  },
+  {
+   "name": "rib-n220",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     1.35,
+     0.892,
+     0.12
+    ],
+    [
+     1.45,
+     0.542,
+     0.5
+    ],
+    [
+     1.63,
+     -0.058,
+     0.55
+    ],
+    [
+     1.8,
+     -0.558,
+     0.32
+    ],
+    [
+     1.9,
+     -0.808,
+     0.08
+    ]
+   ],
+   "material": "brass",
+   "parent": "ribs"
+  },
+  {
+   "name": "rib-f150",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     0.65,
+     0.85,
+     -0.12
+    ],
+    [
+     0.75,
+     0.5,
+     -0.5
+    ],
+    [
+     0.93,
+     -0.1,
+     -0.55
+    ],
+    [
+     1.1,
+     -0.6,
+     -0.32
+    ],
+    [
+     1.2,
+     -0.85,
+     -0.08
+    ]
+   ],
+   "material": "brass",
+   "parent": "ribs"
+  },
+  {
+   "name": "rib-f200",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     1.15,
+     0.88,
+     -0.12
+    ],
+    [
+     1.25,
+     0.53,
+     -0.5
+    ],
+    [
+     1.43,
+     -0.07,
+     -0.55
+    ],
+    [
+     1.6,
+     -0.57,
+     -0.32
+    ],
+    [
+     1.7,
+     -0.82,
+     -0.08
+    ]
+   ],
+   "material": "brass",
+   "parent": "ribs"
+  },
+  {
+   "name": "pelvis",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.48,
+    0.08
+   ],
+   "at": [
+    -0.15,
+    0.68,
+    0.3
+   ],
+   "rotate": [
+    0,
+    0,
+    3
+   ],
+   "material": "brass",
+   "label": "Pelvis",
+   "aliases": [
+    "hip",
+    "hips",
+    "hip bones",
+    "ilium"
+   ]
+  },
+  {
+   "name": "pubis",
+   "shape": "capsule",
+   "size": [
+    0.09,
+    1.218
+   ],
+   "at": [
+    0.503,
+    -0.908,
+    -0.06
+   ],
+   "rotate": [
+    -174.733,
+    0.276,
+    -17.969
+   ],
+   "material": "brass",
+   "parent": "pelvis"
+  },
+  {
+   "name": "ischium",
+   "shape": "capsule",
+   "size": [
+    0.07,
+    0.829
+   ],
+   "at": [
+    -0.509,
+    -0.629,
+    -0.06
+   ],
+   "rotate": [
+    -171.975,
+    0.419,
+    30.635
+   ],
+   "material": "brass",
+   "parent": "pelvis"
+  },
+  {
+   "name": "thigh",
+   "shape": "capsule",
+   "size": [
+    0.15,
+    1.028
+   ],
+   "at": [
+    0.185,
+    -0.25,
+    0.52
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    -25.408
+   ],
+   "material": "brass",
+   "label": "Powerful legs",
+   "aliases": [
+    "legs",
+    "leg",
+    "thigh",
+    "femur",
+    "hind legs",
+    "back legs"
+   ]
+  },
+  {
+   "name": "shin",
+   "shape": "capsule",
+   "size": [
+    0.12,
+    0.871
+   ],
+   "at": [
+    -0.495,
+    1.182,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    45.964
+   ],
+   "material": "brass",
+   "parent": "thigh"
+  },
+  {
+   "name": "foot",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.03,
+     -2.17,
+     0.52
+    ],
+    [
+     0.4,
+     -2.42,
+     0.52
+    ],
+    [
+     1.1,
+     -2.47,
+     0.52
+    ]
+   ],
+   "at": [
+    -0.06,
+    -0.305,
+    0.52
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -25.408
+   ],
+   "material": "brass",
+   "parent": "thigh"
+  },
+  {
+   "name": "thigh-far",
+   "shape": "capsule",
+   "size": [
+    0.15,
+    0.998
+   ],
+   "at": [
+    0.075,
+    -0.275,
+    -0.52
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    -15.642
+   ],
+   "material": "brass"
+  },
+  {
+   "name": "shin-far",
+   "shape": "capsule",
+   "size": [
+    0.12,
+    0.856
+   ],
+   "at": [
+    -0.432,
+    1.208,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    41.038
+   ],
+   "material": "brass",
+   "parent": "thigh-far"
+  },
+  {
+   "name": "foot-far",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -0.27,
+     -2.17,
+     -0.52
+    ],
+    [
+     0.07,
+     -2.42,
+     -0.52
+    ],
+    [
+     0.75,
+     -2.47,
+     -0.52
+    ]
+   ],
+   "at": [
+    0.002,
+    -0.285,
+    -0.52
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    -15.642
+   ],
+   "material": "brass",
+   "parent": "thigh-far"
+  },
+  {
+   "name": "arm",
+   "shape": "capsule",
+   "size": [
+    0.06,
+    0.561
+   ],
+   "at": [
+    1.81,
+    0.0,
+    0.435
+   ],
+   "rotate": [
+    177.138,
+    0.0,
+    -28.043
+   ],
+   "material": "brass",
+   "label": "Small arms",
+   "aliases": [
+    "arms",
+    "arm",
+    "tiny arms",
+    "forelimbs",
+    "front limbs"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.8,
+    "amount": 0.25
+   }
+  },
+  {
+   "name": "arm-far",
+   "shape": "capsule",
+   "size": [
+    0.06,
+    0.561
+   ],
+   "at": [
+    1.81,
+    0.0,
+    -0.435
+   ],
+   "rotate": [
+    -177.138,
+    0.0,
+    -28.043
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.8,
+    "amount": 0.25,
+    "phase": 0.5
+   }
+  }
+ ]
+}

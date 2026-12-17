@@ -1,0 +1,814 @@
+{
+ "id": "typewriter",
+ "title": "Typewriter",
+ "aliases": [
+  "manual typewriter",
+  "old typewriter",
+  "mechanical typewriter",
+  "type writer"
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "shape": "box",
+   "size": [
+    6.4,
+    1.4,
+    4.2
+   ],
+   "at": [
+    0,
+    -2.2,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Body",
+   "aliases": [
+    "frame",
+    "housing",
+    "chassis",
+    "case",
+    "machine"
+   ]
+  },
+  {
+   "name": "rear-block",
+   "shape": "box",
+   "size": [
+    5.6,
+    1.4,
+    2.2
+   ],
+   "at": [
+    0.0,
+    1.4,
+    -1.0
+   ],
+   "material": "dark-steel",
+   "parent": "body"
+  },
+  {
+   "name": "deck",
+   "shape": "box",
+   "size": [
+    6.0,
+    0.2,
+    2.2
+   ],
+   "at": [
+    0.0,
+    1.05,
+    1.4
+   ],
+   "rotate": [
+    -14.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "body"
+  },
+  {
+   "name": "keys",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    -1.39,
+    -0.9,
+    1.95
+   ],
+   "material": "plastic-white",
+   "label": "Keys",
+   "aliases": [
+    "key",
+    "keyboard",
+    "letters",
+    "buttons",
+    "letter keys"
+   ]
+  },
+  {
+   "name": "key-0-1",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    0.62,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-0-2",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    1.24,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-0-3",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    1.86,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-0-4",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    2.48,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-1-0",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    0.15,
+    0.12,
+    -0.5
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-1-1",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    0.77,
+    0.12,
+    -0.5
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-1-2",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    1.39,
+    0.12,
+    -0.5
+   ],
+   "material": "plastic-white",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.1,
+    "phase": 0.15
+   },
+   "parent": "keys"
+  },
+  {
+   "name": "key-1-3",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    2.01,
+    0.12,
+    -0.5
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-1-4",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    2.63,
+    0.12,
+    -0.5
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-2-0",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    0.3,
+    0.24,
+    -1.0
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-2-1",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    0.92,
+    0.24,
+    -1.0
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-2-2",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    1.54,
+    0.24,
+    -1.0
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-2-3",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    2.16,
+    0.24,
+    -1.0
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "key-2-4",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.2
+   ],
+   "at": [
+    2.78,
+    0.24,
+    -1.0
+   ],
+   "material": "plastic-white",
+   "parent": "keys"
+  },
+  {
+   "name": "space-bar",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.15,
+    0.3
+   ],
+   "at": [
+    1.39,
+    -0.208,
+    0.45
+   ],
+   "material": "plastic-white",
+   "label": "Space bar",
+   "aliases": [
+    "spacebar",
+    "space"
+   ],
+   "parent": "keys"
+  },
+  {
+   "name": "typebars",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -2.0,
+     -0.8,
+     0.7
+    ],
+    [
+     -1.0,
+     0.0,
+     0.45
+    ],
+    [
+     0,
+     0.9,
+     -0.1
+    ]
+   ],
+   "material": "steel",
+   "label": "Typebars",
+   "aliases": [
+    "typebar",
+    "type bars",
+    "arms",
+    "levers",
+    "type arms",
+    "hammers",
+    "bars"
+   ]
+  },
+  {
+   "name": "typebar-1",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -1.0,
+     -0.8,
+     0.7
+    ],
+    [
+     -0.5,
+     0.0,
+     0.45
+    ],
+    [
+     0,
+     0.9,
+     -0.1
+    ]
+   ],
+   "material": "steel",
+   "parent": "typebars"
+  },
+  {
+   "name": "typebar-2",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     0.0,
+     -0.8,
+     0.7
+    ],
+    [
+     0.0,
+     0.0,
+     0.45
+    ],
+    [
+     0,
+     0.9,
+     -0.1
+    ]
+   ],
+   "material": "steel",
+   "parent": "typebars"
+  },
+  {
+   "name": "typebar-3",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     1.0,
+     -0.8,
+     0.7
+    ],
+    [
+     0.5,
+     0.0,
+     0.45
+    ],
+    [
+     0,
+     0.9,
+     -0.1
+    ]
+   ],
+   "material": "steel",
+   "parent": "typebars"
+  },
+  {
+   "name": "typebar-4",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     2.0,
+     -0.8,
+     0.7
+    ],
+    [
+     1.0,
+     0.0,
+     0.45
+    ],
+    [
+     0,
+     0.9,
+     -0.1
+    ]
+   ],
+   "material": "steel",
+   "parent": "typebars"
+  },
+  {
+   "name": "slug",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.3,
+    0.12
+   ],
+   "at": [
+    0,
+    0.9,
+    -0.1
+   ],
+   "material": "dark-steel",
+   "label": "Type slug",
+   "aliases": [
+    "type head",
+    "typeface",
+    "character",
+    "slug",
+    "letter block",
+    "hammer",
+    "type"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.6,
+    "amount": 0.25
+   }
+  },
+  {
+   "name": "carriage",
+   "shape": "box",
+   "size": [
+    6.2,
+    0.25,
+    0.4
+   ],
+   "at": [
+    0,
+    0.3,
+    -0.4
+   ],
+   "material": "steel",
+   "label": "Carriage",
+   "aliases": [
+    "moving carriage",
+    "paper carriage",
+    "rails",
+    "rail",
+    "slider"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.15,
+    "amount": 0.5
+   }
+  },
+  {
+   "name": "carriage-end-l",
+   "shape": "box",
+   "size": [
+    0.2,
+    1.8,
+    1.4
+   ],
+   "at": [
+    -3.1,
+    0.8,
+    -0.3
+   ],
+   "material": "steel",
+   "parent": "carriage"
+  },
+  {
+   "name": "platen-knob-l",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.4
+   ],
+   "at": [
+    -3.472,
+    1.1,
+    -0.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "parent": "carriage"
+  },
+  {
+   "name": "carriage-end-r",
+   "shape": "box",
+   "size": [
+    0.2,
+    1.8,
+    1.4
+   ],
+   "at": [
+    3.1,
+    0.8,
+    -0.3
+   ],
+   "material": "steel",
+   "parent": "carriage"
+  },
+  {
+   "name": "platen-knob-r",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.4
+   ],
+   "at": [
+    3.472,
+    1.1,
+    -0.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "parent": "carriage"
+  },
+  {
+   "name": "platen",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    6.2
+   ],
+   "at": [
+    0.0,
+    1.1,
+    -0.3
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "rubber",
+   "label": "Platen roller",
+   "aliases": [
+    "platen",
+    "roller",
+    "rubber roller",
+    "cylinder",
+    "drum"
+   ],
+   "parent": "carriage"
+  },
+  {
+   "name": "paper",
+   "shape": "box",
+   "size": [
+    4.8,
+    2.8,
+    0.05
+   ],
+   "at": [
+    0.0,
+    2.9,
+    -0.85
+   ],
+   "rotate": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Paper",
+   "aliases": [
+    "sheet",
+    "page",
+    "sheet of paper"
+   ],
+   "parent": "carriage"
+  },
+  {
+   "name": "typed",
+   "shape": "box",
+   "size": [
+    3.0,
+    0.07,
+    0.07
+   ],
+   "at": [
+    0.0,
+    -1.226,
+    -0.005
+   ],
+   "material": "plastic-black",
+   "parent": "paper"
+  },
+  {
+   "name": "lever",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -3.15,
+     1.8,
+     -0.3
+    ],
+    [
+     -3.9,
+     2.3,
+     0.5
+    ],
+    [
+     -4.1,
+     2.3,
+     0.9
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.4
+   ],
+   "material": "steel",
+   "label": "Carriage return lever",
+   "aliases": [
+    "return lever",
+    "carriage return",
+    "lever",
+    "handle"
+   ],
+   "parent": "carriage"
+  },
+  {
+   "name": "lever-knob",
+   "shape": "sphere",
+   "size": [
+    0.18
+   ],
+   "at": [
+    -4.1,
+    2.0,
+    1.3
+   ],
+   "material": "plastic-black",
+   "parent": "carriage"
+  },
+  {
+   "name": "spool-l",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    0.25
+   ],
+   "at": [
+    -2.4,
+    0.15,
+    0.2
+   ],
+   "material": "plastic-black",
+   "label": "Ribbon spools",
+   "aliases": [
+    "spools",
+    "spool",
+    "reels",
+    "ribbon reel"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.2
+   }
+  },
+  {
+   "name": "spool-r",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    0.25
+   ],
+   "at": [
+    4.8,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.2
+   },
+   "parent": "spool-l"
+  },
+  {
+   "name": "ribbon",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -2.4,
+     0.45,
+     0.4
+    ],
+    [
+     -1.0,
+     0.8,
+     0.25
+    ],
+    [
+     -0.15,
+     0.9,
+     0.0
+    ],
+    [
+     1.0,
+     0.8,
+     0.25
+    ],
+    [
+     2.4,
+     0.45,
+     0.4
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Ribbon",
+   "aliases": [
+    "ink ribbon",
+    "inked ribbon",
+    "ink",
+    "typewriter ribbon"
+   ]
+  }
+ ]
+}

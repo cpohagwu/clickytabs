@@ -1,0 +1,526 @@
+{
+ "id": "earthworm",
+ "title": "Earthworm",
+ "aliases": [
+  "worm",
+  "earth worm",
+  "annelid",
+  "night crawler"
+ ],
+ "parts": [
+  {
+   "name": "soil",
+   "shape": "box",
+   "size": [
+    9.4,
+    3.8,
+    1.0
+   ],
+   "at": [
+    0,
+    0.2,
+    -1.0
+   ],
+   "material": "rubber",
+   "label": "Soil",
+   "aliases": [
+    "dirt",
+    "ground",
+    "earth"
+   ]
+  },
+  {
+   "name": "soil-floor",
+   "shape": "box",
+   "size": [
+    9.4,
+    0.8,
+    2.8
+   ],
+   "at": [
+    0.0,
+    -2.0,
+    1.1
+   ],
+   "material": "rubber",
+   "parent": "soil"
+  },
+  {
+   "name": "grass",
+   "shape": "box",
+   "size": [
+    9.4,
+    0.3,
+    2.8
+   ],
+   "at": [
+    0.0,
+    1.85,
+    1.1
+   ],
+   "material": "leaf",
+   "parent": "soil"
+  },
+  {
+   "name": "pebble0",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "at": [
+    -3.2,
+    -1.5,
+    1.9
+   ],
+   "material": "brass",
+   "parent": "soil"
+  },
+  {
+   "name": "pebble1",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "at": [
+    2.9,
+    -1.5,
+    2.1
+   ],
+   "material": "brass",
+   "parent": "soil"
+  },
+  {
+   "name": "pebble2",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "at": [
+    -0.5,
+    -1.55,
+    2.3
+   ],
+   "material": "brass",
+   "parent": "soil"
+  },
+  {
+   "name": "pebble3",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "at": [
+    3.6,
+    0.7,
+    0.6
+   ],
+   "material": "brass",
+   "parent": "soil"
+  },
+  {
+   "name": "seg0",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    -3.5,
+    -0.025,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14
+   }
+  },
+  {
+   "name": "seg1",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -3.0,
+    -0.271,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.06666666666666667
+   }
+  },
+  {
+   "name": "seg2",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -2.5,
+    -0.499,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.13333333333333333
+   }
+  },
+  {
+   "name": "seg3",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -2.0,
+    -0.655,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.2
+   }
+  },
+  {
+   "name": "seg4",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -1.5,
+    -0.699,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.26666666666666666
+   }
+  },
+  {
+   "name": "seg5",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -1.0,
+    -0.621,
+    0.5
+   ],
+   "material": "copper",
+   "label": "Body segments",
+   "aliases": [
+    "segments",
+    "segment",
+    "rings",
+    "annuli",
+    "body rings"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.3333333333333333
+   }
+  },
+  {
+   "name": "seg6",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -0.5,
+    -0.44,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.4
+   }
+  },
+  {
+   "name": "seg7",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    0.0,
+    -0.2,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.4666666666666667
+   }
+  },
+  {
+   "name": "seg8",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    0.5,
+    0.04,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.5333333333333333
+   }
+  },
+  {
+   "name": "seg9",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    1.0,
+    0.221,
+    0.5
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.6
+   }
+  },
+  {
+   "name": "seg10",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    1.5,
+    0.299,
+    0.5
+   ],
+   "material": "plastic-red",
+   "label": "Clitellum",
+   "aliases": [
+    "saddle",
+    "band",
+    "reproductive band",
+    "swollen band"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.6666666666666666
+   }
+  },
+  {
+   "name": "seg11",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    0.5,
+    -0.044,
+    0.0
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.7333333333333333
+   },
+   "parent": "seg10"
+  },
+  {
+   "name": "seg12",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    2.5,
+    0.099,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.8
+   }
+  },
+  {
+   "name": "seg13",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    3.0,
+    -0.129,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.8666666666666667
+   }
+  },
+  {
+   "name": "seg14",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    3.5,
+    -0.375,
+    0.5
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.14,
+    "phase": 0.9333333333333333
+   }
+  },
+  {
+   "name": "mouth",
+   "shape": "sphere",
+   "size": [
+    0.17
+   ],
+   "at": [
+    3.85,
+    -0.405,
+    0.5
+   ],
+   "material": "plastic-black",
+   "label": "Mouth",
+   "aliases": [
+    "head end",
+    "front end",
+    "prostomium"
+   ]
+  },
+  {
+   "name": "anus",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    -3.88,
+    -0.025,
+    0.5
+   ],
+   "material": "plastic-black",
+   "label": "Anus",
+   "aliases": [
+    "tail end",
+    "rear end",
+    "vent"
+   ]
+  },
+  {
+   "name": "seta0",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.3
+   ],
+   "at": [
+    -0.2,
+    -0.55,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Setae",
+   "aliases": [
+    "seta",
+    "bristles",
+    "tiny bristles",
+    "chaetae"
+   ],
+   "parent": "seg3"
+  },
+  {
+   "name": "seta1",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.3
+   ],
+   "at": [
+    -0.06,
+    -0.55,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "seg3"
+  },
+  {
+   "name": "seta2",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.3
+   ],
+   "at": [
+    0.08,
+    -0.55,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "seg3"
+  },
+  {
+   "name": "seta3",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.3
+   ],
+   "at": [
+    0.22,
+    -0.55,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "seg3"
+  }
+ ]
+}

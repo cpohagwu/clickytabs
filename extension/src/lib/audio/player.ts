@@ -6,18 +6,24 @@
  * (or once it is complete); the next one starts exactly where the previous ends. Complete-file mimes (wav/mp3/ogg)
  * are decoded when the segment ends. Events say when a segment *becomes audible* (`inMs` from now), which is what
  * captions and pointer timing follow; `idle` means everything received so far has finished playing.
+ *
+ * A streaming segment (a speech-to-speech turn) has no text up front: its words and its pointer directives arrive
+ * while it plays, ahead of the audio they belong to. For those the player reports its lead (`play.lead`: audio
+ * scheduled but not yet heard, at most every 100 ms while audio arrives), and the page delays them by that much.
  */
-import { estimateSpeechMs, levelOf, pcm16ToFloat32, pcmDurationMs, startBufferMs } from './pcm';
+import { estimateSpeechMs, levelOf, MIN_START_BUFFER_MS, pcm16ToFloat32, pcmDurationMs, startBufferMs } from './pcm';
 
 export type PlaybackState = 'started' | 'ended' | 'interrupted' | 'idle';
 
 export type PlayerEvent =
   | { type: 'play.event'; turnId: string; seq: number; state: PlaybackState; inMs: number; durationMs?: number }
-  | { type: 'play.level'; turnId: string; level: number };
+  | { type: 'play.level'; turnId: string; level: number }
+  | { type: 'play.lead'; turnId: string; leadMs: number };
 
 interface Segment {
   seq: number;
   pcm: boolean;
+  streaming: boolean;
   sampleRate: number;
   estimatedMs: number;
   pending: AudioBuffer[];
@@ -34,6 +40,7 @@ interface Segment {
 const LEVEL_MS = 66;
 const RECHECK_MS = 60;
 const START_LEAD_S = 0.04;
+const LEAD_INTERVAL_MS = 100;
 
 export class Player {
   private ctx: AudioContext | null = null;
@@ -49,16 +56,18 @@ export class Player {
   private timers = new Set<ReturnType<typeof setTimeout>>();
   private recheck: ReturnType<typeof setTimeout> | null = null;
   private levelTimer: ReturnType<typeof setInterval> | null = null;
+  private leadAt = -Infinity;
+  private leadPending = false;
 
   constructor(
     private readonly emit: (event: PlayerEvent) => void,
     private readonly now: () => number = () => performance.now(),
   ) {}
 
-  segment(turnId: string, seq: number, mime: string, sampleRate: number | null, text: string): void {
+  segment(turnId: string, seq: number, mime: string, sampleRate: number | null, text: string, streaming = false): void {
     this.ensureTurn(turnId);
     this.segments.set(seq, {
-      seq, pcm: mime.startsWith('audio/pcm'), sampleRate: sampleRate ?? 24_000, estimatedMs: estimateSpeechMs(text),
+      seq, pcm: mime.startsWith('audio/pcm'), streaming, sampleRate: sampleRate ?? 24_000, estimatedMs: estimateSpeechMs(text),
       pending: [], pendingMs: 0, receivedMs: 0, firstChunkMs: 0, firstAt: null, raw: [], ended: false,
       started: false, durationMs: 0,
     });
@@ -127,6 +136,8 @@ export class Player {
     this.sources.clear();
     for (const timer of this.timers) clearTimeout(timer);
     this.timers.clear();
+    this.leadPending = false;
+    this.leadAt = -Infinity;
     if (this.recheck !== null) clearTimeout(this.recheck);
     this.recheck = null;
     this.stopLevel();
@@ -154,6 +165,8 @@ export class Player {
   /** Whether a segment can start now without running dry (see startBufferMs). */
   private ready(segment: Segment, leadMs: number): boolean {
     if (segment.ended) return segment.pending.length > 0 || segment.durationMs === 0;
+    // Streaming (speech-to-speech): its length is unknown and first audio is the point; a short cushion is enough.
+    if (segment.streaming && segment.pendingMs >= MIN_START_BUFFER_MS) return true;
     if (segment.firstAt === null) return false;
     const elapsed = this.now() - segment.firstAt;
     if (elapsed < 120) return false;                        // no arrival rate yet
@@ -197,6 +210,7 @@ export class Player {
         this.sources.add(source);
         source.onended = () => this.sources.delete(source);
       }
+      if (segment.streaming && segment.pending.length) this.reportLead(turnId);
       segment.pending = [];
       segment.pendingMs = 0;
       if (!segment.ended) return;
@@ -213,6 +227,24 @@ export class Player {
       });
       this.current += 1;
     }
+  }
+
+  /** Audio scheduled but not yet heard, throttled; a skipped report is sent when the interval is over. */
+  private reportLead(turnId: string): void {
+    const wait = this.leadAt + LEAD_INTERVAL_MS - this.now();
+    if (wait > 0) {
+      if (!this.leadPending) {
+        this.leadPending = true;
+        this.later(wait, () => {
+          this.leadPending = false;
+          if (this.turnId === turnId) this.reportLead(turnId);
+        });
+      }
+      return;
+    }
+    if (!this.ctx) return;
+    this.leadAt = this.now();
+    this.emit({ type: 'play.lead', turnId, leadMs: Math.round(Math.max(0, this.nextTime - this.ctx.currentTime) * 1000) });
   }
 
   private later(ms: number, fn: () => void): void {

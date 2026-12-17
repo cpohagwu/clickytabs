@@ -1,0 +1,562 @@
+{
+ "id": "great-pyramid",
+ "title": "Great Pyramid of Giza",
+ "aliases": [
+  "pyramid",
+  "pyramid of giza",
+  "giza pyramid",
+  "pyramid of khufu",
+  "egyptian pyramid"
+ ],
+ "parts": [
+  {
+   "name": "bedrock",
+   "shape": "box",
+   "size": [
+    8.4,
+    2.0,
+    3.9
+   ],
+   "at": [
+    0,
+    -2.3,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Bedrock",
+   "aliases": [
+    "rock",
+    "ground",
+    "limestone plateau",
+    "natural rock",
+    "plateau"
+   ]
+  },
+  {
+   "name": "course-0",
+   "shape": "box",
+   "size": [
+    6.943,
+    0.329,
+    3.471
+   ],
+   "at": [
+    0,
+    -1.136,
+    0.214
+   ],
+   "material": "steel",
+   "label": "Stone courses",
+   "aliases": [
+    "courses",
+    "stone blocks",
+    "blocks",
+    "masonry",
+    "limestone",
+    "limestone blocks",
+    "stones",
+    "outer casing",
+    "pyramid"
+   ]
+  },
+  {
+   "name": "course-1",
+   "shape": "box",
+   "size": [
+    6.429,
+    0.329,
+    3.214
+   ],
+   "at": [
+    0.0,
+    0.329,
+    0.129
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-2",
+   "shape": "box",
+   "size": [
+    5.914,
+    0.329,
+    2.957
+   ],
+   "at": [
+    0.0,
+    0.657,
+    0.257
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-3",
+   "shape": "box",
+   "size": [
+    5.4,
+    0.329,
+    2.7
+   ],
+   "at": [
+    0.0,
+    0.986,
+    0.386
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-4",
+   "shape": "box",
+   "size": [
+    4.886,
+    0.329,
+    2.443
+   ],
+   "at": [
+    0.0,
+    1.314,
+    0.514
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-5",
+   "shape": "box",
+   "size": [
+    4.371,
+    0.329,
+    2.186
+   ],
+   "at": [
+    0.0,
+    1.643,
+    0.643
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-6",
+   "shape": "box",
+   "size": [
+    3.857,
+    0.329,
+    1.929
+   ],
+   "at": [
+    0.0,
+    1.971,
+    0.771
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-7",
+   "shape": "box",
+   "size": [
+    3.343,
+    0.329,
+    1.671
+   ],
+   "at": [
+    0.0,
+    2.3,
+    0.9
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-8",
+   "shape": "box",
+   "size": [
+    2.829,
+    0.329,
+    1.414
+   ],
+   "at": [
+    0.0,
+    2.629,
+    1.029
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-9",
+   "shape": "box",
+   "size": [
+    2.314,
+    0.329,
+    1.157
+   ],
+   "at": [
+    0.0,
+    2.957,
+    1.157
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-10",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.329,
+    0.9
+   ],
+   "at": [
+    0.0,
+    3.286,
+    1.286
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-11",
+   "shape": "box",
+   "size": [
+    1.286,
+    0.329,
+    0.643
+   ],
+   "at": [
+    0.0,
+    3.614,
+    1.414
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-12",
+   "shape": "box",
+   "size": [
+    0.771,
+    0.329,
+    0.386
+   ],
+   "at": [
+    0.0,
+    3.943,
+    1.543
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "course-13",
+   "shape": "box",
+   "size": [
+    0.257,
+    0.329,
+    0.129
+   ],
+   "at": [
+    0.0,
+    4.271,
+    1.671
+   ],
+   "material": "steel",
+   "parent": "course-0"
+  },
+  {
+   "name": "entrance",
+   "shape": "box",
+   "size": [
+    0.28,
+    0.28,
+    0.13
+   ],
+   "at": [
+    -3.17,
+    -0.75,
+    1.95
+   ],
+   "material": "plastic-black",
+   "label": "Entrance",
+   "aliases": [
+    "original entrance",
+    "door",
+    "pyramid entrance",
+    "north entrance",
+    "doorway"
+   ]
+  },
+  {
+   "name": "descending",
+   "shape": "tube",
+   "size": [
+    0.085
+   ],
+   "points": [
+    [
+     -3.17,
+     -0.75,
+     1.95
+    ],
+    [
+     -1.5,
+     -1.57,
+     1.95
+    ],
+    [
+     0.2,
+     -2.39,
+     1.95
+    ],
+    [
+     0.65,
+     -2.4,
+     1.95
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Descending passage",
+   "aliases": [
+    "descending corridor",
+    "downward passage",
+    "descending corridor",
+    "entrance passage"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "ascending",
+   "shape": "tube",
+   "size": [
+    0.085
+   ],
+   "points": [
+    [
+     -1.9,
+     -1.37,
+     1.95
+    ],
+    [
+     -1.2,
+     -1.03,
+     1.95
+    ],
+    [
+     -0.47,
+     -0.68,
+     1.95
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Ascending passage",
+   "aliases": [
+    "ascending corridor",
+    "upward passage",
+    "rising passage"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "queens-passage",
+   "shape": "tube",
+   "size": [
+    0.085
+   ],
+   "points": [
+    [
+     -0.47,
+     -0.68,
+     1.95
+    ],
+    [
+     0.2,
+     -0.68,
+     1.95
+    ],
+    [
+     0.5,
+     -0.68,
+     1.95
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "ascending"
+  },
+  {
+   "name": "gallery",
+   "shape": "tube",
+   "size": [
+    0.13
+   ],
+   "points": [
+    [
+     -0.47,
+     -0.68,
+     1.95
+    ],
+    [
+     0.25,
+     -0.33,
+     1.95
+    ],
+    [
+     0.96,
+     0.02,
+     1.95
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Grand Gallery",
+   "aliases": [
+    "gallery",
+    "great gallery",
+    "corbelled gallery",
+    "grand corridor"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.3
+   }
+  },
+  {
+   "name": "antechamber",
+   "shape": "tube",
+   "size": [
+    0.085
+   ],
+   "points": [
+    [
+     0.96,
+     0.02,
+     1.95
+    ],
+    [
+     1.2,
+     0.02,
+     1.95
+    ],
+    [
+     1.4,
+     0.02,
+     1.95
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "gallery"
+  },
+  {
+   "name": "kings-chamber",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.6,
+    0.14
+   ],
+   "at": [
+    1.9,
+    0.2,
+    1.95
+   ],
+   "material": "plastic-red",
+   "label": "King's Chamber",
+   "aliases": [
+    "kings chamber",
+    "burial chamber",
+    "pharaoh's chamber",
+    "sarcophagus chamber",
+    "king chamber",
+    "granite chamber"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.5,
+    "amount": 0.05
+   }
+  },
+  {
+   "name": "queens-chamber",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.55,
+    0.14
+   ],
+   "at": [
+    0.9,
+    -0.4,
+    1.95
+   ],
+   "material": "plastic-blue",
+   "label": "Queen's Chamber",
+   "aliases": [
+    "queens chamber",
+    "queen chamber",
+    "queen's room"
+   ]
+  },
+  {
+   "name": "sub-chamber",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.5,
+    0.14
+   ],
+   "at": [
+    1.35,
+    -2.4,
+    1.95
+   ],
+   "material": "plastic-green",
+   "label": "Subterranean chamber",
+   "aliases": [
+    "subterranean room",
+    "underground chamber",
+    "bedrock chamber",
+    "unfinished chamber",
+    "lower chamber"
+   ]
+  },
+  {
+   "name": "air-shaft",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     2.3,
+     0.4,
+     1.95
+    ],
+    [
+     2.55,
+     1.0,
+     1.95
+    ],
+    [
+     2.0,
+     2.0,
+     1.95
+    ]
+   ],
+   "at": [
+    -1.9,
+    -0.2,
+    -1.95
+   ],
+   "material": "plastic-black",
+   "parent": "kings-chamber"
+  }
+ ]
+}

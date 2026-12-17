@@ -137,11 +137,10 @@ def test_task_requests_are_validated_not_trusted() -> None:
     validator = DirectiveValidator(PAGE, "image_px")
     task = validator.block(RawBlock(0, "task", {"start_url": "https://shop.example/cart", "session": "yes"},
                                     " Order  more milk "))
-    assert task == TaskRequest(goal="Order more milk", start_url="https://shop.example/cart", session=True,
-                               cross_site=True)
+    assert task == TaskRequest(goal="Order more milk", start_url="https://shop.example/cart", cross_site=True)
     assert validator.block(RawBlock(0, "task", {"start_url": "javascript:alert(1)"}, "Do it now")) is None
     same = validator.block(RawBlock(0, "task", {"start_url": "https://www.docs.example/x"}, "Open the guide"))
-    assert isinstance(same, TaskRequest) and not same.cross_site and not same.session
+    assert isinstance(same, TaskRequest) and not same.cross_site      # an old session attribute is ignored
 
 
 def test_directives_ride_with_the_sentence_that_names_their_target() -> None:
@@ -362,6 +361,41 @@ async def test_claude_refusals_keep_nothing_and_rejected_fallbacks_are_dropped()
     assert "fallbacks" not in bodies[2]                                   # remembered
 
 
+PREFIX = ChatRequest(system="SYSTEM", max_tokens=1024, messages=(
+    *REQUEST.messages[:2],
+    ChatMessage("user", (ImagePart(b"shot2"), TextPart("<page_context>...</page_context>"))),
+))
+
+
+async def test_claude_prefill_writes_the_cache_through_the_page_block() -> None:
+    """max_tokens=0, the real request's settings, and an explicit breakpoint on the last block it shares with the
+    real request (whose automatic breakpoint then reads it back one block later)."""
+    import httpx2
+
+    seen: list[Any] = []
+
+    def handler(request: Any) -> Any:
+        seen.append(request)
+        return httpx2.Response(200, json={
+            "id": "msg_1", "type": "message", "role": "assistant", "model": "claude-opus-5-5", "content": [],
+            "stop_reason": "max_tokens", "stop_sequence": None,
+            "usage": {"input_tokens": 4, "output_tokens": 0, "cache_creation_input_tokens": 900,
+                      "cache_read_input_tokens": 1800}})
+
+    chat = claude(handler)
+    await chat.prefill(PREFIX)
+    body = json.loads(seen[0].content)
+    assert body["max_tokens"] == 0 and not body.get("stream") and "cache_control" not in body
+    real = chat.build_params(PREFIX)
+    assert body["system"] == real["system"] and body["output_config"] == real["output_config"]
+    assert body["fallbacks"] == "default" and "server-side-fallback-2026-07-01" in seen[0].headers["anthropic-beta"]
+    *earlier, last = body["messages"]
+    assert earlier == real["messages"][:-1]
+    assert last["content"][-1] == {"type": "text", "text": "<page_context>...</page_context>",
+                                   "cache_control": {"type": "ephemeral"}}
+    assert "cache_control" not in last["content"][0]                     # the screenshot: no second breakpoint
+
+
 async def test_claude_errors_are_described_without_secrets() -> None:
     import httpx2
 
@@ -408,6 +442,31 @@ async def test_openai_compatible_chat_streams_sse_with_images() -> None:
     assert body["messages"][2] == {"role": "assistant", "content": "old"} and body["max_completion_tokens"] == 1024
     assert "".join(e.text for e in events if isinstance(e, TextDelta)) == "Hello there."
     assert events[-1].stop_reason == "end" and events[-1].usage.input_tokens == 50
+
+
+async def test_openai_compatible_prefill_is_opt_in() -> None:
+    """Off by default (a hosted API would bill the prompt again); on, one token from the real body, not streamed."""
+    from clicky.capabilities.llm.openai_compat import OpenAICompatChat
+
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json={"choices": [{"message": {"content": "T"}, "finish_reason": "length"}]})
+
+    settings = Settings(profile="cloud", openai_api_key="sk-test")
+    ctx = ProviderContext.create(settings, httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    for prefill, calls in ((False, 0), (True, 1)):
+        member = resolve_member(Capability.BRAIN, ProviderChoice(
+            provider="openai_compat", model="local", options={"base_url": "http://llm.test/v1", "prefill": prefill,
+                                                              "token_param": "max_tokens"}), "test")
+        chat = OpenAICompatChat(member.spec, model="local", options=member.options, context=ctx)
+        await chat.prefill(PREFIX)
+        assert len(seen) == calls
+    body = json.loads(seen[0].content)
+    real = chat.build_body(PREFIX)
+    assert seen[0].url.path == "/v1/chat/completions" and body["stream"] is False and body["max_tokens"] == 1
+    assert "stream_options" not in body and body["messages"] == real["messages"]
 
 
 def test_ollama_infers_coordinates_and_prompt_size() -> None:
@@ -502,3 +561,116 @@ def test_voice_turn_prewarms_the_brain_with_its_system_prompt(client: TestClient
         while ws.receive_json()["type"] != "turn.done":
             pass
     assert brain.prewarms == [system_prompt(brain.info())]
+
+
+# --------------------------------------------------------------------------------------------------- prefill
+
+
+def test_prefill_request_is_the_real_request_cut_before_the_question() -> None:
+    """For Ollama: every message of the prefill body equals the real body's except the last, whose content is a
+    strict prefix of the real one (Ollama reuses the longest common prompt prefix). Building changes nothing."""
+    from clicky.capabilities.base import Health
+    from clicky.capabilities.llm.ollama import OllamaChat
+    from clicky.capabilities.registry import ChainMember
+    from clicky.session.brain_turn import build_brain_request, prefill_request
+
+    resolved = resolve_member(Capability.BRAIN, ProviderChoice(provider="ollama", model="m"), "test")
+    chat = OllamaChat(resolved.spec, model="m", options=resolved.options,
+                      context=ProviderContext.create(Settings(profile="local"), httpx.AsyncClient()))
+    chat._info = ModelInfo(name="m", vision=True, coord_space="image_px")
+    member = ChainMember(resolved, chat, Health(True))
+    conversation = Conversation("conversation-1")
+    conversation.record(exchange(1, provider=member.label), chat.info(), None)
+    before = list(conversation.exchanges)
+
+    prefill = chat.build_body(prefill_request(conversation, member, PAGE))
+    real = chat.build_body(build_brain_request(conversation, member, "where is the button?", PAGE).request)
+    assert len(prefill["messages"]) == len(real["messages"]) == 4            # system, earlier turn, reply, newest
+    assert prefill["messages"][:-1] == real["messages"][:-1]
+    last, real_last = prefill["messages"][-1], real["messages"][-1]
+    assert real_last["content"].startswith(last["content"]) and real_last["content"] != last["content"]
+    assert last["images"] == real_last["images"]
+    assert {k: v for k, v in prefill.items() if k != "messages"} == {k: v for k, v in real.items() if k != "messages"}
+    assert conversation.exchanges == before
+
+
+def voice_turn_with_page(client: TestClient, transcript: str = "where is the button?") -> list[dict[str, Any]]:
+    from clicky.capabilities.options import FakeSTTOptions
+
+    stt = client.app.state.capabilities.get(Capability.STT).active.provider       # type: ignore[attr-defined]
+    stt.options = FakeSTTOptions(transcript=transcript)
+    with client.websocket_connect("/v1/ws", headers={"origin": ORIGIN}) as ws:
+        ws.send_json(hello())
+        ws.receive_json()
+        ws.send_json({"type": "turn.start", "turn_id": "v1", "mode": "voice", "page": PAGE.model_dump()})
+        ws.send_json({"type": "audio.chunk", "turn_id": "v1", "seq": 0, "data_b64": base64.b64encode(b"x").decode()})
+        ws.send_json({"type": "audio.end", "turn_id": "v1"})
+        events = []
+        while (event := ws.receive_json())["type"] != "turn.done":
+            events.append(event)
+    return [*events, event]
+
+
+def fake_brain(client: TestClient, **options: Any) -> Any:
+    from clicky.capabilities.options import FakeChatOptions
+
+    brain = client.app.state.capabilities.get(Capability.BRAIN).active.provider   # type: ignore[attr-defined]
+    brain.options = FakeChatOptions(**options)
+    return brain
+
+
+def test_voice_turn_prefills_the_brain_while_the_user_speaks(client: TestClient) -> None:
+    brain = fake_brain(client, prefill_delay_s=0.3)
+    events = voice_turn_with_page(client)
+    assert events[-1]["reason"] == "end"
+    assert len(brain.prefills) == 1 and brain.prewarms == []         # the prefill covers the system prompt too
+    prefix, real = brain.prefills[0], brain.requests[-1]
+    assert prefix.system == real.system and prefix.messages[:-1] == real.messages[:-1]
+    assert real.messages[-1].parts == (*prefix.messages[-1].parts, TextPart("\n\nUser: where is the button?"))
+    metrics = events[-1]["metrics"]
+    # About the prefill's 0.3 s (asyncio timers may fire a clock tick early on Windows); the request waited for it.
+    assert metrics["prefill_ms"] >= 250 and metrics["prefill_wait_ms"] > 0
+
+
+def test_a_failed_prefill_costs_only_the_speed_up(client: TestClient) -> None:
+    brain = fake_brain(client, prefill_fails=True)
+    events = voice_turn_with_page(client)
+    assert events[-1]["reason"] == "end" and not any(e["type"] == "error" for e in events)
+    assert len(brain.prefills) == 1 and "prefill_ms" not in events[-1]["metrics"]
+
+
+def test_a_slow_prefill_is_cancelled_after_the_wait_limit(client: TestClient,
+                                                          monkeypatch: pytest.MonkeyPatch) -> None:
+    from clicky.session import voice_turn
+
+    monkeypatch.setattr(voice_turn, "PREFILL_WAIT_S", 0.2)
+    brain = fake_brain(client, prefill_delay_s=30)
+    events = voice_turn_with_page(client)
+    assert events[-1]["reason"] == "end" and 150 <= events[-1]["metrics"]["prefill_wait_ms"] < 2_000
+    assert brain.prefills_cancelled == 1
+
+
+def test_a_turn_without_speech_cancels_its_prefill(client: TestClient) -> None:
+    import time
+
+    brain = fake_brain(client, prefill_delay_s=30)
+    events = voice_turn_with_page(client, transcript="")
+    assert events[-1]["reason"] == "error" and brain.requests == []
+    deadline = time.monotonic() + 2
+    while brain.prefills_cancelled == 0 and time.monotonic() < deadline:
+        time.sleep(0.02)
+    assert brain.prefills_cancelled == 1
+
+
+def test_no_prefill_without_a_page_or_while_summarizing() -> None:
+    from clicky.protocol.events import TurnStart
+    from clicky.session.turn import TurnContext
+    from clicky.session.voice_turn import start_prefill
+
+    ctx = TurnContext(turn_id="t", emit=lambda _event: None)
+    no_caps: Any = None                          # never consulted: both cases return before reading the brain chain
+    conversation = Conversation("conversation-1")
+    assert start_prefill(TurnStart(turn_id="t", mode="voice"), ctx, no_caps, conversation) is None
+    conversation._summarizing = object()         # type: ignore[assignment]
+    with_page = TurnStart(turn_id="t", mode="voice", page=PAGE)
+    assert conversation.summarizing and start_prefill(with_page, ctx, no_caps, conversation) is None

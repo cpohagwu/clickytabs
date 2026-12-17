@@ -1,0 +1,626 @@
+{
+ "id": "rotary-telephone",
+ "title": "Rotary telephone",
+ "aliases": [
+  "telephone",
+  "old telephone",
+  "dial telephone",
+  "retro phone",
+  "landline"
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "shape": "box",
+   "size": [
+    5.6,
+    1.2,
+    4.2
+   ],
+   "at": [
+    0,
+    -2.6,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Body",
+   "aliases": [
+    "base",
+    "case",
+    "housing",
+    "phone body",
+    "casing",
+    "bell box"
+   ]
+  },
+  {
+   "name": "body-top",
+   "shape": "box",
+   "size": [
+    4.6,
+    1.0,
+    3.4
+   ],
+   "at": [
+    0.0,
+    1.05,
+    0.1
+   ],
+   "material": "plastic-black",
+   "parent": "body"
+  },
+  {
+   "name": "dial-base",
+   "shape": "disc",
+   "size": [
+    1.55
+   ],
+   "at": [
+    0.0,
+    1.6,
+    0.45
+   ],
+   "material": "plastic-black",
+   "parent": "body"
+  },
+  {
+   "name": "dial",
+   "shape": "ring",
+   "size": [
+    0.5,
+    1.45
+   ],
+   "at": [
+    0,
+    -0.95,
+    0.45
+   ],
+   "material": "plastic-white",
+   "label": "Rotary dial",
+   "aliases": [
+    "dial",
+    "finger wheel",
+    "wheel",
+    "number dial",
+    "finger plate",
+    "rotary",
+    "numbers"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 1.0
+   }
+  },
+  {
+   "name": "hole-0",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.04
+   ],
+   "at": [
+    0.766,
+    0.03,
+    -0.643
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "hole-1",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.04
+   ],
+   "at": [
+    0.375,
+    0.03,
+    -0.927
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "hole-2",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.04
+   ],
+   "at": [
+    -0.105,
+    0.03,
+    -0.995
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "hole-3",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.04
+   ],
+   "at": [
+    -0.559,
+    0.03,
+    -0.829
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "hole-4",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.04
+   ],
+   "at": [
+    -0.883,
+    0.03,
+    -0.469
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "hole-5",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.04
+   ],
+   "at": [
+    -1.0,
+    0.03,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "hole-6",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.04
+   ],
+   "at": [
+    -0.883,
+    0.03,
+    0.469
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "hole-7",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.04
+   ],
+   "at": [
+    -0.559,
+    0.03,
+    0.829
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "hole-8",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.04
+   ],
+   "at": [
+    -0.105,
+    0.03,
+    0.995
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "hole-9",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.04
+   ],
+   "at": [
+    0.375,
+    0.03,
+    0.927
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "dial-center",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.05,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "dial"
+  },
+  {
+   "name": "finger-stop",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.1,
+    0.5
+   ],
+   "at": [
+    1.0,
+    -0.88,
+    1.75
+   ],
+   "rotate": [
+    0,
+    20,
+    0
+   ],
+   "material": "steel",
+   "label": "Finger stop",
+   "aliases": [
+    "stop",
+    "finger stopper",
+    "stopper",
+    "stop pin"
+   ]
+  },
+  {
+   "name": "cradle",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.9,
+    1.5
+   ],
+   "at": [
+    -2.3,
+    -0.8,
+    -0.8
+   ],
+   "material": "plastic-black",
+   "label": "Cradle",
+   "aliases": [
+    "handset rest",
+    "rest",
+    "fork",
+    "holder",
+    "cradle forks",
+    "yoke"
+   ]
+  },
+  {
+   "name": "hook-l",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.6
+   ],
+   "at": [
+    -2.3,
+    -0.2,
+    -0.8
+   ],
+   "material": "steel",
+   "label": "Hook switch",
+   "aliases": [
+    "hook",
+    "switch hook",
+    "plungers",
+    "plunger",
+    "cradle switch",
+    "button",
+    "hang up switch"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "cradle-r",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.9,
+    1.5
+   ],
+   "at": [
+    4.6,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "cradle"
+  },
+  {
+   "name": "hook-r",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.6
+   ],
+   "at": [
+    4.6,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.12
+   },
+   "parent": "hook-l"
+  },
+  {
+   "name": "handset",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    3.6
+   ],
+   "at": [
+    0,
+    0.75,
+    -0.8
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-black",
+   "label": "Handset",
+   "aliases": [
+    "receiver",
+    "phone handset",
+    "handpiece",
+    "phone",
+    "headset"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "earpiece",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    0.5
+   ],
+   "at": [
+    -0.2,
+    2.4,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "label": "Earpiece",
+   "aliases": [
+    "speaker",
+    "ear piece",
+    "receiver cup",
+    "ear"
+   ],
+   "parent": "handset"
+  },
+  {
+   "name": "mouthpiece",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    0.5
+   ],
+   "at": [
+    -0.2,
+    -2.4,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "label": "Mouthpiece",
+   "aliases": [
+    "microphone",
+    "transmitter",
+    "mouth piece",
+    "mic",
+    "mouth"
+   ],
+   "parent": "handset"
+  },
+  {
+   "name": "ear-grille",
+   "shape": "disc",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -0.45,
+    2.4,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "steel",
+   "parent": "handset"
+  },
+  {
+   "name": "mouth-grille",
+   "shape": "disc",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -0.45,
+    -2.4,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "steel",
+   "parent": "handset"
+  },
+  {
+   "name": "cord",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -3.0,
+     0.4,
+     -0.8
+    ],
+    [
+     -2.794,
+     0.2,
+     -0.757
+    ],
+    [
+     -3.249,
+     0.0,
+     -0.714
+    ],
+    [
+     -2.823,
+     -0.2,
+     -0.671
+    ],
+    [
+     -3.277,
+     -0.4,
+     -0.629
+    ],
+    [
+     -2.851,
+     -0.6,
+     -0.586
+    ],
+    [
+     -3.306,
+     -0.8,
+     -0.543
+    ],
+    [
+     -2.88,
+     -1.0,
+     -0.5
+    ],
+    [
+     -3.334,
+     -1.2,
+     -0.457
+    ],
+    [
+     -2.909,
+     -1.4,
+     -0.414
+    ],
+    [
+     -3.363,
+     -1.6,
+     -0.371
+    ],
+    [
+     -2.937,
+     -1.8,
+     -0.329
+    ],
+    [
+     -3.391,
+     -2.0,
+     -0.286
+    ],
+    [
+     -2.966,
+     -2.2,
+     -0.243
+    ],
+    [
+     -3.2,
+     -2.4,
+     -0.2
+    ]
+   ],
+   "material": "rubber",
+   "label": "Cord",
+   "aliases": [
+    "handset cord",
+    "coiled cord",
+    "wire",
+    "cable",
+    "curly cord",
+    "line cord"
+   ]
+  },
+  {
+   "name": "line-cord",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     2.0,
+     -3.2,
+     -2.0
+    ],
+    [
+     3.0,
+     -3.45,
+     -2.4
+    ],
+    [
+     3.8,
+     -3.45,
+     -1.0
+    ]
+   ],
+   "material": "rubber",
+   "parent": "cord"
+  }
+ ]
+}

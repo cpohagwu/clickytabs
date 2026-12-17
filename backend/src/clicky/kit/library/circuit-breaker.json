@@ -1,0 +1,649 @@
+{
+ "id": "circuit-breaker",
+ "title": "Circuit breaker",
+ "aliases": [
+  "breaker",
+  "mcb",
+  "miniature circuit breaker",
+  "trip switch",
+  "fuse breaker"
+ ],
+ "parts": [
+  {
+   "name": "housing",
+   "shape": "box",
+   "size": [
+    3.2,
+    5.8,
+    0.15
+   ],
+   "at": [
+    0,
+    -0.2,
+    -0.9
+   ],
+   "material": "plastic-white",
+   "label": "Housing",
+   "aliases": [
+    "case",
+    "casing",
+    "body",
+    "plastic housing"
+   ]
+  },
+  {
+   "name": "wall-left",
+   "shape": "box",
+   "size": [
+    0.15,
+    5.8,
+    1.8
+   ],
+   "at": [
+    -1.52,
+    0.0,
+    0.9
+   ],
+   "material": "plastic-white",
+   "parent": "housing"
+  },
+  {
+   "name": "wall-right",
+   "shape": "box",
+   "size": [
+    0.15,
+    5.8,
+    1.8
+   ],
+   "at": [
+    1.52,
+    0.0,
+    0.9
+   ],
+   "material": "plastic-white",
+   "parent": "housing"
+  },
+  {
+   "name": "top-wall",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.15,
+    1.8
+   ],
+   "at": [
+    0.0,
+    2.82,
+    0.9
+   ],
+   "material": "plastic-white",
+   "parent": "housing"
+  },
+  {
+   "name": "bottom-wall",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.15,
+    1.8
+   ],
+   "at": [
+    0.0,
+    -2.82,
+    0.9
+   ],
+   "material": "plastic-white",
+   "parent": "housing"
+  },
+  {
+   "name": "front",
+   "shape": "box",
+   "size": [
+    3.2,
+    5.8,
+    0.08
+   ],
+   "at": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "material": "glass",
+   "parent": "housing"
+  },
+  {
+   "name": "din-clip",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.25,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -3.0,
+    0.2
+   ],
+   "material": "dark-steel",
+   "parent": "housing"
+  },
+  {
+   "name": "lever",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.3,
+    0.5
+   ],
+   "at": [
+    0,
+    3.1,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Switch lever",
+   "aliases": [
+    "lever",
+    "toggle",
+    "switch",
+    "handle",
+    "on off switch",
+    "toggle switch"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.4,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "lever-pivot",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.6
+   ],
+   "at": [
+    0.0,
+    2.3,
+    0.9
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "housing"
+  },
+  {
+   "name": "top-terminal",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.7,
+    0.9
+   ],
+   "at": [
+    0.8,
+    2.15,
+    0.9
+   ],
+   "material": "brass",
+   "label": "Terminals",
+   "aliases": [
+    "terminal",
+    "screw terminal",
+    "line terminal",
+    "wire connection",
+    "connections",
+    "screws"
+   ],
+   "parent": "housing"
+  },
+  {
+   "name": "bottom-terminal",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.7,
+    0.9
+   ],
+   "at": [
+    0.0,
+    -4.4,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "top-terminal"
+  },
+  {
+   "name": "terminal-screw",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.2
+   ],
+   "at": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "top-terminal"
+  },
+  {
+   "name": "terminal-screw-2",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.2
+   ],
+   "at": [
+    0.0,
+    -4.85,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "top-terminal"
+  },
+  {
+   "name": "moving-contact",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.12,
+    0.3
+   ],
+   "at": [
+    0.2,
+    1.5,
+    0.9
+   ],
+   "material": "copper",
+   "label": "Contacts",
+   "aliases": [
+    "contact",
+    "moving contact",
+    "switch contacts",
+    "contact arm",
+    "fixed contact"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.4,
+    "amount": 0.1
+   },
+   "parent": "housing"
+  },
+  {
+   "name": "fixed-contact",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.3,
+    0.4
+   ],
+   "at": [
+    0.95,
+    1.25,
+    0.9
+   ],
+   "material": "copper",
+   "parent": "housing"
+  },
+  {
+   "name": "arc-chute",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.05,
+    0.6
+   ],
+   "at": [
+    0.85,
+    0.55,
+    0.9
+   ],
+   "material": "dark-steel",
+   "label": "Arc chute",
+   "aliases": [
+    "arc plates",
+    "arc splitter",
+    "arc extinguisher",
+    "splitter plates",
+    "arc"
+   ],
+   "parent": "housing"
+  },
+  {
+   "name": "arc-plate-1",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.05,
+    0.6
+   ],
+   "at": [
+    0.0,
+    -0.12,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "arc-chute"
+  },
+  {
+   "name": "arc-plate-2",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.05,
+    0.6
+   ],
+   "at": [
+    0.0,
+    -0.24,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "arc-chute"
+  },
+  {
+   "name": "arc-plate-3",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.05,
+    0.6
+   ],
+   "at": [
+    0.0,
+    -0.36,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "arc-chute"
+  },
+  {
+   "name": "arc-plate-4",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.05,
+    0.6
+   ],
+   "at": [
+    0.0,
+    -0.48,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "arc-chute"
+  },
+  {
+   "name": "electromagnet",
+   "shape": "helix",
+   "size": [
+    0.35,
+    1.1,
+    8
+   ],
+   "at": [
+    -0.8,
+    -0.15,
+    0.9
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "copper",
+   "label": "Electromagnet",
+   "aliases": [
+    "magnetic coil",
+    "solenoid",
+    "coil",
+    "magnet",
+    "magnetic trip"
+   ],
+   "parent": "housing"
+  },
+  {
+   "name": "plunger",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    1.3
+   ],
+   "at": [
+    -0.55,
+    -0.15,
+    0.9
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Plunger",
+   "aliases": [
+    "armature",
+    "iron plunger",
+    "slug"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.25
+   },
+   "parent": "housing"
+  },
+  {
+   "name": "bimetal-copper",
+   "shape": "box",
+   "size": [
+    0.1,
+    1.8,
+    0.35
+   ],
+   "at": [
+    0.55,
+    -1.1,
+    0.9
+   ],
+   "material": "copper",
+   "label": "Bimetallic strip",
+   "aliases": [
+    "bimetal",
+    "bimetallic",
+    "thermal strip",
+    "thermal trip",
+    "bimetal strip"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.4,
+    "amount": 0.07
+   },
+   "parent": "housing"
+  },
+  {
+   "name": "bimetal-steel",
+   "shape": "box",
+   "size": [
+    0.1,
+    1.8,
+    0.35
+   ],
+   "at": [
+    0.12,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "bimetal-copper"
+  },
+  {
+   "name": "trip-spring",
+   "shape": "helix",
+   "size": [
+    0.12,
+    0.8,
+    7
+   ],
+   "at": [
+    -0.8,
+    1.65,
+    0.9
+   ],
+   "material": "steel",
+   "label": "Trip spring",
+   "aliases": [
+    "spring",
+    "return spring"
+   ],
+   "parent": "housing"
+  },
+  {
+   "name": "current",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.8,
+     1.7,
+     0.2
+    ],
+    [
+     0.9,
+     1.2,
+     0.2
+    ]
+   ],
+   "at": [
+    0.0,
+    0.2,
+    0.9
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "housing"
+  },
+  {
+   "name": "current-2",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.4,
+     1.3,
+     0.2
+    ],
+    [
+     -1.1,
+     1.0,
+     0.2
+    ],
+    [
+     -1.1,
+     0.2,
+     0.2
+    ],
+    [
+     -1.1,
+     -0.35,
+     0.2
+    ]
+   ],
+   "at": [
+    0.0,
+    0.2,
+    0.9
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "housing"
+  },
+  {
+   "name": "current-3",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.5,
+     -0.35,
+     0.2
+    ],
+    [
+     -0.1,
+     -0.9,
+     0.2
+    ],
+    [
+     0.55,
+     -0.6,
+     0.2
+    ]
+   ],
+   "at": [
+    0.0,
+    0.2,
+    0.9
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "housing"
+  },
+  {
+   "name": "current-4",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.6,
+     -2.1,
+     0.2
+    ],
+    [
+     0.8,
+     -2.3,
+     0.2
+    ]
+   ],
+   "at": [
+    0.0,
+    0.2,
+    0.9
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "housing"
+  }
+ ]
+}

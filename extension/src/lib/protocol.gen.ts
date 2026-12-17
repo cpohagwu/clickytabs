@@ -12,9 +12,10 @@ export type ClientEvent =
   | PlaybackEvent
   | SceneResult
   | ConsentResponse
-  | SessionBundle
   | TaskConfirmResponse
   | TaskCancel
+  | AgentResult
+  | TaskSiteResponse
   | ConversationReset
   | ConfigGet
   | ConfigSet;
@@ -30,29 +31,26 @@ export type ServerEvent =
   | TranscriptFinal
   | SpeechSegment
   | SpeechAudio
+  | SpeechText
   | SpeechSegmentEnd
   | VisualDirectiveEvent
   | SceneBuilding
   | SceneRender
   | SceneFailed
+  | ModelBuilding
+  | ModelPart
+  | ModelDone
+  | ModelFailed
   | ConsentRequest
   | TaskStarted
   | TaskStep
   | TaskConfirmRequest
   | TaskDone
+  | AgentCommand
+  | TaskSiteRequest
   | SetupProgress
   | ConversationStarted
   | ConfigState;
-export type WorkerCommand =
-  WorkerPing | WorkerTaskStart | WorkerTaskCancel | WorkerConfirmResponse | WorkerShutdown;
-export type WorkerEvent =
-  | WorkerReady
-  | WorkerPong
-  | WorkerTaskStep
-  | WorkerConfirmRequest
-  | WorkerTaskDone
-  | WorkerTaskError
-  | WorkerLog;
 
 /**
  * Bundle model: one property per message family so every model lands in $defs.
@@ -60,8 +58,6 @@ export type WorkerEvent =
 export interface ClickyTabsProtocol {
   client: ClientEvent;
   server: ServerEvent;
-  worker_command: WorkerCommand;
-  worker_event: WorkerEvent;
 }
 export interface Hello {
   client_version: string;
@@ -76,21 +72,26 @@ export interface Ping {
   type: 'ping';
 }
 export interface TurnStart {
-  mode: 'text' | 'voice';
+  lines?: string[] | null;
+  mode: 'text' | 'voice' | 'speak';
   page?: PageContext | null;
   tab_id?: number | null;
   text?: string | null;
   turn_id: string;
   type: 'turn.start';
+  voice_engine?: ('pipeline' | 'realtime') | null;
 }
 export interface PageContext {
   /**
    * @maxItems 400
    */
   elements?: ElementMark[];
+  model?: OpenModel | null;
+  notes?: OpenNote[];
   scene?: OpenScene | null;
   screenshot?: Screenshot | null;
   selection?: string | null;
+  tabs?: TabRef[];
   text_excerpt?: string | null;
   title?: string;
   url: string;
@@ -121,6 +122,22 @@ export interface ElementMark {
   tag?: string;
 }
 /**
+ * The model floating in front of the page (a catalog prefab, or a build when `prefab` is None).
+ */
+export interface OpenModel {
+  model_id: string;
+  prefab?: string | null;
+  title?: string;
+}
+/**
+ * A sticky note the companion wrote in this tab, so a follow-up can add to it.
+ */
+export interface OpenNote {
+  note_id: string;
+  text?: string;
+  title?: string;
+}
+/**
  * The scene the companion is showing in front of the page, so a follow-up can change it.
  */
 export interface OpenScene {
@@ -132,6 +149,15 @@ export interface Screenshot {
   height: number;
   mime?: 'image/jpeg' | 'image/png' | 'image/webp';
   width: number;
+}
+/**
+ * One of the tabs in ClickyTabs' tab group (or a task's tabs), so the brain can talk about open tabs.
+ */
+export interface TabRef {
+  active?: boolean;
+  tab_id: number;
+  title?: string;
+  url: string;
 }
 export interface Viewport {
   dpr?: number;
@@ -179,46 +205,12 @@ export interface SceneResult {
  */
 export interface ConsentResponse {
   decision: 'allow_once' | 'always' | 'deny';
+  reason?: 'no_site' | null;
   sites?: string[];
+  tab_id?: number | null;
   tab_url?: string | null;
   task_id: string;
   type: 'consent.response';
-}
-/**
- * The user's login for the task's site, collected by the extension after consent: cookies of the tab's
- * registrable domain only, plus the tab origin's localStorage.
- */
-export interface SessionBundle {
-  /**
-   * @maxItems 500
-   */
-  cookies?: CookieRecord[];
-  locale?: string | null;
-  origins?: OriginStorage[];
-  site: string;
-  task_id: string;
-  timezone?: string | null;
-  type: 'session.bundle';
-  user_agent?: string | null;
-  viewport?: [number, number] | null;
-}
-export interface CookieRecord {
-  domain: string;
-  expires?: number | null;
-  host_only?: boolean;
-  http_only?: boolean;
-  name: string;
-  partition_key?: string | null;
-  path?: string;
-  same_site?: ('Strict' | 'Lax' | 'None') | null;
-  secure?: boolean;
-  value: string;
-}
-export interface OriginStorage {
-  local_storage?: {
-    [k: string]: string | undefined;
-  };
-  origin: string;
 }
 export interface TaskConfirmResponse {
   approved: boolean;
@@ -230,6 +222,65 @@ export interface TaskConfirmResponse {
 export interface TaskCancel {
   task_id: string;
   type: 'task.cancel';
+}
+/**
+ * What one agent.command did, and the page afterwards (protocol/agent.py). `host` names the site a
+ * site_not_allowed / left_approved_sites error is about (the host only, never the URL).
+ */
+export interface AgentResult {
+  command_id: string;
+  detail?: string | null;
+  error?:
+    | (
+        | 'stale_ref'
+        | 'target_changed'
+        | 'not_found'
+        | 'covered'
+        | 'site_not_allowed'
+        | 'left_approved_sites'
+        | 'not_task_tab'
+        | 'refused'
+        | 'dialog_open'
+        | 'detached'
+        | 'timeout'
+        | 'failed'
+      )
+    | null;
+  host?: string | null;
+  observation?: Observation | null;
+  ok: boolean;
+  task_id: string;
+  type: 'agent.result';
+}
+export interface Observation {
+  dialog?: DialogInfo | null;
+  focus?: FocusInfo;
+  obs_id: string;
+  page: PageContext;
+  tab_id: number;
+  tabs?: TabRef[];
+  thumb_b64?: string | null;
+}
+export interface DialogInfo {
+  message?: string;
+  type: 'alert' | 'confirm' | 'prompt' | 'beforeunload';
+}
+/**
+ * What a key press would act on: the focused element and, inside a form, the labels of its submit buttons.
+ */
+export interface FocusInfo {
+  form_submit_labels?: string[];
+  kind?: 'none' | 'field' | 'search' | 'message' | 'password';
+  ref?: string | null;
+}
+/**
+ * The user's answer to task.site.request (one more site for a running task).
+ */
+export interface TaskSiteResponse {
+  allowed: boolean;
+  site: string;
+  task_id: string;
+  type: 'task.site.response';
 }
 /**
  * Forget the conversation so far; the server answers with conversation.started.
@@ -249,7 +300,8 @@ export interface ConfigGet {
  * `reset` drops the options page's choice for `capability` (back to clicky.toml or the preset).
  */
 export interface ConfigSet {
-  capability?: ('brain' | 'codegen' | 'agent_llm' | 'stt' | 'tts' | 'summarizer' | 'embeddings') | null;
+  capability?:
+    ('brain' | 'codegen' | 'agent_llm' | 'stt' | 'tts' | 'summarizer' | 'embeddings' | 'realtime') | null;
   choice?: ProviderChoiceWire | null;
   profile?: ('local' | 'cloud' | 'hybrid') | null;
   request_id: string;
@@ -351,6 +403,7 @@ export interface SpeechSegment {
   mime: string;
   sample_rate?: number | null;
   seq: number;
+  streaming?: boolean;
   text: string;
   turn_id: string;
   type: 'speech.segment';
@@ -358,7 +411,18 @@ export interface SpeechSegment {
 export interface TimedDirective {
   at_char: number;
   directive:
-    PointDirective | MarkDirective | ArrowDirective | PathDirective | ScrollDirective | ClearDirective;
+    | PointDirective
+    | MarkDirective
+    | ArrowDirective
+    | PathDirective
+    | ScrollDirective
+    | ClearDirective
+    | NoteDirective
+    | WriteDirective
+    | EraseDirective
+    | ModelDirective
+    | PartDirective
+    | StepDirective;
 }
 export interface PointDirective {
   kind: 'point';
@@ -391,12 +455,137 @@ export interface ScrollDirective {
 export interface ClearDirective {
   kind: 'clear';
 }
+/**
+ * Start a sticky note; it becomes the current note. `near` places it beside a page element.
+ */
+export interface NoteDirective {
+  kind: 'note';
+  near?: string | null;
+  note_id: string;
+  title?: string | null;
+}
+/**
+ * One line on a note: text, a title, a formula (a small TeX subset), a table row or a flow of boxes.
+ */
+export interface WriteDirective {
+  cells?: string[] | null;
+  kind: 'write';
+  note_id: string;
+  style?: 'text' | 'title' | 'math' | 'row' | 'flow';
+  text?: string;
+}
+/**
+ * Remove every note and model the companion made in this tab.
+ */
+export interface EraseDirective {
+  kind: 'erase';
+}
+/**
+ * Show a model from the catalog (`prefab`), floating in front of the page. A ready-made library model comes with
+ * its `parts` (kit parts, as in a build), drawn all at once; a prefab has none (the extension draws it).
+ */
+export interface ModelDirective {
+  kind: 'model';
+  model_id: string;
+  parts?: PartSpec[] | null;
+  prefab: string;
+  title?: string | null;
+}
+/**
+ * One part. `size` depends on the shape: box [w, h, d]; sphere [r]; cylinder, cone, capsule [r, h]; torus
+ * [radius, tube]; ring [inner, outer]; disc [r]; gear [radius, thickness, teeth]; blades [radius, count];
+ * helix [radius, height, turns]; arrow [length]; tube [thickness] along `points`; lathe [thickness] around the
+ * profile `points` (x = radius, y = height).
+ */
+export interface PartSpec {
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  at?: [number, number, number];
+  label?: string | null;
+  material?:
+    | 'steel'
+    | 'dark-steel'
+    | 'copper'
+    | 'brass'
+    | 'glass'
+    | 'rubber'
+    | 'plastic-red'
+    | 'plastic-blue'
+    | 'plastic-green'
+    | 'plastic-yellow'
+    | 'plastic-white'
+    | 'plastic-black'
+    | 'glow-blue'
+    | 'glow-orange'
+    | 'water'
+    | 'leaf';
+  motion?: PartMotion | null;
+  name: string;
+  parent?: string | null;
+  points?: [number, number, number][] | null;
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  rotate?: [number, number, number];
+  shape:
+    | 'box'
+    | 'sphere'
+    | 'cylinder'
+    | 'cone'
+    | 'torus'
+    | 'ring'
+    | 'disc'
+    | 'capsule'
+    | 'tube'
+    | 'lathe'
+    | 'gear'
+    | 'blades'
+    | 'helix'
+    | 'arrow';
+  size?: number[];
+}
+export interface PartMotion {
+  amount?: number;
+  axis?: 'x' | 'y' | 'z';
+  phase?: number;
+  speed?: number;
+  type: 'spin' | 'oscillate' | 'orbit' | 'pulse' | 'flow' | 'swing';
+}
+/**
+ * Light up and label one part of the current model.
+ */
+export interface PartDirective {
+  kind: 'part';
+  label: string;
+  model_id: string;
+  name: string;
+}
+/**
+ * Switch the current model to one of its named stages (the strokes of an engine).
+ */
+export interface StepDirective {
+  kind: 'step';
+  model_id: string;
+  name: string;
+}
 export interface SpeechAudio {
   data_b64: string;
   index: number;
   seq: number;
   turn_id: string;
   type: 'speech.audio';
+}
+/**
+ * The next words of a streaming segment, as the speech-to-speech model writes them (captions append them).
+ */
+export interface SpeechText {
+  delta: string;
+  seq: number;
+  turn_id: string;
+  type: 'speech.text';
 }
 export interface SpeechSegmentEnd {
   char_times_ms?: number[] | null;
@@ -407,7 +596,18 @@ export interface SpeechSegmentEnd {
 }
 export interface VisualDirectiveEvent {
   directive:
-    PointDirective | MarkDirective | ArrowDirective | PathDirective | ScrollDirective | ClearDirective;
+    | PointDirective
+    | MarkDirective
+    | ArrowDirective
+    | PathDirective
+    | ScrollDirective
+    | ClearDirective
+    | NoteDirective
+    | WriteDirective
+    | EraseDirective
+    | ModelDirective
+    | PartDirective
+    | StepDirective;
   turn_id: string;
   type: 'visual.directive';
 }
@@ -444,19 +644,49 @@ export interface SceneFailed {
   type: 'scene.failed';
 }
 /**
- * The brain proposed a browser task: ask the user. The extension works out the sites itself (cookie scope =
- * the registrable domain of the turn's real tab; a start URL on another site makes the task cross-site).
+ * The brain asked for a model the catalog lacks: the codegen model is describing it as kit parts.
+ */
+export interface ModelBuilding {
+  model_id: string;
+  title?: string;
+  turn_id: string;
+  type: 'model.building';
+}
+/**
+ * One validated part of a model being built; parts arrive one by one as the codegen model writes them.
+ */
+export interface ModelPart {
+  model_id: string;
+  part: PartSpec;
+  turn_id: string;
+  type: 'model.part';
+}
+export interface ModelDone {
+  model_id: string;
+  ms?: number | null;
+  parts: number;
+  skipped?: number;
+  turn_id: string;
+  type: 'model.done';
+}
+export interface ModelFailed {
+  error: string;
+  model_id: string;
+  turn_id: string;
+  type: 'model.failed';
+}
+/**
+ * The brain proposed a browser task: ask the user. The extension works out the sites itself (the registrable
+ * domain of the turn's real tab; a start URL on another site makes the task cross-site).
  */
 export interface ConsentRequest {
   goal: string;
-  session?: boolean;
   start_url?: string | null;
   task_id: string;
   turn_id: string;
   type: 'consent.request';
 }
 export interface TaskStarted {
-  cookies?: number;
   goal: string;
   sites?: string[];
   task_id: string;
@@ -482,6 +712,114 @@ export interface TaskDone {
   summary: string;
   task_id: string;
   type: 'task.done';
+}
+/**
+ * One step of a running task for the extension's executor to perform in the user's tab.
+ */
+export interface AgentCommand {
+  command:
+    | ObserveCommand
+    | ClickCommand
+    | TypeCommand
+    | KeyCommand
+    | ScrollCommand
+    | SelectCommand
+    | HoverCommand
+    | NavigateCommand
+    | BackCommand
+    | OpenTabCommand
+    | SwitchTabCommand
+    | CloseTabCommand
+    | WaitCommand;
+  command_id: string;
+  task_id: string;
+  type: 'agent.command';
+}
+export interface ObserveCommand {
+  op?: 'observe';
+}
+export interface ClickCommand {
+  allow_frame?: boolean;
+  expect_name?: string;
+  obs_id: string;
+  op?: 'click';
+  ref: string;
+}
+export interface TypeCommand {
+  clear?: boolean;
+  enter?: boolean;
+  expect_name?: string;
+  obs_id: string;
+  op?: 'type';
+  ref: string;
+  text: string;
+}
+export interface KeyCommand {
+  key:
+    | 'Enter'
+    | 'Escape'
+    | 'Tab'
+    | 'Backspace'
+    | 'ArrowUp'
+    | 'ArrowDown'
+    | 'ArrowLeft'
+    | 'ArrowRight'
+    | 'PageUp'
+    | 'PageDown'
+    | 'Home'
+    | 'End'
+    | 'Control+A';
+  op?: 'key';
+}
+export interface ScrollCommand {
+  dy?: number;
+  obs_id?: string | null;
+  op?: 'scroll';
+  ref?: string | null;
+}
+export interface SelectCommand {
+  expect_name?: string;
+  obs_id: string;
+  op?: 'select';
+  option: string;
+  ref: string;
+}
+export interface HoverCommand {
+  expect_name?: string;
+  obs_id: string;
+  op?: 'hover';
+  ref: string;
+}
+export interface NavigateCommand {
+  op?: 'navigate';
+  url: string;
+}
+export interface BackCommand {
+  op?: 'back';
+}
+export interface OpenTabCommand {
+  op?: 'open_tab';
+  url: string;
+}
+export interface SwitchTabCommand {
+  op?: 'switch_tab';
+  tab_id: number;
+}
+export interface CloseTabCommand {
+  op?: 'close_tab';
+  tab_id: number;
+}
+export interface WaitCommand {
+  ms?: number;
+  op?: 'wait';
+}
+/**
+ * A running task needs one more site: ask the user (the extension's consent window, "add a site").
+ */
+export interface TaskSiteRequest {
+  site: string;
+  task_id: string;
+  type: 'task.site.request';
 }
 export interface SetupProgress {
   completed?: number | null;
@@ -533,99 +871,4 @@ export interface ProviderOption {
 export interface VoiceOption {
   id: string;
   name: string;
-}
-export interface WorkerPing {
-  nonce: string;
-  payload?: string;
-  type: 'ping';
-}
-export interface WorkerTaskStart {
-  browser?: BrowserConfig;
-  goal: string;
-  limits?: TaskLimits;
-  llm: AgentLLMConfig;
-  start_url?: string | null;
-  storage_state?: {
-    [k: string]: unknown | undefined;
-  } | null;
-  task_id: string;
-  type: 'task.start';
-}
-export interface BrowserConfig {
-  allowed_domains?: string[];
-  args?: string[];
-  executable_path?: string | null;
-  headless?: boolean;
-  locale?: string | null;
-  timezone?: string | null;
-  user_agent?: string | null;
-  viewport?: [number, number] | null;
-}
-export interface TaskLimits {
-  confirm_timeout_s?: number;
-  max_steps?: number;
-  step_timeout_s?: number;
-}
-export interface AgentLLMConfig {
-  base_url?: string | null;
-  model: string;
-  options?: {
-    [k: string]: unknown | undefined;
-  };
-  provider: 'anthropic' | 'openai_compat' | 'ollama' | 'fake';
-}
-export interface WorkerTaskCancel {
-  task_id: string;
-  type: 'task.cancel';
-}
-export interface WorkerConfirmResponse {
-  approved: boolean;
-  note?: string | null;
-  request_id: string;
-  task_id: string;
-  type: 'confirm.response';
-}
-export interface WorkerShutdown {
-  type: 'shutdown';
-}
-export interface WorkerReady {
-  mode: 'stub' | 'live';
-  type: 'ready';
-  version: string;
-}
-export interface WorkerPong {
-  nonce: string;
-  payload?: string;
-  type: 'pong';
-}
-export interface WorkerTaskStep {
-  action_text: string;
-  n: number;
-  task_id: string;
-  thumb_b64?: string | null;
-  type: 'task.step';
-  url?: string | null;
-}
-export interface WorkerConfirmRequest {
-  question: string;
-  request_id: string;
-  task_id: string;
-  type: 'confirm.request';
-}
-export interface WorkerTaskDone {
-  final_url?: string | null;
-  success: boolean;
-  summary: string;
-  task_id: string;
-  type: 'task.done';
-}
-export interface WorkerTaskError {
-  message: string;
-  task_id?: string | null;
-  type: 'task.error';
-}
-export interface WorkerLog {
-  level?: 'debug' | 'info' | 'warning' | 'error';
-  message: string;
-  type: 'log';
 }

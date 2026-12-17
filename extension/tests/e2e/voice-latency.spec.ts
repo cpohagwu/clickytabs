@@ -10,6 +10,7 @@
  *   $env:CC_E2E_MIC_WAV = 'C:\path\question.wav'; $env:CC_E2E_VOICE_BACKEND = '18766:latency-token-0123456789'
  *   npx playwright test voice-latency
  *
+ * Set CC_E2E_VOICE_ENGINE=realtime to measure the realtime engine instead (the profile needs a healthy one).
  * Each turn asks about a fixture page (page context included, as in real use) and the worker records key release ->
  * first audible answer plus the backend's breakdown. The p50 lands in test-results/voice-latency.json.
  */
@@ -21,6 +22,7 @@ import { debugState, expect, holdToTalk, openFixture, pair, popup, test, voiceTu
 const TURNS = Number(process.env.CC_E2E_VOICE_TURNS ?? 5);
 const HOLD_MS = Number(process.env.CC_E2E_VOICE_HOLD_MS ?? 3_000);
 const [port, token] = (process.env.CC_E2E_VOICE_BACKEND ?? '').split(':');
+const ENGINE = process.env.CC_E2E_VOICE_ENGINE === 'realtime' ? 'realtime' : 'pipeline';
 
 const PAGE = `<!doctype html><html lang="en"><head><title>Popover API - Web APIs</title></head>
 <body style="margin:0;font:16px sans-serif">
@@ -44,6 +46,9 @@ test.describe('voice latency', () => {
     await pair(context, sw, { port: Number(port), token: token! });
     const { page, tabId } = await openFixture(context, { path: 'latency', html: PAGE });
     const ui = await popup(context);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await ui.evaluate((engine) => (globalThis as any).chrome.runtime.sendMessage({ type: 'settings.set',
+      patch: { voiceEngine: engine } }), ENGINE);
     await page.bringToFront();
     await expect.poll(async () => (await debugState(ui, tabId)).conn).toBe('connected');
 
@@ -58,8 +63,9 @@ test.describe('voice latency', () => {
     const turns = await voiceTurns(ui);
     const answered = turns.filter((t) => t.outcome === 'end' && t.latencyMs !== undefined);
     const summary = {
-      turns: turns.map((t) => ({ outcome: t.outcome, transcript: t.transcript, latencyMs: t.latencyMs,
-        micStartMs: t.micStartMs, ...t.metrics, error: t.error })),
+      engine: ENGINE,
+      turns: turns.map((t) => ({ outcome: t.outcome, engine: t.engine, streamed: t.streamed, transcript: t.transcript,
+        latencyMs: t.latencyMs, micStartMs: t.micStartMs, ...t.metrics, error: t.error })),
       p50LatencyMs: answered.length ? median(answered.map((t) => t.latencyMs!)) : null,
       p50: Object.fromEntries(['stt_ms', 'brain_first_token_ms', 'first_audio_ms', 'total_ms'].map((key) => [key,
         median(answered.map((t) => t.metrics?.[key] ?? 0))])),

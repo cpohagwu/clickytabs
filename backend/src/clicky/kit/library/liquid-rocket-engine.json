@@ -1,0 +1,621 @@
+{
+ "id": "liquid-rocket-engine",
+ "title": "Liquid rocket engine",
+ "aliases": [
+  "rocket engine",
+  "liquid-fuel rocket engine",
+  "liquid fuel rocket engine",
+  "liquid-propellant rocket engine",
+  "liquid rocket",
+  "liquid-fuel rocket",
+  "rocket thruster"
+ ],
+ "parts": [
+  {
+   "name": "ox-tank",
+   "shape": "capsule",
+   "size": [
+    0.7,
+    0.45
+   ],
+   "at": [
+    -0.55,
+    3.5,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Oxidizer tank",
+   "aliases": [
+    "liquid oxygen tank",
+    "lox tank",
+    "oxygen tank",
+    "oxidizer",
+    "liquid oxygen",
+    "lox",
+    "oxidiser tank"
+   ]
+  },
+  {
+   "name": "fuel-tank",
+   "shape": "capsule",
+   "size": [
+    0.7,
+    0.45
+   ],
+   "at": [
+    -0.55,
+    1.5,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Fuel tank",
+   "aliases": [
+    "kerosene tank",
+    "propellant tank",
+    "fuel",
+    "kerosene",
+    "rp-1",
+    "liquid hydrogen tank"
+   ]
+  },
+  {
+   "name": "intertank",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    0.5
+   ],
+   "at": [
+    -0.55,
+    2.5,
+    0.0
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "injector",
+   "shape": "cylinder",
+   "size": [
+    0.58,
+    0.22
+   ],
+   "at": [
+    -0.55,
+    -0.2,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Injector",
+   "aliases": [
+    "injector plate",
+    "injector head",
+    "injectors",
+    "injector face"
+   ]
+  },
+  {
+   "name": "strut",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.75,
+     0.2,
+     0.25
+    ],
+    [
+     -0.8,
+     -0.35,
+     0.3
+    ]
+   ],
+   "at": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "strut-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.75,
+     0.2,
+     -0.25
+    ],
+    [
+     -0.8,
+     -0.35,
+     -0.3
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "strut"
+  },
+  {
+   "name": "chamber",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    0.8
+   ],
+   "at": [
+    -0.55,
+    -0.7,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Combustion chamber",
+   "aliases": [
+    "thrust chamber",
+    "chamber",
+    "combustion",
+    "burning chamber"
+   ]
+  },
+  {
+   "name": "nozzle",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.5,
+     -1.35,
+     0
+    ],
+    [
+     0.4,
+     -1.52,
+     0
+    ],
+    [
+     0.29,
+     -1.72,
+     0
+    ],
+    [
+     0.33,
+     -1.88,
+     0
+    ],
+    [
+     0.46,
+     -2.1,
+     0
+    ],
+    [
+     0.64,
+     -2.45,
+     0
+    ],
+    [
+     0.85,
+     -2.9,
+     0
+    ],
+    [
+     1.02,
+     -3.3,
+     0
+    ],
+    [
+     1.12,
+     -3.6,
+     0
+    ]
+   ],
+   "at": [
+    -0.55,
+    -2.225,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Nozzle",
+   "aliases": [
+    "bell nozzle",
+    "engine bell",
+    "bell",
+    "exhaust nozzle",
+    "nozzle bell",
+    "expansion nozzle"
+   ]
+  },
+  {
+   "name": "throat",
+   "shape": "torus",
+   "size": [
+    0.3,
+    0.06
+   ],
+   "at": [
+    -0.55,
+    -1.49,
+    0.0
+   ],
+   "material": "copper",
+   "label": "Throat",
+   "aliases": [
+    "nozzle throat",
+    "narrowest point"
+   ]
+  },
+  {
+   "name": "flame",
+   "shape": "cone",
+   "size": [
+    0.95,
+    1.1
+   ],
+   "at": [
+    -0.55,
+    -3.9,
+    0.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Exhaust flame",
+   "aliases": [
+    "flame",
+    "exhaust",
+    "plume",
+    "exhaust plume",
+    "hot gas",
+    "exhaust gases"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.2,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "flame-core",
+   "shape": "cone",
+   "size": [
+    0.55,
+    0.8
+   ],
+   "at": [
+    0.0,
+    -0.2,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "flame"
+  },
+  {
+   "name": "turbopump",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    1.8
+   ],
+   "at": [
+    1.05,
+    -0.25,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Turbopump",
+   "aliases": [
+    "turbo pump",
+    "turbopumps",
+    "pumps",
+    "pump",
+    "pump shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   }
+  },
+  {
+   "name": "fuel-pump",
+   "shape": "gear",
+   "size": [
+    0.36,
+    0.3,
+    10
+   ],
+   "at": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Fuel pump",
+   "aliases": [
+    "fuel impeller",
+    "kerosene pump"
+   ],
+   "parent": "turbopump"
+  },
+  {
+   "name": "ox-pump",
+   "shape": "gear",
+   "size": [
+    0.36,
+    0.3,
+    10
+   ],
+   "at": [
+    0.0,
+    0.05,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Oxidizer pump",
+   "aliases": [
+    "lox pump",
+    "oxygen pump",
+    "oxidizer impeller"
+   ],
+   "parent": "turbopump"
+  },
+  {
+   "name": "turbine",
+   "shape": "blades",
+   "size": [
+    0.42,
+    14
+   ],
+   "at": [
+    0.0,
+    -0.6,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Turbine",
+   "aliases": [
+    "turbine wheel",
+    "turbine blades"
+   ],
+   "parent": "turbopump"
+  },
+  {
+   "name": "gas-generator",
+   "shape": "capsule",
+   "size": [
+    0.17,
+    0.25
+   ],
+   "at": [
+    1.05,
+    -1.35,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Gas generator",
+   "aliases": [
+    "preburner",
+    "pre-burner",
+    "gas-generator"
+   ]
+  },
+  {
+   "name": "turbine-exhaust",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     1.6,
+     -1.15,
+     0
+    ],
+    [
+     1.85,
+     -1.4,
+     0
+    ],
+    [
+     1.92,
+     -2.2,
+     0
+    ],
+    [
+     1.92,
+     -3.1,
+     0
+    ]
+   ],
+   "at": [
+    -1.3,
+    1.6,
+    0.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "gas-generator"
+  },
+  {
+   "name": "fuel-line",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     -0.05,
+     0.4,
+     0.1
+    ],
+    [
+     0.3,
+     0.18,
+     0.12
+    ],
+    [
+     0.75,
+     0.08,
+     0.1
+    ],
+    [
+     0.96,
+     0.1,
+     0.0
+    ]
+   ],
+   "at": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Fuel line",
+   "aliases": [
+    "fuel feed line",
+    "fuel pipe",
+    "fuel lines"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "fuel-feed",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.3,
+     0.1,
+     0.34
+    ],
+    [
+     0.8,
+     -0.05,
+     0.62
+    ],
+    [
+     0.3,
+     -0.25,
+     0.55
+    ],
+    [
+     -0.15,
+     -0.32,
+     0.3
+    ]
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "flow",
+    "speed": 0.9
+   },
+   "parent": "fuel-line"
+  },
+  {
+   "name": "ox-line",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     0.05,
+     2.6,
+     0.35
+    ],
+    [
+     0.55,
+     2.3,
+     0.5
+    ],
+    [
+     0.65,
+     1.2,
+     0.55
+    ],
+    [
+     0.75,
+     0.2,
+     0.55
+    ],
+    [
+     1.15,
+     -0.3,
+     0.42
+    ],
+    [
+     1.3,
+     -0.45,
+     0.34
+    ]
+   ],
+   "at": [
+    -0.25,
+    0.25,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Oxidizer line",
+   "aliases": [
+    "oxygen line",
+    "lox line",
+    "oxidizer feed line",
+    "oxidizer pipe"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "ox-feed",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.3,
+     -0.45,
+     -0.34
+    ],
+    [
+     0.8,
+     -0.45,
+     -0.6
+    ],
+    [
+     0.3,
+     -0.3,
+     -0.55
+    ],
+    [
+     -0.15,
+     -0.32,
+     -0.3
+    ]
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.9
+   },
+   "parent": "ox-line"
+  }
+ ]
+}

@@ -1,0 +1,419 @@
+{
+ "id": "keyboard-switch",
+ "title": "Mechanical keyboard switch",
+ "aliases": [
+  "mechanical keyboard switch",
+  "keyboard switch",
+  "key switch",
+  "mechanical switch",
+  "cherry mx switch",
+  "mechanical keyboard"
+ ],
+ "parts": [
+  {
+   "name": "pcb",
+   "shape": "box",
+   "size": [
+    6.0,
+    0.16,
+    6.0
+   ],
+   "at": [
+    0,
+    -2.6,
+    0
+   ],
+   "material": "plastic-green",
+   "label": "PCB",
+   "aliases": [
+    "circuit board",
+    "printed circuit board",
+    "keyboard pcb",
+    "board"
+   ]
+  },
+  {
+   "name": "housing",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.9,
+    3.4
+   ],
+   "at": [
+    0,
+    -0.75,
+    0
+   ],
+   "material": "glass",
+   "label": "Housing",
+   "aliases": [
+    "switch housing",
+    "casing",
+    "shell",
+    "top housing",
+    "bottom housing"
+   ]
+  },
+  {
+   "name": "housing-bottom",
+   "shape": "box",
+   "size": [
+    3.6,
+    1.3,
+    3.6
+   ],
+   "at": [
+    0.0,
+    -1.1,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "housing"
+  },
+  {
+   "name": "center-post",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.7
+   ],
+   "at": [
+    0.0,
+    -2.05,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "housing"
+  },
+  {
+   "name": "contacts",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.0,
+    0.06
+   ],
+   "at": [
+    -0.35,
+    -1.85,
+    -1.35
+   ],
+   "material": "copper",
+   "label": "Metal contacts",
+   "aliases": [
+    "contacts",
+    "contact leaf",
+    "leaf spring",
+    "electrical contacts",
+    "switch contacts"
+   ]
+  },
+  {
+   "name": "contact-leaf",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.1,
+    0.06
+   ],
+   "at": [
+    0.65,
+    0.05,
+    0.15
+   ],
+   "rotate": [
+    12.0,
+    0.0,
+    0.0
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "oscillate",
+    "axis": "z",
+    "speed": 0.5,
+    "amount": 0.05
+   },
+   "parent": "contacts"
+  },
+  {
+   "name": "pin",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    0.8
+   ],
+   "at": [
+    0.0,
+    -0.9,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "contacts"
+  },
+  {
+   "name": "pin-2",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    0.8
+   ],
+   "at": [
+    0.65,
+    -0.9,
+    0.1
+   ],
+   "material": "copper",
+   "parent": "contacts"
+  },
+  {
+   "name": "spring",
+   "shape": "helix",
+   "size": [
+    0.5,
+    1.6,
+    7
+   ],
+   "at": [
+    0,
+    -1.6,
+    0
+   ],
+   "material": "steel",
+   "label": "Spring",
+   "aliases": [
+    "coil spring",
+    "return spring"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.17
+   }
+  },
+  {
+   "name": "stem",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.9,
+    1.3
+   ],
+   "at": [
+    0,
+    -0.65,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Stem",
+   "aliases": [
+    "plunger",
+    "slider",
+    "switch stem"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "stem-leg",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.9,
+    0.25
+   ],
+   "at": [
+    0.3,
+    -0.8,
+    -0.95
+   ],
+   "material": "plastic-red",
+   "parent": "stem"
+  },
+  {
+   "name": "stem-cross",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.8,
+    0.28
+   ],
+   "at": [
+    0.0,
+    0.7,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "stem"
+  },
+  {
+   "name": "stem-cross-2",
+   "shape": "box",
+   "size": [
+    0.28,
+    0.8,
+    1.0
+   ],
+   "at": [
+    0.0,
+    0.7,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "stem"
+  },
+  {
+   "name": "keycap",
+   "shape": "box",
+   "size": [
+    4.2,
+    0.9,
+    4.2
+   ],
+   "at": [
+    0,
+    0.62,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Keycap",
+   "aliases": [
+    "key cap",
+    "key",
+    "cap",
+    "key top"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "keycap-top",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.35,
+    3.3
+   ],
+   "at": [
+    0.0,
+    0.6,
+    -0.05
+   ],
+   "material": "plastic-white",
+   "parent": "keycap"
+  },
+  {
+   "name": "legend",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.02,
+    0.9
+   ],
+   "at": [
+    0.0,
+    0.78,
+    -0.05
+   ],
+   "material": "plastic-black",
+   "parent": "keycap"
+  },
+  {
+   "name": "press",
+   "shape": "arrow",
+   "size": [
+    1.0
+   ],
+   "at": [
+    0,
+    2.45,
+    0
+   ],
+   "rotate": [
+    180,
+    0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Key press",
+   "aliases": [
+    "press",
+    "finger",
+    "keystroke",
+    "push"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "signal",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.35,
+     -2.5,
+     -1.35
+    ],
+    [
+     -1.2,
+     -2.5,
+     -1.8
+    ],
+    [
+     -2.2,
+     -2.5,
+     -2.2
+    ],
+    [
+     -2.9,
+     -2.5,
+     -2.3
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Signal",
+   "aliases": [
+    "electrical signal",
+    "current",
+    "circuit",
+    "keystroke signal"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "diode",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.15,
+    0.25
+   ],
+   "at": [
+    -1.6,
+    0.15,
+    -1.0
+   ],
+   "material": "plastic-black",
+   "parent": "pcb"
+  }
+ ]
+}

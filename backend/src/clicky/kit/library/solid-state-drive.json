@@ -1,0 +1,460 @@
+{
+ "id": "solid-state-drive",
+ "title": "Solid-state drive",
+ "aliases": [
+  "ssd",
+  "solid state drive",
+  "m.2 ssd",
+  "nvme ssd",
+  "nvme drive",
+  "solid-state disk"
+ ],
+ "parts": [
+  {
+   "name": "board",
+   "shape": "box",
+   "size": [
+    8.0,
+    0.08,
+    2.2
+   ],
+   "rotate": [
+    55.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-green",
+   "label": "Circuit board",
+   "aliases": [
+    "pcb",
+    "board",
+    "printed circuit board"
+   ]
+  },
+  {
+   "name": "screw-notch",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.09
+   ],
+   "at": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "board"
+  },
+  {
+   "name": "connector",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.09,
+    1.4
+   ],
+   "at": [
+    3.8,
+    -0.287,
+    0.201
+   ],
+   "rotate": [
+    55.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "label": "M.2 connector",
+   "aliases": [
+    "connector",
+    "edge connector",
+    "gold fingers",
+    "pins",
+    "interface",
+    "contacts"
+   ]
+  },
+  {
+   "name": "connector-2",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.09,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.15
+   ],
+   "material": "brass",
+   "parent": "connector"
+  },
+  {
+   "name": "controller",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.14,
+    1.2
+   ],
+   "at": [
+    2.45,
+    -0.019,
+    0.147
+   ],
+   "rotate": [
+    55.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Controller chip",
+   "aliases": [
+    "controller",
+    "processor",
+    "ssd controller",
+    "flash controller"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.04
+   }
+  },
+  {
+   "name": "controller-mark",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.02,
+    0.45
+   ],
+   "at": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "controller"
+  },
+  {
+   "name": "dram",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.12,
+    0.7
+   ],
+   "at": [
+    1.0,
+    -0.147,
+    0.225
+   ],
+   "rotate": [
+    55.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "DRAM cache",
+   "aliases": [
+    "dram",
+    "cache",
+    "memory cache",
+    "ram",
+    "buffer"
+   ]
+  },
+  {
+   "name": "nand",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.14,
+    1.5
+   ],
+   "at": [
+    -0.85,
+    0.022,
+    0.119
+   ],
+   "rotate": [
+    55.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "NAND flash chips",
+   "aliases": [
+    "flash memory",
+    "nand",
+    "memory chips",
+    "flash chips",
+    "storage chips",
+    "nand flash"
+   ]
+  },
+  {
+   "name": "nand-2",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.3,
+    1.5
+   ],
+   "at": [
+    -2.0,
+    0.08,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "nand"
+  },
+  {
+   "name": "dies",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.04,
+    1.2
+   ],
+   "at": [
+    -2.95,
+    0.011,
+    0.102
+   ],
+   "rotate": [
+    55.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Flash dies",
+   "aliases": [
+    "dies",
+    "memory dies",
+    "memory cells",
+    "3d nand",
+    "silicon dies"
+   ]
+  },
+  {
+   "name": "die-1",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.04,
+    1.2
+   ],
+   "at": [
+    0.09,
+    0.065,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "dies"
+  },
+  {
+   "name": "die-2",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.04,
+    1.2
+   ],
+   "at": [
+    0.18,
+    0.13,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "dies"
+  },
+  {
+   "name": "die-3",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.04,
+    1.2
+   ],
+   "at": [
+    0.27,
+    0.195,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "dies"
+  },
+  {
+   "name": "bond-wires",
+   "shape": "tube",
+   "size": [
+    0.012
+   ],
+   "points": [
+    [
+     -2.25,
+     0.3,
+     -0.4
+    ],
+    [
+     -2.15,
+     0.3,
+     -0.4
+    ],
+    [
+     -2.12,
+     0.1,
+     -0.4
+    ],
+    [
+     -2.1,
+     0.05,
+     -0.4
+    ]
+   ],
+   "at": [
+    2.95,
+    -0.09,
+    -0.05
+   ],
+   "material": "brass",
+   "parent": "dies"
+  },
+  {
+   "name": "pmic",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.09,
+    0.45
+   ],
+   "at": [
+    3.2,
+    0.619,
+    -0.336
+   ],
+   "rotate": [
+    55.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Power circuit",
+   "aliases": [
+    "power management chip",
+    "pmic",
+    "capacitors",
+    "voltage regulator"
+   ]
+  },
+  {
+   "name": "capacitor-0",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.1,
+    0.18
+   ],
+   "at": [
+    0.05,
+    0.01,
+    1.25
+   ],
+   "material": "brass",
+   "parent": "pmic"
+  },
+  {
+   "name": "capacitor-1",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.1,
+    0.18
+   ],
+   "at": [
+    0.05,
+    0.01,
+    1.5
+   ],
+   "material": "brass",
+   "parent": "pmic"
+  },
+  {
+   "name": "data-path",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     3.6,
+     0.07,
+     -0.05
+    ],
+    [
+     3.35,
+     0.07,
+     -0.25
+    ],
+    [
+     2.4,
+     0.07,
+     -0.88
+    ],
+    [
+     0.0,
+     0.07,
+     -0.9
+    ],
+    [
+     -2.0,
+     0.07,
+     -0.9
+    ],
+    [
+     -3.4,
+     0.07,
+     -0.6
+    ]
+   ],
+   "rotate": [
+    55.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Data path",
+   "aliases": [
+    "data",
+    "traces",
+    "signals",
+    "data lines",
+    "bus"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "label-sticker",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.02,
+    0.9
+   ],
+   "at": [
+    0.9,
+    0.05,
+    -0.6
+   ],
+   "material": "plastic-white",
+   "parent": "board"
+  }
+ ]
+}

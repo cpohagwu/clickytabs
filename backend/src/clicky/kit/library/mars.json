@@ -1,0 +1,664 @@
+{
+ "id": "mars",
+ "title": "Mars",
+ "aliases": [
+  "red planet",
+  "planet mars",
+  "the red planet"
+ ],
+ "parts": [
+  {
+   "name": "planet",
+   "shape": "sphere",
+   "size": [
+    2.2
+   ],
+   "rotate": [
+    10.0,
+    0.0,
+    -20.0
+   ],
+   "material": "copper",
+   "label": "Mars",
+   "aliases": [
+    "planet",
+    "red planet",
+    "surface",
+    "rusty surface",
+    "iron oxide"
+   ]
+  },
+  {
+   "name": "north-cap",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.758,
+     2.084,
+     0
+    ],
+    [
+     0.636,
+     2.124,
+     0
+    ],
+    [
+     0.511,
+     2.158,
+     0
+    ],
+    [
+     0.385,
+     2.184,
+     0
+    ],
+    [
+     0.257,
+     2.203,
+     0
+    ],
+    [
+     0.129,
+     2.214,
+     0
+    ],
+    [
+     0.0,
+     2.218,
+     0
+    ]
+   ],
+   "at": [
+    0.736,
+    1.99,
+    0.351
+   ],
+   "rotate": [
+    10.0,
+    0.0,
+    -20.0
+   ],
+   "material": "plastic-white",
+   "label": "North polar cap",
+   "aliases": [
+    "polar ice cap",
+    "ice cap",
+    "polar caps",
+    "ice caps",
+    "water ice"
+   ]
+  },
+  {
+   "name": "south-cap",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.574,
+     2.142,
+     0
+    ],
+    [
+     0.48,
+     2.165,
+     0
+    ],
+    [
+     0.385,
+     2.184,
+     0
+    ],
+    [
+     0.289,
+     2.199,
+     0
+    ],
+    [
+     0.193,
+     2.209,
+     0
+    ],
+    [
+     0.097,
+     2.215,
+     0
+    ],
+    [
+     0.0,
+     2.218,
+     0
+    ]
+   ],
+   "at": [
+    -0.746,
+    -2.017,
+    -0.356
+   ],
+   "rotate": [
+    -170.0,
+    0.0,
+    20.0
+   ],
+   "material": "plastic-white",
+   "label": "South polar cap",
+   "aliases": [
+    "south ice cap",
+    "dry ice"
+   ]
+  },
+  {
+   "name": "dark-regions",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.423,
+     2.177,
+     0
+    ],
+    [
+     0.353,
+     2.189,
+     0
+    ],
+    [
+     0.283,
+     2.199,
+     0
+    ],
+    [
+     0.213,
+     2.207,
+     0
+    ],
+    [
+     0.142,
+     2.213,
+     0
+    ],
+    [
+     0.071,
+     2.216,
+     0
+    ],
+    [
+     0.0,
+     2.218,
+     0
+    ]
+   ],
+   "at": [
+    1.839,
+    -0.539,
+    1.076
+   ],
+   "rotate": [
+    35.446,
+    -32.888,
+    -85.17
+   ],
+   "material": "dark-steel",
+   "label": "Dark regions",
+   "aliases": [
+    "syrtis major",
+    "dark patches",
+    "basalt plains"
+   ]
+  },
+  {
+   "name": "dark-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.309,
+     2.196,
+     0
+    ],
+    [
+     0.257,
+     2.203,
+     0
+    ],
+    [
+     0.206,
+     2.208,
+     0
+    ],
+    [
+     0.155,
+     2.212,
+     0
+    ],
+    [
+     0.103,
+     2.215,
+     0
+    ],
+    [
+     0.052,
+     2.217,
+     0
+    ],
+    [
+     0.0,
+     2.218,
+     0
+    ]
+   ],
+   "at": [
+    0.547,
+    -0.782,
+    1.602
+   ],
+   "rotate": [
+    58.236,
+    33.335,
+    -17.268
+   ],
+   "material": "dark-steel",
+   "parent": "dark-regions"
+  },
+  {
+   "name": "dark-3",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.347,
+     2.19,
+     0
+    ],
+    [
+     0.289,
+     2.199,
+     0
+    ],
+    [
+     0.232,
+     2.205,
+     0
+    ],
+    [
+     0.174,
+     2.211,
+     0
+    ],
+    [
+     0.116,
+     2.215,
+     0
+    ],
+    [
+     0.058,
+     2.217,
+     0
+    ],
+    [
+     0.0,
+     2.218,
+     0
+    ]
+   ],
+   "at": [
+    -0.498,
+    -3.845,
+    1.376
+   ],
+   "rotate": [
+    -41.88,
+    -8.625,
+    166.787
+   ],
+   "material": "dark-steel",
+   "parent": "dark-regions"
+  },
+  {
+   "name": "olympus-mons",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.62,
+     0,
+     0
+    ],
+    [
+     0.5,
+     0.07,
+     0
+    ],
+    [
+     0.3,
+     0.17,
+     0
+    ],
+    [
+     0.17,
+     0.21,
+     0
+    ],
+    [
+     0.12,
+     0.2,
+     0
+    ],
+    [
+     0.08,
+     0.17,
+     0
+    ],
+    [
+     0.0,
+     0.17,
+     0
+    ]
+   ],
+   "at": [
+    -1.09,
+    0.836,
+    1.737
+   ],
+   "rotate": [
+    61.652,
+    4.654,
+    29.6
+   ],
+   "material": "brass",
+   "label": "Olympus Mons",
+   "aliases": [
+    "olympus",
+    "giant volcano",
+    "shield volcano",
+    "tallest volcano"
+   ]
+  },
+  {
+   "name": "tharsis",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.2,
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.12,
+     0
+    ],
+    [
+     0.06,
+     0.15,
+     0
+    ],
+    [
+     0.0,
+     0.14,
+     0
+    ]
+   ],
+   "at": [
+    -0.801,
+    -0.326,
+    2.082
+   ],
+   "rotate": [
+    98.586,
+    0.799,
+    20.819
+   ],
+   "material": "brass",
+   "label": "Tharsis volcanoes",
+   "aliases": [
+    "tharsis",
+    "tharsis montes",
+    "volcanoes"
+   ]
+  },
+  {
+   "name": "tharsis-1",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.2,
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.12,
+     0
+    ],
+    [
+     0.06,
+     0.15,
+     0
+    ],
+    [
+     0.0,
+     0.14,
+     0
+    ]
+   ],
+   "at": [
+    0.255,
+    -0.027,
+    -0.241
+   ],
+   "rotate": [
+    -6.594,
+    -3.766,
+    -6.504
+   ],
+   "material": "brass",
+   "parent": "tharsis"
+  },
+  {
+   "name": "tharsis-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.2,
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.12,
+     0
+    ],
+    [
+     0.06,
+     0.15,
+     0
+    ],
+    [
+     0.0,
+     0.14,
+     0
+    ]
+   ],
+   "at": [
+    0.502,
+    -0.109,
+    -0.476
+   ],
+   "rotate": [
+    -13.92,
+    -6.142,
+    -12.945
+   ],
+   "material": "brass",
+   "parent": "tharsis"
+  },
+  {
+   "name": "valles-marineris",
+   "shape": "tube",
+   "size": [
+    0.055
+   ],
+   "points": [
+    [
+     -0.303,
+     -0.306,
+     2.157
+    ],
+    [
+     0.0,
+     -0.363,
+     2.17
+    ],
+    [
+     0.304,
+     -0.287,
+     2.16
+    ],
+    [
+     0.599,
+     -0.344,
+     2.089
+    ],
+    [
+     0.888,
+     -0.268,
+     1.995
+    ],
+    [
+     1.154,
+     -0.306,
+     1.848
+    ],
+    [
+     1.393,
+     -0.382,
+     1.66
+    ]
+   ],
+   "rotate": [
+    10.0,
+    0.0,
+    -20.0
+   ],
+   "material": "rubber",
+   "label": "Valles Marineris",
+   "aliases": [
+    "canyon",
+    "grand canyon of mars",
+    "rift valley",
+    "valles"
+   ]
+  },
+  {
+   "name": "moon-plane",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "rotate": [
+    10.0,
+    0.0,
+    -20.0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "phobos-path",
+   "shape": "torus",
+   "size": [
+    3.0,
+    0.008
+   ],
+   "material": "dark-steel",
+   "parent": "moon-plane"
+  },
+  {
+   "name": "deimos-path",
+   "shape": "torus",
+   "size": [
+    3.85,
+    0.008
+   ],
+   "material": "dark-steel",
+   "parent": "moon-plane"
+  },
+  {
+   "name": "phobos",
+   "shape": "capsule",
+   "size": [
+    0.13,
+    0.12
+   ],
+   "at": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    70.0
+   ],
+   "material": "dark-steel",
+   "label": "Phobos",
+   "aliases": [
+    "inner moon",
+    "moons",
+    "moon"
+   ],
+   "motion": {
+    "type": "orbit",
+    "axis": "y",
+    "speed": 0.7,
+    "amount": 3.0
+   },
+   "parent": "moon-plane"
+  },
+  {
+   "name": "deimos",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    3.85,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Deimos",
+   "aliases": [
+    "outer moon"
+   ],
+   "motion": {
+    "type": "orbit",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0
+   },
+   "parent": "moon-plane"
+  }
+ ]
+}

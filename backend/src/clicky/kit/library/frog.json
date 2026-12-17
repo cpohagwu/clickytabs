@@ -1,0 +1,489 @@
+{
+ "id": "frog",
+ "title": "Frog",
+ "aliases": [
+  "toad",
+  "green frog",
+  "frog anatomy"
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.05,
+     -1.8,
+     0
+    ],
+    [
+     0.7,
+     -1.5,
+     0
+    ],
+    [
+     1.15,
+     -0.8,
+     0
+    ],
+    [
+     1.3,
+     0,
+     0
+    ],
+    [
+     1.2,
+     0.8,
+     0
+    ],
+    [
+     0.95,
+     1.5,
+     0
+    ],
+    [
+     0.55,
+     2.1,
+     0
+    ],
+    [
+     0.05,
+     2.35,
+     0
+    ]
+   ],
+   "at": [
+    -0.3,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "leaf",
+   "label": "Body",
+   "aliases": [
+    "torso",
+    "skin",
+    "back"
+   ]
+  },
+  {
+   "name": "belly",
+   "shape": "sphere",
+   "size": [
+    0.95
+   ],
+   "at": [
+    -0.4,
+    -0.45,
+    0
+   ],
+   "material": "plastic-yellow"
+  },
+  {
+   "name": "head",
+   "shape": "sphere",
+   "size": [
+    0.8
+   ],
+   "at": [
+    1.75,
+    0.55,
+    0
+   ],
+   "material": "leaf",
+   "label": "Head",
+   "aliases": [
+    "face",
+    "snout"
+   ]
+  },
+  {
+   "name": "mouth",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.06,
+    1.0
+   ],
+   "at": [
+    2.45,
+    0.3,
+    0
+   ],
+   "material": "plastic-black"
+  },
+  {
+   "name": "nostril",
+   "shape": "sphere",
+   "size": [
+    0.05
+   ],
+   "at": [
+    2.4,
+    0.7,
+    0.2
+   ],
+   "material": "plastic-black"
+  },
+  {
+   "name": "nostril-far",
+   "shape": "sphere",
+   "size": [
+    0.05
+   ],
+   "at": [
+    2.4,
+    0.7,
+    -0.2
+   ],
+   "material": "plastic-black"
+  },
+  {
+   "name": "vocal-sac",
+   "shape": "sphere",
+   "size": [
+    0.55
+   ],
+   "at": [
+    1.95,
+    -0.15,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Vocal sac",
+   "aliases": [
+    "throat",
+    "throat pouch",
+    "croak sac",
+    "croaking sac"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.7,
+    "amount": 0.25
+   }
+  },
+  {
+   "name": "eye",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    1.6,
+    1.15,
+    0.55
+   ],
+   "material": "plastic-yellow",
+   "label": "Eyes",
+   "aliases": [
+    "eye",
+    "bulging eyes"
+   ]
+  },
+  {
+   "name": "eye-pupil",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    0.22,
+    0.05,
+    0.15
+   ],
+   "material": "plastic-black",
+   "parent": "eye"
+  },
+  {
+   "name": "front-leg",
+   "shape": "capsule",
+   "size": [
+    0.22,
+    0.64
+   ],
+   "at": [
+    1.125,
+    -0.825,
+    0.923
+   ],
+   "rotate": [
+    0,
+    0,
+    -166.608
+   ],
+   "material": "leaf",
+   "label": "Front legs",
+   "aliases": [
+    "front leg",
+    "arms",
+    "forelegs",
+    "forelimbs"
+   ]
+  },
+  {
+   "name": "front-leg-hand",
+   "shape": "capsule",
+   "size": [
+    0.14,
+    0.3
+   ],
+   "at": [
+    -0.208,
+    0.744,
+    0.022
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -103.392
+   ],
+   "material": "leaf",
+   "parent": "front-leg"
+  },
+  {
+   "name": "back-leg",
+   "shape": "capsule",
+   "size": [
+    0.45,
+    0.561
+   ],
+   "at": [
+    -0.4,
+    -0.1,
+    1.312
+   ],
+   "rotate": [
+    0,
+    0,
+    -105.945
+   ],
+   "material": "leaf",
+   "label": "Back legs",
+   "aliases": [
+    "back leg",
+    "hind legs",
+    "hind limbs",
+    "thighs",
+    "jumping legs"
+   ]
+  },
+  {
+   "name": "back-leg-shin",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    1.46
+   ],
+   "at": [
+    0.728,
+    0.0,
+    0.094
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "material": "leaf",
+   "parent": "back-leg"
+  },
+  {
+   "name": "back-leg-foot",
+   "shape": "capsule",
+   "size": [
+    0.15,
+    2.0
+   ],
+   "at": [
+    1.346,
+    0.385,
+    0.125
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -164.055
+   ],
+   "material": "leaf",
+   "parent": "back-leg"
+  },
+  {
+   "name": "back-leg-web",
+   "shape": "disc",
+   "size": [
+    0.55
+   ],
+   "at": [
+    1.077,
+    1.764,
+    0.125
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    105.945
+   ],
+   "material": "plastic-yellow",
+   "label": "Webbed feet",
+   "aliases": [
+    "webbed foot",
+    "webbing",
+    "webs",
+    "toes"
+   ],
+   "parent": "back-leg"
+  },
+  {
+   "name": "eye-far",
+   "shape": "sphere",
+   "size": [
+    0.36
+   ],
+   "at": [
+    1.6,
+    1.15,
+    -0.55
+   ],
+   "material": "plastic-yellow"
+  },
+  {
+   "name": "eye-far-pupil",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "at": [
+    0.22,
+    0.05,
+    -0.15
+   ],
+   "material": "plastic-black",
+   "parent": "eye-far"
+  },
+  {
+   "name": "front-leg-far",
+   "shape": "capsule",
+   "size": [
+    0.22,
+    0.64
+   ],
+   "at": [
+    1.125,
+    -0.825,
+    -0.923
+   ],
+   "rotate": [
+    0,
+    0,
+    -166.608
+   ],
+   "material": "leaf"
+  },
+  {
+   "name": "front-leg-far-hand",
+   "shape": "capsule",
+   "size": [
+    0.14,
+    0.3
+   ],
+   "at": [
+    -0.208,
+    0.744,
+    -0.022
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -103.392
+   ],
+   "material": "leaf",
+   "parent": "front-leg-far"
+  },
+  {
+   "name": "back-leg-far",
+   "shape": "capsule",
+   "size": [
+    0.45,
+    0.561
+   ],
+   "at": [
+    -0.4,
+    -0.1,
+    -1.312
+   ],
+   "rotate": [
+    0,
+    0,
+    -105.945
+   ],
+   "material": "leaf"
+  },
+  {
+   "name": "back-leg-far-shin",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    1.46
+   ],
+   "at": [
+    0.728,
+    0.0,
+    -0.094
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "material": "leaf",
+   "parent": "back-leg-far"
+  },
+  {
+   "name": "back-leg-far-foot",
+   "shape": "capsule",
+   "size": [
+    0.15,
+    2.0
+   ],
+   "at": [
+    1.346,
+    0.385,
+    -0.125
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -164.055
+   ],
+   "material": "leaf",
+   "parent": "back-leg-far"
+  },
+  {
+   "name": "back-leg-far-web",
+   "shape": "disc",
+   "size": [
+    0.55
+   ],
+   "at": [
+    1.077,
+    1.764,
+    -0.125
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    105.945
+   ],
+   "material": "plastic-yellow",
+   "parent": "back-leg-far"
+  }
+ ]
+}

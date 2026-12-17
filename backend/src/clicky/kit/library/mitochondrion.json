@@ -1,0 +1,467 @@
+{
+ "id": "mitochondrion",
+ "title": "Mitochondrion",
+ "aliases": [
+  "mitochondria",
+  "powerhouse of the cell",
+  "mitochondrial structure"
+ ],
+ "parts": [
+  {
+   "name": "outer",
+   "shape": "capsule",
+   "size": [
+    1.7,
+    3.2
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glass",
+   "label": "Outer membrane",
+   "aliases": [
+    "outer",
+    "smooth outer membrane",
+    "outer layer",
+    "membrane"
+   ]
+  },
+  {
+   "name": "matrix",
+   "shape": "capsule",
+   "size": [
+    1.2,
+    3.2
+   ],
+   "material": "water",
+   "label": "Matrix",
+   "aliases": [
+    "inner fluid",
+    "mitochondrial matrix",
+    "fluid inside",
+    "krebs cycle"
+   ],
+   "parent": "outer"
+  },
+  {
+   "name": "crista-0",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -2.9,
+     -0.365,
+     -0.55
+    ],
+    [
+     -2.32,
+     0.452,
+     -0.55
+    ],
+    [
+     -1.74,
+     -0.539,
+     -0.55
+    ],
+    [
+     -1.16,
+     0.626,
+     -0.55
+    ],
+    [
+     -0.58,
+     -0.713,
+     -0.55
+    ],
+    [
+     0.0,
+     0.8,
+     -0.55
+    ],
+    [
+     0.58,
+     -0.713,
+     -0.55
+    ],
+    [
+     1.16,
+     0.626,
+     -0.55
+    ],
+    [
+     1.74,
+     -0.539,
+     -0.55
+    ],
+    [
+     2.32,
+     0.452,
+     -0.55
+    ],
+    [
+     2.9,
+     -0.365,
+     -0.55
+    ]
+   ],
+   "material": "plastic-yellow",
+   "label": "Inner membrane and cristae",
+   "aliases": [
+    "inner membrane",
+    "cristae",
+    "crista",
+    "folds",
+    "folded membrane",
+    "inner folds"
+   ]
+  },
+  {
+   "name": "crista-1",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -2.9,
+     -0.515,
+     0.0
+    ],
+    [
+     -2.32,
+     0.602,
+     0.0
+    ],
+    [
+     -1.74,
+     -0.689,
+     0.0
+    ],
+    [
+     -1.16,
+     0.776,
+     0.0
+    ],
+    [
+     -0.58,
+     -0.863,
+     0.0
+    ],
+    [
+     0.0,
+     0.95,
+     0.0
+    ],
+    [
+     0.58,
+     -0.863,
+     0.0
+    ],
+    [
+     1.16,
+     0.776,
+     0.0
+    ],
+    [
+     1.74,
+     -0.689,
+     0.0
+    ],
+    [
+     2.32,
+     0.602,
+     0.0
+    ],
+    [
+     2.9,
+     -0.515,
+     0.0
+    ]
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "outer"
+  },
+  {
+   "name": "crista-2",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     -2.9,
+     -0.365,
+     0.55
+    ],
+    [
+     -2.32,
+     0.452,
+     0.55
+    ],
+    [
+     -1.74,
+     -0.539,
+     0.55
+    ],
+    [
+     -1.16,
+     0.626,
+     0.55
+    ],
+    [
+     -0.58,
+     -0.713,
+     0.55
+    ],
+    [
+     0.0,
+     0.8,
+     0.55
+    ],
+    [
+     0.58,
+     -0.713,
+     0.55
+    ],
+    [
+     1.16,
+     0.626,
+     0.55
+    ],
+    [
+     1.74,
+     -0.539,
+     0.55
+    ],
+    [
+     2.32,
+     0.452,
+     0.55
+    ],
+    [
+     2.9,
+     -0.365,
+     0.55
+    ]
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "outer"
+  },
+  {
+   "name": "mt-dna",
+   "shape": "torus",
+   "size": [
+    0.22,
+    0.05
+   ],
+   "at": [
+    0.0,
+    1.0,
+    -0.55
+   ],
+   "rotate": [
+    90.0,
+    -90.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "outer"
+  },
+  {
+   "name": "synthase-0",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    0.0,
+    -1.4,
+    -0.7
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "outer"
+  },
+  {
+   "name": "synthase-1",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    0.4,
+    2.0,
+    0.5
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "outer"
+  },
+  {
+   "name": "synthase-2",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    -0.2,
+    -0.4,
+    0.7
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "outer"
+  },
+  {
+   "name": "atp",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    4.2,
+    1.0,
+    0.4
+   ],
+   "material": "plastic-yellow",
+   "label": "ATP",
+   "aliases": [
+    "adenosine triphosphate",
+    "energy",
+    "energy molecule",
+    "atp molecules",
+    "energy currency"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.4,
+    "amount": 0.4
+   }
+  },
+  {
+   "name": "phosphate-0",
+   "shape": "sphere",
+   "size": [
+    0.18
+   ],
+   "at": [
+    0.45,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "atp"
+  },
+  {
+   "name": "phosphate-1",
+   "shape": "sphere",
+   "size": [
+    0.18
+   ],
+   "at": [
+    0.83,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "atp"
+  },
+  {
+   "name": "phosphate-2",
+   "shape": "sphere",
+   "size": [
+    0.18
+   ],
+   "at": [
+    1.21,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "atp"
+  },
+  {
+   "name": "atp-2",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0.2,
+    -2.2,
+    -0.2
+   ],
+   "material": "plastic-yellow",
+   "parent": "atp"
+  },
+  {
+   "name": "phosphate-b0",
+   "shape": "sphere",
+   "size": [
+    0.18
+   ],
+   "at": [
+    0.65,
+    -2.2,
+    -0.2
+   ],
+   "material": "plastic-white",
+   "parent": "atp"
+  },
+  {
+   "name": "phosphate-b1",
+   "shape": "sphere",
+   "size": [
+    0.18
+   ],
+   "at": [
+    1.03,
+    -2.2,
+    -0.2
+   ],
+   "material": "plastic-white",
+   "parent": "atp"
+  },
+  {
+   "name": "phosphate-b2",
+   "shape": "sphere",
+   "size": [
+    0.18
+   ],
+   "at": [
+    1.41,
+    -2.2,
+    -0.2
+   ],
+   "material": "plastic-white",
+   "parent": "atp"
+  }
+ ]
+}

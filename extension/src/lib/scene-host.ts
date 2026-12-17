@@ -9,6 +9,7 @@
  * Over the port: `ping` -> `pong`; `render` -> one `result`; `late-error` whenever a shown scene breaks.
  */
 import { APP_NAME } from './brand';
+import { type KitOp, type KitReply, parseKitReply } from './kit/types';
 import type { ScenePingReply } from './messages';
 import { isLateError, isRenderResult, type RenderRequest, type RenderResult } from './scene/types';
 
@@ -30,7 +31,11 @@ export function randomNonce(bytes = 16): string {
 export interface SceneHostOptions {
   /** A visible stage frame (the scene panel) rather than the hidden probe frame. */
   visible?: boolean;
+  /** The frame's accessible title (default: the scene's). */
+  title?: string;
   onLateError?: (sceneId: string, error: string) => void;
+  /** Replies of the kit (3D models) running in this frame. */
+  onKit?: (reply: KitReply) => void;
 }
 
 export class SceneHost {
@@ -50,7 +55,7 @@ export class SceneHost {
       const iframe = document.createElement('iframe');
       iframe.setAttribute('sandbox', 'allow-scripts');
       if (!this.options.visible) iframe.setAttribute('aria-hidden', 'true');
-      iframe.setAttribute('title', this.options.visible ? 'AI-generated scene' : `${APP_NAME} scene`);
+      iframe.setAttribute('title', this.options.title ?? `${APP_NAME} scene`);
       iframe.className = 'cc-scene-frame';
       const timer = setTimeout(() => reject(new Error('the scene sandbox did not load')), SCENE_LOAD_TIMEOUT_MS);
       iframe.addEventListener(
@@ -80,6 +85,11 @@ export class SceneHost {
   }
 
   private dispatch(data: unknown): void {
+    const kit = parseKitReply(data);
+    if (kit) {
+      this.options.onKit?.(kit);
+      return;
+    }
     if (isRenderResult(data)) {
       this.resolveWaiter(`result:${data.sceneId}:${data.attempt}`, data);
     } else if (isLateError(data)) {
@@ -139,6 +149,16 @@ export class SceneHost {
         error: error instanceof Error ? error.message : String(error),
       };
     }
+  }
+
+  /** Starts the kit in this frame (its Worker and three.js), so the first model shows without a wait. */
+  startKit(): void {
+    this.open().then((port) => port.postMessage({ type: 'kit.start' })).catch(() => undefined);
+  }
+
+  /** One kit operation (show a prefab, add a build part, light up a part, ...); the kit starts if it hasn't. */
+  kit(op: KitOp): void {
+    this.open().then((port) => port.postMessage({ type: 'kit.op', op })).catch(() => undefined);
   }
 
   /** Removes the frame (its Worker dies with it); pending requests fail at once instead of timing out. */

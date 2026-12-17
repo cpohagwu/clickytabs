@@ -1,0 +1,550 @@
+{
+ "id": "thunderstorm",
+ "title": "Thunderstorm",
+ "aliases": [
+  "lightning",
+  "lightning storm",
+  "thunder storm",
+  "electrical storm",
+  "cumulonimbus"
+ ],
+ "parts": [
+  {
+   "name": "ground",
+   "shape": "box",
+   "size": [
+    8.0,
+    0.3,
+    4.0
+   ],
+   "at": [
+    0,
+    -2.85,
+    0
+   ],
+   "material": "leaf",
+   "label": "Ground",
+   "aliases": [
+    "earth",
+    "land"
+   ]
+  },
+  {
+   "name": "cloud",
+   "shape": "sphere",
+   "size": [
+    1.6
+   ],
+   "at": [
+    0,
+    1.3,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Cumulonimbus cloud",
+   "aliases": [
+    "storm cloud",
+    "thundercloud",
+    "cloud",
+    "thunderhead"
+   ]
+  },
+  {
+   "name": "puff-0",
+   "shape": "sphere",
+   "size": [
+    1.1
+   ],
+   "at": [
+    -1.4,
+    -0.6,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "cloud"
+  },
+  {
+   "name": "puff-1",
+   "shape": "sphere",
+   "size": [
+    1.1
+   ],
+   "at": [
+    1.4,
+    -0.6,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "cloud"
+  },
+  {
+   "name": "puff-2",
+   "shape": "sphere",
+   "size": [
+    1.1
+   ],
+   "at": [
+    0.0,
+    -0.8,
+    0.7
+   ],
+   "material": "dark-steel",
+   "parent": "cloud"
+  },
+  {
+   "name": "puff-3",
+   "shape": "sphere",
+   "size": [
+    1.1
+   ],
+   "at": [
+    0.0,
+    -0.8,
+    -0.7
+   ],
+   "material": "dark-steel",
+   "parent": "cloud"
+  },
+  {
+   "name": "puff-4",
+   "shape": "sphere",
+   "size": [
+    1.0
+   ],
+   "at": [
+    -0.8,
+    1.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "cloud"
+  },
+  {
+   "name": "puff-5",
+   "shape": "sphere",
+   "size": [
+    0.9
+   ],
+   "at": [
+    0.8,
+    1.1,
+    0.1
+   ],
+   "material": "plastic-white",
+   "parent": "cloud"
+  },
+  {
+   "name": "anvil",
+   "shape": "disc",
+   "size": [
+    2.7
+   ],
+   "at": [
+    0.0,
+    1.8,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "cloud"
+  },
+  {
+   "name": "updraft",
+   "shape": "arrow",
+   "size": [
+    2.2
+   ],
+   "at": [
+    -3.5,
+    0.8,
+    0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "plus-0",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.12,
+    0.12
+   ],
+   "at": [
+    -0.9,
+    3.45,
+    0.5
+   ],
+   "material": "plastic-red",
+   "label": "Positive charge",
+   "aliases": [
+    "positive charges",
+    "plus charge",
+    "positive"
+   ]
+  },
+  {
+   "name": "plus-0v",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.45,
+    0.12
+   ],
+   "material": "plastic-red",
+   "parent": "plus-0"
+  },
+  {
+   "name": "plus-1",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.12,
+    0.12
+   ],
+   "at": [
+    0.9,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "plus-0"
+  },
+  {
+   "name": "plus-1v",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.45,
+    0.12
+   ],
+   "at": [
+    0.9,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "plus-0"
+  },
+  {
+   "name": "plus-2",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.12,
+    0.12
+   ],
+   "at": [
+    1.8,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "plus-0"
+  },
+  {
+   "name": "plus-2v",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.45,
+    0.12
+   ],
+   "at": [
+    1.8,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "plus-0"
+  },
+  {
+   "name": "minus-0",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.12,
+    0.12
+   ],
+   "at": [
+    -1.1,
+    -0.05,
+    1.3
+   ],
+   "material": "plastic-blue",
+   "label": "Negative charge",
+   "aliases": [
+    "negative charges",
+    "minus charge",
+    "negative"
+   ]
+  },
+  {
+   "name": "minus-1",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.12,
+    0.12
+   ],
+   "at": [
+    0.75,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "minus-0"
+  },
+  {
+   "name": "minus-2",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.12,
+    0.12
+   ],
+   "at": [
+    1.5,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "minus-0"
+  },
+  {
+   "name": "minus-3",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.12,
+    0.12
+   ],
+   "at": [
+    2.25,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "minus-0"
+  },
+  {
+   "name": "bolt",
+   "shape": "tube",
+   "size": [
+    0.11
+   ],
+   "points": [
+    [
+     0.0,
+     -0.3,
+     0.5
+    ],
+    [
+     0.35,
+     -0.9,
+     0.5
+    ],
+    [
+     -0.15,
+     -1.2,
+     0.5
+    ],
+    [
+     0.4,
+     -1.8,
+     0.5
+    ],
+    [
+     -0.05,
+     -2.1,
+     0.5
+    ],
+    [
+     0.2,
+     -2.7,
+     0.5
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Lightning bolt",
+   "aliases": [
+    "lightning",
+    "bolt",
+    "lightning strike",
+    "flash",
+    "discharge"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 2.0,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "ground-plus",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.12,
+    0.12
+   ],
+   "at": [
+    0.4,
+    0.2,
+    0.9
+   ],
+   "material": "plastic-red",
+   "parent": "ground"
+  },
+  {
+   "name": "ground-plus-v",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.5,
+    0.12
+   ],
+   "at": [
+    0.4,
+    0.2,
+    0.9
+   ],
+   "material": "plastic-red",
+   "parent": "ground"
+  },
+  {
+   "name": "rain-0",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    -2.9,
+    -0.9,
+    1.0
+   ],
+   "rotate": [
+    180.0,
+    0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Rain",
+   "aliases": [
+    "raindrops",
+    "precipitation",
+    "rainfall",
+    "downdraft"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.7,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "rain-1",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "rain-0"
+  },
+  {
+   "name": "rain-2",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    1.2,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "rain-0"
+  },
+  {
+   "name": "rain-3",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    4.9,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "rain-0"
+  },
+  {
+   "name": "rain-4",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    5.5,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "rain-0"
+  },
+  {
+   "name": "rain-5",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    6.1,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "rain-0"
+  },
+  {
+   "name": "tree",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    0.9
+   ],
+   "at": [
+    -2.6,
+    0.45,
+    -0.5
+   ],
+   "material": "brass",
+   "parent": "ground"
+  },
+  {
+   "name": "tree-top",
+   "shape": "sphere",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -2.6,
+    1.15,
+    -0.5
+   ],
+   "material": "leaf",
+   "parent": "ground"
+  }
+ ]
+}

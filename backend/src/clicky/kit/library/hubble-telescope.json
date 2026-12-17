@@ -1,0 +1,806 @@
+{
+ "id": "hubble-telescope",
+ "title": "Hubble Space Telescope",
+ "aliases": [
+  "hubble",
+  "hubble telescope",
+  "hst",
+  "space telescope"
+ ],
+ "parts": [
+  {
+   "name": "light-shield",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     1.0,
+     0,
+     0
+    ],
+    [
+     1.0,
+     3.2,
+     0
+    ],
+    [
+     0.97,
+     3.2,
+     0
+    ],
+    [
+     0.97,
+     0,
+     0
+    ],
+    [
+     1.0,
+     0,
+     0
+    ]
+   ],
+   "at": [
+    1.645,
+    0.0,
+    0.95
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Light shield",
+   "aliases": [
+    "tube",
+    "telescope tube",
+    "optical tube",
+    "barrel",
+    "sunshade"
+   ]
+  },
+  {
+   "name": "light-shield-inside",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.955,
+     0,
+     0
+    ],
+    [
+     0.955,
+     3.15,
+     0
+    ],
+    [
+     0.94,
+     3.15,
+     0
+    ],
+    [
+     0.94,
+     0,
+     0
+    ],
+    [
+     0.955,
+     0,
+     0
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "light-shield"
+  },
+  {
+   "name": "equipment-section",
+   "shape": "cylinder",
+   "size": [
+    1.05,
+    1.4
+   ],
+   "at": [
+    -0.346,
+    0.0,
+    -0.2
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Equipment section",
+   "aliases": [
+    "support systems module",
+    "electronics bay",
+    "equipment bays"
+   ]
+  },
+  {
+   "name": "aft-shroud",
+   "shape": "cylinder",
+   "size": [
+    1.05,
+    1.9
+   ],
+   "at": [
+    -1.775,
+    0.0,
+    -1.025
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Aft shroud",
+   "aliases": [
+    "instrument section",
+    "rear section"
+   ]
+  },
+  {
+   "name": "aft-bulkhead",
+   "shape": "cylinder",
+   "size": [
+    0.92,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.98,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "aft-shroud"
+  },
+  {
+   "name": "band-0",
+   "shape": "torus",
+   "size": [
+    1.06,
+    0.035
+   ],
+   "at": [
+    0.0,
+    -2.35,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "aft-shroud"
+  },
+  {
+   "name": "band-1",
+   "shape": "torus",
+   "size": [
+    1.06,
+    0.035
+   ],
+   "at": [
+    0.0,
+    -0.95,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "aft-shroud"
+  },
+  {
+   "name": "band-2",
+   "shape": "torus",
+   "size": [
+    1.01,
+    0.035
+   ],
+   "at": [
+    0.0,
+    -1.55,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "light-shield"
+  },
+  {
+   "name": "aperture-door",
+   "shape": "cylinder",
+   "size": [
+    1.0,
+    0.06
+   ],
+   "at": [
+    3.74,
+    1.574,
+    2.16
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    -145.0
+   ],
+   "material": "steel",
+   "label": "Aperture door",
+   "aliases": [
+    "door",
+    "lid",
+    "cover",
+    "front cover",
+    "aperture"
+   ]
+  },
+  {
+   "name": "primary-mirror",
+   "shape": "ring",
+   "size": [
+    0.22,
+    0.86
+   ],
+   "at": [
+    -0.736,
+    0.0,
+    -0.425
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    -90.0
+   ],
+   "material": "steel",
+   "label": "Primary mirror",
+   "aliases": [
+    "main mirror",
+    "big mirror",
+    "2.4 metre mirror",
+    "2.4 meter mirror"
+   ]
+  },
+  {
+   "name": "primary-back",
+   "shape": "cylinder",
+   "size": [
+    0.86,
+    0.14
+   ],
+   "at": [
+    0.0,
+    -0.08,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "dark-steel",
+   "parent": "primary-mirror"
+  },
+  {
+   "name": "secondary-mirror",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.07
+   ],
+   "at": [
+    2.165,
+    0.0,
+    1.25
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Secondary mirror",
+   "aliases": [
+    "small mirror"
+   ]
+  },
+  {
+   "name": "spider-0",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     2.53,
+     0,
+     0
+    ],
+    [
+     2.53,
+     0.0,
+     0.97
+    ]
+   ],
+   "at": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "secondary-mirror"
+  },
+  {
+   "name": "spider-1",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     2.53,
+     0,
+     0
+    ],
+    [
+     2.53,
+     -0.84,
+     -0.485
+    ]
+   ],
+   "at": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "secondary-mirror"
+  },
+  {
+   "name": "spider-2",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     2.53,
+     0,
+     0
+    ],
+    [
+     2.53,
+     0.84,
+     -0.485
+    ]
+   ],
+   "at": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "secondary-mirror"
+  },
+  {
+   "name": "light-path",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     3.7,
+     0.6,
+     0
+    ],
+    [
+     -0.84,
+     0.6,
+     0
+    ],
+    [
+     2.46,
+     0.12,
+     0
+    ],
+    [
+     -1.7,
+     0,
+     0
+    ]
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Light path",
+   "aliases": [
+    "starlight",
+    "light rays",
+    "light",
+    "incoming light"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "light-path-2",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     3.7,
+     -0.6,
+     0
+    ],
+    [
+     -0.84,
+     -0.6,
+     0
+    ],
+    [
+     2.46,
+     -0.12,
+     0
+    ],
+    [
+     -1.7,
+     0,
+     0
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "light-path"
+  },
+  {
+   "name": "instruments",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.9,
+    1.2
+   ],
+   "at": [
+    -1.905,
+    0.0,
+    -1.1
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    0.0
+   ],
+   "material": "plastic-green",
+   "label": "Science instruments",
+   "aliases": [
+    "instruments",
+    "cameras",
+    "wide field camera",
+    "spectrograph",
+    "camera"
+   ]
+  },
+  {
+   "name": "array-boom-0",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    0.4
+   ],
+   "at": [
+    1.2,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "equipment-section"
+  },
+  {
+   "name": "solar-panels",
+   "shape": "box",
+   "size": [
+    1.7,
+    2.3,
+    0.05
+   ],
+   "at": [
+    -0.346,
+    2.5,
+    -0.2
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Solar panels",
+   "aliases": [
+    "solar arrays",
+    "solar wings",
+    "panels"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.2,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "array-boom-1",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    0.4
+   ],
+   "at": [
+    -1.2,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "equipment-section"
+  },
+  {
+   "name": "solar-panel-2",
+   "shape": "box",
+   "size": [
+    1.7,
+    2.3,
+    0.05
+   ],
+   "at": [
+    0.0,
+    -5.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "solar-panels"
+  },
+  {
+   "name": "antenna-boom-0",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.4,
+     0,
+     1.0
+    ],
+    [
+     -0.4,
+     0,
+     1.75
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "equipment-section"
+  },
+  {
+   "name": "antennas",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.0,
+     0.0,
+     0
+    ],
+    [
+     0.175,
+     0.014,
+     0
+    ],
+    [
+     0.35,
+     0.055,
+     0
+    ],
+    [
+     0.525,
+     0.124,
+     0
+    ],
+    [
+     0.7,
+     0.22,
+     0
+    ],
+    [
+     0.682,
+     0.245,
+     0
+    ],
+    [
+     0.507,
+     0.149,
+     0
+    ],
+    [
+     0.332,
+     0.08,
+     0
+    ],
+    [
+     0.158,
+     0.039,
+     0
+    ],
+    [
+     0.0,
+     0.025,
+     0
+    ]
+   ],
+   "at": [
+    -1.261,
+    0.0,
+    1.385
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    30.0
+   ],
+   "material": "steel",
+   "label": "High-gain antennas",
+   "aliases": [
+    "antenna",
+    "dish",
+    "dish antenna",
+    "radio antenna"
+   ]
+  },
+  {
+   "name": "antenna-boom-1",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.4,
+     0,
+     -1.0
+    ],
+    [
+     -0.4,
+     0,
+     -1.75
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "equipment-section"
+  },
+  {
+   "name": "antenna-2",
+   "shape": "lathe",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.0,
+     0.0,
+     0
+    ],
+    [
+     0.175,
+     0.014,
+     0
+    ],
+    [
+     0.35,
+     0.055,
+     0
+    ],
+    [
+     0.525,
+     0.124,
+     0
+    ],
+    [
+     0.7,
+     0.22,
+     0
+    ],
+    [
+     0.682,
+     0.245,
+     0
+    ],
+    [
+     0.507,
+     0.149,
+     0
+    ],
+    [
+     0.332,
+     0.08,
+     0
+    ],
+    [
+     0.158,
+     0.039,
+     0
+    ],
+    [
+     0.0,
+     0.025,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -3.66,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "antennas"
+  }
+ ]
+}

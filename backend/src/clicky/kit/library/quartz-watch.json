@@ -1,0 +1,740 @@
+{
+ "id": "quartz-watch",
+ "title": "Quartz watch",
+ "aliases": [
+  "watch",
+  "wristwatch",
+  "wrist watch",
+  "quartz movement",
+  "analog watch"
+ ],
+ "parts": [
+  {
+   "name": "case",
+   "shape": "cylinder",
+   "size": [
+    2.05,
+    0.5
+   ],
+   "at": [
+    0,
+    0,
+    -0.3
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Case",
+   "aliases": [
+    "watch case",
+    "case back",
+    "housing"
+   ]
+  },
+  {
+   "name": "bezel",
+   "shape": "torus",
+   "size": [
+    2.0,
+    0.17
+   ],
+   "at": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "case"
+  },
+  {
+   "name": "strap-top",
+   "shape": "box",
+   "size": [
+    1.7,
+    1.6,
+    0.22
+   ],
+   "at": [
+    0.0,
+    0.02,
+    -2.75
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "case"
+  },
+  {
+   "name": "lug-top",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.3,
+    0.4
+   ],
+   "at": [
+    0.0,
+    0.05,
+    -2.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "case"
+  },
+  {
+   "name": "strap-bottom",
+   "shape": "box",
+   "size": [
+    1.7,
+    1.6,
+    0.22
+   ],
+   "at": [
+    0.0,
+    0.02,
+    2.75
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "case"
+  },
+  {
+   "name": "lug-bottom",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.3,
+    0.4
+   ],
+   "at": [
+    0.0,
+    0.05,
+    2.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "case"
+  },
+  {
+   "name": "crown",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.35
+   ],
+   "at": [
+    2.3,
+    0,
+    -0.15
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Crown",
+   "aliases": [
+    "winding crown",
+    "knob",
+    "setting crown"
+   ]
+  },
+  {
+   "name": "plate",
+   "shape": "cylinder",
+   "size": [
+    1.85,
+    0.06
+   ],
+   "at": [
+    0.0,
+    0.25,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "case"
+  },
+  {
+   "name": "battery",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    0.16
+   ],
+   "at": [
+    -0.6,
+    -0.55,
+    0.05
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Battery",
+   "aliases": [
+    "button cell",
+    "coin cell",
+    "cell"
+   ]
+  },
+  {
+   "name": "circuit",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.55,
+    0.04
+   ],
+   "at": [
+    0.55,
+    -0.78,
+    0.0
+   ],
+   "material": "plastic-green",
+   "label": "Circuit board",
+   "aliases": [
+    "circuit",
+    "chip",
+    "microchip",
+    "integrated circuit",
+    "frequency divider"
+   ]
+  },
+  {
+   "name": "chip",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.26,
+    0.08
+   ],
+   "at": [
+    -0.23,
+    -0.02,
+    0.05
+   ],
+   "material": "plastic-black",
+   "parent": "circuit"
+  },
+  {
+   "name": "quartz",
+   "shape": "capsule",
+   "size": [
+    0.09,
+    0.5
+   ],
+   "at": [
+    0.78,
+    -0.72,
+    0.08
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Quartz crystal",
+   "aliases": [
+    "quartz",
+    "crystal",
+    "oscillator",
+    "tuning fork crystal"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.4
+   }
+  },
+  {
+   "name": "pulses",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -0.1,
+     -0.95,
+     0.12
+    ],
+    [
+     0.35,
+     -1.0,
+     0.08
+    ],
+    [
+     1.0,
+     -0.62,
+     0.08
+    ],
+    [
+     1.18,
+     0.0,
+     0.08
+    ],
+    [
+     1.02,
+     0.72,
+     0.08
+    ]
+   ],
+   "material": "copper",
+   "label": "Electric pulses",
+   "aliases": [
+    "pulses",
+    "current",
+    "signal",
+    "one pulse per second"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "motor-coil",
+   "shape": "cylinder",
+   "size": [
+    0.17,
+    0.66
+   ],
+   "at": [
+    0.65,
+    0.78,
+    0.05
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "copper",
+   "label": "Stepper motor",
+   "aliases": [
+    "motor",
+    "coil",
+    "stepping motor",
+    "lavet motor"
+   ]
+  },
+  {
+   "name": "stator",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.3,
+     0.78,
+     0.02
+    ],
+    [
+     0.36,
+     0.36,
+     0.02
+    ],
+    [
+     0.94,
+     0.36,
+     0.02
+    ],
+    [
+     1.0,
+     0.78,
+     0.02
+    ]
+   ],
+   "at": [
+    -0.78,
+    0.65,
+    -0.05
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "motor-coil"
+  },
+  {
+   "name": "rotor",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    0.08
+   ],
+   "at": [
+    0.65,
+    0.34,
+    0.08
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Rotor",
+   "aliases": [
+    "magnet",
+    "magnet rotor",
+    "permanent magnet"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "gear-train",
+   "shape": "gear",
+   "size": [
+    0.36,
+    0.05,
+    30
+   ],
+   "at": [
+    -0.32,
+    0.46,
+    0.04
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Gear train",
+   "aliases": [
+    "gears",
+    "wheels",
+    "wheel train"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "gear-2",
+   "shape": "gear",
+   "size": [
+    0.2,
+    0.05,
+    16
+   ],
+   "at": [
+    0.24,
+    0.45,
+    0.05
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.12
+   }
+  },
+  {
+   "name": "center-wheel",
+   "shape": "gear",
+   "size": [
+    0.32,
+    0.05,
+    28
+   ],
+   "at": [
+    0,
+    0,
+    0.06
+   ],
+   "rotate": [
+    -90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "dial",
+   "shape": "ring",
+   "size": [
+    1.35,
+    1.85
+   ],
+   "at": [
+    0,
+    0,
+    0.12
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Dial",
+   "aliases": [
+    "watch face",
+    "face"
+   ]
+  },
+  {
+   "name": "marker-0",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.3,
+    0.03
+   ],
+   "at": [
+    0.0,
+    0.03,
+    -1.6
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "marker-1",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.08,
+    0.03
+   ],
+   "at": [
+    1.6,
+    0.03,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "marker-2",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.3,
+    0.03
+   ],
+   "at": [
+    0.0,
+    0.03,
+    1.6
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "marker-3",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.08,
+    0.03
+   ],
+   "at": [
+    -1.6,
+    0.03,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "dial"
+  },
+  {
+   "name": "hands",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    0.06
+   ],
+   "at": [
+    0,
+    0,
+    0.18
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Hands",
+   "aliases": [
+    "hand",
+    "second hand",
+    "minute hand",
+    "hour hand",
+    "watch hands"
+   ]
+  },
+  {
+   "name": "minute-hand",
+   "shape": "box",
+   "size": [
+    0.07,
+    1.55,
+    0.02
+   ],
+   "at": [
+    0.55,
+    -0.01,
+    -0.52
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -45.0
+   ],
+   "material": "plastic-black",
+   "parent": "hands"
+  },
+  {
+   "name": "hour-hand",
+   "shape": "box",
+   "size": [
+    0.1,
+    1.0,
+    0.02
+   ],
+   "at": [
+    -0.4,
+    0.0,
+    -0.22
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    60.0
+   ],
+   "material": "plastic-black",
+   "parent": "hands"
+  },
+  {
+   "name": "second-hub",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.04,
+    0.0
+   ],
+   "rotate": [
+    -180.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   },
+   "parent": "hands"
+  },
+  {
+   "name": "second-hand",
+   "shape": "box",
+   "size": [
+    0.03,
+    1.9,
+    0.01
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.6
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "second-hub"
+  },
+  {
+   "name": "glass",
+   "shape": "cylinder",
+   "size": [
+    1.95,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "material": "glass",
+   "label": "Watch glass",
+   "aliases": [
+    "crystal glass",
+    "sapphire glass",
+    "cover glass"
+   ],
+   "parent": "case"
+  }
+ ]
+}

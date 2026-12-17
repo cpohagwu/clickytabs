@@ -1,0 +1,791 @@
+{
+ "id": "chainsaw",
+ "title": "Chainsaw",
+ "aliases": [
+  "chain saw",
+  "petrol chainsaw",
+  "gas chainsaw"
+ ],
+ "parts": [
+  {
+   "name": "housing",
+   "shape": "box",
+   "size": [
+    3.2,
+    2.2,
+    0.12
+   ],
+   "at": [
+    -2.2,
+    0,
+    -0.55
+   ],
+   "material": "plastic-red",
+   "label": "Motor housing",
+   "aliases": [
+    "housing",
+    "engine housing",
+    "casing",
+    "engine cover",
+    "saw body"
+   ]
+  },
+  {
+   "name": "housing-top",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.14,
+    1.2
+   ],
+   "at": [
+    0.0,
+    1.07,
+    0.55
+   ],
+   "material": "plastic-red",
+   "parent": "housing"
+  },
+  {
+   "name": "housing-bottom",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.14,
+    1.2
+   ],
+   "at": [
+    0.0,
+    -1.07,
+    0.55
+   ],
+   "material": "plastic-red",
+   "parent": "housing"
+  },
+  {
+   "name": "housing-end",
+   "shape": "box",
+   "size": [
+    0.14,
+    2.2,
+    1.2
+   ],
+   "at": [
+    -1.6,
+    0.0,
+    0.55
+   ],
+   "material": "plastic-red",
+   "parent": "housing"
+  },
+  {
+   "name": "housing-front",
+   "shape": "box",
+   "size": [
+    3.2,
+    2.2,
+    0.06
+   ],
+   "at": [
+    0.0,
+    0.0,
+    1.13
+   ],
+   "material": "glass",
+   "parent": "housing"
+  },
+  {
+   "name": "engine",
+   "shape": "cylinder",
+   "size": [
+    0.55,
+    1.0
+   ],
+   "at": [
+    -2.7,
+    0.1,
+    0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Engine",
+   "aliases": [
+    "motor",
+    "two stroke engine",
+    "cylinder",
+    "petrol engine"
+   ]
+  },
+  {
+   "name": "flywheel",
+   "shape": "blades",
+   "size": [
+    0.55,
+    6
+   ],
+   "at": [
+    -1.9,
+    0.1,
+    0.35
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Flywheel",
+   "aliases": [
+    "fan",
+    "cooling fan"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "spark-plug",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.75
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "engine"
+  },
+  {
+   "name": "fuel-tank",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.5,
+    0.9
+   ],
+   "at": [
+    -0.2,
+    -0.7,
+    0.55
+   ],
+   "material": "plastic-white",
+   "label": "Fuel tank",
+   "aliases": [
+    "tank",
+    "petrol tank",
+    "gas tank",
+    "fuel"
+   ],
+   "parent": "housing"
+  },
+  {
+   "name": "bar",
+   "shape": "box",
+   "size": [
+    4.4,
+    0.5,
+    0.22
+   ],
+   "at": [
+    2.1,
+    0.05,
+    0
+   ],
+   "material": "steel",
+   "label": "Guide bar",
+   "aliases": [
+    "bar",
+    "blade",
+    "guide"
+   ]
+  },
+  {
+   "name": "bar-tip",
+   "shape": "cylinder",
+   "size": [
+    0.25,
+    0.22
+   ],
+   "at": [
+    2.2,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "bar"
+  },
+  {
+   "name": "chain",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -0.1,
+     0.4,
+     0
+    ],
+    [
+     2.1,
+     0.4,
+     0
+    ],
+    [
+     4.2,
+     0.4,
+     0
+    ],
+    [
+     4.58,
+     0.05,
+     0
+    ],
+    [
+     4.2,
+     -0.3,
+     0
+    ],
+    [
+     2.1,
+     -0.3,
+     0
+    ],
+    [
+     -0.1,
+     -0.3,
+     0
+    ],
+    [
+     -0.48,
+     0.05,
+     0
+    ],
+    [
+     -0.1,
+     0.4,
+     0
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Chain",
+   "aliases": [
+    "saw chain",
+    "cutting chain",
+    "teeth",
+    "cutters",
+    "chain teeth"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.9
+   }
+  },
+  {
+   "name": "tooth-top-0",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    0.4,
+    0.48,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-bot-0",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    0.6,
+    -0.38,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-top-1",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    0.85,
+    0.48,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-bot-1",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    1.05,
+    -0.38,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-top-2",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    1.3,
+    0.48,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-bot-2",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    1.5,
+    -0.38,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-top-3",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    1.75,
+    0.48,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-bot-3",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    1.95,
+    -0.38,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-top-4",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    2.2,
+    0.48,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-bot-4",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    2.4,
+    -0.38,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-top-5",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    2.65,
+    0.48,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-bot-5",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    2.85,
+    -0.38,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-top-6",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    3.1,
+    0.48,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-bot-6",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    3.3,
+    -0.38,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-top-7",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    3.55,
+    0.48,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-bot-7",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    3.75,
+    -0.38,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-top-8",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    4.0,
+    0.48,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "tooth-bot-8",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    4.2,
+    -0.38,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "chain"
+  },
+  {
+   "name": "sprocket",
+   "shape": "gear",
+   "size": [
+    0.42,
+    0.14,
+    9
+   ],
+   "at": [
+    -0.1,
+    0.05,
+    0.2
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Sprocket",
+   "aliases": [
+    "drive sprocket",
+    "drive gear",
+    "clutch drum"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "clutch",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.3
+   ],
+   "at": [
+    0.0,
+    0.25,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Clutch",
+   "aliases": [
+    "centrifugal clutch"
+   ],
+   "parent": "sprocket"
+  },
+  {
+   "name": "top-handle",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     -3.4,
+     1.1,
+     0
+    ],
+    [
+     -3.0,
+     2.0,
+     0
+    ],
+    [
+     -1.9,
+     2.2,
+     0
+    ],
+    [
+     -1.3,
+     1.1,
+     0
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Top handle",
+   "aliases": [
+    "handle",
+    "rear handle",
+    "grip",
+    "handlebar"
+   ]
+  },
+  {
+   "name": "rear-handle",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     -3.8,
+     0.4,
+     0
+    ],
+    [
+     -4.5,
+     -0.2,
+     0
+    ],
+    [
+     -4.2,
+     -1.2,
+     0
+    ],
+    [
+     -3.2,
+     -1.1,
+     0
+    ]
+   ],
+   "material": "plastic-black",
+   "parent": "top-handle"
+  },
+  {
+   "name": "trigger",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.6,
+    0.25
+   ],
+   "at": [
+    -3.2,
+    0.7,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    15
+   ],
+   "material": "plastic-yellow",
+   "label": "Throttle trigger",
+   "aliases": [
+    "trigger",
+    "throttle",
+    "gas trigger"
+   ]
+  },
+  {
+   "name": "brake",
+   "shape": "box",
+   "size": [
+    0.2,
+    1.0,
+    0.7
+   ],
+   "at": [
+    -0.9,
+    1.5,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -25
+   ],
+   "material": "plastic-yellow",
+   "label": "Chain brake",
+   "aliases": [
+    "brake",
+    "hand guard",
+    "front hand guard",
+    "brake lever"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "z",
+    "speed": 0.3,
+    "amount": 0.2
+   }
+  },
+  {
+   "name": "cord-handle",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.3,
+    0.3
+   ],
+   "at": [
+    -4.1,
+    0.2,
+    0.2
+   ],
+   "material": "plastic-black",
+   "label": "Pull cord",
+   "aliases": [
+    "starter",
+    "starter cord",
+    "recoil starter",
+    "pull start"
+   ]
+  }
+ ]
+}

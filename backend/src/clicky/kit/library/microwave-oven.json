@@ -1,0 +1,1028 @@
+{
+ "id": "microwave-oven",
+ "title": "Microwave oven",
+ "aliases": [
+  "microwave",
+  "microwave oven",
+  "microwave cooker",
+  "countertop microwave"
+ ],
+ "parts": [
+  {
+   "name": "cabinet",
+   "shape": "box",
+   "size": [
+    0.1,
+    3.0,
+    3.6
+   ],
+   "at": [
+    -2.45,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Metal cabinet",
+   "aliases": [
+    "cabinet",
+    "metal box",
+    "casing",
+    "faraday cage",
+    "metal walls",
+    "cooking cavity",
+    "cavity"
+   ]
+  },
+  {
+   "name": "cabinet-back",
+   "shape": "box",
+   "size": [
+    5.0,
+    3.0,
+    0.1
+   ],
+   "at": [
+    2.45,
+    0.0,
+    -1.75
+   ],
+   "material": "steel",
+   "parent": "cabinet"
+  },
+  {
+   "name": "cabinet-floor",
+   "shape": "box",
+   "size": [
+    5.0,
+    0.1,
+    3.6
+   ],
+   "at": [
+    2.45,
+    -1.45,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cabinet"
+  },
+  {
+   "name": "cabinet-top",
+   "shape": "box",
+   "size": [
+    5.0,
+    0.06,
+    3.6
+   ],
+   "at": [
+    2.45,
+    1.47,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "cabinet"
+  },
+  {
+   "name": "cabinet-side",
+   "shape": "box",
+   "size": [
+    0.06,
+    3.0,
+    3.6
+   ],
+   "at": [
+    4.92,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "cabinet"
+  },
+  {
+   "name": "partition",
+   "shape": "box",
+   "size": [
+    0.08,
+    2.9,
+    3.5
+   ],
+   "at": [
+    3.45,
+    0.0,
+    -0.05
+   ],
+   "material": "steel",
+   "parent": "cabinet"
+  },
+  {
+   "name": "door",
+   "shape": "box",
+   "size": [
+    2.9,
+    2.3,
+    0.05
+   ],
+   "at": [
+    -0.75,
+    0,
+    1.84
+   ],
+   "material": "glass",
+   "label": "Door",
+   "aliases": [
+    "door window",
+    "glass door",
+    "window",
+    "viewing window"
+   ]
+  },
+  {
+   "name": "door-top",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.35,
+    0.12
+   ],
+   "at": [
+    0.0,
+    1.325,
+    0.02
+   ],
+   "material": "plastic-black",
+   "parent": "door"
+  },
+  {
+   "name": "door-bottom",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.35,
+    0.12
+   ],
+   "at": [
+    0.0,
+    -1.325,
+    0.02
+   ],
+   "material": "plastic-black",
+   "parent": "door"
+  },
+  {
+   "name": "door-left",
+   "shape": "box",
+   "size": [
+    0.3,
+    2.3,
+    0.12
+   ],
+   "at": [
+    -1.6,
+    0.0,
+    0.02
+   ],
+   "material": "plastic-black",
+   "parent": "door"
+  },
+  {
+   "name": "door-right",
+   "shape": "box",
+   "size": [
+    0.3,
+    2.3,
+    0.12
+   ],
+   "at": [
+    1.6,
+    0.0,
+    0.02
+   ],
+   "material": "plastic-black",
+   "parent": "door"
+  },
+  {
+   "name": "door-mesh",
+   "shape": "tube",
+   "size": [
+    0.012
+   ],
+   "points": [
+    [
+     -2.3,
+     -0.93,
+     1.885
+    ],
+    [
+     -2.2,
+     -0.93,
+     1.885
+    ],
+    [
+     0.7,
+     -0.93,
+     1.885
+    ],
+    [
+     0.8,
+     -0.93,
+     1.885
+    ],
+    [
+     0.8,
+     -0.62,
+     1.885
+    ],
+    [
+     0.7,
+     -0.62,
+     1.885
+    ],
+    [
+     -2.2,
+     -0.62,
+     1.885
+    ],
+    [
+     -2.3,
+     -0.62,
+     1.885
+    ],
+    [
+     -2.3,
+     -0.31,
+     1.885
+    ],
+    [
+     -2.2,
+     -0.31,
+     1.885
+    ],
+    [
+     0.7,
+     -0.31,
+     1.885
+    ],
+    [
+     0.8,
+     -0.31,
+     1.885
+    ],
+    [
+     0.8,
+     0.0,
+     1.885
+    ],
+    [
+     0.7,
+     0.0,
+     1.885
+    ],
+    [
+     -2.2,
+     0.0,
+     1.885
+    ],
+    [
+     -2.3,
+     0.0,
+     1.885
+    ],
+    [
+     -2.3,
+     0.31,
+     1.885
+    ],
+    [
+     -2.2,
+     0.31,
+     1.885
+    ],
+    [
+     0.7,
+     0.31,
+     1.885
+    ],
+    [
+     0.8,
+     0.31,
+     1.885
+    ],
+    [
+     0.8,
+     0.62,
+     1.885
+    ],
+    [
+     0.7,
+     0.62,
+     1.885
+    ],
+    [
+     -2.2,
+     0.62,
+     1.885
+    ],
+    [
+     -2.3,
+     0.62,
+     1.885
+    ],
+    [
+     -2.3,
+     0.93,
+     1.885
+    ],
+    [
+     -2.2,
+     0.93,
+     1.885
+    ],
+    [
+     0.7,
+     0.93,
+     1.885
+    ],
+    [
+     0.8,
+     0.93,
+     1.885
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Metal mesh",
+   "aliases": [
+    "mesh",
+    "mesh screen",
+    "door mesh",
+    "metal screen",
+    "holes in the door",
+    "grid"
+   ]
+  },
+  {
+   "name": "door-mesh-cols",
+   "shape": "tube",
+   "size": [
+    0.012
+   ],
+   "points": [
+    [
+     -2.0,
+     -1.25,
+     1.885
+    ],
+    [
+     -2.0,
+     -1.15,
+     1.885
+    ],
+    [
+     -2.0,
+     1.15,
+     1.885
+    ],
+    [
+     -2.0,
+     1.25,
+     1.885
+    ],
+    [
+     -1.59,
+     1.25,
+     1.885
+    ],
+    [
+     -1.59,
+     1.15,
+     1.885
+    ],
+    [
+     -1.59,
+     -1.15,
+     1.885
+    ],
+    [
+     -1.59,
+     -1.25,
+     1.885
+    ],
+    [
+     -1.18,
+     -1.25,
+     1.885
+    ],
+    [
+     -1.18,
+     -1.15,
+     1.885
+    ],
+    [
+     -1.18,
+     1.15,
+     1.885
+    ],
+    [
+     -1.18,
+     1.25,
+     1.885
+    ],
+    [
+     -0.77,
+     1.25,
+     1.885
+    ],
+    [
+     -0.77,
+     1.15,
+     1.885
+    ],
+    [
+     -0.77,
+     -1.15,
+     1.885
+    ],
+    [
+     -0.77,
+     -1.25,
+     1.885
+    ],
+    [
+     -0.36,
+     -1.25,
+     1.885
+    ],
+    [
+     -0.36,
+     -1.15,
+     1.885
+    ],
+    [
+     -0.36,
+     1.15,
+     1.885
+    ],
+    [
+     -0.36,
+     1.25,
+     1.885
+    ],
+    [
+     0.05,
+     1.25,
+     1.885
+    ],
+    [
+     0.05,
+     1.15,
+     1.885
+    ],
+    [
+     0.05,
+     -1.15,
+     1.885
+    ],
+    [
+     0.05,
+     -1.25,
+     1.885
+    ],
+    [
+     0.46,
+     -1.25,
+     1.885
+    ],
+    [
+     0.46,
+     -1.15,
+     1.885
+    ],
+    [
+     0.46,
+     1.15,
+     1.885
+    ],
+    [
+     0.46,
+     1.25,
+     1.885
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "door-mesh"
+  },
+  {
+   "name": "control-panel",
+   "shape": "box",
+   "size": [
+    1.4,
+    2.9,
+    0.1
+   ],
+   "at": [
+    1.75,
+    0,
+    1.79
+   ],
+   "material": "plastic-black",
+   "label": "Control panel",
+   "aliases": [
+    "controls",
+    "keypad",
+    "timer",
+    "buttons",
+    "display"
+   ]
+  },
+  {
+   "name": "display",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.36,
+    0.04
+   ],
+   "at": [
+    0.0,
+    1.0,
+    0.06
+   ],
+   "material": "glow-blue",
+   "parent": "control-panel"
+  },
+  {
+   "name": "dial",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.12
+   ],
+   "at": [
+    0.0,
+    -0.5,
+    0.09
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "control-panel"
+  },
+  {
+   "name": "magnetron",
+   "shape": "gear",
+   "size": [
+    0.45,
+    0.55,
+    18
+   ],
+   "at": [
+    1.75,
+    -0.35,
+    -0.75
+   ],
+   "material": "copper",
+   "label": "Magnetron",
+   "aliases": [
+    "microwave generator",
+    "microwave source",
+    "vacuum tube",
+    "cavity magnetron"
+   ]
+  },
+  {
+   "name": "magnet-top",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.14
+   ],
+   "at": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "magnetron"
+  },
+  {
+   "name": "magnet-bottom",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.14
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "magnetron"
+  },
+  {
+   "name": "antenna",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.4
+   ],
+   "at": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "magnetron"
+  },
+  {
+   "name": "waveguide",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.9,
+    0.55
+   ],
+   "at": [
+    1.75,
+    0.75,
+    -0.75
+   ],
+   "material": "steel",
+   "label": "Waveguide",
+   "aliases": [
+    "wave guide",
+    "metal duct",
+    "duct"
+   ]
+  },
+  {
+   "name": "waveguide-top",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.4,
+    0.55
+   ],
+   "at": [
+    -0.37,
+    0.25,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "waveguide"
+  },
+  {
+   "name": "transformer",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.7,
+    0.8
+   ],
+   "at": [
+    1.75,
+    -1.02,
+    0.65
+   ],
+   "material": "dark-steel",
+   "label": "High-voltage transformer",
+   "aliases": [
+    "transformer",
+    "power supply",
+    "high voltage transformer"
+   ]
+  },
+  {
+   "name": "transformer-coil",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.72
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "copper",
+   "parent": "transformer"
+  },
+  {
+   "name": "stirrer",
+   "shape": "blades",
+   "size": [
+    0.55,
+    4
+   ],
+   "at": [
+    0.2,
+    1.3,
+    -0.75
+   ],
+   "material": "dark-steel",
+   "label": "Stirrer fan",
+   "aliases": [
+    "mode stirrer",
+    "stirrer",
+    "wave stirrer"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "turntable",
+   "shape": "cylinder",
+   "size": [
+    1.3,
+    0.06
+   ],
+   "at": [
+    -0.7,
+    -1.27,
+    0.05
+   ],
+   "material": "glass",
+   "label": "Turntable",
+   "aliases": [
+    "glass tray",
+    "rotating plate",
+    "glass plate",
+    "turntable plate"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.25
+   }
+  },
+  {
+   "name": "roller-ring",
+   "shape": "torus",
+   "size": [
+    0.85,
+    0.035
+   ],
+   "at": [
+    0.0,
+    -0.08,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "turntable"
+  },
+  {
+   "name": "cup",
+   "shape": "cylinder",
+   "size": [
+    0.36,
+    0.62
+   ],
+   "at": [
+    0.45,
+    0.34,
+    0.3
+   ],
+   "material": "plastic-red",
+   "label": "Cup of water",
+   "aliases": [
+    "food",
+    "mug",
+    "drink",
+    "water",
+    "water molecules"
+   ],
+   "parent": "turntable"
+  },
+  {
+   "name": "cup-handle",
+   "shape": "torus",
+   "size": [
+    0.17,
+    0.045
+   ],
+   "at": [
+    0.38,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "cup"
+  },
+  {
+   "name": "waves",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.9,
+     1.05,
+     -0.75
+    ],
+    [
+     0.884,
+     0.977,
+     -0.603
+    ],
+    [
+     0.616,
+     0.723,
+     -0.635
+    ],
+    [
+     0.684,
+     0.71,
+     -0.427
+    ],
+    [
+     0.416,
+     0.457,
+     -0.46
+    ],
+    [
+     0.484,
+     0.443,
+     -0.252
+    ],
+    [
+     0.216,
+     0.19,
+     -0.285
+    ],
+    [
+     0.284,
+     0.177,
+     -0.077
+    ],
+    [
+     0.016,
+     -0.077,
+     -0.11
+    ],
+    [
+     0.084,
+     -0.09,
+     0.098
+    ],
+    [
+     -0.184,
+     -0.343,
+     0.065
+    ],
+    [
+     -0.116,
+     -0.357,
+     0.273
+    ],
+    [
+     -0.3,
+     -0.55,
+     0.3
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Microwaves",
+   "aliases": [
+    "waves",
+    "microwave radiation",
+    "radio waves",
+    "electromagnetic waves",
+    "radiation"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "waves-bounce",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.2,
+     1.15,
+     -0.5
+    ],
+    [
+     0.023,
+     1.183,
+     -0.406
+    ],
+    [
+     -0.261,
+     0.892,
+     -0.419
+    ],
+    [
+     -0.402,
+     1.033,
+     -0.289
+    ],
+    [
+     -0.686,
+     0.742,
+     -0.303
+    ],
+    [
+     -0.827,
+     0.883,
+     -0.172
+    ],
+    [
+     -1.111,
+     0.592,
+     -0.186
+    ],
+    [
+     -1.252,
+     0.733,
+     -0.056
+    ],
+    [
+     -1.536,
+     0.442,
+     -0.069
+    ],
+    [
+     -1.677,
+     0.583,
+     0.061
+    ],
+    [
+     -1.961,
+     0.292,
+     0.047
+    ],
+    [
+     -2.102,
+     0.433,
+     0.178
+    ],
+    [
+     -2.35,
+     0.25,
+     0.2
+    ],
+    [
+     -2.089,
+     0.252,
+     0.267
+    ],
+    [
+     -1.936,
+     -0.07,
+     0.227
+    ],
+    [
+     -1.639,
+     0.039,
+     0.33
+    ],
+    [
+     -1.486,
+     -0.283,
+     0.289
+    ],
+    [
+     -1.189,
+     -0.173,
+     0.392
+    ],
+    [
+     -1.036,
+     -0.495,
+     0.352
+    ],
+    [
+     -0.739,
+     -0.386,
+     0.455
+    ],
+    [
+     -0.55,
+     -0.6,
+     0.45
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "waves"
+  }
+ ]
+}

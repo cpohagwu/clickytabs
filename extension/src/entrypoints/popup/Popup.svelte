@@ -207,14 +207,27 @@
   h2 {
     font-size: 14px;
   }
+  /* the bubble (components/Orb.svelte): a faint film, an iridescent rim, two highlights */
   .cc-logo {
+    position: relative;
     width: 40px;
     height: 40px;
     border-radius: 50%;
     background:
-      radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), transparent 32%),
-      conic-gradient(var(--cc-cyan), var(--cc-violet), var(--cc-magenta), var(--cc-cyan));
+      radial-gradient(ellipse 22% 14% at 32% 26%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.4) 60%, transparent 100%),
+      radial-gradient(circle at 72% 76%, rgb(255 255 255 / 0.55), transparent 9%),
+      rgb(150 140 255 / 0.14);
     box-shadow: var(--cc-glow-cyan);
+  }
+  .cc-logo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--cc-cyan), var(--cc-violet), var(--cc-magenta), #ff9ad8, var(--cc-violet),
+        var(--cc-cyan));
+    -webkit-mask: radial-gradient(circle, transparent 50%, #000 64%);
+    mask: radial-gradient(circle, transparent 50%, #000 64%);
   }
   form {
     display: grid;

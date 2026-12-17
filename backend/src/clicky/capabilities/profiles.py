@@ -54,11 +54,15 @@ DERIVED_MODELS: dict[str, DerivedModel] = {m.name: m for m in (LFM3_AUDIO_CPU, E
 
 DEFAULT_RUNNER: dict[str, RunnerOptions] = {
     # gpu-4gb brain: weights + vision projector are ~3 GiB of ~3.5 GiB usable; `clicky doctor --bench` tunes it.
+    # Hybrid models (qwen3.5) resume a cached prompt only at a batch boundary, so after a prefill the last num_batch
+    # tokens are read again once the question arrives. Smaller batches shorten that a little on a CPU but read the
+    # whole page much slower on a GPU (docs/MODELS.md, "Reading the page while you talk"), so 256 stays.
     "qwen3.5:4b": RunnerOptions(num_ctx=24576, num_batch=256),
     "qwen3-vl:4b-instruct": RunnerOptions(num_ctx=16384, num_batch=256),
     "ministral-3:3b": RunnerOptions(num_ctx=16384, num_batch=256),
     "qwen2.5vl:3b": RunnerOptions(num_ctx=8192, num_batch=256),
     "qwen3.5:2b": RunnerOptions(num_ctx=16384, num_batch=256),
+    "lfm3-omni:2b": RunnerOptions(num_ctx=16384, num_batch=256),
     "qwen3.5:9b": RunnerOptions(num_ctx=32768, num_batch=512),
     "gemma4:12b-it-qat": RunnerOptions(num_ctx=32768, num_batch=512),
     "ministral-3:8b": RunnerOptions(num_ctx=32768, num_batch=512),
@@ -82,7 +86,7 @@ def runner_options_for(model: str, settings: Settings | None = None) -> RunnerOp
 _OLLAMA_CHAT_OPTIONS: dict[str, Any] = {"think": False, "keep_alive": "30m"}
 
 LOCAL_LLM: dict[T, tuple[str, ...]] = {
-    T.CPU: ("qwen3.5:2b", "ministral-3:3b", "qwen2.5vl:3b"),
+    T.CPU: ("qwen3.5:4b", "qwen3.5:2b", "ministral-3:3b", "qwen2.5vl:3b"),
     T.GPU_4GB: ("qwen3.5:4b", "qwen3-vl:4b-instruct", "ministral-3:3b", "qwen2.5vl:3b"),
     T.GPU_8GB: ("qwen3.5:9b", "gemma4:12b-it-qat", "qwen3.5:4b", "qwen2.5vl:3b"),
     T.GPU_24GB: ("qwen3.6:27b", "gemma4:31b", "qwen3.5:9b", "qwen2.5vl:3b"),
@@ -128,7 +132,7 @@ def _local(tier: T) -> dict[C, ProviderChoice]:
         C.BRAIN: llm,
         C.CODEGEN: llm,              # same model as the brain, so no reload
         C.SUMMARIZER: llm,           # runs between turns on the already-loaded brain model
-        C.AGENT_LLM: _chain("ollama", LOCAL_AGENT[tier]),
+        C.AGENT_LLM: _chain("ollama", LOCAL_AGENT[tier], _OLLAMA_CHAT_OPTIONS),
         C.STT: ProviderChoice(provider="ollama_audio", model=lfm3, fallbacks=[
             ProviderChoice(provider="parakeet", model=PARAKEET),
             ProviderChoice(provider="faster_whisper", model=_WHISPER[tier], options=whisper_options),
@@ -142,15 +146,18 @@ def _local(tier: T) -> dict[C, ProviderChoice]:
             ProviderChoice(provider="kokoro", model=KOKORO),
         ])),
         C.EMBEDDINGS: embeddings,
+        # Speech-to-speech for "Realtime" voice turns: LFM3-Omni on a llama.cpp server the user starts
+        # (docs/RUNNING.md).
+        C.REALTIME: ProviderChoice(provider="llama_realtime", model="LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M"),
     }
 
 
 def _cloud() -> dict[C, ProviderChoice]:
     return {
         C.BRAIN: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
-        C.CODEGEN: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "medium"}),
+        C.CODEGEN: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
         C.SUMMARIZER: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
-        C.AGENT_LLM: ProviderChoice(provider="anthropic", model=CLAUDE),
+        C.AGENT_LLM: ProviderChoice(provider="anthropic", model=CLAUDE, options={"effort": "low"}),
         C.STT: ProviderChoice(provider="deepgram", model="nova-3", fallbacks=[
             ProviderChoice(provider="openai", model="gpt-4o-mini-transcribe"),
         ]),
@@ -158,6 +165,9 @@ def _cloud() -> dict[C, ProviderChoice]:
             ProviderChoice(provider="openai", model="gpt-4o-mini-tts"),
         ]),
         C.EMBEDDINGS: ProviderChoice(provider="openai", model="text-embedding-3-small"),
+        C.REALTIME: ProviderChoice(provider="openai_realtime", model="gpt-realtime-2", fallbacks=[
+            ProviderChoice(provider="llama_realtime", model="LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M"),
+        ]),
     }
 
 

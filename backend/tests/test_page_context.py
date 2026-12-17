@@ -6,14 +6,19 @@ import base64
 from types import SimpleNamespace
 from typing import Any
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from clicky.brain.budget import COMPACT, FULL, TEXT_TOKEN_TARGET, page_budget
-from clicky.brain.context import FENCE, page_message, render_page
-from clicky.capabilities.base import ImagePart, ModelInfo, TextPart
+from clicky.brain.context import FENCE, PAGE_NOTE, page_message, page_parts, render_page
+from clicky.capabilities.base import ChatRequest, ImagePart, ModelInfo, TextPart
+from clicky.capabilities.context import ProviderContext
 from clicky.capabilities.kinds import Capability, Source
+from clicky.capabilities.llm.ollama import OllamaChat
+from clicky.capabilities.registry import resolve_member
+from clicky.config import ProviderChoice, Settings
 from clicky.protocol.page import MAX_ELEMENTS, PageBudget, PageContext
 
 from .conftest import ORIGIN, hello
@@ -131,13 +136,27 @@ def test_page_message_attaches_the_screenshot_only_for_vision_models() -> None:
     page = make_page()
     with_vision = page_message("what is this?", page, ModelInfo(name="m", vision=True))
     assert isinstance(with_vision.parts[0], ImagePart) and with_vision.parts[0].data == b"\x89PNG not really"
-    text_part = with_vision.parts[-1]
-    assert isinstance(text_part, TextPart) and text_part.text.endswith("User: what is this?")
+    assert with_vision.parts[-1] == TextPart("\n\nUser: what is this?")      # the question is a part of its own
     without = page_message("what is this?", page, ModelInfo(name="m", vision=False))
-    assert [type(p) for p in without.parts] == [TextPart]
+    assert [type(p) for p in without.parts] == [TextPart, TextPart]
     assert page_message("hi", None, None).parts == (TextPart("hi"),)
     broken = make_page(screenshot={"data_b64": "%%%not-base64", "width": 10, "height": 10})
-    assert [type(p) for p in page_message("x", broken, ModelInfo(name="m", vision=True)).parts] == [TextPart]
+    assert [type(p) for p in page_message("x", broken, ModelInfo(name="m", vision=True)).parts] == [TextPart, TextPart]
+
+
+def test_split_page_message_reads_exactly_as_one_text() -> None:
+    """The page block and the question are separate parts (so the page can be pre-filled), yet the text a local
+    model reads is byte-identical to the single block it used to get."""
+    page = make_page()
+    info = ModelInfo(name="m", vision=True)
+    message = page_message("where is it?", page, info)
+    assert message.parts[:-1] == page_parts(page, info)
+    member = resolve_member(Capability.BRAIN, ProviderChoice(provider="ollama", model="m"), "test")
+    chat = OllamaChat(member.spec, model="m", options=member.options,
+                      context=ProviderContext.create(Settings(profile="local"), httpx.AsyncClient()))
+    body = chat.build_body(ChatRequest(system="s", messages=(message,)))
+    assert body["messages"][-1]["content"] == f"{render_page(page)}\n{PAGE_NOTE}\n\nUser: where is it?"
+    assert len(body["messages"][-1]["images"]) == 1
 
 
 # ------------------------------------------------------------------------------------------------- end to end

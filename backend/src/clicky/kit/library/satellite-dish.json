@@ -1,0 +1,358 @@
+{
+ "id": "satellite-dish",
+ "title": "Satellite dish",
+ "aliases": [
+  "tv dish",
+  "satellite antenna",
+  "parabolic dish",
+  "parabolic antenna",
+  "satellite tv dish"
+ ],
+ "parts": [
+  {
+   "name": "dish",
+   "shape": "lathe",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.0,
+     0.0,
+     0
+    ],
+    [
+     0.5,
+     0.03,
+     0
+    ],
+    [
+     1.0,
+     0.119,
+     0
+    ],
+    [
+     1.5,
+     0.268,
+     0
+    ],
+    [
+     2.0,
+     0.476,
+     0
+    ],
+    [
+     2.5,
+     0.744,
+     0
+    ],
+    [
+     3.0,
+     1.071,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.268,
+    0.164
+   ],
+   "rotate": [
+    60,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Parabolic dish",
+   "aliases": [
+    "dish",
+    "reflector",
+    "parabolic reflector",
+    "satellite dish",
+    "bowl",
+    "antenna",
+    "curved dish"
+   ]
+  },
+  {
+   "name": "rim",
+   "shape": "torus",
+   "size": [
+    3.0,
+    0.07
+   ],
+   "at": [
+    0.0,
+    0.536,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "dish"
+  },
+  {
+   "name": "arm",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     0.0,
+     -2.062,
+     2.128
+    ],
+    [
+     0.0,
+     -1.762,
+     2.428
+    ],
+    [
+     0.0,
+     1.05,
+     1.519
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Support arm",
+   "aliases": [
+    "arm",
+    "feed arm",
+    "boom",
+    "lnb arm"
+   ]
+  },
+  {
+   "name": "feed-horn",
+   "shape": "cone",
+   "size": [
+    0.3,
+    0.6
+   ],
+   "at": [
+    0.0,
+    1.1,
+    1.605
+   ],
+   "rotate": [
+    -120.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Feed horn",
+   "aliases": [
+    "horn",
+    "feedhorn",
+    "feed"
+   ],
+   "parent": "arm"
+  },
+  {
+   "name": "lnb",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.6
+   ],
+   "at": [
+    0.0,
+    1.325,
+    1.995
+   ],
+   "rotate": [
+    60.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "LNB",
+   "aliases": [
+    "lnb",
+    "low noise block",
+    "low-noise block",
+    "receiver",
+    "converter",
+    "lnbf"
+   ],
+   "parent": "arm"
+  },
+  {
+   "name": "cable",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.0,
+     1.45,
+     2.211
+    ],
+    [
+     0.0,
+     1.8,
+     -0.5
+    ],
+    [
+     0.0,
+     0.7,
+     -1.2
+    ],
+    [
+     0.3,
+     -1.0,
+     -1.1
+    ],
+    [
+     0.3,
+     -3.2,
+     -0.9
+    ]
+   ],
+   "material": "rubber",
+   "label": "Coax cable",
+   "aliases": [
+    "cable",
+    "coaxial cable",
+    "coax",
+    "wire"
+   ],
+   "parent": "arm"
+  },
+  {
+   "name": "bracket",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     0,
+     -0.1,
+     -0.5
+    ],
+    [
+     0,
+     -0.2,
+     -1.1
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Mount",
+   "aliases": [
+    "bracket",
+    "mounting bracket",
+    "mast",
+    "pole",
+    "wall mount"
+   ]
+  },
+  {
+   "name": "pole",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    3.4
+   ],
+   "at": [
+    0.0,
+    -1.4,
+    -1.2
+   ],
+   "material": "dark-steel",
+   "parent": "bracket"
+  },
+  {
+   "name": "plate",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.2,
+    1.6
+   ],
+   "at": [
+    0.0,
+    -3.2,
+    -1.1
+   ],
+   "material": "steel",
+   "parent": "bracket"
+  },
+  {
+   "name": "signal",
+   "shape": "arrow",
+   "size": [
+    1.0
+   ],
+   "at": [
+    -1.4,
+    2.5,
+    4.03
+   ],
+   "rotate": [
+    -120,
+    0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Incoming signal",
+   "aliases": [
+    "signal",
+    "satellite signal",
+    "radio waves",
+    "microwaves",
+    "waves",
+    "beam",
+    "incoming beam"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.45,
+    "amount": 0.5
+   }
+  },
+  {
+   "name": "signal-1",
+   "shape": "arrow",
+   "size": [
+    1.0
+   ],
+   "at": [
+    1.4,
+    0.0,
+    -1.0
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.45,
+    "amount": 0.5,
+    "phase": 0.3
+   },
+   "parent": "signal"
+  },
+  {
+   "name": "signal-2",
+   "shape": "arrow",
+   "size": [
+    1.0
+   ],
+   "at": [
+    2.8,
+    0.0,
+    0.5
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.45,
+    "amount": 0.5,
+    "phase": 0.6
+   },
+   "parent": "signal"
+  }
+ ]
+}

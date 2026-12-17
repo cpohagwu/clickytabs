@@ -1,0 +1,541 @@
+{
+ "id": "hot-air-balloon",
+ "title": "Hot-air balloon",
+ "aliases": [
+  "hot air balloon",
+  "balloon",
+  "montgolfier",
+  "hot-air balloon"
+ ],
+ "parts": [
+  {
+   "name": "envelope",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     2.05,
+     0.5,
+     0
+    ],
+    [
+     2.22,
+     1.15,
+     0
+    ],
+    [
+     2.25,
+     1.6,
+     0
+    ],
+    [
+     2.18,
+     2.1,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    1.3,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Envelope",
+   "aliases": [
+    "balloon envelope",
+    "canopy",
+    "fabric",
+    "nylon envelope"
+   ]
+  },
+  {
+   "name": "band-0",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.5,
+     -1.75,
+     0
+    ],
+    [
+     0.75,
+     -1.35,
+     0
+    ],
+    [
+     1.2,
+     -0.8,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -2.575,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "envelope"
+  },
+  {
+   "name": "band-1",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.2,
+     -0.8,
+     0
+    ],
+    [
+     1.7,
+     -0.15,
+     0
+    ],
+    [
+     2.05,
+     0.5,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -1.45,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "envelope"
+  },
+  {
+   "name": "band-3",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     2.18,
+     2.1,
+     0
+    ],
+    [
+     1.98,
+     2.6,
+     0
+    ],
+    [
+     1.62,
+     3.05,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    1.275,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "envelope"
+  },
+  {
+   "name": "band-4",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.62,
+     3.05,
+     0
+    ],
+    [
+     1.15,
+     3.38,
+     0
+    ],
+    [
+     0.75,
+     3.52,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    1.985,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "envelope"
+  },
+  {
+   "name": "crown-band",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     1.15,
+     3.38,
+     0
+    ],
+    [
+     0.75,
+     3.52,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    2.15,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "envelope"
+  },
+  {
+   "name": "parachute-valve",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.85,
+     3.5,
+     0
+    ],
+    [
+     0.6,
+     3.6,
+     0
+    ],
+    [
+     0.3,
+     3.66,
+     0
+    ],
+    [
+     0.0,
+     3.68,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    3.59,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Parachute valve",
+   "aliases": [
+    "vent",
+    "parachute vent",
+    "deflation port",
+    "top vent",
+    "crown vent"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "hot-air",
+   "shape": "sphere",
+   "size": [
+    1.6
+   ],
+   "at": [
+    0,
+    1.35,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Hot air",
+   "aliases": [
+    "heated air",
+    "warm air",
+    "hot gas"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.4,
+    "amount": 0.06
+   }
+  },
+  {
+   "name": "burner",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.22
+   ],
+   "at": [
+    0,
+    -2.6,
+    0
+   ],
+   "material": "steel",
+   "label": "Burner",
+   "aliases": [
+    "propane burner",
+    "burners",
+    "heater",
+    "blast valve"
+   ]
+  },
+  {
+   "name": "burner-coil",
+   "shape": "helix",
+   "size": [
+    0.22,
+    0.18,
+    3
+   ],
+   "at": [
+    0.0,
+    0.22,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "burner"
+  },
+  {
+   "name": "frame",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -0.45,
+     -3.35,
+     0.45
+    ],
+    [
+     -0.3,
+     -2.6,
+     0.0
+    ],
+    [
+     0.3,
+     -2.6,
+     0.0
+    ],
+    [
+     0.45,
+     -3.35,
+     0.45
+    ]
+   ],
+   "at": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "burner"
+  },
+  {
+   "name": "flame",
+   "shape": "cone",
+   "size": [
+    0.24,
+    0.95
+   ],
+   "at": [
+    0,
+    -2.0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Flame",
+   "aliases": [
+    "fire",
+    "burner flame",
+    "propane flame"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.3,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "basket",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.75,
+    1.0
+   ],
+   "at": [
+    0,
+    -3.73,
+    0
+   ],
+   "material": "brass",
+   "label": "Basket",
+   "aliases": [
+    "gondola",
+    "wicker basket",
+    "passenger basket"
+   ]
+  },
+  {
+   "name": "basket-rim",
+   "shape": "box",
+   "size": [
+    1.06,
+    0.08,
+    1.06
+   ],
+   "at": [
+    0.0,
+    0.37,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "basket"
+  },
+  {
+   "name": "fuel-tanks",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.55
+   ],
+   "at": [
+    0.25,
+    -3.7,
+    0.25
+   ],
+   "material": "steel",
+   "label": "Propane tanks",
+   "aliases": [
+    "propane tank",
+    "fuel tanks",
+    "gas cylinders",
+    "fuel",
+    "propane",
+    "propane cylinders"
+   ]
+  },
+  {
+   "name": "fuel-tank-2",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.55
+   ],
+   "at": [
+    -0.5,
+    0.0,
+    -0.5
+   ],
+   "material": "steel",
+   "parent": "fuel-tanks"
+  },
+  {
+   "name": "ropes",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0.48,
+     -3.36,
+     0.48
+    ],
+    [
+     0.346,
+     -1.75,
+     0.346
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Ropes",
+   "aliases": [
+    "cables",
+    "suspension cables",
+    "flying wires",
+    "load lines",
+    "rope"
+   ]
+  },
+  {
+   "name": "rope-1",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -0.48,
+     -3.36,
+     0.48
+    ],
+    [
+     -0.346,
+     -1.75,
+     0.346
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "ropes"
+  },
+  {
+   "name": "rope-2",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     -0.48,
+     -3.36,
+     -0.48
+    ],
+    [
+     -0.346,
+     -1.75,
+     -0.346
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "ropes"
+  },
+  {
+   "name": "rope-3",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0.48,
+     -3.36,
+     -0.48
+    ],
+    [
+     0.346,
+     -1.75,
+     -0.346
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "ropes"
+  }
+ ]
+}

@@ -1,0 +1,620 @@
+{
+ "id": "bird",
+ "title": "Bird",
+ "aliases": [
+  "songbird",
+  "robin",
+  "sparrow",
+  "bird anatomy"
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "shape": "capsule",
+   "size": [
+    0.95,
+    1.6
+   ],
+   "at": [
+    -0.7,
+    0.1,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    70
+   ],
+   "material": "brass",
+   "label": "Body",
+   "aliases": [
+    "torso",
+    "feathers",
+    "plumage"
+   ]
+  },
+  {
+   "name": "breast",
+   "shape": "sphere",
+   "size": [
+    0.9
+   ],
+   "at": [
+    0.4,
+    0.2,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Breast",
+   "aliases": [
+    "chest",
+    "red breast"
+   ]
+  },
+  {
+   "name": "head",
+   "shape": "sphere",
+   "size": [
+    0.68
+   ],
+   "at": [
+    0.95,
+    1.35,
+    0
+   ],
+   "material": "brass",
+   "label": "Head",
+   "aliases": [
+    "face",
+    "skull"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.4,
+    "amount": 0.15
+   }
+  },
+  {
+   "name": "beak",
+   "shape": "cone",
+   "size": [
+    0.2,
+    0.75
+   ],
+   "at": [
+    0.95,
+    -0.05,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Beak",
+   "aliases": [
+    "bill",
+    "mouth"
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "eye",
+   "shape": "sphere",
+   "size": [
+    0.13
+   ],
+   "at": [
+    0.4,
+    0.2,
+    0.52
+   ],
+   "material": "plastic-black",
+   "label": "Eye",
+   "aliases": [
+    "eyes"
+   ],
+   "parent": "head"
+  },
+  {
+   "name": "eye-far",
+   "shape": "sphere",
+   "size": [
+    0.13
+   ],
+   "at": [
+    0.4,
+    0.2,
+    -0.52
+   ],
+   "material": "plastic-black",
+   "parent": "head"
+  },
+  {
+   "name": "wing-joint",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    0.0,
+    0.9,
+    0.85
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "swing",
+    "axis": "x",
+    "speed": 0.8,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "wing",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    1.6
+   ],
+   "at": [
+    -0.8,
+    -0.45,
+    0.15
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "material": "copper",
+   "label": "Wing",
+   "aliases": [
+    "wings",
+    "folded wing"
+   ],
+   "parent": "wing-joint"
+  },
+  {
+   "name": "wing-feather0",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.2,
+    0.08
+   ],
+   "at": [
+    -0.553,
+    1.121,
+    0.02
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -88.0
+   ],
+   "material": "dark-steel",
+   "label": "Flight feathers",
+   "aliases": [
+    "flight feather",
+    "primary feathers",
+    "feathers of the wing"
+   ],
+   "parent": "wing"
+  },
+  {
+   "name": "wing-feather1",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.2,
+    0.08
+   ],
+   "at": [
+    -0.31,
+    1.469,
+    0.02
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -78.0
+   ],
+   "material": "dark-steel",
+   "parent": "wing"
+  },
+  {
+   "name": "wing-feather2",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.2,
+    0.08
+   ],
+   "at": [
+    0.012,
+    1.373,
+    0.02
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -68.0
+   ],
+   "material": "dark-steel",
+   "parent": "wing"
+  },
+  {
+   "name": "wing-far-joint",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "at": [
+    0.0,
+    0.9,
+    -0.85
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "swing",
+    "axis": "x",
+    "speed": 0.8,
+    "amount": 0.35
+   }
+  },
+  {
+   "name": "wing-far",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    1.6
+   ],
+   "at": [
+    -0.8,
+    -0.45,
+    -0.15
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "material": "copper",
+   "parent": "wing-far-joint"
+  },
+  {
+   "name": "wing-far-feather0",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.2,
+    0.08
+   ],
+   "at": [
+    -0.553,
+    1.121,
+    -0.02
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -88.0
+   ],
+   "material": "dark-steel",
+   "parent": "wing-far"
+  },
+  {
+   "name": "wing-far-feather1",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.2,
+    0.08
+   ],
+   "at": [
+    -0.31,
+    1.469,
+    -0.02
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -78.0
+   ],
+   "material": "dark-steel",
+   "parent": "wing-far"
+  },
+  {
+   "name": "wing-far-feather2",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.2,
+    0.08
+   ],
+   "at": [
+    0.012,
+    1.373,
+    -0.02
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -68.0
+   ],
+   "material": "dark-steel",
+   "parent": "wing-far"
+  },
+  {
+   "name": "tail",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.2,
+    0.08
+   ],
+   "at": [
+    -2.2,
+    0.1,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Tail feathers",
+   "aliases": [
+    "tail",
+    "tail feather"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.1
+   }
+  },
+  {
+   "name": "tail-feather0",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.16,
+    0.28
+   ],
+   "at": [
+    -0.8,
+    -0.07,
+    -0.55
+   ],
+   "rotate": [
+    0.0,
+    18.0,
+    -12.0
+   ],
+   "material": "dark-steel",
+   "parent": "tail"
+  },
+  {
+   "name": "tail-feather1",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.16,
+    0.28
+   ],
+   "at": [
+    -0.8,
+    -0.05,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -12.0
+   ],
+   "material": "dark-steel",
+   "parent": "tail"
+  },
+  {
+   "name": "tail-feather2",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.16,
+    0.28
+   ],
+   "at": [
+    -0.8,
+    -0.07,
+    0.55
+   ],
+   "rotate": [
+    0.0,
+    -18.0,
+    -12.0
+   ],
+   "material": "dark-steel",
+   "parent": "tail"
+  },
+  {
+   "name": "leg",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    1.0
+   ],
+   "at": [
+    -0.4,
+    -1.45,
+    0.4
+   ],
+   "material": "plastic-yellow",
+   "label": "Legs",
+   "aliases": [
+    "leg",
+    "feet",
+    "foot",
+    "tarsus"
+   ]
+  },
+  {
+   "name": "leg-claw0",
+   "shape": "capsule",
+   "size": [
+    0.06,
+    0.32
+   ],
+   "at": [
+    0.2,
+    -0.43,
+    -0.15
+   ],
+   "rotate": [
+    0.0,
+    15.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "parent": "leg"
+  },
+  {
+   "name": "leg-claw1",
+   "shape": "capsule",
+   "size": [
+    0.06,
+    0.32
+   ],
+   "at": [
+    0.2,
+    -0.43,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "label": "Claws",
+   "aliases": [
+    "claw",
+    "toes",
+    "talons"
+   ],
+   "parent": "leg"
+  },
+  {
+   "name": "leg-claw2",
+   "shape": "capsule",
+   "size": [
+    0.06,
+    0.32
+   ],
+   "at": [
+    0.2,
+    -0.43,
+    0.15
+   ],
+   "rotate": [
+    0.0,
+    -15.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "parent": "leg"
+  },
+  {
+   "name": "leg-far",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    1.0
+   ],
+   "at": [
+    -0.4,
+    -1.45,
+    -0.4
+   ],
+   "material": "plastic-yellow"
+  },
+  {
+   "name": "leg-far-claw0",
+   "shape": "capsule",
+   "size": [
+    0.06,
+    0.32
+   ],
+   "at": [
+    0.2,
+    -0.43,
+    -0.15
+   ],
+   "rotate": [
+    0.0,
+    15.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "parent": "leg-far"
+  },
+  {
+   "name": "leg-far-claw1",
+   "shape": "capsule",
+   "size": [
+    0.06,
+    0.32
+   ],
+   "at": [
+    0.2,
+    -0.43,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "parent": "leg-far"
+  },
+  {
+   "name": "leg-far-claw2",
+   "shape": "capsule",
+   "size": [
+    0.06,
+    0.32
+   ],
+   "at": [
+    0.2,
+    -0.43,
+    0.15
+   ],
+   "rotate": [
+    0.0,
+    -15.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "parent": "leg-far"
+  },
+  {
+   "name": "branch",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    3.6
+   ],
+   "at": [
+    -0.4,
+    -2.05,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "brass"
+  }
+ ]
+}

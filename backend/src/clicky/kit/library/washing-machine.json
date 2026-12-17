@@ -1,0 +1,983 @@
+{
+ "id": "washing-machine",
+ "title": "Front-loading washing machine",
+ "aliases": [
+  "washing machine",
+  "washer",
+  "front loader",
+  "front-loading washer",
+  "front loading washing machine",
+  "clothes washer",
+  "laundry machine"
+ ],
+ "parts": [
+  {
+   "name": "cabinet",
+   "shape": "box",
+   "size": [
+    0.1,
+    6.0,
+    4.2
+   ],
+   "at": [
+    -2.05,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Cabinet",
+   "aliases": [
+    "casing",
+    "outer cabinet",
+    "housing",
+    "outer casing"
+   ]
+  },
+  {
+   "name": "cab-back",
+   "shape": "box",
+   "size": [
+    4.2,
+    6.0,
+    0.1
+   ],
+   "at": [
+    2.05,
+    0.0,
+    -2.05
+   ],
+   "material": "plastic-white",
+   "parent": "cabinet"
+  },
+  {
+   "name": "cab-right",
+   "shape": "box",
+   "size": [
+    0.05,
+    6.0,
+    4.2
+   ],
+   "at": [
+    4.12,
+    0.0,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "cabinet"
+  },
+  {
+   "name": "cab-top",
+   "shape": "box",
+   "size": [
+    4.2,
+    0.05,
+    4.2
+   ],
+   "at": [
+    2.05,
+    2.98,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "cabinet"
+  },
+  {
+   "name": "front-top",
+   "shape": "box",
+   "size": [
+    4.2,
+    1.3,
+    0.1
+   ],
+   "at": [
+    2.05,
+    2.35,
+    2.05
+   ],
+   "material": "plastic-white",
+   "parent": "cabinet"
+  },
+  {
+   "name": "front-bottom",
+   "shape": "box",
+   "size": [
+    4.2,
+    1.6,
+    0.1
+   ],
+   "at": [
+    2.05,
+    -2.2,
+    2.05
+   ],
+   "material": "plastic-white",
+   "parent": "cabinet"
+  },
+  {
+   "name": "front-left",
+   "shape": "box",
+   "size": [
+    0.75,
+    3.0,
+    0.1
+   ],
+   "at": [
+    0.325,
+    0.2,
+    2.05
+   ],
+   "material": "plastic-white",
+   "parent": "cabinet"
+  },
+  {
+   "name": "front-right",
+   "shape": "box",
+   "size": [
+    0.75,
+    3.0,
+    0.1
+   ],
+   "at": [
+    3.775,
+    0.2,
+    2.05
+   ],
+   "material": "plastic-white",
+   "parent": "cabinet"
+  },
+  {
+   "name": "door",
+   "shape": "torus",
+   "size": [
+    1.3,
+    0.17
+   ],
+   "at": [
+    0,
+    0.2,
+    2.22
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Door",
+   "aliases": [
+    "porthole",
+    "door glass",
+    "glass door",
+    "window",
+    "door window"
+   ]
+  },
+  {
+   "name": "door-glass",
+   "shape": "cylinder",
+   "size": [
+    1.2,
+    0.14
+   ],
+   "at": [
+    0.0,
+    -0.06,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "door"
+  },
+  {
+   "name": "tub",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0,
+     -1.6,
+     0
+    ],
+    [
+     1.75,
+     -1.6,
+     0
+    ],
+    [
+     1.78,
+     1.4,
+     0
+    ],
+    [
+     1.25,
+     1.62,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    0.2,
+    -0.1
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Outer tub",
+   "aliases": [
+    "tub",
+    "water tub",
+    "outer drum"
+   ]
+  },
+  {
+   "name": "drum",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0,
+     -1.45,
+     0
+    ],
+    [
+     1.5,
+     -1.45,
+     0
+    ],
+    [
+     1.5,
+     1.32,
+     0
+    ],
+    [
+     1.12,
+     1.45,
+     0
+    ],
+    [
+     1.08,
+     1.38,
+     0
+    ],
+    [
+     1.42,
+     1.27,
+     0
+    ],
+    [
+     1.42,
+     -1.38,
+     0
+    ],
+    [
+     0,
+     -1.38,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    0.2,
+    -0.05
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Drum",
+   "aliases": [
+    "inner drum",
+    "perforated drum",
+    "drum holes",
+    "holes",
+    "basket",
+    "wash drum"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.35
+   }
+  },
+  {
+   "name": "hole-0",
+   "shape": "disc",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.821,
+    -1.36,
+    0.22
+   ],
+   "material": "plastic-black",
+   "parent": "drum"
+  },
+  {
+   "name": "hole-1",
+   "shape": "disc",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.22,
+    -1.36,
+    0.821
+   ],
+   "material": "plastic-black",
+   "parent": "drum"
+  },
+  {
+   "name": "hole-2",
+   "shape": "disc",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -0.601,
+    -1.36,
+    0.601
+   ],
+   "material": "plastic-black",
+   "parent": "drum"
+  },
+  {
+   "name": "hole-3",
+   "shape": "disc",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -0.821,
+    -1.36,
+    -0.22
+   ],
+   "material": "plastic-black",
+   "parent": "drum"
+  },
+  {
+   "name": "hole-4",
+   "shape": "disc",
+   "size": [
+    0.1
+   ],
+   "at": [
+    -0.22,
+    -1.36,
+    -0.821
+   ],
+   "material": "plastic-black",
+   "parent": "drum"
+  },
+  {
+   "name": "hole-5",
+   "shape": "disc",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.601,
+    -1.36,
+    -0.601
+   ],
+   "material": "plastic-black",
+   "parent": "drum"
+  },
+  {
+   "name": "lifter-0",
+   "shape": "box",
+   "size": [
+    0.24,
+    2.3,
+    0.32
+   ],
+   "at": [
+    0.336,
+    0.0,
+    1.256
+   ],
+   "rotate": [
+    0,
+    -75,
+    0
+   ],
+   "material": "plastic-white",
+   "parent": "drum"
+  },
+  {
+   "name": "lifter-1",
+   "shape": "box",
+   "size": [
+    0.24,
+    2.3,
+    0.32
+   ],
+   "at": [
+    -1.256,
+    0.0,
+    -0.336
+   ],
+   "rotate": [
+    0,
+    -195,
+    0
+   ],
+   "material": "plastic-white",
+   "parent": "drum"
+  },
+  {
+   "name": "lifter-2",
+   "shape": "box",
+   "size": [
+    0.24,
+    2.3,
+    0.32
+   ],
+   "at": [
+    0.919,
+    0.0,
+    -0.919
+   ],
+   "rotate": [
+    0,
+    -315,
+    0
+   ],
+   "material": "plastic-white",
+   "parent": "drum"
+  },
+  {
+   "name": "clothes",
+   "shape": "capsule",
+   "size": [
+    0.32,
+    0.9
+   ],
+   "at": [
+    0.25,
+    0.1,
+    0.95
+   ],
+   "rotate": [
+    0,
+    30,
+    90
+   ],
+   "material": "plastic-red",
+   "parent": "drum"
+  },
+  {
+   "name": "clothes-2",
+   "shape": "capsule",
+   "size": [
+    0.28,
+    0.7
+   ],
+   "at": [
+    -0.55,
+    -0.4,
+    0.85
+   ],
+   "rotate": [
+    0,
+    -40,
+    90
+   ],
+   "material": "plastic-blue",
+   "parent": "drum"
+  },
+  {
+   "name": "springs",
+   "shape": "helix",
+   "size": [
+    0.13,
+    1.0,
+    7
+   ],
+   "at": [
+    -1.0,
+    2.45,
+    -0.4
+   ],
+   "material": "steel",
+   "label": "Suspension springs",
+   "aliases": [
+    "springs",
+    "spring",
+    "suspension",
+    "shock absorbers",
+    "dampers"
+   ]
+  },
+  {
+   "name": "spring-2",
+   "shape": "helix",
+   "size": [
+    0.13,
+    1.0,
+    7
+   ],
+   "at": [
+    2.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "springs"
+  },
+  {
+   "name": "pulley",
+   "shape": "blades",
+   "size": [
+    1.25,
+    3
+   ],
+   "at": [
+    0,
+    0.2,
+    -1.85
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Drum pulley",
+   "aliases": [
+    "pulley",
+    "big pulley",
+    "drive pulley",
+    "spider",
+    "drum shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.35
+   }
+  },
+  {
+   "name": "pulley-rim",
+   "shape": "torus",
+   "size": [
+    1.25,
+    0.07
+   ],
+   "material": "dark-steel",
+   "parent": "pulley"
+  },
+  {
+   "name": "motor",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    1.1
+   ],
+   "at": [
+    0.7,
+    -2.35,
+    -1.2
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Motor",
+   "aliases": [
+    "electric motor",
+    "drive motor"
+   ]
+  },
+  {
+   "name": "motor-coil",
+   "shape": "cylinder",
+   "size": [
+    0.44,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "motor"
+  },
+  {
+   "name": "motor-pulley",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.14
+   ],
+   "at": [
+    0.0,
+    -0.65,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "motor"
+  },
+  {
+   "name": "belt",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.958,
+     -0.603,
+     -1.85
+    ],
+    [
+     1.25,
+     0.2,
+     -1.85
+    ],
+    [
+     0.958,
+     1.003,
+     -1.85
+    ],
+    [
+     0.217,
+     1.431,
+     -1.85
+    ],
+    [
+     -0.625,
+     1.283,
+     -1.85
+    ],
+    [
+     -1.175,
+     0.628,
+     -1.85
+    ],
+    [
+     -1.175,
+     -0.228,
+     -1.85
+    ],
+    [
+     -0.625,
+     -0.883,
+     -1.85
+    ],
+    [
+     0.53,
+     -2.35,
+     -1.85
+    ],
+    [
+     0.7,
+     -2.52,
+     -1.85
+    ],
+    [
+     0.87,
+     -2.35,
+     -1.85
+    ],
+    [
+     0.958,
+     -0.603,
+     -1.85
+    ]
+   ],
+   "material": "rubber",
+   "label": "Drive belt",
+   "aliases": [
+    "belt",
+    "pulley belt",
+    "fan belt"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "inlet-valve",
+   "shape": "box",
+   "size": [
+    0.35,
+    0.3,
+    0.35
+   ],
+   "at": [
+    1.45,
+    2.55,
+    -1.75
+   ],
+   "material": "brass",
+   "label": "Water inlet",
+   "aliases": [
+    "inlet valve",
+    "water valve",
+    "solenoid valve",
+    "fill valve",
+    "inlet hose",
+    "water supply"
+   ]
+  },
+  {
+   "name": "inlet-hose",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.45,
+     2.55,
+     -2.7
+    ],
+    [
+     1.45,
+     2.55,
+     -2.0
+    ],
+    [
+     0.4,
+     2.55,
+     -0.5
+    ],
+    [
+     -1.2,
+     2.45,
+     1.0
+    ]
+   ],
+   "at": [
+    -1.45,
+    -2.55,
+    1.75
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "inlet-valve"
+  },
+  {
+   "name": "drawer",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.5,
+    1.2
+   ],
+   "at": [
+    -1.3,
+    2.4,
+    2.0
+   ],
+   "material": "plastic-white",
+   "label": "Detergent drawer",
+   "aliases": [
+    "drawer",
+    "soap drawer",
+    "detergent dispenser",
+    "dispenser",
+    "detergent",
+    "soap"
+   ]
+  },
+  {
+   "name": "drawer-grip",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.1,
+    0.06
+   ],
+   "at": [
+    0.0,
+    -0.08,
+    0.62
+   ],
+   "material": "plastic-black",
+   "parent": "drawer"
+  },
+  {
+   "name": "drawer-hose",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.3,
+     2.15,
+     1.3
+    ],
+    [
+     -1.2,
+     1.95,
+     1.1
+    ],
+    [
+     -0.9,
+     1.75,
+     0.9
+    ]
+   ],
+   "at": [
+    1.3,
+    -2.4,
+    -2.0
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "drawer"
+  },
+  {
+   "name": "pump",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.6
+   ],
+   "at": [
+    -1.2,
+    -2.45,
+    1.0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Drain pump",
+   "aliases": [
+    "pump",
+    "water pump",
+    "drain",
+    "drain hose",
+    "outlet"
+   ]
+  },
+  {
+   "name": "drain-hose",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     0,
+     -1.55,
+     0.2
+    ],
+    [
+     -0.5,
+     -2.1,
+     0.7
+    ],
+    [
+     -1.0,
+     -2.3,
+     1.0
+    ],
+    [
+     -1.25,
+     -2.5,
+     0.6
+    ],
+    [
+     -1.5,
+     -2.6,
+     -1.0
+    ],
+    [
+     -1.6,
+     -2.6,
+     -2.6
+    ]
+   ],
+   "at": [
+    1.2,
+    -1.0,
+    -2.45
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "pump"
+  },
+  {
+   "name": "controls",
+   "shape": "cylinder",
+   "size": [
+    0.32,
+    0.12
+   ],
+   "at": [
+    1.3,
+    2.4,
+    2.14
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Control panel",
+   "aliases": [
+    "controls",
+    "program dial",
+    "dial",
+    "knob",
+    "timer",
+    "display"
+   ]
+  },
+  {
+   "name": "display",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.35,
+    0.04
+   ],
+   "at": [
+    -1.15,
+    -0.02,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "controls"
+  }
+ ]
+}

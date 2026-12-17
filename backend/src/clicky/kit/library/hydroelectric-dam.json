@@ -1,0 +1,571 @@
+{
+ "id": "hydroelectric-dam",
+ "title": "Hydroelectric dam",
+ "aliases": [
+  "hydroelectric dam",
+  "hydroelectric power station",
+  "hydro dam",
+  "hydropower plant",
+  "hydroelectric plant",
+  "hydro power plant",
+  "dam"
+ ],
+ "parts": [
+  {
+   "name": "ground",
+   "shape": "box",
+   "size": [
+    8.6,
+    0.6,
+    3.0
+   ],
+   "at": [
+    0.05,
+    -2.2,
+    0
+   ],
+   "material": "dark-steel"
+  },
+  {
+   "name": "reservoir",
+   "shape": "box",
+   "size": [
+    3.6,
+    3.4,
+    3.0
+   ],
+   "at": [
+    -2.4,
+    -0.2,
+    0
+   ],
+   "material": "water",
+   "label": "Reservoir",
+   "aliases": [
+    "lake",
+    "reservoir water",
+    "stored water",
+    "upstream water",
+    "water behind the dam"
+   ]
+  },
+  {
+   "name": "dam-wall",
+   "shape": "box",
+   "size": [
+    1.1,
+    3.8,
+    3.0
+   ],
+   "at": [
+    -0.05,
+    0.0,
+    0
+   ],
+   "material": "steel",
+   "label": "Dam wall",
+   "aliases": [
+    "dam",
+    "wall",
+    "concrete wall",
+    "gravity dam",
+    "barrier"
+   ]
+  },
+  {
+   "name": "dam-slope",
+   "shape": "box",
+   "size": [
+    1.1,
+    4.27,
+    3.0
+   ],
+   "at": [
+    0.92,
+    -0.27,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    24.1
+   ],
+   "material": "steel",
+   "parent": "dam-wall"
+  },
+  {
+   "name": "dam-fill",
+   "shape": "box",
+   "size": [
+    0.7,
+    1.15,
+    3.0
+   ],
+   "at": [
+    0.8,
+    -1.325,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "dam-wall"
+  },
+  {
+   "name": "intake",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.75,
+    0.75
+   ],
+   "at": [
+    -0.67,
+    -0.2,
+    1.1
+   ],
+   "material": "steel",
+   "label": "Intake",
+   "aliases": [
+    "water intake",
+    "trash rack",
+    "intake screen",
+    "inlet"
+   ]
+  },
+  {
+   "name": "control-gate",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.55,
+    0.5
+   ],
+   "at": [
+    -0.38,
+    0.2,
+    1.45
+   ],
+   "material": "dark-steel",
+   "label": "Control gate",
+   "aliases": [
+    "sluice gate",
+    "gate",
+    "headgate",
+    "intake gate",
+    "valve"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "penstock",
+   "shape": "tube",
+   "size": [
+    0.22
+   ],
+   "points": [
+    [
+     -0.7,
+     -0.2,
+     1.1
+    ],
+    [
+     -0.4,
+     -0.22,
+     1.45
+    ],
+    [
+     0.4,
+     -0.6,
+     1.45
+    ],
+    [
+     1.4,
+     -1.25,
+     1.45
+    ],
+    [
+     2.2,
+     -1.55,
+     1.3
+    ],
+    [
+     2.75,
+     -1.55,
+     1.1
+    ]
+   ],
+   "material": "water",
+   "label": "Penstock",
+   "aliases": [
+    "pipe",
+    "water pipe",
+    "pressure pipe",
+    "tunnel",
+    "conduit",
+    "falling water"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "intake-flow",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     -3.4,
+     0.8,
+     1.2
+    ],
+    [
+     -2.4,
+     0.4,
+     1.2
+    ],
+    [
+     -1.5,
+     0.0,
+     1.15
+    ],
+    [
+     -0.8,
+     -0.2,
+     1.1
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   },
+   "parent": "penstock"
+  },
+  {
+   "name": "powerhouse",
+   "shape": "box",
+   "size": [
+    1.45,
+    1.4,
+    1.5
+   ],
+   "at": [
+    2.95,
+    -1.2,
+    0.75
+   ],
+   "material": "glass",
+   "label": "Powerhouse",
+   "aliases": [
+    "power house",
+    "power station",
+    "turbine hall",
+    "generator hall"
+   ]
+  },
+  {
+   "name": "turbine",
+   "shape": "blades",
+   "size": [
+    0.5,
+    9
+   ],
+   "at": [
+    2.95,
+    -1.6,
+    1.1
+   ],
+   "material": "steel",
+   "label": "Turbine",
+   "aliases": [
+    "water turbine",
+    "francis turbine",
+    "turbine runner",
+    "runner",
+    "blades"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "shaft",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    0.75
+   ],
+   "at": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.6
+   },
+   "parent": "turbine"
+  },
+  {
+   "name": "generator",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.45
+   ],
+   "at": [
+    2.95,
+    -0.8,
+    1.1
+   ],
+   "material": "copper",
+   "label": "Generator",
+   "aliases": [
+    "dynamo",
+    "alternator",
+    "electric generator",
+    "rotor",
+    "stator"
+   ]
+  },
+  {
+   "name": "generator-rotor",
+   "shape": "gear",
+   "size": [
+    0.2,
+    0.5,
+    8
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.6
+   },
+   "parent": "generator"
+  },
+  {
+   "name": "transformer",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.55,
+    0.5
+   ],
+   "at": [
+    3.95,
+    -1.625,
+    0.9
+   ],
+   "material": "dark-steel",
+   "label": "Transformer",
+   "aliases": [
+    "step-up transformer",
+    "substation"
+   ]
+  },
+  {
+   "name": "transformer-fins",
+   "shape": "box",
+   "size": [
+    0.56,
+    0.4,
+    0.3
+   ],
+   "at": [
+    0.0,
+    0.025,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "transformer"
+  },
+  {
+   "name": "pylon",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     4.0,
+     -1.9,
+     -0.4
+    ],
+    [
+     4.0,
+     2.0,
+     -0.4
+    ]
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "pylon-arm",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     3.55,
+     1.7,
+     -0.4
+    ],
+    [
+     4.45,
+     1.7,
+     -0.4
+    ]
+   ],
+   "material": "steel",
+   "parent": "pylon"
+  },
+  {
+   "name": "power-lines",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     3.95,
+     -1.35,
+     0.9
+    ],
+    [
+     3.7,
+     0.3,
+     0.3
+    ],
+    [
+     3.6,
+     1.65,
+     -0.4
+    ],
+    [
+     4.0,
+     1.4,
+     -1.3
+    ],
+    [
+     4.45,
+     1.2,
+     -1.5
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Power lines",
+   "aliases": [
+    "transmission lines",
+    "power cables",
+    "electricity",
+    "high-voltage lines",
+    "grid"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "gen-cable",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     3.37,
+     -0.8,
+     1.1
+    ],
+    [
+     3.75,
+     -1.1,
+     0.95
+    ],
+    [
+     3.9,
+     -1.35,
+     0.9
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "power-lines"
+  },
+  {
+   "name": "river",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.16,
+    3.0
+   ],
+   "at": [
+    3.3,
+    -1.82,
+    0
+   ],
+   "material": "water"
+  },
+  {
+   "name": "river-outflow",
+   "shape": "tube",
+   "size": [
+    0.16
+   ],
+   "points": [
+    [
+     2.95,
+     -1.62,
+     1.1
+    ],
+    [
+     3.1,
+     -1.78,
+     1.25
+    ],
+    [
+     3.8,
+     -1.78,
+     1.3
+    ],
+    [
+     4.4,
+     -1.78,
+     1.3
+    ]
+   ],
+   "material": "water",
+   "label": "River outflow",
+   "aliases": [
+    "tailrace",
+    "outflow",
+    "river",
+    "downstream river",
+    "draft tube",
+    "outlet"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,657 @@
+{
+ "id": "headphones",
+ "title": "Over-ear headphones",
+ "aliases": [
+  "headphone",
+  "over-ear headphones",
+  "over ear headphones",
+  "headset",
+  "studio headphones"
+ ],
+ "parts": [
+  {
+   "name": "headband",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     2.25,
+     0.9,
+     0
+    ],
+    [
+     2.14,
+     1.518,
+     0
+    ],
+    [
+     1.82,
+     2.076,
+     0
+    ],
+    [
+     1.323,
+     2.518,
+     0
+    ],
+    [
+     0.695,
+     2.802,
+     0
+    ],
+    [
+     0.0,
+     2.9,
+     0
+    ],
+    [
+     -0.695,
+     2.802,
+     0
+    ],
+    [
+     -1.323,
+     2.518,
+     0
+    ],
+    [
+     -1.82,
+     2.076,
+     0
+    ],
+    [
+     -2.14,
+     1.518,
+     0
+    ],
+    [
+     -2.25,
+     0.9,
+     0
+    ]
+   ],
+   "material": "plastic-black",
+   "label": "Headband",
+   "aliases": [
+    "band",
+    "head band",
+    "headband padding"
+   ]
+  },
+  {
+   "name": "band-pad",
+   "shape": "tube",
+   "size": [
+    0.2
+   ],
+   "points": [
+    [
+     1.069,
+     2.492,
+     0
+    ],
+    [
+     0.732,
+     2.634,
+     0
+    ],
+    [
+     0.372,
+     2.721,
+     0
+    ],
+    [
+     0.0,
+     2.75,
+     0
+    ],
+    [
+     -0.372,
+     2.721,
+     0
+    ],
+    [
+     -0.732,
+     2.634,
+     0
+    ],
+    [
+     -1.069,
+     2.492,
+     0
+    ]
+   ],
+   "material": "rubber",
+   "parent": "headband"
+  },
+  {
+   "name": "sliders",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.95,
+    0.26
+   ],
+   "at": [
+    -2.25,
+    0.45,
+    0
+   ],
+   "material": "steel",
+   "label": "Sliders",
+   "aliases": [
+    "slider",
+    "adjuster",
+    "extender",
+    "size adjuster"
+   ]
+  },
+  {
+   "name": "yoke-l",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -2.42,
+     -1.2,
+     1.17
+    ],
+    [
+     -2.42,
+     -0.35,
+     1.0
+    ],
+    [
+     -2.42,
+     0.02,
+     0.0
+    ],
+    [
+     -2.42,
+     -0.35,
+     -1.0
+    ],
+    [
+     -2.42,
+     -1.2,
+     -1.17
+    ]
+   ],
+   "at": [
+    2.25,
+    -0.45,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "sliders"
+  },
+  {
+   "name": "cups",
+   "shape": "cylinder",
+   "size": [
+    1.15,
+    0.7
+   ],
+   "at": [
+    -2.55,
+    -1.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-black",
+   "label": "Ear cups",
+   "aliases": [
+    "ear cup",
+    "cups",
+    "earcups",
+    "cup housing"
+   ]
+  },
+  {
+   "name": "cap-l",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.37,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cups"
+  },
+  {
+   "name": "cushions",
+   "shape": "torus",
+   "size": [
+    0.92,
+    0.25
+   ],
+   "at": [
+    -2.0,
+    -1.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "rubber",
+   "label": "Ear cushions",
+   "aliases": [
+    "cushions",
+    "ear pads",
+    "pads",
+    "earpads",
+    "padding"
+   ]
+  },
+  {
+   "name": "slider-r",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.95,
+    0.26
+   ],
+   "at": [
+    4.5,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "sliders"
+  },
+  {
+   "name": "yoke-r",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     2.42,
+     -1.2,
+     1.17
+    ],
+    [
+     2.42,
+     -0.35,
+     1.0
+    ],
+    [
+     2.42,
+     0.02,
+     0.0
+    ],
+    [
+     2.42,
+     -0.35,
+     -1.0
+    ],
+    [
+     2.42,
+     -1.2,
+     -1.17
+    ]
+   ],
+   "at": [
+    2.25,
+    -0.45,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "sliders"
+  },
+  {
+   "name": "cup-r",
+   "shape": "cylinder",
+   "size": [
+    1.15,
+    0.7
+   ],
+   "at": [
+    0.0,
+    -5.1,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "cups"
+  },
+  {
+   "name": "cap-r",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    0.05
+   ],
+   "at": [
+    0.0,
+    -5.47,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "cups"
+  },
+  {
+   "name": "cushion-r",
+   "shape": "torus",
+   "size": [
+    0.92,
+    0.25
+   ],
+   "at": [
+    0.0,
+    -4.0,
+    0.0
+   ],
+   "material": "rubber",
+   "parent": "cushions"
+  },
+  {
+   "name": "driver",
+   "shape": "lathe",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.15,
+     0.0,
+     0
+    ],
+    [
+     0.45,
+     0.08,
+     0
+    ],
+    [
+     0.7,
+     0.2,
+     0
+    ]
+   ],
+   "at": [
+    -2.12,
+    -1.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "dark-steel",
+   "label": "Driver",
+   "aliases": [
+    "drivers",
+    "speaker",
+    "speaker driver",
+    "driver unit",
+    "transducer",
+    "diaphragm"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 1.2,
+    "amount": 0.03
+   }
+  },
+  {
+   "name": "dust-cap",
+   "shape": "sphere",
+   "size": [
+    0.16
+   ],
+   "at": [
+    0.0,
+    0.02,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-black",
+   "parent": "driver"
+  },
+  {
+   "name": "driver-rim",
+   "shape": "torus",
+   "size": [
+    0.72,
+    0.04
+   ],
+   "at": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "material": "steel",
+   "parent": "driver"
+  },
+  {
+   "name": "magnet",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.25
+   ],
+   "at": [
+    -2.4,
+    -1.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "dark-steel",
+   "label": "Magnet",
+   "aliases": [
+    "driver magnet",
+    "neodymium magnet"
+   ]
+  },
+  {
+   "name": "driver-r",
+   "shape": "lathe",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.15,
+     0.0,
+     0
+    ],
+    [
+     0.45,
+     0.08,
+     0
+    ],
+    [
+     0.7,
+     0.2,
+     0
+    ]
+   ],
+   "at": [
+    2.12,
+    -1.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 1.2,
+    "amount": 0.03
+   }
+  },
+  {
+   "name": "waves",
+   "shape": "torus",
+   "size": [
+    0.45,
+    0.025
+   ],
+   "at": [
+    -1.55,
+    -1.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "glow-blue",
+   "label": "Sound waves",
+   "aliases": [
+    "sound",
+    "audio",
+    "waves",
+    "music"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "wave-1",
+   "shape": "torus",
+   "size": [
+    0.65,
+    0.025
+   ],
+   "at": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.12,
+    "phase": 0.5
+   },
+   "parent": "waves"
+  },
+  {
+   "name": "cable",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -2.6,
+     -2.35,
+     0.25
+    ],
+    [
+     -2.45,
+     -3.0,
+     0.5
+    ],
+    [
+     -1.6,
+     -3.5,
+     0.9
+    ],
+    [
+     -0.6,
+     -3.7,
+     1.1
+    ],
+    [
+     0.4,
+     -3.8,
+     1.2
+    ]
+   ],
+   "material": "rubber",
+   "label": "Cable",
+   "aliases": [
+    "cord",
+    "audio cable",
+    "wire",
+    "headphone cable"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "jack",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    0.5
+   ],
+   "at": [
+    0.7,
+    -3.8,
+    1.2
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-black",
+   "label": "Jack plug",
+   "aliases": [
+    "plug",
+    "3.5mm jack",
+    "headphone jack",
+    "audio jack",
+    "connector"
+   ]
+  },
+  {
+   "name": "jack-tip",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    0.5
+   ],
+   "at": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "jack"
+  }
+ ]
+}

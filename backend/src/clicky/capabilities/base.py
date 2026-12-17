@@ -12,8 +12,8 @@ Rules shared by all providers:
 from __future__ import annotations
 
 from collections.abc import AsyncIterator
-from dataclasses import dataclass, field
-from typing import Literal, Protocol, runtime_checkable
+from dataclasses import dataclass
+from typing import Any, Literal, Protocol, runtime_checkable
 
 from clicky.capabilities.kinds import Capability, Kind, Source
 
@@ -99,7 +99,11 @@ class ChatRequest:
     system: str
     messages: tuple[ChatMessage, ...]
     max_tokens: int = 4096
-    purpose: Literal["brain", "codegen", "summarizer"] = "brain"
+    purpose: Literal["brain", "codegen", "summarizer", "agent"] = "brain"
+    # A JSON schema the answer must follow (the tab agent's actions). Providers that can enforce one do
+    # (Claude output_config.format, Ollama format, OpenAI-compatible response_format when enabled); the caller
+    # validates the answer either way.
+    json_schema: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -140,6 +144,12 @@ class ChatModel(Provider, Protocol):
 
     async def warm_up(self, system: str | None = None) -> None:
         """Load the model / open the connection; with `system`, also pre-fill (cache) that system prompt."""
+        ...
+
+    async def prefill(self, req: ChatRequest) -> None:
+        """Evaluate this prompt prefix now (and cache it, where the provider can), so a request that extends it
+        starts sooner. Voice turns send the newest user turn up to the question while the user is still speaking.
+        Providers without a usable prompt cache do nothing."""
         ...
 
 
@@ -210,33 +220,78 @@ class Embedder(Provider, Protocol):
     async def embed(self, texts: list[str]) -> list[list[float]]: ...
 
 
-# ------------------------------------------------------------------------------------------------- agent LLM
+# ------------------------------------------------------------------------------------------- speech-to-speech
 
 
 @dataclass(frozen=True)
-class AgentLLMConfigOut:
-    """What the automation worker needs to build its browser-use LLM. API keys travel via the child env only."""
+class RealtimeInfo:
+    name: str
+    vision: bool = False             # takes a screenshot as context
+    transcribes: bool = False        # reports what the user said by itself (else it is transcribed after the reply)
 
-    provider: str
-    model: str
-    base_url: str | None = None
-    options: dict[str, object] = field(default_factory=dict)
-    env: dict[str, str] = field(default_factory=dict)   # e.g. {"ANTHROPIC_API_KEY": "..."}; never logged
+
+@dataclass(frozen=True)
+class RealtimeConfig:
+    instructions: str                         # the system prompt; set before any audio (some servers require it)
+    tools: tuple[dict[str, Any], ...] = ()    # {"type": "function", "name", "description", "parameters"}
+
+
+@dataclass(frozen=True)
+class AudioDelta:
+    pcm: bytes                       # PCM16 mono, little-endian
+    rate: int
+
+
+@dataclass(frozen=True)
+class ToolCall:
+    call_id: str
+    name: str
+    arguments: str                   # a JSON string, as the model wrote it
+
+
+RealtimeEvent = TextDelta | AudioDelta | ToolCall
+
+
+class RealtimeSession(Protocol):
+    """One voice turn with a speech-to-speech model: context, the user's audio as it is recorded, then one reply."""
+
+    async def add_context(self, text: str, image: bytes | None = None) -> None: ...
+
+    async def append_audio(self, pcm: bytes) -> None: ...     # PCM16 mono at REALTIME_INPUT_RATE
+
+    async def commit(self) -> None: ...
+
+    def respond(self) -> AsyncIterator[RealtimeEvent]:
+        """The whole reply. The caller answers every ToolCall with tool_result() before reading on; a reply that
+        called tools continues with what the model says after their results."""
+        ...
+
+    async def tool_result(self, call_id: str, output: str) -> None: ...
+
+    async def transcript(self) -> str | None: ...             # what the user said (after respond), None if unknown
+
+    async def cancel(self) -> None: ...
+
+    async def aclose(self) -> None: ...
+
+
+REALTIME_INPUT_RATE = 24_000         # what the extension records for a realtime turn
 
 
 @runtime_checkable
-class AgentLLM(Provider, Protocol):
-    """agent_llm has no in-process inference: it describes the LLM the worker should build."""
+class RealtimeEngine(Provider, Protocol):
+    def info(self) -> RealtimeInfo: ...
 
-    def worker_config(self) -> AgentLLMConfigOut: ...
+    async def open(self, config: RealtimeConfig) -> RealtimeSession: ...
 
 
 CAPABILITY_PROTOCOLS: dict[Capability, type] = {
     Capability.BRAIN: ChatModel,
     Capability.CODEGEN: ChatModel,
     Capability.SUMMARIZER: ChatModel,
-    Capability.AGENT_LLM: AgentLLM,
+    Capability.AGENT_LLM: ChatModel,
     Capability.STT: STTEngine,
     Capability.TTS: TTSEngine,
     Capability.EMBEDDINGS: Embedder,
+    Capability.REALTIME: RealtimeEngine,
 }

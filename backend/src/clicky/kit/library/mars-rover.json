@@ -1,0 +1,827 @@
+{
+ "id": "mars-rover",
+ "title": "Mars rover",
+ "aliases": [
+  "rover",
+  "perseverance",
+  "curiosity",
+  "perseverance rover",
+  "curiosity rover",
+  "planetary rover"
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "shape": "box",
+   "size": [
+    2.99,
+    0.977,
+    1.955
+   ],
+   "at": [
+    0.0,
+    0.058,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Rover body",
+   "aliases": [
+    "chassis",
+    "warm electronics box",
+    "electronics box",
+    "computer"
+   ]
+  },
+  {
+   "name": "deck",
+   "shape": "box",
+   "size": [
+    3.22,
+    0.081,
+    2.185
+   ],
+   "at": [
+    0.0,
+    0.529,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "wheel-hub",
+   "shape": "sphere",
+   "size": [
+    0.115
+   ],
+   "at": [
+    2.012,
+    -1.15,
+    1.438
+   ],
+   "material": "dark-steel",
+   "label": "Wheels",
+   "aliases": [
+    "wheel",
+    "six wheels",
+    "aluminium wheels",
+    "aluminum wheels"
+   ]
+  },
+  {
+   "name": "wheel-0",
+   "shape": "cylinder",
+   "size": [
+    0.575,
+    0.483
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.25
+   },
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "wheel-1",
+   "shape": "cylinder",
+   "size": [
+    0.575,
+    0.483
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -2.875
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.25
+   },
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "wheel-2",
+   "shape": "cylinder",
+   "size": [
+    0.575,
+    0.483
+   ],
+   "at": [
+    -2.012,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.25
+   },
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "wheel-3",
+   "shape": "cylinder",
+   "size": [
+    0.575,
+    0.483
+   ],
+   "at": [
+    -2.012,
+    0.0,
+    -2.875
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.25
+   },
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "wheel-4",
+   "shape": "cylinder",
+   "size": [
+    0.575,
+    0.483
+   ],
+   "at": [
+    -4.025,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.25
+   },
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "wheel-5",
+   "shape": "cylinder",
+   "size": [
+    0.575,
+    0.483
+   ],
+   "at": [
+    -4.025,
+    0.0,
+    -2.875
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.25
+   },
+   "parent": "wheel-hub"
+  },
+  {
+   "name": "rocker-left",
+   "shape": "tube",
+   "size": [
+    0.069
+   ],
+   "points": [
+    [
+     2.012,
+     -1.15,
+     1.15
+    ],
+    [
+     1.986,
+     -1.108,
+     1.15
+    ],
+    [
+     1.464,
+     -0.272,
+     1.15
+    ],
+    [
+     1.438,
+     -0.23,
+     1.15
+    ],
+    [
+     1.39,
+     -0.214,
+     1.15
+    ],
+    [
+     0.45,
+     0.099,
+     1.15
+    ],
+    [
+     0.402,
+     0.115,
+     1.15
+    ],
+    [
+     0.354,
+     0.102,
+     1.15
+    ],
+    [
+     -0.412,
+     -0.102,
+     1.15
+    ],
+    [
+     -0.46,
+     -0.115,
+     1.15
+    ],
+    [
+     -0.502,
+     -0.143,
+     1.15
+    ],
+    [
+     -0.936,
+     -0.432,
+     1.15
+    ],
+    [
+     -0.977,
+     -0.46,
+     1.15
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Rocker",
+   "aliases": [
+    "rocker arm",
+    "suspension",
+    "rocker-bogie"
+   ]
+  },
+  {
+   "name": "bogie-left",
+   "shape": "tube",
+   "size": [
+    0.069
+   ],
+   "points": [
+    [
+     0.0,
+     -1.15,
+     1.15
+    ],
+    [
+     -0.041,
+     -1.121,
+     1.15
+    ],
+    [
+     -0.937,
+     -0.489,
+     1.15
+    ],
+    [
+     -0.977,
+     -0.46,
+     1.15
+    ],
+    [
+     -1.019,
+     -0.488,
+     1.15
+    ],
+    [
+     -1.971,
+     -1.122,
+     1.15
+    ],
+    [
+     -2.012,
+     -1.15,
+     1.15
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Bogie",
+   "aliases": [
+    "bogie arm",
+    "rear suspension"
+   ]
+  },
+  {
+   "name": "rocker-right",
+   "shape": "tube",
+   "size": [
+    0.069
+   ],
+   "points": [
+    [
+     2.012,
+     -1.15,
+     -1.15
+    ],
+    [
+     1.986,
+     -1.108,
+     -1.15
+    ],
+    [
+     1.464,
+     -0.272,
+     -1.15
+    ],
+    [
+     1.438,
+     -0.23,
+     -1.15
+    ],
+    [
+     1.39,
+     -0.214,
+     -1.15
+    ],
+    [
+     0.45,
+     0.099,
+     -1.15
+    ],
+    [
+     0.402,
+     0.115,
+     -1.15
+    ],
+    [
+     0.354,
+     0.102,
+     -1.15
+    ],
+    [
+     -0.412,
+     -0.102,
+     -1.15
+    ],
+    [
+     -0.46,
+     -0.115,
+     -1.15
+    ],
+    [
+     -0.502,
+     -0.143,
+     -1.15
+    ],
+    [
+     -0.936,
+     -0.432,
+     -1.15
+    ],
+    [
+     -0.977,
+     -0.46,
+     -1.15
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "rocker-left"
+  },
+  {
+   "name": "bogie-right",
+   "shape": "tube",
+   "size": [
+    0.069
+   ],
+   "points": [
+    [
+     0.0,
+     -1.15,
+     -1.15
+    ],
+    [
+     -0.041,
+     -1.121,
+     -1.15
+    ],
+    [
+     -0.937,
+     -0.489,
+     -1.15
+    ],
+    [
+     -0.977,
+     -0.46,
+     -1.15
+    ],
+    [
+     -1.019,
+     -0.488,
+     -1.15
+    ],
+    [
+     -1.971,
+     -1.122,
+     -1.15
+    ],
+    [
+     -2.012,
+     -1.15,
+     -1.15
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "bogie-left"
+  },
+  {
+   "name": "differential",
+   "shape": "tube",
+   "size": [
+    0.057
+   ],
+   "points": [
+    [
+     0.402,
+     0.115,
+     -1.15
+    ],
+    [
+     0.365,
+     0.148,
+     -1.15
+    ],
+    [
+     -0.25,
+     0.68,
+     -1.15
+    ],
+    [
+     -0.287,
+     0.713,
+     -1.15
+    ],
+    [
+     -0.287,
+     0.713,
+     -1.1
+    ],
+    [
+     -0.287,
+     0.713,
+     1.1
+    ],
+    [
+     -0.287,
+     0.713,
+     1.15
+    ],
+    [
+     -0.25,
+     0.68,
+     1.15
+    ],
+    [
+     0.365,
+     0.148,
+     1.15
+    ],
+    [
+     0.402,
+     0.115,
+     1.15
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Differential bar",
+   "aliases": [
+    "differential",
+    "balance bar",
+    "diff bar"
+   ]
+  },
+  {
+   "name": "mast",
+   "shape": "cylinder",
+   "size": [
+    0.092,
+    2.012
+   ],
+   "at": [
+    1.15,
+    1.61,
+    0.632
+   ],
+   "material": "plastic-white",
+   "label": "Mast",
+   "aliases": [
+    "camera mast",
+    "remote sensing mast",
+    "neck"
+   ]
+  },
+  {
+   "name": "mast-head",
+   "shape": "box",
+   "size": [
+    0.437,
+    0.345,
+    0.862
+   ],
+   "at": [
+    1.208,
+    2.76,
+    0.632
+   ],
+   "material": "steel",
+   "label": "Cameras",
+   "aliases": [
+    "mastcam",
+    "camera head",
+    "supercam",
+    "eyes",
+    "navcams",
+    "camera"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "lens-0",
+   "shape": "cylinder",
+   "size": [
+    0.081,
+    0.138
+   ],
+   "at": [
+    0.264,
+    -0.023,
+    -0.23
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "mast-head"
+  },
+  {
+   "name": "lens-1",
+   "shape": "cylinder",
+   "size": [
+    0.081,
+    0.138
+   ],
+   "at": [
+    0.264,
+    -0.023,
+    0.23
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-black",
+   "parent": "mast-head"
+  },
+  {
+   "name": "supercam",
+   "shape": "cylinder",
+   "size": [
+    0.127,
+    0.184
+   ],
+   "at": [
+    0.287,
+    0.253,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "dark-steel",
+   "parent": "mast-head"
+  },
+  {
+   "name": "arm",
+   "shape": "tube",
+   "size": [
+    0.081
+   ],
+   "points": [
+    [
+     1.552,
+     0.058,
+     -0.517
+    ],
+    [
+     2.587,
+     0.575,
+     -0.23
+    ]
+   ],
+   "material": "steel",
+   "label": "Robotic arm",
+   "aliases": [
+    "arm",
+    "robot arm",
+    "instrument arm"
+   ]
+  },
+  {
+   "name": "forearm",
+   "shape": "tube",
+   "size": [
+    0.081
+   ],
+   "points": [
+    [
+     2.587,
+     0.575,
+     -0.23
+    ],
+    [
+     2.702,
+     -0.403,
+     0.172
+    ]
+   ],
+   "material": "steel",
+   "parent": "arm"
+  },
+  {
+   "name": "turret",
+   "shape": "box",
+   "size": [
+    0.414,
+    0.391,
+    0.414
+   ],
+   "at": [
+    2.702,
+    -0.667,
+    0.172
+   ],
+   "material": "dark-steel",
+   "parent": "arm"
+  },
+  {
+   "name": "drill",
+   "shape": "cylinder",
+   "size": [
+    0.057,
+    0.437
+   ],
+   "at": [
+    2.702,
+    -1.058,
+    0.172
+   ],
+   "material": "steel",
+   "label": "Drill",
+   "aliases": [
+    "coring drill",
+    "sample drill",
+    "corer"
+   ]
+  },
+  {
+   "name": "power-source",
+   "shape": "cylinder",
+   "size": [
+    0.299,
+    0.92
+   ],
+   "at": [
+    -2.012,
+    0.517,
+    0.0
+   ],
+   "rotate": [
+    0,
+    0,
+    55
+   ],
+   "material": "dark-steel",
+   "label": "Power source",
+   "aliases": [
+    "mmrtg",
+    "rtg",
+    "nuclear battery",
+    "plutonium generator",
+    "generator"
+   ]
+  },
+  {
+   "name": "power-fins",
+   "shape": "gear",
+   "size": [
+    0.483,
+    0.805,
+    8
+   ],
+   "material": "dark-steel",
+   "parent": "power-source"
+  },
+  {
+   "name": "hga-post",
+   "shape": "cylinder",
+   "size": [
+    0.057,
+    0.345
+   ],
+   "at": [
+    -0.862,
+    0.184,
+    -0.632
+   ],
+   "material": "steel",
+   "parent": "deck"
+  },
+  {
+   "name": "high-gain-antenna",
+   "shape": "cylinder",
+   "size": [
+    0.368,
+    0.057
+   ],
+   "at": [
+    -0.862,
+    0.989,
+    -0.632
+   ],
+   "rotate": [
+    25,
+    0,
+    -35
+   ],
+   "material": "steel",
+   "label": "High-gain antenna",
+   "aliases": [
+    "antenna",
+    "hga",
+    "dish",
+    "radio"
+   ]
+  },
+  {
+   "name": "low-gain-antenna",
+   "shape": "cylinder",
+   "size": [
+    0.057,
+    0.46
+   ],
+   "at": [
+    0.604,
+    0.139,
+    -0.145
+   ],
+   "rotate": [
+    -20.906,
+    -14.028,
+    32.399
+   ],
+   "material": "plastic-white",
+   "parent": "high-gain-antenna"
+  }
+ ]
+}

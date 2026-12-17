@@ -1,0 +1,706 @@
+{
+ "id": "water-heater",
+ "title": "Tank water heater",
+ "aliases": [
+  "water heater",
+  "hot water heater",
+  "hot water tank",
+  "hot water cylinder",
+  "boiler tank",
+  "electric water heater",
+  "storage water heater"
+ ],
+ "parts": [
+  {
+   "name": "jacket",
+   "shape": "cylinder",
+   "size": [
+    1.7,
+    6.0
+   ],
+   "material": "glass",
+   "label": "Outer jacket",
+   "aliases": [
+    "casing",
+    "outer shell",
+    "cabinet",
+    "outer casing",
+    "jacket"
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "name": "top-cap",
+   "shape": "cylinder",
+   "size": [
+    1.72,
+    0.12
+   ],
+   "at": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "jacket"
+  },
+  {
+   "name": "base-pan",
+   "shape": "cylinder",
+   "size": [
+    1.72,
+    0.3
+   ],
+   "at": [
+    0.0,
+    -3.05,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "jacket"
+  },
+  {
+   "name": "insulation",
+   "shape": "box",
+   "size": [
+    0.84,
+    5.7,
+    0.14
+   ],
+   "at": [
+    -1.517,
+    -0.3,
+    -0.406
+   ],
+   "rotate": [
+    0,
+    -285,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Insulation",
+   "aliases": [
+    "foam insulation",
+    "foam",
+    "insulating foam",
+    "lagging"
+   ]
+  },
+  {
+   "name": "insulation-1",
+   "shape": "box",
+   "size": [
+    0.84,
+    5.7,
+    0.14
+   ],
+   "at": [
+    0.785,
+    0.0,
+    0.21
+   ],
+   "rotate": [
+    0.0,
+    -30.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "insulation"
+  },
+  {
+   "name": "insulation-2",
+   "shape": "box",
+   "size": [
+    0.84,
+    5.7,
+    0.14
+   ],
+   "at": [
+    1.36,
+    0.0,
+    0.785
+   ],
+   "rotate": [
+    0.0,
+    -60.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "insulation"
+  },
+  {
+   "name": "insulation-3",
+   "shape": "box",
+   "size": [
+    0.84,
+    5.7,
+    0.14
+   ],
+   "at": [
+    1.57,
+    0.0,
+    1.57
+   ],
+   "rotate": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "insulation"
+  },
+  {
+   "name": "insulation-4",
+   "shape": "box",
+   "size": [
+    0.84,
+    5.7,
+    0.14
+   ],
+   "at": [
+    1.36,
+    0.0,
+    2.355
+   ],
+   "rotate": [
+    -180.0,
+    -60.0,
+    -180.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "insulation"
+  },
+  {
+   "name": "insulation-5",
+   "shape": "box",
+   "size": [
+    0.84,
+    5.7,
+    0.14
+   ],
+   "at": [
+    0.785,
+    0.0,
+    2.93
+   ],
+   "rotate": [
+    -180.0,
+    -30.0,
+    -180.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "insulation"
+  },
+  {
+   "name": "tank-dome",
+   "shape": "lathe",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.42,
+     2.6,
+     0
+    ],
+    [
+     1.25,
+     2.74,
+     0
+    ],
+    [
+     0.8,
+     2.84,
+     0
+    ],
+    [
+     0.0,
+     2.87,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    2.435,
+    0
+   ],
+   "material": "steel",
+   "label": "Tank",
+   "aliases": [
+    "steel tank",
+    "storage tank",
+    "inner tank",
+    "glass-lined tank",
+    "water tank",
+    "tank wall"
+   ]
+  },
+  {
+   "name": "tank-dish",
+   "shape": "lathe",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     1.42,
+     -2.6,
+     0
+    ],
+    [
+     1.25,
+     -2.56,
+     0
+    ],
+    [
+     0.8,
+     -2.47,
+     0
+    ],
+    [
+     0.0,
+     -2.4,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -5.235,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "tank-dome"
+  },
+  {
+   "name": "cold-inlet",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     -1.6,
+     3.7,
+     -0.3
+    ],
+    [
+     -0.9,
+     3.7,
+     -0.3
+    ],
+    [
+     -0.72,
+     3.58,
+     -0.3
+    ],
+    [
+     -0.7,
+     3.3,
+     -0.3
+    ],
+    [
+     -0.7,
+     2.95,
+     -0.3
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Cold water inlet",
+   "aliases": [
+    "cold inlet",
+    "cold water supply",
+    "inlet pipe",
+    "cold pipe",
+    "cold water"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "name": "dip-tube",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -0.7,
+     2.95,
+     -0.3
+    ],
+    [
+     -0.7,
+     -2.2,
+     -0.3
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Dip tube",
+   "aliases": [
+    "cold water tube",
+    "dip pipe",
+    "fill tube"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "name": "hot-outlet",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     0.7,
+     2.3,
+     -0.3
+    ],
+    [
+     0.7,
+     3.3,
+     -0.3
+    ],
+    [
+     0.72,
+     3.58,
+     -0.3
+    ],
+    [
+     0.9,
+     3.7,
+     -0.3
+    ],
+    [
+     1.6,
+     3.7,
+     -0.3
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Hot water outlet",
+   "aliases": [
+    "hot outlet",
+    "hot water pipe",
+    "outlet pipe",
+    "hot pipe",
+    "hot water"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "name": "elements",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.379,
+     1.0,
+     0.364
+    ],
+    [
+     0.707,
+     1.0,
+     -0.396
+    ],
+    [
+     0.874,
+     1.0,
+     -0.318
+    ],
+    [
+     0.796,
+     1.0,
+     -0.151
+    ],
+    [
+     -1.29,
+     1.0,
+     0.608
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Heating elements",
+   "aliases": [
+    "heating element",
+    "element",
+    "elements",
+    "heater",
+    "electric element"
+   ],
+   "at": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "name": "thermostat",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.7,
+    0.12
+   ],
+   "at": [
+    -1.654,
+    1.15,
+    0.602
+   ],
+   "rotate": [
+    0,
+    -70.0,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Thermostat",
+   "aliases": [
+    "thermostats",
+    "temperature control",
+    "temperature dial",
+    "control"
+   ]
+  },
+  {
+   "name": "element-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -1.379,
+     -1.9,
+     0.364
+    ],
+    [
+     0.707,
+     -1.9,
+     -0.396
+    ],
+    [
+     0.874,
+     -1.9,
+     -0.318
+    ],
+    [
+     0.796,
+     -1.9,
+     -0.151
+    ],
+    [
+     -1.29,
+     -1.9,
+     0.608
+    ]
+   ],
+   "material": "glow-orange",
+   "parent": "elements"
+  },
+  {
+   "name": "thermostat-2",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.7,
+    0.12
+   ],
+   "at": [
+    0.0,
+    -2.9,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "thermostat"
+  },
+  {
+   "name": "anode",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    4.7
+   ],
+   "at": [
+    0.2,
+    -0.05,
+    -0.75
+   ],
+   "material": "steel",
+   "label": "Anode rod",
+   "aliases": [
+    "sacrificial anode",
+    "magnesium rod",
+    "anode",
+    "magnesium anode"
+   ]
+  },
+  {
+   "name": "anode-head",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.16
+   ],
+   "at": [
+    0.0,
+    2.85,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "anode"
+  },
+  {
+   "name": "relief-valve",
+   "shape": "box",
+   "size": [
+    0.36,
+    0.36,
+    0.36
+   ],
+   "at": [
+    1.86,
+    2.1,
+    0
+   ],
+   "material": "brass",
+   "label": "Relief valve",
+   "aliases": [
+    "T&P valve",
+    "pressure relief valve",
+    "safety valve",
+    "temperature and pressure relief valve",
+    "TPR valve",
+    "relief"
+   ]
+  },
+  {
+   "name": "discharge-pipe",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     2.04,
+     2.4,
+     0
+    ],
+    [
+     2.12,
+     2.25,
+     0
+    ],
+    [
+     2.14,
+     1.9,
+     0
+    ],
+    [
+     2.14,
+     -2.8,
+     0
+    ]
+   ],
+   "at": [
+    -1.86,
+    -2.4,
+    0.0
+   ],
+   "material": "copper",
+   "parent": "relief-valve"
+  },
+  {
+   "name": "drain-valve",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    0.45
+   ],
+   "at": [
+    0.3,
+    -2.85,
+    1.86
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Drain valve",
+   "aliases": [
+    "drain",
+    "drain cock",
+    "drain tap"
+   ]
+  },
+  {
+   "name": "rising",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    0.55,
+    -0.9,
+    0.6
+   ],
+   "material": "glow-orange",
+   "label": "Hot water rising",
+   "aliases": [
+    "convection",
+    "heated water",
+    "rising water",
+    "warm water"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.5,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "rising-2",
+   "shape": "arrow",
+   "size": [
+    1.2
+   ],
+   "at": [
+    -0.85,
+    2.2,
+    0.15
+   ],
+   "material": "glow-orange",
+   "parent": "rising"
+  }
+ ]
+}

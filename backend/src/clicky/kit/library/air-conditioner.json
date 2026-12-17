@@ -1,0 +1,765 @@
+{
+ "id": "air-conditioner",
+ "title": "Split air conditioner",
+ "aliases": [
+  "air conditioner",
+  "air conditioning",
+  "split air conditioner",
+  "split ac",
+  "split system",
+  "aircon",
+  "ac unit",
+  "air con",
+  "mini split",
+  "ductless air conditioner"
+ ],
+ "parts": [
+  {
+   "name": "wall",
+   "shape": "box",
+   "size": [
+    0.4,
+    6.0,
+    1.7
+   ],
+   "at": [
+    0.3,
+    0,
+    -0.45
+   ],
+   "material": "plastic-white",
+   "label": "House wall",
+   "aliases": [
+    "outside wall",
+    "exterior wall",
+    "room wall"
+   ]
+  },
+  {
+   "name": "wall-cap",
+   "shape": "box",
+   "size": [
+    0.44,
+    0.08,
+    1.74
+   ],
+   "at": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "wall"
+  },
+  {
+   "name": "wall-foot",
+   "shape": "box",
+   "size": [
+    0.44,
+    0.08,
+    1.74
+   ],
+   "at": [
+    0.0,
+    -3.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "wall"
+  },
+  {
+   "name": "indoor-unit",
+   "shape": "box",
+   "size": [
+    3.0,
+    1.1,
+    0.85
+   ],
+   "at": [
+    -2.1,
+    2.05,
+    -0.575
+   ],
+   "material": "glass",
+   "label": "Indoor unit",
+   "aliases": [
+    "air handler",
+    "wall unit",
+    "head unit",
+    "indoor evaporator unit",
+    "fan coil unit"
+   ]
+  },
+  {
+   "name": "indoor-back",
+   "shape": "box",
+   "size": [
+    3.0,
+    1.1,
+    0.12
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.365
+   ],
+   "material": "plastic-white",
+   "parent": "indoor-unit"
+  },
+  {
+   "name": "indoor-top",
+   "shape": "box",
+   "size": [
+    3.06,
+    0.14,
+    0.9
+   ],
+   "at": [
+    0.0,
+    0.57,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "indoor-unit"
+  },
+  {
+   "name": "louver",
+   "shape": "box",
+   "size": [
+    2.7,
+    0.05,
+    0.36
+   ],
+   "at": [
+    0.0,
+    -0.53,
+    0.455
+   ],
+   "rotate": [
+    30.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "indoor-unit"
+  },
+  {
+   "name": "evaporator",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     -0.8,
+     2.4,
+     -0.32
+    ],
+    [
+     -3.4,
+     2.4,
+     -0.32
+    ],
+    [
+     -3.4,
+     2.2,
+     -0.32
+    ],
+    [
+     -0.8,
+     2.2,
+     -0.32
+    ],
+    [
+     -0.8,
+     2.0,
+     -0.32
+    ],
+    [
+     -3.4,
+     2.0,
+     -0.32
+    ],
+    [
+     -3.4,
+     1.8,
+     -0.32
+    ],
+    [
+     -0.8,
+     1.8,
+     -0.32
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Evaporator coil",
+   "aliases": [
+    "evaporator",
+    "indoor coil",
+    "cooling coil",
+    "cold coil"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "indoor-fan",
+   "shape": "gear",
+   "size": [
+    0.22,
+    2.6,
+    30
+   ],
+   "at": [
+    -2.1,
+    1.9,
+    -0.68
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "dark-steel",
+   "label": "Indoor fan",
+   "aliases": [
+    "blower",
+    "cross flow fan",
+    "crossflow fan",
+    "tangential fan",
+    "blower fan"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "outdoor-unit",
+   "shape": "box",
+   "size": [
+    2.6,
+    2.1,
+    1.1
+   ],
+   "at": [
+    2.5,
+    -1.95,
+    -0.35
+   ],
+   "material": "glass",
+   "label": "Outdoor unit",
+   "aliases": [
+    "condensing unit",
+    "condenser unit",
+    "outside unit",
+    "outdoor condenser"
+   ]
+  },
+  {
+   "name": "outdoor-top",
+   "shape": "box",
+   "size": [
+    2.66,
+    0.14,
+    1.16
+   ],
+   "at": [
+    0.0,
+    1.07,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "outdoor-unit"
+  },
+  {
+   "name": "outdoor-base",
+   "shape": "box",
+   "size": [
+    2.66,
+    0.14,
+    1.16
+   ],
+   "at": [
+    0.0,
+    -1.07,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "outdoor-unit"
+  },
+  {
+   "name": "condenser",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     1.4,
+     -2.75,
+     -0.78
+    ],
+    [
+     3.6,
+     -2.75,
+     -0.78
+    ],
+    [
+     3.6,
+     -2.45,
+     -0.78
+    ],
+    [
+     1.4,
+     -2.45,
+     -0.78
+    ],
+    [
+     1.4,
+     -2.15,
+     -0.78
+    ],
+    [
+     3.6,
+     -2.15,
+     -0.78
+    ],
+    [
+     3.6,
+     -1.85,
+     -0.78
+    ],
+    [
+     1.4,
+     -1.85,
+     -0.78
+    ],
+    [
+     1.4,
+     -1.55,
+     -0.78
+    ],
+    [
+     3.6,
+     -1.55,
+     -0.78
+    ],
+    [
+     3.6,
+     -1.25,
+     -0.78
+    ],
+    [
+     1.4,
+     -1.25,
+     -0.78
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Condenser coil",
+   "aliases": [
+    "condenser",
+    "outdoor coil",
+    "hot coil",
+    "coils"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "compressor",
+   "shape": "capsule",
+   "size": [
+    0.3,
+    0.5
+   ],
+   "at": [
+    3.3,
+    -2.45,
+    -0.3
+   ],
+   "material": "plastic-black",
+   "label": "Compressor",
+   "aliases": [
+    "refrigerant pump",
+    "pump"
+   ]
+  },
+  {
+   "name": "outdoor-fan",
+   "shape": "blades",
+   "size": [
+    0.75,
+    3
+   ],
+   "at": [
+    2.15,
+    -1.95,
+    0.0
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Outdoor fan",
+   "aliases": [
+    "condenser fan",
+    "propeller fan",
+    "fan blades"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "fan-grille",
+   "shape": "torus",
+   "size": [
+    0.82,
+    0.04
+   ],
+   "at": [
+    -0.35,
+    0.0,
+    0.57
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "outdoor-unit"
+  },
+  {
+   "name": "refrigerant-pipes",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -0.8,
+     1.8,
+     -0.32
+    ],
+    [
+     -0.45,
+     1.72,
+     -0.82
+    ],
+    [
+     0.3,
+     1.68,
+     -0.82
+    ],
+    [
+     0.85,
+     1.55,
+     -0.8
+    ],
+    [
+     0.95,
+     0.5,
+     -0.8
+    ],
+    [
+     0.95,
+     -0.9,
+     -0.8
+    ],
+    [
+     1.6,
+     -1.6,
+     -0.55
+    ],
+    [
+     2.9,
+     -2.1,
+     -0.3
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Refrigerant pipes",
+   "aliases": [
+    "refrigerant lines",
+    "refrigerant",
+    "line set",
+    "copper pipes",
+    "suction line",
+    "pipes",
+    "coolant"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "discharge-line",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     3.3,
+     -2.0,
+     -0.3
+    ],
+    [
+     3.5,
+     -1.5,
+     -0.6
+    ],
+    [
+     3.6,
+     -1.25,
+     -0.78
+    ]
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "refrigerant-pipes"
+  },
+  {
+   "name": "liquid-line",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     1.4,
+     -1.25,
+     -0.78
+    ],
+    [
+     1.15,
+     -1.0,
+     -0.66
+    ],
+    [
+     1.12,
+     0.5,
+     -0.66
+    ],
+    [
+     0.9,
+     1.5,
+     -0.66
+    ],
+    [
+     0.3,
+     1.52,
+     -0.66
+    ],
+    [
+     -0.45,
+     1.6,
+     -0.7
+    ],
+    [
+     -0.8,
+     2.4,
+     -0.32
+    ]
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "refrigerant-pipes"
+  },
+  {
+   "name": "expansion-valve",
+   "shape": "cylinder",
+   "size": [
+    0.11,
+    0.32
+   ],
+   "at": [
+    1.12,
+    -0.2,
+    -0.66
+   ],
+   "material": "brass",
+   "label": "Expansion valve",
+   "aliases": [
+    "metering device",
+    "throttle valve",
+    "expansion device",
+    "txv"
+   ]
+  },
+  {
+   "name": "cool-air",
+   "shape": "arrow",
+   "size": [
+    1.1
+   ],
+   "at": [
+    -3.0,
+    1.05,
+    0.25
+   ],
+   "rotate": [
+    140,
+    0,
+    0
+   ],
+   "material": "glow-blue",
+   "label": "Cool air",
+   "aliases": [
+    "cold air",
+    "cooled air",
+    "conditioned air",
+    "air flow"
+   ]
+  },
+  {
+   "name": "cool-air-1",
+   "shape": "arrow",
+   "size": [
+    1.1
+   ],
+   "at": [
+    0.9,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "cool-air"
+  },
+  {
+   "name": "cool-air-2",
+   "shape": "arrow",
+   "size": [
+    1.1
+   ],
+   "at": [
+    1.8,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "cool-air"
+  },
+  {
+   "name": "room-air",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    -2.7,
+    3.25,
+    -0.4
+   ],
+   "rotate": [
+    180,
+    0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Warm room air",
+   "aliases": [
+    "room air",
+    "return air",
+    "warm air in"
+   ]
+  },
+  {
+   "name": "room-air-1",
+   "shape": "arrow",
+   "size": [
+    0.8
+   ],
+   "at": [
+    1.2,
+    0.0,
+    0.0
+   ],
+   "material": "glow-orange",
+   "parent": "room-air"
+  },
+  {
+   "name": "hot-air",
+   "shape": "arrow",
+   "size": [
+    1.3
+   ],
+   "at": [
+    2.15,
+    -2.05,
+    1.0
+   ],
+   "rotate": [
+    105,
+    0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Hot air out",
+   "aliases": [
+    "hot air",
+    "heat",
+    "exhaust air",
+    "heat released",
+    "waste heat"
+   ]
+  },
+  {
+   "name": "hot-air-1",
+   "shape": "arrow",
+   "size": [
+    1.3
+   ],
+   "at": [
+    -0.6,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "material": "glow-orange",
+   "parent": "hot-air"
+  },
+  {
+   "name": "hot-air-2",
+   "shape": "arrow",
+   "size": [
+    1.3
+   ],
+   "at": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "material": "glow-orange",
+   "parent": "hot-air"
+  }
+ ]
+}

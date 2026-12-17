@@ -1,0 +1,884 @@
+{
+ "id": "camera-lens",
+ "title": "Camera lens",
+ "aliases": [
+  "camera objective",
+  "zoom lens",
+  "photo lens",
+  "dslr lens",
+  "prime lens"
+ ],
+ "parts": [
+  {
+   "name": "barrel",
+   "shape": "cylinder",
+   "size": [
+    1.45,
+    4.4
+   ],
+   "at": [
+    0,
+    0,
+    0.4
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Barrel",
+   "aliases": [
+    "lens barrel",
+    "tube",
+    "housing",
+    "lens body"
+   ]
+  },
+  {
+   "name": "rear-body",
+   "shape": "cylinder",
+   "size": [
+    1.5,
+    0.8
+   ],
+   "at": [
+    0.0,
+    -2.3,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "barrel"
+  },
+  {
+   "name": "front-rim",
+   "shape": "ring",
+   "size": [
+    1.15,
+    1.55
+   ],
+   "at": [
+    0.0,
+    2.25,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "barrel"
+  },
+  {
+   "name": "focus-ring",
+   "shape": "cylinder",
+   "size": [
+    1.6,
+    0.8
+   ],
+   "at": [
+    0,
+    0,
+    1.7
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "rubber",
+   "label": "Focus ring",
+   "aliases": [
+    "focusing ring",
+    "manual focus ring"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.15
+   }
+  },
+  {
+   "name": "zoom-ring",
+   "shape": "cylinder",
+   "size": [
+    1.6,
+    0.9
+   ],
+   "at": [
+    0,
+    0,
+    0.5
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "rubber",
+   "label": "Zoom ring",
+   "aliases": [
+    "zoom",
+    "zoom barrel",
+    "zooming ring"
+   ]
+  },
+  {
+   "name": "mount",
+   "shape": "cylinder",
+   "size": [
+    1.25,
+    0.35
+   ],
+   "at": [
+    0,
+    0,
+    -2.5
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "brass",
+   "label": "Lens mount",
+   "aliases": [
+    "mount",
+    "bayonet",
+    "bayonet mount",
+    "camera mount"
+   ]
+  },
+  {
+   "name": "mount-tab-0",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.2,
+    0.3
+   ],
+   "at": [
+    0.919,
+    0.0,
+    -0.919
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -45.0
+   ],
+   "material": "brass",
+   "parent": "mount"
+  },
+  {
+   "name": "mount-tab-1",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.2,
+    0.3
+   ],
+   "at": [
+    0.919,
+    0.0,
+    0.919
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -135.0
+   ],
+   "material": "brass",
+   "parent": "mount"
+  },
+  {
+   "name": "mount-tab-2",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.2,
+    0.3
+   ],
+   "at": [
+    -0.919,
+    0.0,
+    0.919
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    135.0
+   ],
+   "material": "brass",
+   "parent": "mount"
+  },
+  {
+   "name": "mount-tab-3",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.2,
+    0.3
+   ],
+   "at": [
+    -0.919,
+    0.0,
+    -0.919
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    45.0
+   ],
+   "material": "brass",
+   "parent": "mount"
+  },
+  {
+   "name": "front-element",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -0.35,
+     0
+    ],
+    [
+     0.69,
+     -0.245,
+     0
+    ],
+    [
+     1.15,
+     -0.03,
+     0
+    ],
+    [
+     1.15,
+     0.03,
+     0
+    ],
+    [
+     0.69,
+     0.245,
+     0
+    ],
+    [
+     0.0,
+     0.35,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    0,
+    2.3
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "glass",
+   "label": "Lens elements",
+   "aliases": [
+    "lens element",
+    "glass elements",
+    "lenses",
+    "front element",
+    "glass",
+    "optics"
+   ]
+  },
+  {
+   "name": "element-2",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -0.25,
+     0
+    ],
+    [
+     0.6,
+     -0.125,
+     0
+    ],
+    [
+     1.0,
+     -0.03,
+     0
+    ],
+    [
+     1.0,
+     0.03,
+     0
+    ],
+    [
+     0.6,
+     0.225,
+     0
+    ],
+    [
+     0.0,
+     0.35,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.9,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "front-element"
+  },
+  {
+   "name": "element-3",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -0.3,
+     0
+    ],
+    [
+     0.54,
+     -0.21,
+     0
+    ],
+    [
+     0.9,
+     -0.03,
+     0
+    ],
+    [
+     0.9,
+     0.03,
+     0
+    ],
+    [
+     0.54,
+     0.21,
+     0
+    ],
+    [
+     0.0,
+     0.3,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -1.6,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "front-element"
+  },
+  {
+   "name": "element-4",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -0.2,
+     0
+    ],
+    [
+     0.48,
+     -0.1,
+     0
+    ],
+    [
+     0.8,
+     -0.03,
+     0
+    ],
+    [
+     0.8,
+     0.03,
+     0
+    ],
+    [
+     0.48,
+     0.2,
+     0
+    ],
+    [
+     0.0,
+     0.3,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -3.2,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "front-element"
+  },
+  {
+   "name": "element-5",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -0.25,
+     0
+    ],
+    [
+     0.48,
+     -0.175,
+     0
+    ],
+    [
+     0.8,
+     -0.03,
+     0
+    ],
+    [
+     0.8,
+     0.03,
+     0
+    ],
+    [
+     0.48,
+     0.175,
+     0
+    ],
+    [
+     0.0,
+     0.25,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -3.8,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "front-element"
+  },
+  {
+   "name": "aperture",
+   "shape": "ring",
+   "size": [
+    0.95,
+    1.4
+   ],
+   "at": [
+    0,
+    0,
+    -0.1
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Aperture blades",
+   "aliases": [
+    "aperture",
+    "iris",
+    "diaphragm",
+    "blades",
+    "f-stop",
+    "aperture ring"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.1
+   }
+  },
+  {
+   "name": "blade-0",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.75,
+    0.03
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.95
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "aperture"
+  },
+  {
+   "name": "blade-1",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.75,
+    0.03
+   ],
+   "at": [
+    0.672,
+    0.0,
+    -0.672
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -45.0
+   ],
+   "material": "steel",
+   "parent": "aperture"
+  },
+  {
+   "name": "blade-2",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.75,
+    0.03
+   ],
+   "at": [
+    0.95,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -90.0
+   ],
+   "material": "steel",
+   "parent": "aperture"
+  },
+  {
+   "name": "blade-3",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.75,
+    0.03
+   ],
+   "at": [
+    0.672,
+    0.0,
+    0.672
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -135.0
+   ],
+   "material": "steel",
+   "parent": "aperture"
+  },
+  {
+   "name": "blade-4",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.75,
+    0.03
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.95
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -180.0
+   ],
+   "material": "steel",
+   "parent": "aperture"
+  },
+  {
+   "name": "blade-5",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.75,
+    0.03
+   ],
+   "at": [
+    -0.672,
+    0.0,
+    0.672
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    135.0
+   ],
+   "material": "steel",
+   "parent": "aperture"
+  },
+  {
+   "name": "blade-6",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.75,
+    0.03
+   ],
+   "at": [
+    -0.95,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "parent": "aperture"
+  },
+  {
+   "name": "blade-7",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.75,
+    0.03
+   ],
+   "at": [
+    -0.672,
+    0.0,
+    -0.672
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    45.0
+   ],
+   "material": "steel",
+   "parent": "aperture"
+  },
+  {
+   "name": "light-rays",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.95,
+     0.0,
+     4.0
+    ],
+    [
+     0.855,
+     0.0,
+     1.0
+    ],
+    [
+     0.475,
+     0.0,
+     -1.6
+    ],
+    [
+     0,
+     0,
+     -3.3
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Light rays",
+   "aliases": [
+    "light",
+    "rays",
+    "incoming light",
+    "beam"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "ray-1",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -0.95,
+     0.0,
+     4.0
+    ],
+    [
+     -0.855,
+     0.0,
+     1.0
+    ],
+    [
+     -0.475,
+     0.0,
+     -1.6
+    ],
+    [
+     0,
+     0,
+     -3.3
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7,
+    "phase": 0.1
+   },
+   "parent": "light-rays"
+  },
+  {
+   "name": "ray-2",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.0,
+     0.95,
+     4.0
+    ],
+    [
+     0.0,
+     0.855,
+     1.0
+    ],
+    [
+     0.0,
+     0.475,
+     -1.6
+    ],
+    [
+     0,
+     0,
+     -3.3
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7,
+    "phase": 0.2
+   },
+   "parent": "light-rays"
+  },
+  {
+   "name": "ray-3",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.0,
+     -0.95,
+     4.0
+    ],
+    [
+     0.0,
+     -0.855,
+     1.0
+    ],
+    [
+     0.0,
+     -0.475,
+     -1.6
+    ],
+    [
+     0,
+     0,
+     -3.3
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7,
+    "phase": 0.30000000000000004
+   },
+   "parent": "light-rays"
+  },
+  {
+   "name": "ray-4",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.6
+    ],
+    [
+     0,
+     0,
+     -3.3
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7,
+    "phase": 0.4
+   },
+   "parent": "light-rays"
+  },
+  {
+   "name": "sensor",
+   "shape": "box",
+   "size": [
+    1.6,
+    1.1,
+    0.12
+   ],
+   "at": [
+    0,
+    0,
+    -3.35
+   ],
+   "material": "plastic-green",
+   "label": "Image sensor",
+   "aliases": [
+    "sensor",
+    "film",
+    "image plane",
+    "camera sensor"
+   ]
+  }
+ ]
+}

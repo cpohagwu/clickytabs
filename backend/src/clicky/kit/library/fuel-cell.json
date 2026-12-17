@@ -1,0 +1,621 @@
+{
+ "id": "fuel-cell",
+ "title": "Hydrogen fuel cell",
+ "aliases": [
+  "fuel cell",
+  "hydrogen fuel cell",
+  "pem fuel cell",
+  "proton exchange membrane fuel cell",
+  "hydrogen cell"
+ ],
+ "parts": [
+  {
+   "name": "flow-plates",
+   "shape": "box",
+   "size": [
+    0.4,
+    3.4,
+    2.4
+   ],
+   "at": [
+    -2.05,
+    -0.45,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Flow plates",
+   "aliases": [
+    "bipolar plates",
+    "end plates",
+    "gas channels",
+    "flow field plates",
+    "plates"
+   ]
+  },
+  {
+   "name": "flow-plate-right",
+   "shape": "box",
+   "size": [
+    0.4,
+    3.4,
+    2.4
+   ],
+   "at": [
+    4.1,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "flow-plates"
+  },
+  {
+   "name": "anode",
+   "shape": "box",
+   "size": [
+    0.8,
+    3.2,
+    2.2
+   ],
+   "at": [
+    -0.6,
+    -0.45,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Anode",
+   "aliases": [
+    "negative electrode",
+    "fuel electrode",
+    "anode electrode"
+   ]
+  },
+  {
+   "name": "cathode",
+   "shape": "box",
+   "size": [
+    0.8,
+    3.2,
+    2.2
+   ],
+   "at": [
+    0.6,
+    -0.45,
+    0.0
+   ],
+   "material": "plastic-black",
+   "label": "Cathode",
+   "aliases": [
+    "positive electrode",
+    "air electrode",
+    "cathode electrode"
+   ]
+  },
+  {
+   "name": "catalyst",
+   "shape": "box",
+   "size": [
+    0.06,
+    3.2,
+    2.2
+   ],
+   "at": [
+    -0.17,
+    -0.45,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Platinum catalyst",
+   "aliases": [
+    "catalyst",
+    "platinum",
+    "catalyst layer",
+    "catalyst layers"
+   ]
+  },
+  {
+   "name": "catalyst-2",
+   "shape": "box",
+   "size": [
+    0.06,
+    3.2,
+    2.2
+   ],
+   "at": [
+    0.34,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "catalyst"
+  },
+  {
+   "name": "membrane",
+   "shape": "box",
+   "size": [
+    0.28,
+    3.3,
+    2.25
+   ],
+   "at": [
+    0,
+    -0.45,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "label": "Membrane",
+   "aliases": [
+    "proton exchange membrane",
+    "pem",
+    "electrolyte",
+    "polymer membrane",
+    "electrolyte membrane"
+   ]
+  },
+  {
+   "name": "hydrogen-in",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     -3.4,
+     1.55,
+     0.0
+    ],
+    [
+     -2.3,
+     1.55,
+     0.0
+    ],
+    [
+     -1.6,
+     1.4,
+     0.0
+    ],
+    [
+     -1.45,
+     0.75,
+     0.0
+    ],
+    [
+     -1.45,
+     -1.65,
+     0.0
+    ],
+    [
+     -1.6,
+     -2.3,
+     0.0
+    ],
+    [
+     -2.3,
+     -2.5,
+     0.0
+    ],
+    [
+     -3.4,
+     -2.5,
+     0.0
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Hydrogen in",
+   "aliases": [
+    "hydrogen",
+    "h2",
+    "hydrogen gas",
+    "fuel",
+    "hydrogen supply"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "h2-0a",
+   "shape": "sphere",
+   "size": [
+    0.13
+   ],
+   "at": [
+    -1.45,
+    0.41,
+    0.7
+   ],
+   "material": "plastic-white",
+   "parent": "hydrogen-in"
+  },
+  {
+   "name": "h2-0b",
+   "shape": "sphere",
+   "size": [
+    0.13
+   ],
+   "at": [
+    -1.45,
+    0.19,
+    0.7
+   ],
+   "material": "plastic-white",
+   "parent": "hydrogen-in"
+  },
+  {
+   "name": "h2-1a",
+   "shape": "sphere",
+   "size": [
+    0.13
+   ],
+   "at": [
+    -1.45,
+    -0.79,
+    0.7
+   ],
+   "material": "plastic-white",
+   "parent": "hydrogen-in"
+  },
+  {
+   "name": "h2-1b",
+   "shape": "sphere",
+   "size": [
+    0.13
+   ],
+   "at": [
+    -1.45,
+    -1.01,
+    0.7
+   ],
+   "material": "plastic-white",
+   "parent": "hydrogen-in"
+  },
+  {
+   "name": "oxygen-in",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     3.4,
+     1.55,
+     0.0
+    ],
+    [
+     2.3,
+     1.55,
+     0.0
+    ],
+    [
+     1.6,
+     1.4,
+     0.0
+    ],
+    [
+     1.45,
+     0.75,
+     0.0
+    ],
+    [
+     1.45,
+     -0.35,
+     0.0
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Oxygen in",
+   "aliases": [
+    "oxygen",
+    "o2",
+    "air",
+    "air supply",
+    "oxygen supply"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "o2-0a",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    1.45,
+    0.63,
+    0.7
+   ],
+   "material": "plastic-red",
+   "parent": "oxygen-in"
+  },
+  {
+   "name": "o2-0b",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    1.45,
+    0.37,
+    0.7
+   ],
+   "material": "plastic-red",
+   "parent": "oxygen-in"
+  },
+  {
+   "name": "water-out",
+   "shape": "tube",
+   "size": [
+    0.12
+   ],
+   "points": [
+    [
+     1.45,
+     -0.55,
+     0.0
+    ],
+    [
+     1.45,
+     -1.65,
+     0.0
+    ],
+    [
+     1.6,
+     -2.3,
+     0.0
+    ],
+    [
+     2.3,
+     -2.5,
+     0.0
+    ],
+    [
+     3.4,
+     -2.5,
+     0.0
+    ]
+   ],
+   "material": "water",
+   "label": "Water out",
+   "aliases": [
+    "water",
+    "h2o",
+    "water vapour",
+    "water vapor",
+    "exhaust",
+    "steam"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "water-o",
+   "shape": "sphere",
+   "size": [
+    0.15
+   ],
+   "at": [
+    1.45,
+    -1.2,
+    0.7
+   ],
+   "material": "plastic-red",
+   "parent": "water-out"
+  },
+  {
+   "name": "water-h1",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    1.33,
+    -1.35,
+    0.75
+   ],
+   "material": "plastic-white",
+   "parent": "water-out"
+  },
+  {
+   "name": "water-h2",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    1.57,
+    -1.35,
+    0.75
+   ],
+   "material": "plastic-white",
+   "parent": "water-out"
+  },
+  {
+   "name": "protons",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     -1.0,
+     0.45,
+     1.15
+    ],
+    [
+     0,
+     0.45,
+     1.17
+    ],
+    [
+     1.0,
+     0.45,
+     1.15
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Protons",
+   "aliases": [
+    "hydrogen ions",
+    "h+",
+    "positive ions",
+    "proton flow",
+    "ions"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "protons-2",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     -1.0,
+     -0.45,
+     1.15
+    ],
+    [
+     0,
+     -0.45,
+     1.17
+    ],
+    [
+     1.0,
+     -0.45,
+     1.15
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6,
+    "phase": 0.3
+   },
+   "parent": "protons"
+  },
+  {
+   "name": "protons-3",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     -1.0,
+     -1.35,
+     1.15
+    ],
+    [
+     0,
+     -1.35,
+     1.17
+    ],
+    [
+     1.0,
+     -1.35,
+     1.15
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6,
+    "phase": 0.6
+   },
+   "parent": "protons"
+  },
+  {
+   "name": "electron-flow",
+   "shape": "tube",
+   "size": [
+    0.045
+   ],
+   "points": [
+    [
+     -0.6,
+     1.15,
+     0.0
+    ],
+    [
+     -0.6,
+     1.95,
+     0.0
+    ],
+    [
+     -0.4,
+     2.3,
+     0.0
+    ],
+    [
+     0,
+     2.4,
+     0.0
+    ],
+    [
+     0.4,
+     2.3,
+     0.0
+    ],
+    [
+     0.6,
+     1.95,
+     0.0
+    ],
+    [
+     0.6,
+     1.15,
+     0.0
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Electron flow",
+   "aliases": [
+    "electrons",
+    "external circuit",
+    "electric current",
+    "current",
+    "circuit",
+    "electricity"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "load",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    0,
+    2.5,
+    0.0
+   ],
+   "material": "glow-orange",
+   "label": "Load",
+   "aliases": [
+    "lamp",
+    "bulb",
+    "electric motor",
+    "device",
+    "light"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.2
+   }
+  }
+ ]
+}

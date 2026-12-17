@@ -1,16 +1,15 @@
-"""Browser tasks: the brain proposes, the user consents, the automation worker acts.
+"""Browser tasks: the brain proposes, the user consents, the tab agent acts in the user's own tab.
 
-    brain reply  <task start_url="..." session="yes">goal</task>          (validated: http(s) URL, goal length)
+    brain reply  <task start_url="...">goal</task>         (validated: http(s) URL, goal length)
     TaskManager.start()  consent.request -> the extension's consent window (sites worked out from the real tab URL)
-    consent.response     deny -> task.done(false); allow -> the sites the user approved
-    session.bundle       (when the task wants the login) cookies of the tab's site + its localStorage
-    worker               one process per task (Windows Job Object, ephemeral browser profile), WorkerTaskStart with
-                         storage_state, allowed_domains for the approved sites only, the user's UA / language / viewport
-    relay                task.started, task.step (+ thumbnail), task.confirm.request <-> task.confirm.response,
-                         task.cancel -> the worker's stop flag, task.done (summary, final URL)
+    consent.response     deny -> task.done(false); allow -> the sites the user approved and the task tab
+    task.started         the extension attaches to the tab (chrome.debugger) and shows the tracker
+    TabAgent             agent.command -> agent.result (with a fresh observation), one action per step; the gate's
+                         questions go out as task.confirm.request, a site the task needs as task.site.request
+    task.step            what each step did (+ a thumbnail); task.cancel stops it; task.done reports the outcome
 
-One task per session at a time; a new one is refused while another runs. The start URL must be on an approved site,
-whatever the model wrote. API keys reach the worker only through its environment.
+One task per session at a time; a new one is refused while another runs. The extension enforces the approved sites
+on every command whatever the model asks, and the start URL must be on one of them.
 """
 
 from __future__ import annotations
@@ -18,50 +17,42 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import logging
+import re
 import uuid
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
-from clicky.automation.session_bridge import allowed_domain_patterns, in_site, storage_state_from_bundle
-from clicky.automation.worker_client import WORKER_SRC, WorkerClient, worker_installed
+from clicky.automation.tab_agent import AgentLimits, AgentStopped, TabAgent
 from clicky.brain.directives import TaskRequest
+from clicky.capabilities.fallback import NoUsableProvider
 from clicky.capabilities.kinds import Capability
 from clicky.capabilities.registry import Capabilities
 from clicky.config import Settings
+from clicky.protocol.agent import AgentCommandBody, Observation
 from clicky.protocol.events import (
+    AgentCommand,
+    AgentResult,
     ConsentRequest,
     ConsentResponse,
     Event,
-    SessionBundle,
     TaskCancel,
     TaskConfirmRequest,
     TaskConfirmResponse,
     TaskDone,
+    TaskSiteRequest,
+    TaskSiteResponse,
     TaskStarted,
     TaskStep,
-)
-from clicky.protocol.worker_ipc import (
-    AgentLLMConfig,
-    BrowserConfig,
-    TaskLimits,
-    WorkerConfirmRequest,
-    WorkerConfirmResponse,
-    WorkerLog,
-    WorkerReady,
-    WorkerTaskCancel,
-    WorkerTaskDone,
-    WorkerTaskError,
-    WorkerTaskStart,
-    WorkerTaskStep,
 )
 
 log = logging.getLogger(__name__)
 
 CONSENT_TIMEOUT_S = 180.0
-BUNDLE_TIMEOUT_S = 30.0
-WORKER_READY_TIMEOUT_S = 60.0
-TASK_TIMEOUT_S = 30 * 60.0
+COMMAND_TIMEOUT_S = 90.0              # an action (25 s at most) plus a page dialog the user must close (60 s)
+ANSWER_TIMEOUT_S = 120.0              # the user's answer in the tracker (the extension unblocks input after 125 s)
+TASK_TIMEOUT_S = 15 * 60.0
+_SITE = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
 
 
 class TaskFailure(Exception):
@@ -75,25 +66,30 @@ class _Job:
     request: TaskRequest
     page_url: str | None
     consent: asyncio.Future[ConsentResponse]
-    bundle: asyncio.Future[SessionBundle]
-    worker: WorkerClient | None = None
-    pending_confirm: str | None = None
+    commands: dict[str, asyncio.Future[AgentResult]] = field(default_factory=dict)
+    confirm: tuple[str, asyncio.Future[TaskConfirmResponse]] | None = None
+    site: tuple[str, asyncio.Future[bool]] | None = None
     cancelled: bool = False
 
 
+def in_site(host: str | None, site: str) -> bool:
+    host = (host or "").lower().rstrip(".")
+    return host == site or host.endswith("." + site)
+
+
 class TaskManager:
-    def __init__(self, capabilities: Capabilities, settings: Settings, emit: Callable[[Event], None]) -> None:
+    def __init__(self, capabilities: Capabilities, settings: Settings, emit: Callable[[Event], None],
+                 limits: AgentLimits | None = None) -> None:
         self._capabilities = capabilities
         self._settings = settings
         self._emit = emit
+        self._limits = limits or AgentLimits(max_steps=settings.automation_max_steps)
         self._job: _Job | None = None
         self._task: asyncio.Task[None] | None = None
-        self._closing: set[asyncio.Task[None]] = set()        # finished tasks still shutting their worker down
         self.finished: list[tuple[str, bool, str]] = []        # (task_id, success, summary): tests, logs
 
     @property
     def busy(self) -> bool:
-        """A task is underway (its result not reported yet; a reported one may still be closing its worker)."""
         job, task = self._job, self._task
         return (task is not None and not task.done() and job is not None
                 and not any(entry[0] == job.task_id for entry in self.finished))
@@ -104,58 +100,57 @@ class TaskManager:
             self._emit(TaskDone(task_id=task_id, success=False,
                                 summary="Another browser task is still running. Stop it first."))
             return task_id
-        loop = asyncio.get_running_loop()
         job = _Job(task_id=task_id, turn_id=turn_id, request=request, page_url=page_url,
-                   consent=loop.create_future(), bundle=loop.create_future())
-        if self._task is not None and not self._task.done():            # the previous one is closing its worker
-            self._closing.add(self._task)
-            self._task.add_done_callback(self._closing.discard)
+                   consent=asyncio.get_running_loop().create_future())
         self._job = job
         # Sent now, before this turn's turn.done: the extension maps the turn to its tab only while the turn is open.
-        self._emit(ConsentRequest(turn_id=turn_id, task_id=task_id, goal=request.goal, start_url=request.start_url,
-                                  session=request.session))
+        self._emit(ConsentRequest(turn_id=turn_id, task_id=task_id, goal=request.goal, start_url=request.start_url))
         self._task = asyncio.create_task(self._run(job), name=f"task-{task_id}")
         return task_id
 
     # ------------------------------------------------------------------------------------------- client events
 
-    def on_consent(self, event: ConsentResponse) -> None:
+    def _current(self, task_id: str) -> _Job | None:
         job = self._job
-        if job is not None and event.task_id == job.task_id and not job.consent.done():
+        return job if job is not None and job.task_id == task_id else None
+
+    def on_consent(self, event: ConsentResponse) -> None:
+        job = self._current(event.task_id)
+        if job is not None and not job.consent.done():
             job.consent.set_result(event)
 
-    def on_bundle(self, event: SessionBundle) -> None:
-        job = self._job
-        if job is not None and event.task_id == job.task_id and not job.bundle.done():
-            job.bundle.set_result(event)
+    def on_result(self, event: AgentResult) -> None:
+        job = self._current(event.task_id)
+        waiter = job.commands.pop(event.command_id, None) if job is not None else None
+        if waiter is not None and not waiter.done():
+            waiter.set_result(event)
 
     async def on_confirm(self, event: TaskConfirmResponse) -> None:
-        job = self._job
-        if job is None or event.task_id != job.task_id or job.worker is None or event.request_id != job.pending_confirm:
-            return
-        job.pending_confirm = None
-        with contextlib.suppress(RuntimeError):
-            await job.worker.send(WorkerConfirmResponse(task_id=job.task_id, request_id=event.request_id,
-                                                        approved=event.approved, note=event.note))
+        job = self._current(event.task_id)
+        if job is not None and job.confirm is not None and job.confirm[0] == event.request_id:
+            waiter = job.confirm[1]
+            job.confirm = None
+            if not waiter.done():
+                waiter.set_result(event)
+
+    def on_site(self, event: TaskSiteResponse) -> None:
+        job = self._current(event.task_id)
+        if job is not None and job.site is not None and job.site[0] == event.site:
+            waiter = job.site[1]
+            job.site = None
+            if not waiter.done():
+                waiter.set_result(event.allowed)
 
     async def on_cancel(self, event: TaskCancel) -> None:
-        job = self._job
-        if job is None or event.task_id != job.task_id:
+        job = self._current(event.task_id)
+        if job is None or self._task is None or self._task.done():
             return
         job.cancelled = True
-        if job.worker is not None:
-            with contextlib.suppress(RuntimeError):
-                await job.worker.send(WorkerTaskCancel(task_id=job.task_id))     # the agent stops at its next step
-        elif self._task is not None:                  # still waiting for consent (the task may not even have run yet)
-            self._done(job, False, "Stopped.")
-            self._task.cancel()
+        self._task.cancel()
 
     async def cancel(self, reason: str | None = None) -> None:
-        """Stop everything now (session closed, new conversation): kill the worker and its browser."""
+        """Stop everything now (session closed, new conversation)."""
         job, task = self._job, self._task
-        for closing in list(self._closing):
-            with contextlib.suppress(asyncio.CancelledError, Exception):
-                await closing
         if task is None or task.done():
             return
         task.cancel()
@@ -184,82 +179,84 @@ class TaskManager:
             raise
         except TaskFailure as exc:
             self._done(job, False, str(exc))
+        except AgentStopped as exc:
+            self._done(job, False, str(exc))
+        except NoUsableProvider as exc:
+            self._done(job, False, f"No agent model is available ({exc.failures[0][1] if exc.failures else exc}).")
         except TimeoutError:
             self._done(job, False, "The task took too long and was stopped.")
         except Exception as exc:
             log.exception("task %s crashed", job.task_id)
             self._done(job, False, f"The task failed: {exc}")
         finally:
-            if job.worker is not None:
-                await job.worker.close()
-                job.worker = None
+            for waiter in job.commands.values():
+                waiter.cancel()
 
     async def _consent_and_run(self, job: _Job) -> None:
-        request = job.request
         try:
             consent = await asyncio.wait_for(job.consent, CONSENT_TIMEOUT_S)
         except TimeoutError as exc:
             raise TaskFailure("No answer to the consent request, so nothing was done.") from exc
         if consent.decision == "deny":
+            if consent.reason == "no_site":
+                raise TaskFailure("Tell me which website to do that on, and I'll open it and do it there.")
             raise TaskFailure("You declined the task, so nothing was done.")
         sites = sorted(set(consent.sites))
-        start_url = request.start_url or consent.tab_url or job.page_url
-        parts = urlsplit(start_url or "")
-        if parts.scheme not in ("http", "https") or not any(in_site(parts.hostname, site) for site in sites):
+        start_url = job.request.start_url
+        if start_url is not None and not any(in_site(urlsplit(start_url).hostname, site) for site in sites):
             raise TaskFailure("The task's address is not on a site you allowed, so nothing was done.")
+        self._emit(TaskStarted(task_id=job.task_id, goal=job.request.goal, sites=sites))
+        last_url: list[str | None] = [None]
 
-        bundle: SessionBundle | None = None
-        if request.session:
-            try:
-                bundle = await asyncio.wait_for(job.bundle, BUNDLE_TIMEOUT_S)
-            except TimeoutError as exc:
-                raise TaskFailure("Your login for the site never arrived, so nothing was done.") from exc
-        storage_state = storage_state_from_bundle(bundle, allowed_sites=set(sites)) if bundle else None
+        def on_step(n: int, text: str, observation: Observation | None) -> None:
+            url = observation.page.url if observation is not None else None
+            last_url[0] = url or last_url[0]
+            self._emit(TaskStep(task_id=job.task_id, n=n, action_text=text[:300], url=url,
+                                thumb_b64=observation.thumb_b64 if observation is not None else None))
 
-        agent = self._capabilities.get(Capability.AGENT_LLM).active
-        config = agent.provider.worker_config()     # type: ignore[union-attr]
-        stub = config.provider == "fake"
-        if not stub and not worker_installed():
-            raise TaskFailure("Browser tasks need the automation worker: run `uv sync` in backend/automation-worker.")
-        worker = await WorkerClient.spawn(
-            stub=stub, env={**config.env, "BROWSER_USE_CONFIG_DIR": str(self._settings.data_dir / "browser-use")},
-            pythonpath=(WORKER_SRC,) if stub else (), log_path=self._settings.data_dir / "logs" / "worker.log")
-        job.worker = worker
-        ready = await worker.next_event(WORKER_READY_TIMEOUT_S)
-        if not isinstance(ready, WorkerReady):
-            raise TaskFailure("The browser worker did not start.")
+        agent = TabAgent(
+            self._capabilities.get(Capability.AGENT_LLM), goal=job.request.goal, start_url=start_url,
+            send=lambda command: self._command(job, command), ask_user=lambda q: self._ask_user(job, q),
+            ask_site=lambda host: self._ask_site(job, host), on_step=on_step, limits=self._limits)
+        log.info("task %s started on %s", job.task_id, ", ".join(sites))
+        success, summary = await agent.run()
+        self._done(job, success, summary, last_url[0])
 
-        cookies = len((storage_state or {}).get("cookies") or [])
-        self._emit(TaskStarted(task_id=job.task_id, goal=request.goal, sites=sites, cookies=cookies))
-        browser = BrowserConfig(
-            headless=self._settings.automation_headless,
-            user_agent=bundle.user_agent if bundle else None, locale=bundle.locale if bundle else None,
-            timezone=bundle.timezone if bundle else None, viewport=bundle.viewport if bundle else None,
-            allowed_domains=allowed_domain_patterns(sites, [start_url, consent.tab_url, job.page_url]),
-            executable_path=self._settings.automation_browser, args=list(self._settings.automation_browser_args))
-        await worker.send(WorkerTaskStart(
-            task_id=job.task_id, goal=request.goal, start_url=start_url, storage_state=storage_state,
-            llm=AgentLLMConfig(provider=config.provider, model=config.model, base_url=config.base_url,  # type: ignore[arg-type]
-                               options=dict(config.options)),
-            browser=browser, limits=TaskLimits(max_steps=self._settings.automation_max_steps)))
-        log.info("task %s started on %s (%d cookies, %s)", job.task_id, ", ".join(sites), cookies, config.provider)
-        await self._relay(job, worker)
+    # ------------------------------------------------------------------------------------- talking to the tab
 
-    async def _relay(self, job: _Job, worker: WorkerClient) -> None:
-        async for event in worker.events():
-            if isinstance(event, WorkerTaskStep) and event.task_id == job.task_id:
-                self._emit(TaskStep(task_id=job.task_id, n=event.n, action_text=event.action_text, url=event.url,
-                                    thumb_b64=event.thumb_b64))
-            elif isinstance(event, WorkerConfirmRequest) and event.task_id == job.task_id:
-                job.pending_confirm = event.request_id
-                self._emit(TaskConfirmRequest(task_id=job.task_id, request_id=event.request_id,
-                                              question=event.question))
-            elif isinstance(event, WorkerTaskDone) and event.task_id == job.task_id:
-                self._done(job, event.success, event.summary, event.final_url)
-                return
-            elif isinstance(event, WorkerTaskError):
-                raise TaskFailure(f"The browser task failed: {event.message}")
-            elif isinstance(event, WorkerLog):
-                log.log(logging.WARNING if event.level in ("warning", "error") else logging.DEBUG,
-                        "worker: %s", event.message)
-        raise TaskFailure("The browser worker stopped unexpectedly.")
+    async def _command(self, job: _Job, command: AgentCommandBody) -> AgentResult:
+        command_id = uuid.uuid4().hex[:16]
+        waiter: asyncio.Future[AgentResult] = asyncio.get_running_loop().create_future()
+        job.commands[command_id] = waiter
+        self._emit(AgentCommand(task_id=job.task_id, command_id=command_id, command=command))
+        try:
+            return await asyncio.wait_for(waiter, COMMAND_TIMEOUT_S)
+        except TimeoutError:
+            job.commands.pop(command_id, None)
+            return AgentResult(task_id=job.task_id, command_id=command_id, ok=False, error="timeout",
+                               detail="the tab did not answer")
+
+    async def _ask_user(self, job: _Job, question: str) -> tuple[bool, str | None]:
+        request_id = uuid.uuid4().hex[:16]
+        waiter: asyncio.Future[TaskConfirmResponse] = asyncio.get_running_loop().create_future()
+        job.confirm = (request_id, waiter)
+        self._emit(TaskConfirmRequest(task_id=job.task_id, request_id=request_id, question=question[:300]))
+        try:
+            answer = await asyncio.wait_for(waiter, ANSWER_TIMEOUT_S)
+        except TimeoutError:
+            job.confirm = None
+            return False, "no answer"
+        return answer.approved, answer.note
+
+    async def _ask_site(self, job: _Job, host: str) -> bool:
+        site = host.lower().rstrip(".")
+        if not _SITE.match(site):
+            return False
+        waiter: asyncio.Future[bool] = asyncio.get_running_loop().create_future()
+        job.site = (site, waiter)
+        self._emit(TaskSiteRequest(task_id=job.task_id, site=site))
+        try:
+            return await asyncio.wait_for(waiter, ANSWER_TIMEOUT_S)
+        except TimeoutError:
+            job.site = None
+            return False

@@ -2,10 +2,10 @@
 
 ClickyTabs has two halves:
 
-- a **Chrome MV3 extension** (`extension/`): UI, overlay, microphone and speaker, screenshot and DOM capture, cookie
-  export;
+- a **Chrome MV3 extension** (`extension/`): UI, overlay, microphone and speaker, screenshot and DOM capture, and the
+  hands of the tab agent (real input through `chrome.debugger`);
 - a **self-hosted FastAPI orchestrator** (`backend/`, package `clicky`): speech-to-text, the brain, text-to-speech,
-  visuals and browser automation.
+  visuals and the decisions of the browser agent.
 
 They talk over one authenticated WebSocket (`/v1/ws`). The wire protocol is documented in [PROTOCOL.md](PROTOCOL.md);
 the security model in [SECURITY.md](SECURITY.md); model choices in [MODELS.md](MODELS.md).
@@ -21,9 +21,9 @@ flowchart TB
       hk["Hotkeys content script, all frames<br/>raw push-to-talk key events"]
       cs --> sandbox
     end
-    sw["Service worker (hub)<br/>socket, keepalive, alarm reconnect · PTT state machine<br/>captureVisibleTab · cookie bundle · offscreen lifecycle"]
+    sw["Service worker (hub)<br/>socket, keepalive, alarm reconnect · PTT state machine<br/>captureVisibleTab · task hub, debugger executor · offscreen lifecycle"]
     off["Offscreen document<br/>MediaRecorder (webm/opus) + gapless player"]
-    ext["Extension pages<br/>onboarding · popup · options · consent window"]
+    ext["Extension pages<br/>onboarding · popup · options · consent window · new tab page"]
     cs <-->|"chrome.runtime<br/>(sender rules)"| sw
     hk --> sw
     off <--> sw
@@ -34,16 +34,15 @@ flowchart TB
     session["Session: reader, writer, one turn at a time"]
     turn["Turn: STT → brain stream → reply parser<br/>speech → segmenter → TTS · directives · scenes · tasks"]
     cap["Capability layer<br/>brain · codegen · agent_llm · stt · tts · summarizer · embeddings<br/>catalog · profiles × tiers · health checks + fallback chains"]
-    tasks["TaskManager"]
+    tasks["TaskManager<br/>tab agent: observe, decide, check, command"]
     api --> session --> turn --> cap
     turn --> tasks
+    tasks --> cap
   end
-  worker["Automation worker<br/>browser-use + Chromium, one process per task"]
   ollama[("Ollama<br/>LLM / VLM, audio")]
   hf[("Hugging Face runtimes<br/>Kokoro, Parakeet, faster-whisper")]
   apis(["Paid APIs<br/>Anthropic, OpenAI, Deepgram, ElevenLabs"])
   sw <==>|"WebSocket /v1/ws + token"| api
-  tasks -->|"JSON lines over stdio"| worker
   cap --> ollama
   cap --> hf
   cap --> apis
@@ -61,12 +60,12 @@ flowchart TB
 | Injected UI | WXT `createShadowRootUi` (closed root, host `<clickytabs-ui>`, `isolateEvents` for keys) + full-viewport `pointer-events:none` canvas; `popover="manual"` on an element *inside* the root, re-promoted on `toggle`/`fullscreenchange`; CSS custom properties prefixed `--cc-` | Style isolation; WXT's `:host{all:initial}` would fight a popover on the host itself |
 | 3D/diagram scenes | **Sandboxed page** `scene.html` (static, classic IIFE harness, Three.js bundled); web-accessible with `use_dynamic_url`; iframe created on demand inside the shadow root (`sandbox="allow-scripts"`, random `#nonce`); handshake: one `init{nonce}` + transferred `MessagePort`, then port-only, with `event.source` checks; CSP blocks fetch/XHR/WebSocket | The only MV3 context that allows `eval`; classic scripts avoid module-CORS on opaque origins; the handshake stops other pages from driving an embedded sandbox |
 | Pointing | **Inline directives** in the spoken stream; element IDs (`to="e17"`) primary, pixel coordinates fallback | Scroll-proof and model-agnostic |
-| Actions + consent | Inline `<task …>goal</task>` → **consent in an extension popup window** (`isTrusted` + arming delay) → browser-use **worker process**. Cookie scope comes from the current tab's registrable domain, never the model; cross-site requests always ask and can't be "Always" | In-page consent can be clickjacked; page text can prompt-inject a model into asking for another site's session |
+| Actions + consent | Inline `<task start_url="…">goal</task>` → **consent in an extension popup window** (`isTrusted` + arming delay) → the **tab agent** acts in the user's own tab. The sites come from the current tab's registrable domain, never the model; cross-site requests always ask and can't be "Always" | In-page consent can be clickjacked; page text can prompt-inject a model into asking for another site's session |
 | Model-agnostic core | **Capability layer**: typed interfaces, a provider **catalog** (kind `paid`/`open`, source `api`/`ollama`/`huggingface`), **profiles** (`local`/`cloud`/`hybrid`/`fake`) × hardware tiers, **atomic per-profile overrides**, **fallback chains with health checks** (fall back only before the first delta/byte), typed per-adapter options (`extra='forbid'`) | Swap any model per task; a test enforces "≥ 1 paid + ≥ 1 open provider per capability" |
 | Chat contract | `stream()` yields `TextDelta` and `Finish(stop_reason, refusal_category, usage, native_turn)`; `ModelInfo` says how the model points (`coord_space`), which prompt it gets and how history is replayed (`verbatim` for Claude: append-only, page context kept in the turns that carried it, native turns replayed; `compact` for local models: brief text turns, page context only in the newest); epoch summaries trim both | Preserved thinking breaks if earlier turns are edited; small context windows can't hold old screenshots; refusals and usage must be visible |
 | Ollama usage | REST over `httpx`; `think`/`keep_alive` are top-level request fields; **runner options (`num_ctx`, `num_batch`, `num_gpu`, `num_thread`) defined once per model** and shared by every role; brain warmed at startup; one active turn per session | Different runner options make Ollama reload the model; misplaced keys are silently ignored |
 | Paid LLM | `claude-opus-5-5` via `anthropic` 2.x: streaming, `output_config.effort` (low for voice), prompt caching, `fallbacks:"default"`, never sampling params | Thinking is always on, so effort is the latency knob |
-| Automation worker | Separate uv project (browser-use 0.13.14 and its pins), JSON lines over stdio: `Popen` + reader threads, `PYTHONUTF8=1`, stdout guard, stderr drained to a log, **Windows Job Object (kill-on-close)**, secrets via the child environment; IPC models defined once in the backend | Dependency, crash and cookie isolation; uvicorn `--reload` on Windows uses a SelectorEventLoop that can't spawn asyncio subprocesses |
+| Tab agent | The backend decides, the extension acts. `automation/tab_agent.py` loops: observe → ask the agent model for **one JSON action** (validated with pydantic, never a tool call) → gate → `agent.command`. The extension's executor performs it through `chrome.debugger` (CDP `Input` events, so the page sees trusted input) after fixed rules | No second browser, no copied cookies, and the user's real login works; a JSON answer works with every model, including ones that stopped calling tools (Opus 5.5) |
 | Backend hardening | `TrustedHostMiddleware` (DNS rebinding); minimal `/v1/info`; capability details only in the authenticated `welcome`; redaction filter on root + uvicorn log handlers; one **`CLICKY_HOME`** for `.env`, `clicky.toml` and the token | Hermetic tests; one token regardless of the working directory |
 | Tooling | WXT 0.21.5 + Svelte 5 + TypeScript ~6.0, Vite, web-ext (persistent dev profile), npm | First-class MV3 entrypoints |
 | Protocol | Pydantic v2 discriminated unions → committed `protocol.schema.json` → `json-schema-to-typescript` → `protocol.gen.ts` (drift gate in both test suites) | Backend and extension can't drift |
@@ -90,7 +89,10 @@ flowchart TB
 
 ## Companion UI and overlay
 
-Everything lives in one closed shadow root (`<clickytabs-ui>`, WXT `createShadowRootUi`):
+The companion has two homes: the content script on websites, and ClickyTabs' own new tab page (content scripts
+can't run on new tab pages). Both mount `components/Companion.svelte` through `lib/companion-mount.ts` (the
+controller, the scene stage, the task tracker and the handler for the worker's messages), in one closed shadow
+root (`<clickytabs-ui>`; WXT's `createShadowRootUi` on websites, the same element made by hand on the new tab page):
 
 ```
 <clickytabs-ui>  :host { all: initial !important }  (beats the page's !important rules on the host)
@@ -98,10 +100,29 @@ Everything lives in one closed shadow root (`<clickytabs-ui>`, WXT `createShadow
     ├ canvas.cc-overlay   OverlayRenderer: flights, marks, arrows, paths, spots, labels
     ├ div.cc-bubble       caption while the HUD is closed
     ├ div.cc-hud-anchor   Hud.svelte (beside the orb when docked, bottom-right when following)
-    ├ div.cc-orb-anchor   translate3d from a Svelte Spring; button > Orb.svelte
-    └ div.cc-scene-slot   scene sandbox iframe (the stage)
+    ├ div.cc-orb-anchor   translate3d from a Svelte Spring; button > Orb.svelte (the bubble)
+    ├ div.cc-model        ModelFloat.svelte: the kit frame (a sandbox iframe for models), always mounted
+    ├ div.cc-notes        NoteBoard.svelte: the sticky notes
+    └ ScenePanel / AgentTracker, while open
 ```
 
+Every direct child of the layer turns invisible during screenshot capture (one global rule, so child components'
+roots match too).
+
+- **The bubble.** `Orb.svelte` draws a soap bubble with CSS only: a nearly clear film that blurs the page behind it, an
+  iridescent rim (a turning conic gradient masked to the outer ring) that carries the colour on any page, two
+  highlights and a slow wobble. States change the rim's speed, the glow and the halo; acting adds an orbiting dot.
+  `scripts/gen-icons.mjs` draws the same bubble for the toolbar icons.
+- **The new tab page** (`entrypoints/newtab/`) is a search box (`chrome.search`, the user's own search engine) plus
+  the companion. It is an extension page, so `tabs.sendMessage` doesn't reach it and it must not listen to
+  `runtime.onMessage` (it would also receive requests other pages send to the worker): it keeps a
+  `companion-page` port open instead, and the worker's `toTab` sends that tab's messages through it
+  (`lib/page-port.ts`). The port is accepted only from `newtab.html` in a tab, and reopened while the page is on
+  screen when Chrome stops the worker. Push-to-talk keys are watched by the page itself (`lib/hotkeys.ts`, shared
+  with the hotkeys content script); since Chrome keeps the keyboard in the address bar until the page is clicked,
+  pressing and holding the bubble also talks there. Turns asked there carry the page's DOM but no screenshot (Chrome
+  doesn't let an extension capture `chrome://newtab/`, and the DOM already says everything on it). The `newTabPage`
+  setting hands new tabs back to Chrome's own page (`chrome://new-tab-page/`).
 - **Top layer.** The layer is a manual popover, re-shown after every page `toggle` event (dialogs, popovers) and
   `fullscreenchange`, so it stays above things the page opens later. Re-showing restores focus to the HUD input.
   Ancestor transforms and filters can't touch it.
@@ -180,6 +201,7 @@ sequenceDiagram
   SW->>TAB: listening, capture the page context
   Note over BE: speech models re-warm in the background
   SW->>BE: turn.start {mode: voice, page}
+  Note over BE: the brain prefills its request up to the question<br/>(history, page context, screenshot)
   OD-->>SW: 100 ms webm slices
   SW->>BE: audio.chunk (buffered until turn.start is out)
   U->>SW: release the key
@@ -206,8 +228,46 @@ sequenceDiagram
   character times when the TTS reports alignment). A turn ends when playback is idle and `turn.done` has arrived.
 - **Fallbacks.** STT replays the buffered recording to the next healthy member; TTS falls back only before a
   sentence's first audio; if TTS fails mid-answer the captions carry on silently (`tts_unavailable`).
+- **Prefill while listening.** Everything in the brain request before the question - system prompt, history, page
+  context, screenshot - is known when `turn.start` arrives, so the turn sends it to the brain at once (`prefill`).
+  Ollama evaluates it into its KV cache and Claude writes it to the prompt cache, so after the transcript the brain
+  only reads the question. The real request waits for a prefill still running: the prefill is reading what the
+  request needs anyway, a second request would take another model slot and could not read the cache yet, and models
+  that resume only from checkpoints (qwen3.5 and other hybrid models on Ollama) would have to re-read everything. The
+  wait is capped at 60 s against a hung prefill. Skipped without a page, or while an epoch summary is being written; a
+  failed prefill only costs the speed-up. Ollama models that can't resume a stored prompt at all (lfm: a sliding
+  window on top of hybrid memory) don't prefill, since the answer would wait for the reading and then re-read
+  everything; the `prefill` brain option overrides that.
 - **Latency.** `turn.done.metrics` carries `stt_ms`, `brain_first_token_ms`, `first_audio_ms` and `total_ms` from key
-  release; the SW records release → audible (`debug.voice`). Measured numbers are in [MODELS.md](MODELS.md#measured-results).
+  release, plus `prefill_ms` (how long the prefill took) and `prefill_wait_ms` (how long the request waited for it);
+  the SW records release → audible (`debug.voice`). Measured numbers are in [MODELS.md](MODELS.md#measured-results).
+
+### Realtime voice (experimental)
+
+With **Voice engine: Realtime** on the options page, one speech-to-speech model hears the question and speaks the
+answer, instead of STT, the brain and TTS one after another (`session/realtime_turn.py`, engines in
+`capabilities/realtime/`). The worker uses it only when the setting is on and the backend reports a healthy
+`realtime` capability; otherwise the turn is a pipeline turn.
+
+- **Audio in.** The offscreen recorder runs an AudioWorklet (`public/pcm-worklet.js`) on a 24 kHz `AudioContext` and
+  sends 40 ms PCM16 frames as `audio.chunk` with mime `audio/pcm;rate=24000` (resampled in the document when Chrome
+  won't run the microphone at 24 kHz). `turn.start` carries `voice_engine: "realtime"`, and the worker tells the tab
+  first (`voice.engine`), so directives that arrive before the voice are held.
+- **A turn.** At `turn.start` the backend opens a session with the realtime prompt (`brain/prompts/realtime.md`), the
+  last six exchanges, and tools; sends the page (`render_page_brief`: the same fenced, defanged block without
+  coordinates, which a voice model would read aloud) and the screenshot for engines with vision; streams the frames;
+  and at `audio.end` commits and asks for the reply. The transcript arrives afterwards and is recorded in the history
+  like a pipeline turn's.
+- **Visuals are tool calls.** A speech model can't hide tags in its voice, so it calls `point`, `note`,
+  `show_model`, `part` and `start_task`. Each call goes through the same `DirectiveValidator` as a written tag and
+  becomes a `visual.directive`; the model gets "ok" or why it was refused. LFM3-Omni calls tools reliably only in a
+  text-only response, so for it the reply is two responses: tool calls in text, then the spoken answer with tools off.
+- **Output.** One streaming segment: `speech.segment {streaming: true, text: ""}` at the first audio, then
+  `speech.text` deltas and `speech.audio` as they arrive, then `speech.segment.end`. The player starts it once
+  250 ms is buffered and reports its lead (audio scheduled but not yet heard) as `play.lead`; the tab delays captions
+  and directives by that lead, so they keep pace with the voice.
+- **Fallback.** If the engine can't be opened, or audio arrives in another format, the pipeline answers from the
+  audio received so far (wrapped as WAV). Metrics: `first_audio_ms`, `total_ms`, `realtime_fallback`.
 
 **Text turns** skip STT and TTS: the popup's debug text box and the HUD's text box send `turn.start {mode: "text"}`
 and render `assistant.text.delta` events as captions; their directives arrive as `visual.directive` events and apply
@@ -250,15 +310,16 @@ flowchart LR
 - **Missing words.** When a model writes a tag *instead of* the thing's name ("Click <point label="Close"/>."), the
   reply parser speaks the label (it holds ~24 characters after a labelled tag to decide).
 - **Pre-warm.** At startup the brain's system prompt is pre-filled (Ollama: evaluated into the KV cache; Claude:
-  written to the prompt cache with a `max_tokens: 0` request); push-to-talk re-warms Claude's cache when no request
-  touched it for 4.5 minutes. Ollama is never re-warmed on push-to-talk (that would replace the conversation's cached
-  prefix).
+  written to the prompt cache with a `max_tokens: 0` request). A voice turn with page context then prefills the whole
+  request up to the question (see [Voice turn](#voice-turn)); without page context, push-to-talk re-warms Claude's
+  system-prompt cache when no request touched it for 4.5 minutes. Ollama is never re-warmed with the system prompt
+  alone on push-to-talk (that would replace the conversation's cached prefix).
 
 ## Directive grammar
 
 Directives are plain-text tags embedded in the model's spoken stream. Any model can emit them; the parser is
 chunk-safe and directives are never spoken. The system prompts (`brain/prompts/full.md`, `compact.md`) teach them;
-compact (small local models) teaches only `point` and `mark`, with few-shot examples.
+compact (small local models) teaches only `point`, `mark`, `note`, `w`, `show` and `part`, with few-shot examples.
 
 | Tag | Meaning |
 |---|---|
@@ -269,11 +330,71 @@ compact (small local models) teaches only `point` and `mark`, with few-shot exam
 | `<path points="x,y …"/>` | Freehand path in screenshot pixels |
 | `<scroll to="e42"/>` | Scroll an element into view |
 | `<clear/>` | Remove all annotations |
+| `<note title="Chain rule" near="e17"/>` | Start a sticky note (beside `e17` if given); it becomes the current note |
+| `<w>text</w>`, `<w as="title\|math">…</w>` | Write one line on the current note (math: a small TeX subset); with no note open, one starts |
+| `<row>A \| B</row>` | A table row; consecutive rows form a table, the first is the header |
+| `<flow>Guess -> Check -> Adjust</flow>` | Boxes joined by arrows |
+| `<erase/>` | Remove every note and model |
+| `<show model="jet-engine"/>` | Show a prefab or a library model; an unknown name becomes a build |
+| `<part name="fan"/>`, `<step name="power"/>` | Light up and label a part of the current model; switch it to a stage |
+| `<build title="…">brief</build>` | Ask the codegen model to describe a model as kit parts (see below); a title the library knows shows that model instead |
 | `<scene kind="three\|canvas\|svg\|html" title="…">brief</scene>` | Ask the codegen model for a scene (see below) |
-| `<task start_url="…" session="yes\|no">goal</task>` | Propose a browser task (consent required) |
+| `<task start_url="…">goal</task>` | Propose a browser task (consent required) |
 
 Small local models get a compact prompt with few-shot examples. The wire form of each directive is in
 [PROTOCOL.md](PROTOCOL.md#directives).
+
+- **Line tags** (`w`, `row`, `flow`) are forgiving: a line ends at its closing tag, a newline, the next known tag,
+  300 characters or the end of the reply, so a forgotten `</w>` never swallows the rest of the answer. Their content
+  is never spoken.
+- **Parts light up by themselves.** While a prefab or library model shows, a part the speech names (its label, its name, a
+  synonym from the catalog, or a plural) gets a `part` directive right before the word, tag or no tag: small models
+  rarely write `<part>` tags. The parser holds back the last unfinished word (and the first words of a multi-word part
+  name) until the next text, so a name split across streamed chunks is still found. Vague words ("cell", "body",
+  "core") never count.
+- **3D is never code.** `<scene kind="three">` becomes a build, and the prompts send physical things to models or
+  builds, so model-written code only draws 2D scenes.
+- **Limits per family**: 8 pointer tags, 30 note directives, 12 model directives per reply. Note and model tags work
+  without page context (only `near` needs a page).
+- **No server-side visual state.** One conversation spans every tab, but notes and models belong to one tab, so each
+  turn reads what is showing from its page context (`notes`, `model`; the newest note is the current one) and names
+  new ones after the turn (`{turn}-n1`, `{turn}-m1`).
+
+## Notes and models
+
+Notes and models are drawn by the extension's own renderers from data: no model writes code for them, so they
+appear the moment the voice reaches their tag and look the same every time.
+
+- **Notes** (`lib/notes/`, `components/Note.svelte`, `NoteBoard.svelte`, in the companion's shadow root): paper made
+  with CSS gradients, a handwriting font stack (no font file, so no page CSP issue), colors cycling yellow, blue,
+  green, pink. Each line is revealed left to right (about 28 ms per character, at most 1.2 s), after the line before
+  it finishes, so a burst of lines (a typed turn) still writes out. Formulas go through `texlite.ts` (a TeX subset to
+  MathML, built with `createElementNS`); flows are boxes with hand-drawn arrows (`rough.ts`, seeded). `layout.ts`
+  places a note in a column from the right edge, clear of the bubble, the panel and the model; when nothing fits, the
+  oldest unpinned note goes. Drag, pin and close on hover; Esc closes the newest.
+- **Models** (`lib/kit/`): `catalog.gen.ts` (generated from `backend/src/clicky/kit/catalog.py` through
+  `backend/kit.catalog.json`) lists the prefabs with their parts and stages; `prefabs/*.ts` builds each from three.js
+  geometry (a unit test checks they match the catalog). `<show>` sends `kit.show` to the **kit frame**: one sandboxed
+  `scene.html` frame per tab, created at the first use of the companion and never moved in the DOM (moving an iframe
+  reloads it). Its Worker (`lib/scene/worker.ts`, init kind `kit`, running `lib/kit/runtime.ts`) is long-lived:
+  shaders are compiled at start, so a model draws within a frame or two (measured: ~0.2-0.35 s for the first model in
+  a tab, ~20 ms after). `<part>` lights the part up, fades the rest and numbers its label; labels are DOM chips in the
+  sandbox page, placed from points the Worker projects (`labels.ts`). `ModelFloat.svelte` frames it right of center
+  with no background; the page stays clickable through it.
+- **The library** (`backend/src/clicky/kit/library/`, one JSON file per model, 245 everyday things): ready-made
+  models kept as kit parts, written by hand and checked by rendering ([LIBRARY.md](LIBRARY.md)). `find_model` looks
+  a name up among prefabs and library models (case, punctuation, a leading article and a plural don't matter, and
+  "old tungsten light bulb" finds the light bulb). On a match `<show>` or `<build>` becomes a `model` directive
+  that carries the parts, timed like any tag. The kit assembles them in one frame, and the labelled parts light up
+  as they are named. Local and cloud brains get the same model, instantly and offline, so only rarer things are
+  built.
+- **Builds** (`brain/builds.py`): a model neither the prefabs nor the library has is described by the codegen chain as JSON lines, one kit
+  part each (a shape, a size, a position, a material, an optional label and motion; `prompts/build_*.md`). Each line
+  is validated and clamped as a `PartSpec` and sent at once as `model.part`, so the model assembles while the voice
+  talks; `model.done` / `model.failed` close it. Invalid lines are skipped and counted; no valid part is a failure.
+  When it is done, the parts the codegen model labelled get numbered labels (at most 10), like a labelled diagram.
+- **Not in screenshots.** Notes and the model hide with the rest of the companion during capture; the next turn's
+  page context lists them instead, so "add the product rule" writes on the same note.
 
 ## Scenes
 
@@ -296,7 +417,7 @@ flowchart TD
 
 - **Why a separate codegen model.** The brain writes a brief, never code: its prompt stays short and cacheable, its
   effort stays low for the voice, and the speech isn't held up behind a long code block. The codegen capability has
-  its own chain (cloud: `claude-opus-5-5` at effort medium; local: the brain's own `qwen3.5:4b`, so no reload) and
+  its own chain (cloud: `claude-opus-5-5` at effort low; local: the brain's own `qwen3.5:4b`, so no reload) and
   prompt variant (full for API and big models, compact with three short examples for small ones).
 - **Runtime API.** three: `THREE`, `scene` (transparent background, hemisphere + key light), `camera` (fov 50 at
   6,4,8), `renderer`, `controls` (OrbitControls with damping, driven through an element proxy), `onFrame(dt, t)`,
@@ -319,8 +440,8 @@ flowchart TD
   (an endless loop) is terminated. Runtime messages carry a random token the scene code never sees, so it can't
   report its own success. svg/html markup is allowlisted: no scripts, handlers, links, forms, frames, meta/base,
   foreignObject or outside references (fragment `#id` references and `data:` images stay).
-- **Stage.** `ScenePanel.svelte`: a glass panel in front of the page, labelled "AI-generated", with the title and a
-  status line; drag the header to move it, the corner to resize, pin it to the side, close it (Esc). Closing it while
+- **Stage.** `ScenePanel.svelte`: a paper card in front of the page (scenes are drawn in dark ink on it, as the
+  codegen prompts say), with the title and a status line; drag the header to move it, the corner to resize, pin it to the side, close it (Esc). Closing it while
   a scene is still being written turns that scene down (no repair). It hides with the rest of the companion during
   screenshot capture; the next turn's page context names the open scene instead.
 - **One job per session.** A new scene replaces the one being built; "New conversation" cancels it. The code of the
@@ -328,53 +449,91 @@ flowchart TD
 
 ## Browser tasks
 
+The companion acts in the user's own tab, signed in as the user. The backend decides each step; the extension performs
+it with real input events through Chrome's debugger.
+
 ```mermaid
 sequenceDiagram
   participant B as Brain
-  participant TM as TaskManager (backend)
-  participant SW as Service worker (TaskHub)
+  participant TM as TaskManager and tab agent (backend)
+  participant SW as Service worker (task hub, executor)
   participant C as Consent window
-  participant W as Worker (browser-use)
+  participant P as Task tab
   participant T as Tracker (tab)
   B->>TM: task block: goal (+ start URL)
   TM->>SW: consent.request
-  Note over SW: sites from the real tab URL (tldts)<br/>cookie scope = the tab's registrable domain<br/>not a website? refused at once
+  Note over SW: sites from the real tab URL (tldts)<br/>not a website? new tab at the start URL, or refused at once
   alt an "Always" grant covers it
     Note over SW: allowed without asking (the tracker says so)
   else otherwise
-    SW->>C: goal word for word, sites, login shared and cookie count
+    SW->>C: goal word for word, sites
     C-->>SW: allow once, always, or no (buttons arm after 1.5 s)
   end
-  SW->>TM: consent.response + session.bundle<br/>(cookies, localStorage, UA, language, viewport)
-  Note over TM: start URL on an approved site?<br/>cookies outside the site dropped again
-  TM->>W: start: fresh profile, allowed_domains = approved sites
-  W-->>T: task.started, task.step (next goal + screenshot)
-  W-->>T: task.confirm.request before irreversible steps
-  T-->>W: approve or decline
-  W-->>T: task.done (summary, last URL)
-  Note over W,T: worker events reach the tab through the backend and the service worker
+  SW->>TM: consent.response (sites, tab URL, tab id)
+  SW->>P: attach chrome.debugger, add to the ClickyTabs tab group
+  SW-->>T: task.started
+  loop one action per step
+    TM->>SW: agent.command observe
+    SW-->>TM: agent.result (page, focus, tabs)
+    Note over TM: agent model answers one JSON action<br/>the gate checks it
+    TM->>SW: agent.command (click, type, ...)
+    SW->>P: CDP Input events, after the executor's rules
+    SW-->>T: task.step (what it did, thumbnail)
+  end
+  TM-->>T: task.confirm.request before irreversible steps
+  T-->>TM: approve or decline
+  TM-->>T: task.done (summary, last URL)
 ```
 
 - **Who decides what.** The model writes the goal and, at most, a start URL. Everything that grants access is
   decided outside it: the extension works out the sites from the tab Chrome reports, the user approves them in a
-  window the page can't reach, and the backend rejects a start URL off those sites and drops cookies outside the
-  tab's site. The agent's browser can only navigate to the approved sites.
-- **Agent model.** The `agent_llm` capability (cloud: `claude-opus-5-5`, effort low per step, adaptive thinking -
-  Opus 5.5 can't disable it, and browser-use then uses `tool_choice: auto`, which Opus 5.5 requires; local:
-  `qwen3.5:4b` in flash mode, DOM only, experimental). browser-use's judge is off (an extra model call per task).
-- **Asking first, enforced.** The agent's system prompt tells it to call `ask_user` before orders, payments,
-  bookings, sending, deleting, account changes or accepting terms - and Claude does. Small local models don't reliably do
-  so, so the worker also **gates every click in code**
-  (`clicky_worker/guard.py`): if the clicked element's label reads like an irreversible action, the user is asked
-  in the tracker before the click happens ("Click “Place order” on shop.test?"); an approved `ask_user` covers one
-  such click, so Claude isn't asked twice. Coordinate clicking stays off (a click must name an element) and the
-  `evaluate` action is removed (page JavaScript could click past the gate). Enter is gated too: `send_keys` with Enter and typed text with a line break ask first when the field's form has a
-  submit button labelled like an irreversible action, or when the field is a message box outside a form. Questions wait up to 2 minutes; no answer is "no". Stop works
-  at any time, including while the consent window is open.
-- **Narration** is the agent's own "next goal" text per step, not extra model calls. The result appears in the
-  tracker; it is not spoken.
-- **Headed or headless.** The agent's browser is headed by default (you can watch it), `automation_headless = true`
-  for tests and servers. The browser is whatever browser-use finds (Chrome first; `automation_browser` to pick one).
+  window the page can't reach, and the executor refuses to navigate, open or observe anything off those sites. A tab
+  that isn't a website (the new tab page, `chrome://`) gets a new tab at the start URL after consent; without a start
+  URL the task is refused at once and the user hears "Tell me which website to do that on".
+- **The loop** (`automation/tab_agent.py`, at most 30 steps and 15 minutes per task). The agent observes the page
+  (`agent.command {op: observe}`, answered by `agent.result`), asks the agent model for ONE action
+  (`automation/actions.py`: click, type, key, scroll, select, hover, navigate, back, open_tab, switch_tab, wait,
+  ask_user, done, each with a short "why" the tracker shows), checks it and sends it. The model sees the goal, its last
+  6 steps as one line each and the newest page, fenced as untrusted data like every page; the screenshot only for
+  vision models.
+- **Agent model.** The `agent_llm` capability is a plain chat chain with the brain's providers and options (cloud:
+  `claude-opus-5-5`, effort low; local: the brain's Ollama model, so the small tiers don't reload it). The model never
+  calls tools: it answers with JSON that the backend validates (Claude structured outputs, Ollama `format`,
+  OpenAI-compatible `response_format`), and a bad answer goes back to the model at most twice.
+- **Asking first, enforced.** The gate (`automation/gate.py`) runs in the backend, whatever the model does. It asks in
+  the tracker (`task.confirm.request`) before a click whose element name reads as irreversible (place order, pay, buy,
+  send, delete, book, subscribe ...) and before Enter in a field whose form's submit button reads that way, or in a
+  message box. Typing with Enter is split: type first, then judge Enter on the field it landed in. An approved
+  `ask_user` from the agent covers the next gated step once, and a click into an embedded frame is asked about first.
+  Questions wait up to 2 minutes; no answer is "no". Stop works at any time, including while the consent window is open.
+- **The executor** (`extension/src/lib/agent/`: `executor.ts`, `debugger.ts`, `rules.ts`, `page.ts`, `group.ts`)
+  attaches `chrome.debugger` (protocol 1.3) to the task tab (http(s) only) and sends CDP `Input.dispatchMouseEvent`,
+  `Input.insertText` and `Input.dispatchKeyEvent`. Before a click it locates the element in the content script, scrolls
+  it into view and checks its name still matches what the agent saw (`target_changed`; a ref from an older observation
+  is `stale_ref`); the companion's pointer flies to it. After each action it waits for the page to settle (load, then
+  400 ms without DOM changes, at most 3 s) and observes again. Each agent observation has its own element registry,
+  separate from the one brain turns use. JavaScript dialogs are reported and left to the user (the agent waits up to
+  60 s). Screenshots of a task tab come from `Page.captureScreenshot`.
+- **Eight rules**, in `rules.ts` and unit-tested, whatever the model asks: (1) navigate and open tabs only to http(s)
+  URLs on approved sites (`site_not_allowed`, host only); (2) never observe an unapproved site (`left_approved_sites`,
+  host only, no content); (3) act only on task tabs and close only tabs the task opened; (4) no input while a question
+  or site request is pending; (5) never click the companion's own UI or send keys while focus is in it; (6) no click
+  into a frame unless the user approved it (`allow_frame`); (7) never type into password fields or operate file inputs;
+  (8) only the CDP `Input` domain, `Page.captureScreenshot` and `Page` dialog events: never `Runtime.evaluate` with model
+  text, nothing from `Network` or `Storage`, no cookies.
+- **Site errors become a question.** When the agent hits a site that isn't approved, the backend sends
+  `task.site.request`; the consent window opens in an "add a site" mode and answers with `task.site.response`. If the
+  user says no after a redirect, the agent goes back.
+- **State and the end.** The tab joins the "ClickyTabs" tab group (setting `groupTabs`, default on), the tracker shows
+  each step, and a soft glow frames the viewport while the agent acts. Task state lives in `chrome.storage.session`,
+  so the tracker survives navigation (each companion asks for it on mount with `task.sync`). Tabs a page opens itself
+  join the task only on an approved site. Stop, closing Chrome's debugging bar or closing the last task tab sends
+  `task.cancel`. The debugger is detached when the task ends, on Stop, when the socket to the backend is lost, and at
+  service-worker start for anything left.
+- **Narration** is the "why" the agent gives per step, not extra model calls. The result appears in the tracker; it is
+  not spoken.
+- **Cookies.** ClickyTabs never reads or exports them: the manifest has no `cookies` permission (the manifest check
+  fails the build if it appears). The tab already has the user's login.
 
 ## Runtime configuration, recovery and packaging
 
@@ -395,7 +554,7 @@ sequenceDiagram
   connected too, so a stopped worker comes back without user action. `resilience.spec.ts` stops the worker and the
   document mid-turn.
 - **Packaging.** `compose.yaml` builds and runs three services:
-  - the backend image: python 3.12 slim, both uv environments, headless Chromium, non-root, a `/data` volume;
+  - the backend image: python 3.12 slim, non-root, a `/data` volume;
   - Ollama, with no published port, on the CPU by default (`compose.gpu.yaml` adds the NVIDIA GPU);
   - a one-off Node build of the extension, copied to `extension/dist` for **Load unpacked**.
 
@@ -435,7 +594,8 @@ sequenceDiagram
 - The overlay draws on the top document only; elements inside cross-origin iframes can't be targeted (page context
   is top-frame only).
 - The demo picks elements with simple heuristics (first visible heading, action, prose paragraph, image). It skips a
-  step when nothing fits.
+  step when nothing fits. The backend's voice says it (a `speak` turn: the TTS chain only) and each pointer lands as
+  its words play; with no backend, or no voice, it plays silently with captions.
 - The screenshot needs the turn's tab to be the visible tab of its window (`captureVisibleTab`); otherwise the turn
   goes DOM-only. During the capture (about 0.2 s) the companion blinks out and a 16 px colour square shows in the
   top-left corner.
@@ -445,16 +605,20 @@ sequenceDiagram
   one under the same id).
 - On a 4 GB GPU the brain runs mostly on the CPU, so spoken answers start ~7 s after the key is released (measured
   p50 with Kokoro TTS; 11.5 s with lfm3 TTS, whose speech is slower than real time while the brain decodes). Most
-  of it is the brain's first token (~3.5 s after the transcript): every turn prefills the new screenshot and page.
+  of it was the brain's first token (~3.5 s after the transcript). Reading the page while the user speaks brings
+  that to 1.0-1.7 s, but the brain runs mostly on the CPU there, so that reading competes with speech-to-text (7.7 s
+  p50, 4.3 s on the turns where it finished first). Without a working GPU, reading a new page with a screenshot takes
+  ~30 s, and the answer waits for it.
 - In the cloud profile the default brain (`claude-opus-5-5`) answers in 5.2 s p50 from key release, with a long
   tail; `claude-haiku-5-5` gets 2.4 s (MODELS.md).
-- Small local models point less reliably (15-16 of 20 eval pages) and sometimes say less than they point at.
-- Browser tasks need a website tab: not on `chrome://` pages, IP addresses or `localhost` (no registrable domain).
-  One task per session at a time. Cookies the agent's browser gets are not copied back into yours (the tracker says
-  so); what it changes on the site's server is visible in your tab.
-- Sites that bind sessions to a device or browser (Device Bound Session Credentials, some IP / user-agent checks,
-  Google first) may not accept the copied login; the agent then starts signed out and says so in its summary.
-- The task result is shown in the tracker, not spoken. Small local agent models are experimental (MODELS.md).
+- Small local models point less reliably (15-18 of 20 eval pages) and sometimes say less than they point at.
+- Browser tasks need a website tab: not on `chrome://` pages, IP addresses or `localhost` (no registrable domain). On
+  the new tab page they need a start URL. One task per session at a time.
+- Elements inside iframes aren't in the page context, so the agent asks before clicking into one and can't fill
+  embedded forms.
+- Chrome's "is debugging this browser" bar is visible while a task runs; closing it stops the task.
+- A page the companion is turned off on can't be read by the agent, and the agent never types passwords: the user does.
+- The task result is shown in the tracker, not spoken. Small local agent models are slower and less reliable (MODELS.md).
 - Scenes take a while: the codegen model writes 100-200 lines (cloud ~20-40 s; local much longer, see MODELS.md).
   The stage shows the time spent. Scenes are only built for turns from a tab, not the popup's debug box.
 - A scene still being written is lost when the extension's connection to the backend drops (service-worker or
@@ -464,7 +628,8 @@ sequenceDiagram
 - Typed HUD questions are answered in text only; only push-to-talk answers are spoken.
 - The microphone indicator shows while the key is held; Chrome may close the offscreen document after ~30 s of
   silence, which costs the next turn ~100 ms to reopen it.
-- Content scripts don't run on `chrome://` pages, the Chrome Web Store, the PDF viewer or the New Tab page; the
+- Content scripts don't run on `chrome://` pages, the Chrome Web Store or the PDF viewer (new tabs have ClickyTabs'
+  own page with the companion, unless turned off in the options); the
   `toggle-listen` command still works there.
 - MV3 can stop the service worker and the offscreen document at any time. A turn, recording or task in flight then
   ends with a message (it can't be resumed: the backend session closed with the worker's socket); the next one works. Without an offscreen document to wake it, a stopped worker comes back on the next message or within 30 s.

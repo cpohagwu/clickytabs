@@ -1,0 +1,585 @@
+{
+ "id": "sewing-machine",
+ "title": "Sewing machine",
+ "aliases": [
+  "sewing machine",
+  "lockstitch machine",
+  "electric sewing machine"
+ ],
+ "parts": [
+  {
+   "name": "bed",
+   "shape": "box",
+   "size": [
+    7.4,
+    0.14,
+    2.6
+   ],
+   "at": [
+    0,
+    -1.97,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Bed",
+   "aliases": [
+    "bed plate",
+    "free arm",
+    "sewing bed"
+   ]
+  },
+  {
+   "name": "bed-lower",
+   "shape": "box",
+   "size": [
+    7.4,
+    0.75,
+    2.6
+   ],
+   "at": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "bed"
+  },
+  {
+   "name": "arm",
+   "shape": "box",
+   "size": [
+    5.6,
+    1.05,
+    1.5
+   ],
+   "at": [
+    0.1,
+    1.55,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Arm",
+   "aliases": [
+    "upper arm",
+    "overarm"
+   ]
+  },
+  {
+   "name": "pillar",
+   "shape": "box",
+   "size": [
+    1.4,
+    3.0,
+    1.6
+   ],
+   "at": [
+    2.1,
+    -1.95,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "arm"
+  },
+  {
+   "name": "head",
+   "shape": "box",
+   "size": [
+    1.1,
+    2.0,
+    1.6
+   ],
+   "at": [
+    -2.85,
+    -0.3,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "arm"
+  },
+  {
+   "name": "stitch-dial",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.12
+   ],
+   "at": [
+    2.1,
+    -1.75,
+    0.85
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "arm"
+  },
+  {
+   "name": "hand-wheel",
+   "shape": "cylinder",
+   "size": [
+    0.95,
+    0.4
+   ],
+   "at": [
+    3.15,
+    1.3,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "dark-steel",
+   "label": "Hand wheel",
+   "aliases": [
+    "handwheel",
+    "balance wheel",
+    "flywheel",
+    "wheel"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.35
+   }
+  },
+  {
+   "name": "wheel-hub",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.05,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "hand-wheel"
+  },
+  {
+   "name": "wheel-grip",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.25,
+    0.25
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.8
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "parent": "hand-wheel"
+  },
+  {
+   "name": "needle-bar",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    1.3
+   ],
+   "at": [
+    -2.45,
+    -0.25,
+    0.25
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.32
+   }
+  },
+  {
+   "name": "needle",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.85
+   ],
+   "at": [
+    0.0,
+    -1.05,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Needle",
+   "aliases": [
+    "sewing needle",
+    "needle eye",
+    "eye of the needle"
+   ],
+   "parent": "needle-bar"
+  },
+  {
+   "name": "needle-clamp",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.18,
+    0.2
+   ],
+   "at": [
+    0.0,
+    -0.63,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "needle-bar"
+  },
+  {
+   "name": "take-up-lever",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.12,
+    0.12
+   ],
+   "at": [
+    -2.85,
+    1.85,
+    0.85
+   ],
+   "material": "dark-steel",
+   "label": "Take-up lever",
+   "aliases": [
+    "thread take-up",
+    "take up lever"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.32
+   }
+  },
+  {
+   "name": "tension-discs",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.14
+   ],
+   "at": [
+    -2.4,
+    1.2,
+    0.86
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Tension discs",
+   "aliases": [
+    "thread tension",
+    "tension dial",
+    "tension"
+   ]
+  },
+  {
+   "name": "presser-bar",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    1.5
+   ],
+   "at": [
+    -0.05,
+    -1.9,
+    0.15
+   ],
+   "material": "steel",
+   "parent": "head"
+  },
+  {
+   "name": "presser-foot",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.1,
+    0.55
+   ],
+   "at": [
+    -2.6,
+    -1.77,
+    0.25
+   ],
+   "material": "steel",
+   "label": "Presser foot",
+   "aliases": [
+    "foot",
+    "sewing foot"
+   ]
+  },
+  {
+   "name": "needle-plate",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.03,
+    1.3
+   ],
+   "at": [
+    -2.45,
+    -1.885,
+    0.25
+   ],
+   "material": "steel",
+   "label": "Needle plate",
+   "aliases": [
+    "throat plate"
+   ]
+  },
+  {
+   "name": "feed-dogs",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.08,
+    0.1
+   ],
+   "at": [
+    -2.5,
+    -1.86,
+    0.05
+   ],
+   "material": "dark-steel",
+   "label": "Feed dogs",
+   "aliases": [
+    "feed dog",
+    "feed teeth",
+    "feeder"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "x",
+    "speed": 0.6,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "feed-dog-2",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.08,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.4
+   ],
+   "material": "dark-steel",
+   "parent": "feed-dogs"
+  },
+  {
+   "name": "fabric",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.03,
+    1.8
+   ],
+   "at": [
+    -2.3,
+    -1.85,
+    0.4
+   ],
+   "material": "plastic-blue",
+   "label": "Fabric",
+   "aliases": [
+    "cloth",
+    "material",
+    "seam"
+   ]
+  },
+  {
+   "name": "hook",
+   "shape": "torus",
+   "size": [
+    0.42,
+    0.07
+   ],
+   "at": [
+    -2.45,
+    -2.35,
+    0.25
+   ],
+   "material": "steel",
+   "label": "Rotary hook",
+   "aliases": [
+    "hook",
+    "shuttle hook",
+    "shuttle"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "bobbin",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.22
+   ],
+   "at": [
+    -2.45,
+    -2.35,
+    0.25
+   ],
+   "material": "plastic-red",
+   "label": "Bobbin",
+   "aliases": [
+    "bobbin thread",
+    "lower thread",
+    "bobbin case"
+   ]
+  },
+  {
+   "name": "spool-pin",
+   "shape": "cylinder",
+   "size": [
+    0.05,
+    0.9
+   ],
+   "at": [
+    1.1,
+    0.9,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "arm"
+  },
+  {
+   "name": "thread-spool",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.6
+   ],
+   "at": [
+    1.2,
+    2.45,
+    0
+   ],
+   "material": "plastic-red",
+   "label": "Thread spool",
+   "aliases": [
+    "spool",
+    "cotton reel",
+    "reel",
+    "spool of thread"
+   ]
+  },
+  {
+   "name": "spool-ends",
+   "shape": "cylinder",
+   "size": [
+    0.4,
+    0.06
+   ],
+   "at": [
+    0.0,
+    -0.27,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "thread-spool"
+  },
+  {
+   "name": "spool-top",
+   "shape": "cylinder",
+   "size": [
+    0.4,
+    0.06
+   ],
+   "at": [
+    0.0,
+    0.27,
+    0.0
+   ],
+   "material": "plastic-white",
+   "parent": "thread-spool"
+  },
+  {
+   "name": "thread",
+   "shape": "tube",
+   "size": [
+    0.025
+   ],
+   "points": [
+    [
+     0.9,
+     2.5,
+     0.0
+    ],
+    [
+     0.0,
+     2.2,
+     0.5
+    ],
+    [
+     -2.0,
+     2.15,
+     0.8
+    ],
+    [
+     -2.4,
+     1.6,
+     0.92
+    ],
+    [
+     -2.4,
+     1.2,
+     0.95
+    ],
+    [
+     -2.65,
+     1.75,
+     0.93
+    ],
+    [
+     -2.8,
+     1.85,
+     0.93
+    ],
+    [
+     -2.6,
+     0.6,
+     0.6
+    ],
+    [
+     -2.45,
+     -1.55,
+     0.28
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Upper thread",
+   "aliases": [
+    "thread",
+    "top thread",
+    "thread path"
+   ]
+  }
+ ]
+}

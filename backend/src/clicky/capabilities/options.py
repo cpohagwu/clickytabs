@@ -51,6 +51,9 @@ class OllamaChatOptions(AdapterOptions):
     # Overrides for what clicky infers from the model family / size (llm/ollama.py).
     coord_space: Literal["image_px", "norm1000", "norm1"] | None = None
     prompt: Literal["full", "compact"] | None = None
+    # Read the page context while the user is still speaking. None: on, except for model families Ollama can't resume
+    # from a stored prompt (llm/ollama.py), where the answer would wait for the reading and then read it all again.
+    prefill: bool | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -88,6 +91,12 @@ class OpenAICompatChatOptions(AdapterOptions):
     top_p: float | None = Field(default=None, ge=0, le=1)
     max_tokens: int | None = Field(default=None, ge=1)
     token_param: Literal["max_completion_tokens", "max_tokens"] = "max_completion_tokens"   # older servers: max_tokens
+    # Pre-fill the page context while the user is still speaking. For servers with a prompt-prefix cache you run
+    # yourself (llama.cpp, vLLM); off by default because a hosted API bills the whole prompt again for it.
+    prefill: bool = False
+    # Ask the server to enforce the tab agent's JSON schema (response_format json_schema); off by default because
+    # not every OpenAI-compatible server supports it (the answer is validated either way).
+    structured_output: bool = False
     # What the model can do (the API can't tell): screenshots, and how it writes pixel coordinates.
     vision: bool = True
     coord_space: Literal["image_px", "norm1000", "norm1"] | None = "image_px"
@@ -99,42 +108,8 @@ class FakeChatOptions(AdapterOptions):
     delay_s: float = Field(default=0.03, ge=0)
     fail_at: int | None = Field(default=None, ge=0)   # raise before emitting delta #n (0 = before the first)
     stop_reason: Literal["end", "max_tokens", "refusal", "error"] = "end"
-
-
-# ------------------------------------------------------------------------------------------------- agent LLM
-
-
-class AnthropicAgentOptions(AdapterOptions):
-    """ChatAnthropic inside the worker, always with adaptive thinking (Opus 5.5 can't disable it, and browser-use
-    then uses tool_choice auto, which Opus 5.5 requires). Effort is the speed / cost knob per agent step."""
-
-    effort: Literal["low", "medium", "high"] = "low"
-    max_tokens: int | None = Field(default=None, ge=1024)
-
-
-class OpenAICompatAgentOptions(AdapterOptions):
-    base_url: str | None = None
-    reasoning_effort: str | None = None
-    temperature: float | None = Field(default=None, ge=0)
-
-
-class OllamaAgentOptions(AdapterOptions):
-    """ChatOllama inside the worker; runner options come from [ollama.runner] like every other role."""
-
-    think: ThinkSetting = False
-    keep_alive: KeepAlive = "30m"
-    flash_mode: bool = True              # browser-use fast mode: no evaluation/next-goal fields
-    use_vision: bool = False             # DOM-only: small VLMs follow the action schema better without screenshots
-    llm_timeout_s: float = Field(default=180.0, gt=0)
-
-    @model_validator(mode="before")
-    @classmethod
-    def _no_runner_keys(cls, data: Any) -> Any:
-        return _reject(data, RUNNER_KEYS, 'runner options belong under [ollama.runner."<model>"] in clicky.toml')
-
-
-class FakeAgentOptions(AdapterOptions):
-    pass
+    prefill_delay_s: float = Field(default=0.0, ge=0)   # how long prefill() takes
+    prefill_fails: bool = False
 
 
 # ------------------------------------------------------------------------------------------------------- STT
@@ -240,6 +215,36 @@ class FakeEmbedOptions(AdapterOptions):
     dimensions: int = Field(default=8, ge=1)
 
 
+# -------------------------------------------------------------------------------------------- speech-to-speech
+
+
+class OpenAIRealtimeOptions(AdapterOptions):
+    """OpenAI's Realtime API over a WebSocket: manual turns (no server VAD), PCM16 at 24 kHz both ways."""
+
+    url: str = "wss://api.openai.com/v1/realtime"
+    voice: str = "marin"
+    transcription_model: str = "gpt-4o-mini-transcribe"      # what the user said, for the history and captions
+    vision: bool = True                                      # send the screenshot as an input_image
+
+
+class LlamaRealtimeOptions(AdapterOptions):
+    """A llama.cpp server running a speech-to-speech model (LFM3-Omni): `llama serve -hf
+    LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M --reasoning off --port 8080`."""
+
+    url: str = "ws://127.0.0.1:8080/v1/realtime"
+    # LFM3-Omni calls tools reliably only in a text-only response, so a reply that may point is two responses: text
+    # (the tool calls), then text and speech (measured: 10/10 valid calls, first audio 0.52 s p50 on a 4 GB GPU).
+    two_pass: bool = True
+    request_timeout_s: float = Field(default=60.0, gt=0)
+    # Speech is many tokens: this keeps a reply to roughly half a minute (one answer once ran on for minutes).
+    max_output_tokens: int = Field(default=1500, ge=64)
+
+
+class FakeRealtimeOptions(AdapterOptions):
+    delay_s: float = Field(default=0.02, ge=0)
+    point: bool = True                    # call the point tool on the page's first element
+
+
 # ------------------------------------------------------------------------------------------------- registry
 
 
@@ -259,12 +264,8 @@ _CHAT_ADAPTERS = {
 
 ADAPTERS: dict[tuple[Capability, str], AdapterSpec] = {
     **{(cap, name): adapter
-       for cap in (Capability.BRAIN, Capability.CODEGEN, Capability.SUMMARIZER)
+       for cap in (Capability.BRAIN, Capability.CODEGEN, Capability.SUMMARIZER, Capability.AGENT_LLM)
        for name, adapter in _CHAT_ADAPTERS.items()},
-    (Capability.AGENT_LLM, "anthropic"): AdapterSpec(AnthropicAgentOptions, "claude-opus-5-5"),
-    (Capability.AGENT_LLM, "openai_compat"): AdapterSpec(OpenAICompatAgentOptions),
-    (Capability.AGENT_LLM, "ollama"): AdapterSpec(OllamaAgentOptions),
-    (Capability.AGENT_LLM, "fake"): AdapterSpec(FakeAgentOptions, needs_model=False),
     (Capability.STT, "deepgram"): AdapterSpec(DeepgramSTTOptions, "nova-3"),
     (Capability.STT, "openai"): AdapterSpec(OpenAISTTOptions, "gpt-4o-mini-transcribe"),
     (Capability.STT, "ollama_audio"): AdapterSpec(OllamaAudioSTTOptions),
@@ -279,6 +280,9 @@ ADAPTERS: dict[tuple[Capability, str], AdapterSpec] = {
     (Capability.EMBEDDINGS, "openai"): AdapterSpec(OpenAIEmbedOptions, "text-embedding-3-small"),
     (Capability.EMBEDDINGS, "ollama"): AdapterSpec(OllamaEmbedOptions),
     (Capability.EMBEDDINGS, "fake"): AdapterSpec(FakeEmbedOptions, needs_model=False),
+    (Capability.REALTIME, "openai_realtime"): AdapterSpec(OpenAIRealtimeOptions, "gpt-realtime-2"),
+    (Capability.REALTIME, "llama_realtime"): AdapterSpec(LlamaRealtimeOptions, "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M"),
+    (Capability.REALTIME, "fake"): AdapterSpec(FakeRealtimeOptions, needs_model=False),
 }
 
 

@@ -1,0 +1,402 @@
+{
+ "id": "optical-mouse",
+ "title": "Optical mouse",
+ "aliases": [
+  "computer mouse",
+  "mouse",
+  "optical computer mouse",
+  "laser mouse",
+  "wireless mouse",
+  "usb mouse"
+ ],
+ "parts": [
+  {
+   "name": "pad",
+   "shape": "box",
+   "size": [
+    6.0,
+    0.2,
+    7.4
+   ],
+   "at": [
+    0,
+    -0.1,
+    0.9
+   ],
+   "material": "plastic-blue",
+   "label": "Mouse pad",
+   "aliases": [
+    "desk",
+    "surface",
+    "mousepad",
+    "table",
+    "desk surface"
+   ]
+  },
+  {
+   "name": "shell",
+   "shape": "capsule",
+   "size": [
+    1.3,
+    2.6
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Shell",
+   "aliases": [
+    "casing",
+    "housing",
+    "top shell",
+    "case",
+    "cover",
+    "body"
+   ]
+  },
+  {
+   "name": "pcb",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.06,
+    3.4
+   ],
+   "at": [
+    0,
+    0.3,
+    0
+   ],
+   "material": "plastic-green",
+   "label": "Circuit board",
+   "aliases": [
+    "pcb",
+    "board",
+    "circuit",
+    "microcontroller"
+   ]
+  },
+  {
+   "name": "sensor",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.3,
+    0.6
+   ],
+   "at": [
+    0,
+    0.46,
+    -0.6
+   ],
+   "material": "plastic-black",
+   "label": "Image sensor",
+   "aliases": [
+    "sensor",
+    "optical sensor",
+    "camera chip",
+    "cmos sensor",
+    "camera"
+   ]
+  },
+  {
+   "name": "lens",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.2
+   ],
+   "at": [
+    0,
+    0.14,
+    -0.6
+   ],
+   "material": "glass",
+   "label": "Lens",
+   "aliases": [
+    "optical lens",
+    "light guide",
+    "prism",
+    "plastic lens"
+   ]
+  },
+  {
+   "name": "led",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "at": [
+    0.8,
+    0.22,
+    -0.6
+   ],
+   "material": "glow-orange",
+   "label": "LED",
+   "aliases": [
+    "light source",
+    "red led",
+    "light emitting diode",
+    "lamp"
+   ]
+  },
+  {
+   "name": "led-body",
+   "shape": "cylinder",
+   "size": [
+    0.11,
+    0.25
+   ],
+   "at": [
+    0.1,
+    0.05,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    70.0
+   ],
+   "material": "plastic-red",
+   "parent": "led"
+  },
+  {
+   "name": "light",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.78,
+     0.2,
+     -0.6
+    ],
+    [
+     0.0,
+     0.02,
+     -0.6
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Light path",
+   "aliases": [
+    "light",
+    "reflected light",
+    "light beam",
+    "red light",
+    "light rays"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "light-up",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0.0,
+     0.02,
+     -0.6
+    ],
+    [
+     0.0,
+     0.36,
+     -0.6
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8,
+    "phase": 0.5
+   },
+   "parent": "light"
+  },
+  {
+   "name": "spot",
+   "shape": "disc",
+   "size": [
+    0.26
+   ],
+   "at": [
+    0.0,
+    0.006,
+    -0.6
+   ],
+   "material": "glow-orange",
+   "parent": "light"
+  },
+  {
+   "name": "buttons",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.12,
+    1.0
+   ],
+   "at": [
+    0.5,
+    1.17,
+    1.0
+   ],
+   "rotate": [
+    8,
+    0,
+    -22
+   ],
+   "material": "plastic-black",
+   "label": "Buttons",
+   "aliases": [
+    "left button",
+    "right button",
+    "mouse buttons",
+    "click buttons",
+    "button"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.03
+   }
+  },
+  {
+   "name": "button-left",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.12,
+    1.0
+   ],
+   "at": [
+    -0.927,
+    -0.375,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    44.0
+   ],
+   "material": "plastic-black",
+   "parent": "buttons"
+  },
+  {
+   "name": "wheel",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.16
+   ],
+   "at": [
+    0,
+    1.28,
+    0.7
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "dark-steel",
+   "label": "Scroll wheel",
+   "aliases": [
+    "wheel",
+    "scroll",
+    "mouse wheel"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "switches",
+   "shape": "box",
+   "size": [
+    0.35,
+    0.25,
+    0.35
+   ],
+   "at": [
+    0.5,
+    0.7,
+    1.2
+   ],
+   "material": "plastic-red",
+   "label": "Switches",
+   "aliases": [
+    "microswitches",
+    "click switches",
+    "button switches",
+    "micro switches"
+   ]
+  },
+  {
+   "name": "switch-2",
+   "shape": "box",
+   "size": [
+    0.35,
+    0.25,
+    0.35
+   ],
+   "at": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "switches"
+  },
+  {
+   "name": "cable",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     0,
+     0.4,
+     2.3
+    ],
+    [
+     0,
+     0.2,
+     3.0
+    ],
+    [
+     0.4,
+     0.12,
+     3.6
+    ],
+    [
+     0.7,
+     0.1,
+     4.3
+    ]
+   ],
+   "material": "rubber",
+   "label": "Cable",
+   "aliases": [
+    "usb cable",
+    "cord",
+    "wire",
+    "tail"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,773 @@
+{
+ "id": "windmill",
+ "title": "Traditional windmill",
+ "aliases": [
+  "tower windmill",
+  "old windmill",
+  "grain mill",
+  "wind mill"
+ ],
+ "parts": [
+  {
+   "name": "tower",
+   "shape": "lathe",
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "points": [
+    [
+     2.3,
+     -3.4,
+     0
+    ],
+    [
+     1.3,
+     1.4,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    -1.0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Tower",
+   "aliases": [
+    "brick tower",
+    "mill tower",
+    "stone tower",
+    "body"
+   ]
+  },
+  {
+   "name": "ground",
+   "shape": "cylinder",
+   "size": [
+    2.6,
+    0.2
+   ],
+   "at": [
+    0,
+    -3.5,
+    0
+   ],
+   "material": "leaf"
+  },
+  {
+   "name": "door",
+   "shape": "box",
+   "size": [
+    0.7,
+    1.2,
+    0.1
+   ],
+   "at": [
+    0.0,
+    -1.8,
+    2.15
+   ],
+   "material": "plastic-black",
+   "parent": "tower"
+  },
+  {
+   "name": "window",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.7,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.4,
+    1.8
+   ],
+   "material": "glass",
+   "parent": "tower"
+  },
+  {
+   "name": "cap",
+   "shape": "cylinder",
+   "size": [
+    1.3,
+    1.0
+   ],
+   "at": [
+    0,
+    1.9,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Cap",
+   "aliases": [
+    "roof",
+    "windmill cap",
+    "rotating cap",
+    "turret"
+   ]
+  },
+  {
+   "name": "roof",
+   "shape": "cone",
+   "size": [
+    1.55,
+    1.0
+   ],
+   "at": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "cap"
+  },
+  {
+   "name": "tail-pole",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0,
+     2.3,
+     -1.2
+    ],
+    [
+     0,
+     0.5,
+     -2.3
+    ],
+    [
+     0,
+     -0.9,
+     -2.8
+    ]
+   ],
+   "at": [
+    0.0,
+    -1.9,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "cap"
+  },
+  {
+   "name": "windshaft",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    2.8
+   ],
+   "at": [
+    0,
+    1.9,
+    0.6
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Windshaft",
+   "aliases": [
+    "main shaft",
+    "axle",
+    "wind shaft",
+    "horizontal shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": -0.2
+   }
+  },
+  {
+   "name": "hub",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    0.4
+   ],
+   "at": [
+    0.0,
+    1.4,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "windshaft"
+  },
+  {
+   "name": "arm-0",
+   "shape": "box",
+   "size": [
+    0.16,
+    3.7,
+    0.1
+   ],
+   "at": [
+    -1.308,
+    1.5,
+    -1.308
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    45.0
+   ],
+   "material": "brass",
+   "label": "Sails",
+   "aliases": [
+    "sail",
+    "blades",
+    "vanes",
+    "arms",
+    "rotating sails",
+    "sail frame"
+   ],
+   "parent": "windshaft"
+  },
+  {
+   "name": "sail-rail-0",
+   "shape": "box",
+   "size": [
+    0.06,
+    2.4,
+    0.06
+   ],
+   "at": [
+    0.95,
+    0.25,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-0"
+  },
+  {
+   "name": "sail-bar-a-0",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.5,
+    -0.35,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-0"
+  },
+  {
+   "name": "sail-bar-b-0",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.5,
+    0.85,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-0"
+  },
+  {
+   "name": "sail-0",
+   "shape": "box",
+   "size": [
+    0.9,
+    2.4,
+    0.03
+   ],
+   "at": [
+    0.5,
+    0.25,
+    -0.05
+   ],
+   "material": "plastic-yellow",
+   "parent": "arm-0"
+  },
+  {
+   "name": "arm-1",
+   "shape": "box",
+   "size": [
+    0.16,
+    3.7,
+    0.1
+   ],
+   "at": [
+    -1.308,
+    1.5,
+    1.308
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    135.0
+   ],
+   "material": "brass",
+   "parent": "windshaft"
+  },
+  {
+   "name": "sail-rail-1",
+   "shape": "box",
+   "size": [
+    0.06,
+    2.4,
+    0.06
+   ],
+   "at": [
+    0.95,
+    0.25,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-1"
+  },
+  {
+   "name": "sail-bar-a-1",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.5,
+    -0.35,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-1"
+  },
+  {
+   "name": "sail-bar-b-1",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.5,
+    0.85,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-1"
+  },
+  {
+   "name": "sail-1",
+   "shape": "box",
+   "size": [
+    0.9,
+    2.4,
+    0.03
+   ],
+   "at": [
+    0.5,
+    0.25,
+    -0.05
+   ],
+   "material": "plastic-yellow",
+   "parent": "arm-1"
+  },
+  {
+   "name": "arm-2",
+   "shape": "box",
+   "size": [
+    0.16,
+    3.7,
+    0.1
+   ],
+   "at": [
+    1.308,
+    1.5,
+    1.308
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -135.0
+   ],
+   "material": "brass",
+   "parent": "windshaft"
+  },
+  {
+   "name": "sail-rail-2",
+   "shape": "box",
+   "size": [
+    0.06,
+    2.4,
+    0.06
+   ],
+   "at": [
+    0.95,
+    0.25,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-2"
+  },
+  {
+   "name": "sail-bar-a-2",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.5,
+    -0.35,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-2"
+  },
+  {
+   "name": "sail-bar-b-2",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.5,
+    0.85,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-2"
+  },
+  {
+   "name": "sail-2",
+   "shape": "box",
+   "size": [
+    0.9,
+    2.4,
+    0.03
+   ],
+   "at": [
+    0.5,
+    0.25,
+    -0.05
+   ],
+   "material": "plastic-yellow",
+   "parent": "arm-2"
+  },
+  {
+   "name": "arm-3",
+   "shape": "box",
+   "size": [
+    0.16,
+    3.7,
+    0.1
+   ],
+   "at": [
+    1.308,
+    1.5,
+    -1.308
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -45.0
+   ],
+   "material": "brass",
+   "parent": "windshaft"
+  },
+  {
+   "name": "sail-rail-3",
+   "shape": "box",
+   "size": [
+    0.06,
+    2.4,
+    0.06
+   ],
+   "at": [
+    0.95,
+    0.25,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-3"
+  },
+  {
+   "name": "sail-bar-a-3",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.5,
+    -0.35,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-3"
+  },
+  {
+   "name": "sail-bar-b-3",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.5,
+    0.85,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "arm-3"
+  },
+  {
+   "name": "sail-3",
+   "shape": "box",
+   "size": [
+    0.9,
+    2.4,
+    0.03
+   ],
+   "at": [
+    0.5,
+    0.25,
+    -0.05
+   ],
+   "material": "plastic-yellow",
+   "parent": "arm-3"
+  },
+  {
+   "name": "brake-wheel",
+   "shape": "gear",
+   "size": [
+    0.9,
+    0.18,
+    18
+   ],
+   "at": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Brake wheel",
+   "aliases": [
+    "great wheel",
+    "cog wheel",
+    "gear",
+    "gears",
+    "wooden gear",
+    "main gear"
+   ],
+   "parent": "windshaft"
+  },
+  {
+   "name": "wallower",
+   "shape": "gear",
+   "size": [
+    0.4,
+    0.22,
+    8
+   ],
+   "at": [
+    0,
+    0.75,
+    0.15
+   ],
+   "material": "copper",
+   "label": "Wallower",
+   "aliases": [
+    "small gear",
+    "pinion",
+    "gear",
+    "bevel gear",
+    "gears"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "upright-shaft",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    4.0
+   ],
+   "at": [
+    0,
+    -1.25,
+    0.15
+   ],
+   "material": "steel",
+   "label": "Upright shaft",
+   "aliases": [
+    "vertical shaft",
+    "drive shaft",
+    "main vertical shaft",
+    "shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "spur-wheel",
+   "shape": "gear",
+   "size": [
+    0.8,
+    0.2,
+    16
+   ],
+   "at": [
+    0.0,
+    0.25,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Great spur wheel",
+   "aliases": [
+    "spur wheel",
+    "spur gear",
+    "large gear",
+    "big gear"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.4
+   },
+   "parent": "upright-shaft"
+  },
+  {
+   "name": "stone-nut",
+   "shape": "gear",
+   "size": [
+    0.33,
+    0.2,
+    7
+   ],
+   "at": [
+    1.13,
+    -1.0,
+    0.15
+   ],
+   "material": "copper",
+   "label": "Stone nut",
+   "aliases": [
+    "nut",
+    "stone gear",
+    "lantern pinion",
+    "small gear"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": -0.9
+   }
+  },
+  {
+   "name": "nut-shaft",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    1.6
+   ],
+   "at": [
+    0.0,
+    -0.7,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "stone-nut"
+  },
+  {
+   "name": "runner-stone",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    0.28
+   ],
+   "at": [
+    1.13,
+    -2.15,
+    0.15
+   ],
+   "material": "dark-steel",
+   "label": "Millstones",
+   "aliases": [
+    "millstone",
+    "mill stones",
+    "grinding stones",
+    "grindstone",
+    "runner stone",
+    "upper millstone"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": -0.9
+   }
+  },
+  {
+   "name": "bed-stone",
+   "shape": "cylinder",
+   "size": [
+    0.66,
+    0.3
+   ],
+   "at": [
+    1.13,
+    -2.55,
+    0.15
+   ],
+   "material": "steel",
+   "aliases": [
+    "lower millstone",
+    "stationary stone",
+    "bedstone"
+   ]
+  },
+  {
+   "name": "grain",
+   "shape": "arrow",
+   "size": [
+    0.9
+   ],
+   "at": [
+    1.13,
+    -1.45,
+    0.15
+   ],
+   "rotate": [
+    0,
+    0,
+    180
+   ],
+   "material": "plastic-yellow",
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.1
+   }
+  }
+ ]
+}

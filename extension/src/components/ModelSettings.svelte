@@ -16,6 +16,7 @@
     stt: 'Speech to text',
     tts: 'Voice',
     summarizer: 'Conversation summaries',
+    realtime: 'Realtime voice (experimental)',
   };
   const HIDDEN = new Set(['embeddings']);            // no feature uses embeddings yet
 

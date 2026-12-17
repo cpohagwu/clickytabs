@@ -53,12 +53,12 @@ def reply(text: str, step: int) -> tuple[str, list[Any]]:
 
 @pytest.mark.parametrize("step", [1, 4, 1000])
 def test_a_scene_brief_is_never_spoken_and_the_speech_around_it_closes_up(step: int) -> None:
-    text = ('Sure, here it is. <scene kind="three" title="Four-stroke  engine">A cutaway cylinder; label the strokes.'
+    text = ('Sure, here it is. <scene kind="canvas" title="Projectile  motion">A ball on a parabola; label the peak.'
             '</scene> Press <point to="e2" label="Show popover"/>Show popover to see more.')
     spoken, events = reply(text, step)
     assert spoken == "Sure, here it is. Press Show popover to see more."
     scenes = [e for e in events if isinstance(e, SceneRequest)]
-    assert scenes == [SceneRequest("three", "Four-stroke engine", "A cutaway cylinder; label the strokes.")]
+    assert scenes == [SceneRequest("canvas", "Projectile motion", "A ball on a parabola; label the peak.")]
     (point,) = [e for e in events if isinstance(e, DirectiveAt)]
     assert spoken[point.at_char:].startswith("Show popover")            # offsets follow the squeezed speech
 
@@ -114,9 +114,8 @@ def test_code_is_extracted_from_fences_prose_and_svg_answers() -> None:
 
 def test_the_page_tells_the_brain_which_scene_is_showing() -> None:
     page = PAGE.model_copy(update={"scene": OpenScene(scene_id="scene-abc-0001", title="Solar system")})
-    text = page_message("make it bigger", page, FULL).parts[-1]
-    assert isinstance(text, TextPart)
-    assert 'Scene you built, showing in front of the page: "Solar system"' in text.text
+    text = "".join(p.text for p in page_message("make it bigger", page, FULL).parts if isinstance(p, TextPart))
+    assert 'Scene you built, showing in front of the page: "Solar system"' in text
 
 
 # --------------------------------------------------------------------------------------------- the manager

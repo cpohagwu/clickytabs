@@ -1,0 +1,599 @@
+{
+ "id": "manual-gearbox",
+ "title": "Manual gearbox",
+ "aliases": [
+  "manual transmission",
+  "stick shift",
+  "manual gear box",
+  "constant mesh gearbox",
+  "standard transmission"
+ ],
+ "parts": [
+  {
+   "name": "casing",
+   "shape": "box",
+   "size": [
+    5.4,
+    4.45,
+    2.6
+   ],
+   "at": [
+    0,
+    -0.625,
+    0
+   ],
+   "material": "glass",
+   "label": "Gearbox casing",
+   "aliases": [
+    "casing",
+    "housing",
+    "gearbox housing",
+    "case"
+   ]
+  },
+  {
+   "name": "clutch",
+   "shape": "cylinder",
+   "size": [
+    1.0,
+    0.12
+   ],
+   "at": [
+    -3.3,
+    -0.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "brass",
+   "label": "Clutch",
+   "aliases": [
+    "clutch plate",
+    "clutch disc",
+    "friction plate",
+    "pressure plate",
+    "flywheel"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "flywheel",
+   "shape": "gear",
+   "size": [
+    1.25,
+    0.24,
+    50
+   ],
+   "at": [
+    0.0,
+    -0.25,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "clutch"
+  },
+  {
+   "name": "pressure-plate",
+   "shape": "cylinder",
+   "size": [
+    1.1,
+    0.2
+   ],
+   "at": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "clutch"
+  },
+  {
+   "name": "crank-stub",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.4
+   ],
+   "at": [
+    0.0,
+    -0.55,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "clutch"
+  },
+  {
+   "name": "input-shaft",
+   "shape": "cylinder",
+   "size": [
+    0.12,
+    1.6
+   ],
+   "at": [
+    -2.55,
+    -0.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "steel",
+   "label": "Input shaft",
+   "aliases": [
+    "clutch shaft",
+    "first motion shaft",
+    "primary shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "input-gear",
+   "shape": "gear",
+   "size": [
+    0.65,
+    0.3,
+    13
+   ],
+   "at": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "input-shaft"
+  },
+  {
+   "name": "layshaft",
+   "shape": "cylinder",
+   "size": [
+    0.13,
+    4.9
+   ],
+   "at": [
+    -0.05,
+    -1.85,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "steel",
+   "label": "Layshaft",
+   "aliases": [
+    "countershaft",
+    "cluster gear",
+    "lay shaft",
+    "counter shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.43
+   }
+  },
+  {
+   "name": "lay-gear-0",
+   "shape": "gear",
+   "size": [
+    0.9,
+    0.3,
+    18
+   ],
+   "at": [
+    0.0,
+    2.05,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "layshaft"
+  },
+  {
+   "name": "lay-gear-1",
+   "shape": "gear",
+   "size": [
+    0.8,
+    0.3,
+    16
+   ],
+   "at": [
+    0.0,
+    0.85,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "layshaft"
+  },
+  {
+   "name": "third-gear",
+   "shape": "gear",
+   "size": [
+    0.75,
+    0.3,
+    15
+   ],
+   "at": [
+    -0.9,
+    -0.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "steel",
+   "label": "Third gear",
+   "aliases": [
+    "3rd gear",
+    "third"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.46
+   }
+  },
+  {
+   "name": "lay-gear-2",
+   "shape": "gear",
+   "size": [
+    0.6,
+    0.3,
+    12
+   ],
+   "at": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "layshaft"
+  },
+  {
+   "name": "second-gear",
+   "shape": "gear",
+   "size": [
+    0.95,
+    0.3,
+    19
+   ],
+   "at": [
+    0.4,
+    -0.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "plastic-yellow",
+   "label": "Second gear",
+   "aliases": [
+    "2nd gear",
+    "second",
+    "engaged gear"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.27
+   }
+  },
+  {
+   "name": "lay-gear-3",
+   "shape": "gear",
+   "size": [
+    0.45,
+    0.3,
+    9
+   ],
+   "at": [
+    0.0,
+    -1.85,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "layshaft"
+  },
+  {
+   "name": "first-gear",
+   "shape": "gear",
+   "size": [
+    1.1,
+    0.3,
+    22
+   ],
+   "at": [
+    1.8,
+    -0.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "steel",
+   "label": "First gear",
+   "aliases": [
+    "1st gear",
+    "first",
+    "low gear",
+    "gear pairs",
+    "gear pair",
+    "gears"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.18
+   }
+  },
+  {
+   "name": "output-shaft",
+   "shape": "cylinder",
+   "size": [
+    0.14,
+    5.45
+   ],
+   "at": [
+    0.875,
+    -0.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "steel",
+   "label": "Output shaft",
+   "aliases": [
+    "main shaft",
+    "mainshaft",
+    "output",
+    "tailshaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.27
+   }
+  },
+  {
+   "name": "output-flange",
+   "shape": "cylinder",
+   "size": [
+    0.35,
+    0.14
+   ],
+   "at": [
+    0.0,
+    2.775,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "output-shaft"
+  },
+  {
+   "name": "collar-34",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.3
+   ],
+   "at": [
+    -1.5,
+    -0.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "brass",
+   "label": "Synchro collars",
+   "aliases": [
+    "synchro",
+    "synchros",
+    "synchronizer",
+    "dog clutch",
+    "collar",
+    "sleeve",
+    "synchromesh"
+   ]
+  },
+  {
+   "name": "collar-12",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.3
+   ],
+   "at": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "material": "brass",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.1
+   },
+   "parent": "collar-34"
+  },
+  {
+   "name": "fork-34",
+   "shape": "torus",
+   "size": [
+    0.52,
+    0.06
+   ],
+   "at": [
+    -1.5,
+    -0.35,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "material": "plastic-red",
+   "label": "Selector forks",
+   "aliases": [
+    "selector fork",
+    "shift fork",
+    "forks",
+    "fork"
+   ]
+  },
+  {
+   "name": "fork-34-stem",
+   "shape": "box",
+   "size": [
+    0.1,
+    1.2,
+    0.12
+   ],
+   "at": [
+    -1.1,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-red",
+   "parent": "fork-34"
+  },
+  {
+   "name": "fork-12",
+   "shape": "torus",
+   "size": [
+    0.52,
+    0.06
+   ],
+   "at": [
+    0.0,
+    2.6,
+    0.0
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.1
+   },
+   "parent": "fork-34"
+  },
+  {
+   "name": "fork-12-stem",
+   "shape": "box",
+   "size": [
+    0.1,
+    1.2,
+    0.12
+   ],
+   "at": [
+    -1.1,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "plastic-red",
+   "parent": "fork-12"
+  },
+  {
+   "name": "rail",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    4.8
+   ],
+   "at": [
+    -1.73,
+    1.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "fork-34"
+  },
+  {
+   "name": "gear-lever",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    1.3
+   ],
+   "at": [
+    0.3,
+    2.0,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Gear lever",
+   "aliases": [
+    "gear stick",
+    "shifter",
+    "stick",
+    "gear shift",
+    "shift lever"
+   ]
+  },
+  {
+   "name": "lever-knob",
+   "shape": "sphere",
+   "size": [
+    0.24
+   ],
+   "at": [
+    0.0,
+    0.72,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "gear-lever"
+  },
+  {
+   "name": "lever-pivot",
+   "shape": "sphere",
+   "size": [
+    0.16
+   ],
+   "at": [
+    0.0,
+    -0.62,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "gear-lever"
+  }
+ ]
+}

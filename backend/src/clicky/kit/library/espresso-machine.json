@@ -1,0 +1,629 @@
+{
+ "id": "espresso-machine",
+ "title": "Espresso machine",
+ "aliases": [
+  "espresso maker",
+  "coffee machine",
+  "espresso coffee machine",
+  "barista machine"
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "shape": "box",
+   "size": [
+    4.0,
+    0.15,
+    2.6
+   ],
+   "at": [
+    0,
+    1.62,
+    -0.9
+   ],
+   "material": "steel",
+   "label": "Body",
+   "aliases": [
+    "housing",
+    "casing",
+    "cup warmer"
+   ]
+  },
+  {
+   "name": "back",
+   "shape": "box",
+   "size": [
+    4.0,
+    3.8,
+    0.1
+   ],
+   "at": [
+    0.0,
+    -1.87,
+    -1.25
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "side-left",
+   "shape": "box",
+   "size": [
+    0.1,
+    3.8,
+    2.6
+   ],
+   "at": [
+    -1.95,
+    -1.87,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "side-right",
+   "shape": "box",
+   "size": [
+    0.1,
+    3.8,
+    2.6
+   ],
+   "at": [
+    1.95,
+    -1.87,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "body"
+  },
+  {
+   "name": "front",
+   "shape": "box",
+   "size": [
+    3.8,
+    3.8,
+    0.04
+   ],
+   "at": [
+    0.0,
+    -1.87,
+    1.28
+   ],
+   "material": "glass",
+   "parent": "body"
+  },
+  {
+   "name": "drip-tray",
+   "shape": "box",
+   "size": [
+    4.2,
+    0.35,
+    3.6
+   ],
+   "at": [
+    0,
+    -2.3,
+    -0.4
+   ],
+   "material": "dark-steel",
+   "label": "Drip tray",
+   "aliases": [
+    "tray",
+    "drip grate",
+    "grate"
+   ]
+  },
+  {
+   "name": "tank",
+   "shape": "box",
+   "size": [
+    3.2,
+    2.4,
+    0.7
+   ],
+   "at": [
+    0,
+    0.1,
+    -1.7
+   ],
+   "material": "glass",
+   "label": "Water tank",
+   "aliases": [
+    "tank",
+    "reservoir",
+    "water reservoir"
+   ]
+  },
+  {
+   "name": "tank-water",
+   "shape": "box",
+   "size": [
+    3.1,
+    1.7,
+    0.62
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    0.0
+   ],
+   "material": "water",
+   "parent": "tank"
+  },
+  {
+   "name": "pump",
+   "shape": "cylinder",
+   "size": [
+    0.3,
+    1.1
+   ],
+   "at": [
+    -0.9,
+    -1.55,
+    -0.7
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "brass",
+   "label": "Pump",
+   "aliases": [
+    "water pump",
+    "vibration pump",
+    "vibratory pump"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.0,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "boiler",
+   "shape": "cylinder",
+   "size": [
+    0.62,
+    2.2
+   ],
+   "at": [
+    0.2,
+    0.75,
+    -0.55
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "copper",
+   "label": "Boiler",
+   "aliases": [
+    "heater",
+    "thermoblock",
+    "heating element",
+    "hot water"
+   ]
+  },
+  {
+   "name": "element",
+   "shape": "helix",
+   "size": [
+    0.35,
+    1.8,
+    6
+   ],
+   "material": "glow-orange",
+   "parent": "boiler"
+  },
+  {
+   "name": "water-path",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -1.2,
+     -1.0,
+     -1.5
+    ],
+    [
+     -1.45,
+     -1.55,
+     -1.1
+    ],
+    [
+     -1.45,
+     -1.55,
+     -0.7
+    ],
+    [
+     -0.35,
+     -1.55,
+     -0.65
+    ],
+    [
+     -0.35,
+     0.1,
+     -0.55
+    ],
+    [
+     -0.6,
+     0.6,
+     -0.55
+    ]
+   ],
+   "material": "copper",
+   "label": "Water path",
+   "aliases": [
+    "water flow",
+    "pipes",
+    "pipe",
+    "hot water pipe"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "hot-pipe",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -0.4,
+     0.15,
+     0.0
+    ],
+    [
+     -0.4,
+     0.15,
+     0.4
+    ],
+    [
+     -0.4,
+     -0.05,
+     0.7
+    ]
+   ],
+   "material": "copper",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "water-path"
+  },
+  {
+   "name": "group-head",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    0.5
+   ],
+   "at": [
+    -0.4,
+    -0.05,
+    0.85
+   ],
+   "material": "steel",
+   "label": "Group head",
+   "aliases": [
+    "group",
+    "brew head",
+    "shower screen"
+   ]
+  },
+  {
+   "name": "group-mount",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.1,
+    -0.3
+   ],
+   "material": "steel",
+   "parent": "group-head"
+  },
+  {
+   "name": "portafilter",
+   "shape": "cylinder",
+   "size": [
+    0.46,
+    0.35
+   ],
+   "at": [
+    -0.4,
+    -0.48,
+    0.85
+   ],
+   "material": "steel",
+   "label": "Portafilter",
+   "aliases": [
+    "filter basket",
+    "basket",
+    "coffee basket",
+    "handle",
+    "coffee puck",
+    "ground coffee"
+   ]
+  },
+  {
+   "name": "portafilter-handle",
+   "shape": "capsule",
+   "size": [
+    0.13,
+    1.7
+   ],
+   "at": [
+    0.62,
+    -0.1,
+    1.1
+   ],
+   "rotate": [
+    95.0,
+    0.0,
+    -30.0
+   ],
+   "material": "plastic-black",
+   "parent": "portafilter"
+  },
+  {
+   "name": "spouts",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    0.25
+   ],
+   "at": [
+    0.0,
+    -0.27,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "portafilter"
+  },
+  {
+   "name": "coffee",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     -0.4,
+     -0.88,
+     0.85
+    ],
+    [
+     -0.4,
+     -1.5,
+     0.85
+    ]
+   ],
+   "material": "brass",
+   "label": "Espresso",
+   "aliases": [
+    "coffee",
+    "shot",
+    "espresso shot",
+    "crema"
+   ]
+  },
+  {
+   "name": "cup",
+   "shape": "lathe",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.0,
+     -2.12,
+     0
+    ],
+    [
+     0.3,
+     -2.12,
+     0
+    ],
+    [
+     0.42,
+     -1.85,
+     0
+    ],
+    [
+     0.45,
+     -1.45,
+     0
+    ]
+   ],
+   "at": [
+    -0.4,
+    -1.785,
+    0.85
+   ],
+   "material": "plastic-white",
+   "label": "Cup",
+   "aliases": [
+    "espresso cup",
+    "demitasse",
+    "mug"
+   ]
+  },
+  {
+   "name": "cup-coffee",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.085,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "cup"
+  },
+  {
+   "name": "steam-wand",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     1.4,
+     0.3,
+     0.4
+    ],
+    [
+     1.5,
+     0.25,
+     0.85
+    ],
+    [
+     1.6,
+     -0.3,
+     1.05
+    ],
+    [
+     1.65,
+     -1.2,
+     1.1
+    ]
+   ],
+   "material": "steel",
+   "label": "Steam wand",
+   "aliases": [
+    "steam arm",
+    "milk frother",
+    "frother",
+    "steam pipe",
+    "wand"
+   ]
+  },
+  {
+   "name": "steam",
+   "shape": "tube",
+   "size": [
+    0.1
+   ],
+   "points": [
+    [
+     1.65,
+     -1.3,
+     1.1
+    ],
+    [
+     1.8,
+     -1.6,
+     1.2
+    ],
+    [
+     1.6,
+     -1.9,
+     1.25
+    ]
+   ],
+   "material": "glass",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   },
+   "parent": "steam-wand"
+  },
+  {
+   "name": "steam-knob",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.25
+   ],
+   "at": [
+    1.4,
+    1.1,
+    0.5
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "parent": "steam-wand"
+  },
+  {
+   "name": "gauge",
+   "shape": "cylinder",
+   "size": [
+    0.38,
+    0.08
+   ],
+   "at": [
+    0.95,
+    0.35,
+    0.44
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "plastic-white",
+   "label": "Pressure gauge",
+   "aliases": [
+    "gauge",
+    "manometer",
+    "pressure dial"
+   ]
+  },
+  {
+   "name": "gauge-rim",
+   "shape": "torus",
+   "size": [
+    0.38,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.02,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "gauge"
+  },
+  {
+   "name": "gauge-needle",
+   "shape": "box",
+   "size": [
+    0.03,
+    0.3,
+    0.02
+   ],
+   "at": [
+    0.07,
+    0.06,
+    -0.1
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    -35.0
+   ],
+   "material": "plastic-red",
+   "parent": "gauge"
+  }
+ ]
+}

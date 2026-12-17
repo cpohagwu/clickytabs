@@ -1,0 +1,708 @@
+{
+ "id": "flower",
+ "title": "Flower",
+ "aliases": [
+  "flower anatomy",
+  "flowers",
+  "blossom",
+  "bloom"
+ ],
+ "parts": [
+  {
+   "name": "stem",
+   "shape": "tube",
+   "size": [
+    0.14
+   ],
+   "points": [
+    [
+     0,
+     -3.8,
+     0
+    ],
+    [
+     0.1,
+     -2.5,
+     0
+    ],
+    [
+     -0.05,
+     -1.0,
+     0
+    ],
+    [
+     0,
+     0.2,
+     0
+    ]
+   ],
+   "material": "leaf",
+   "label": "Stem",
+   "aliases": [
+    "flower stem",
+    "stalk"
+   ]
+  },
+  {
+   "name": "leaf-lower",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    0.03
+   ],
+   "at": [
+    0.903,
+    -2.131,
+    0.08
+   ],
+   "rotate": [
+    58.274,
+    0.0,
+    15.621
+   ],
+   "material": "leaf",
+   "label": "Leaf",
+   "aliases": [
+    "leaves",
+    "green leaf"
+   ]
+  },
+  {
+   "name": "leaf-tip-1",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.03
+   ],
+   "at": [
+    0.507,
+    0.008,
+    -0.214
+   ],
+   "material": "leaf",
+   "parent": "leaf-lower"
+  },
+  {
+   "name": "leaf-stalk-1",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.02,
+     -2.6,
+     0.0
+    ],
+    [
+     0.417,
+     -2.389,
+     0.05
+    ],
+    [
+     1.565,
+     -1.778,
+     0.12
+    ]
+   ],
+   "at": [
+    -0.586,
+    1.257,
+    -1.854
+   ],
+   "rotate": [
+    -57.301,
+    13.241,
+    -8.364
+   ],
+   "material": "plastic-green",
+   "parent": "leaf-lower"
+  },
+  {
+   "name": "leaf-2",
+   "shape": "cylinder",
+   "size": [
+    0.6,
+    0.03
+   ],
+   "at": [
+    -1.59,
+    0.821,
+    -0.587
+   ],
+   "rotate": [
+    1.532,
+    -0.428,
+    -34.323
+   ],
+   "material": "leaf",
+   "parent": "leaf-lower"
+  },
+  {
+   "name": "leaf-tip-2",
+   "shape": "cylinder",
+   "size": [
+    0.42,
+    0.03
+   ],
+   "at": [
+    -0.484,
+    0.008,
+    -0.261
+   ],
+   "material": "leaf",
+   "parent": "leaf-2"
+  },
+  {
+   "name": "leaf-stalk-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.02,
+     -2.0,
+     0.0
+    ],
+    [
+     -0.393,
+     -1.748,
+     0.05
+    ],
+    [
+     -1.471,
+     -1.021,
+     0.12
+    ]
+   ],
+   "at": [
+    0.594,
+    0.892,
+    -1.286
+   ],
+   "rotate": [
+    -58.497,
+    -16.104,
+    9.648
+   ],
+   "material": "plastic-green",
+   "parent": "leaf-2"
+  },
+  {
+   "name": "receptacle",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0,
+    0.3,
+    0
+   ],
+   "material": "leaf",
+   "label": "Receptacle",
+   "aliases": [
+    "flower base",
+    "torus of the flower"
+   ]
+  },
+  {
+   "name": "sepals",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.1
+   ],
+   "at": [
+    0.302,
+    0.25,
+    0.524
+   ],
+   "rotate": [
+    43.301,
+    0,
+    -25.0
+   ],
+   "material": "leaf",
+   "label": "Sepals",
+   "aliases": [
+    "sepal",
+    "calyx",
+    "green cup"
+   ]
+  },
+  {
+   "name": "sepal-1",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.1
+   ],
+   "at": [
+    0.45,
+    -0.282,
+    -0.473
+   ],
+   "rotate": [
+    -50.972,
+    -19.913,
+    -33.474
+   ],
+   "material": "leaf",
+   "parent": "sepals"
+  },
+  {
+   "name": "sepal-2",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.1
+   ],
+   "at": [
+    0.109,
+    -0.801,
+    -0.819
+   ],
+   "rotate": [
+    -93.34,
+    -24.963,
+    -6.637
+   ],
+   "material": "leaf",
+   "parent": "sepals"
+  },
+  {
+   "name": "sepal-3",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.1
+   ],
+   "at": [
+    -0.552,
+    -0.84,
+    -0.56
+   ],
+   "rotate": [
+    -61.33,
+    -22.251,
+    57.376
+   ],
+   "material": "leaf",
+   "parent": "sepals"
+  },
+  {
+   "name": "sepal-4",
+   "shape": "cone",
+   "size": [
+    0.2,
+    1.1
+   ],
+   "at": [
+    -0.62,
+    -0.345,
+    -0.054
+   ],
+   "rotate": [
+    -5.572,
+    -2.592,
+    58.33
+   ],
+   "material": "leaf",
+   "parent": "sepals"
+  },
+  {
+   "name": "petals",
+   "shape": "tube",
+   "size": [
+    0.5
+   ],
+   "points": [
+    [
+     0.26,
+     0.5,
+     0.15
+    ],
+    [
+     1.126,
+     1.3,
+     0.65
+    ],
+    [
+     2.165,
+     2.2,
+     1.25
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Petals",
+   "aliases": [
+    "petal",
+    "corolla",
+    "flower petals",
+    "blossom"
+   ]
+  },
+  {
+   "name": "petal-1",
+   "shape": "tube",
+   "size": [
+    0.5
+   ],
+   "points": [
+    [
+     0.285,
+     0.5,
+     -0.093
+    ],
+    [
+     1.236,
+     1.3,
+     -0.402
+    ],
+    [
+     2.378,
+     2.2,
+     -0.773
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "petals"
+  },
+  {
+   "name": "petal-2",
+   "shape": "tube",
+   "size": [
+    0.5
+   ],
+   "points": [
+    [
+     0.122,
+     0.5,
+     -0.274
+    ],
+    [
+     0.529,
+     1.3,
+     -1.188
+    ],
+    [
+     1.017,
+     2.2,
+     -2.284
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "petals"
+  },
+  {
+   "name": "petal-3",
+   "shape": "tube",
+   "size": [
+    0.5
+   ],
+   "points": [
+    [
+     -0.122,
+     0.5,
+     -0.274
+    ],
+    [
+     -0.529,
+     1.3,
+     -1.188
+    ],
+    [
+     -1.017,
+     2.2,
+     -2.284
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "petals"
+  },
+  {
+   "name": "petal-4",
+   "shape": "tube",
+   "size": [
+    0.5
+   ],
+   "points": [
+    [
+     -0.285,
+     0.5,
+     -0.093
+    ],
+    [
+     -1.236,
+     1.3,
+     -0.402
+    ],
+    [
+     -2.378,
+     2.2,
+     -0.773
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "petals"
+  },
+  {
+   "name": "petal-5",
+   "shape": "tube",
+   "size": [
+    0.5
+   ],
+   "points": [
+    [
+     -0.26,
+     0.5,
+     0.15
+    ],
+    [
+     -1.126,
+     1.3,
+     0.65
+    ],
+    [
+     -2.165,
+     2.2,
+     1.25
+    ]
+   ],
+   "material": "plastic-red",
+   "parent": "petals"
+  },
+  {
+   "name": "ovary",
+   "shape": "sphere",
+   "size": [
+    0.4
+   ],
+   "at": [
+    0,
+    0.75,
+    0
+   ],
+   "material": "plastic-green",
+   "label": "Ovary",
+   "aliases": [
+    "seed case",
+    "ovules",
+    "ovule"
+   ]
+  },
+  {
+   "name": "style",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    1.5
+   ],
+   "at": [
+    0,
+    1.7,
+    0
+   ],
+   "material": "plastic-green",
+   "label": "Style",
+   "aliases": [
+    "pistil",
+    "carpel",
+    "female part"
+   ]
+  },
+  {
+   "name": "stigma",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "at": [
+    0,
+    2.55,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Stigma",
+   "aliases": [
+    "sticky tip",
+    "pollen catcher"
+   ]
+  },
+  {
+   "name": "filament",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.141,
+     0.7,
+     0.051
+    ],
+    [
+     0.564,
+     1.5,
+     0.205
+    ],
+    [
+     0.705,
+     2.2,
+     0.257
+    ]
+   ],
+   "material": "plastic-white",
+   "label": "Filament",
+   "aliases": [
+    "stamen stalk",
+    "stamen"
+   ]
+  },
+  {
+   "name": "anthers",
+   "shape": "capsule",
+   "size": [
+    0.13,
+    0.2
+   ],
+   "at": [
+    0.705,
+    2.35,
+    0.257
+   ],
+   "material": "plastic-yellow",
+   "label": "Anther",
+   "aliases": [
+    "pollen",
+    "pollen sacs",
+    "pollen bag"
+   ]
+  },
+  {
+   "name": "filament-1",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.096,
+     0.7,
+     -0.115
+    ],
+    [
+     0.386,
+     1.5,
+     -0.46
+    ],
+    [
+     0.482,
+     2.2,
+     -0.575
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "filament"
+  },
+  {
+   "name": "anther-1",
+   "shape": "capsule",
+   "size": [
+    0.13,
+    0.2
+   ],
+   "at": [
+    -0.223,
+    0.0,
+    -0.831
+   ],
+   "material": "plastic-yellow",
+   "parent": "anthers"
+  },
+  {
+   "name": "filament-2",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.075,
+     0.7,
+     -0.13
+    ],
+    [
+     -0.3,
+     1.5,
+     -0.52
+    ],
+    [
+     -0.375,
+     2.2,
+     -0.65
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "filament"
+  },
+  {
+   "name": "anther-2",
+   "shape": "capsule",
+   "size": [
+    0.13,
+    0.2
+   ],
+   "at": [
+    -1.08,
+    0.0,
+    -0.906
+   ],
+   "material": "plastic-yellow",
+   "parent": "anthers"
+  },
+  {
+   "name": "filament-3",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.148,
+     0.7,
+     0.026
+    ],
+    [
+     -0.591,
+     1.5,
+     0.104
+    ],
+    [
+     -0.739,
+     2.2,
+     0.13
+    ]
+   ],
+   "material": "plastic-white",
+   "parent": "filament"
+  },
+  {
+   "name": "anther-3",
+   "shape": "capsule",
+   "size": [
+    0.13,
+    0.2
+   ],
+   "at": [
+    -1.443,
+    0.0,
+    -0.126
+   ],
+   "material": "plastic-yellow",
+   "parent": "anthers"
+  }
+ ]
+}

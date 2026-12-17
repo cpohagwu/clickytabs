@@ -1,0 +1,739 @@
+{
+ "id": "desktop-computer",
+ "title": "Desktop computer",
+ "aliases": [
+  "computer",
+  "pc",
+  "desktop pc",
+  "personal computer",
+  "gaming pc",
+  "tower computer",
+  "computer tower"
+ ],
+ "parts": [
+  {
+   "name": "case",
+   "shape": "box",
+   "size": [
+    5.2,
+    5.6,
+    0.08
+   ],
+   "at": [
+    0,
+    0,
+    -1.1
+   ],
+   "material": "dark-steel",
+   "label": "Case",
+   "aliases": [
+    "tower",
+    "chassis",
+    "computer case",
+    "pc case",
+    "side panel"
+   ]
+  },
+  {
+   "name": "case-top",
+   "shape": "box",
+   "size": [
+    5.2,
+    0.08,
+    2.2
+   ],
+   "at": [
+    0.0,
+    2.8,
+    1.1
+   ],
+   "material": "dark-steel",
+   "parent": "case"
+  },
+  {
+   "name": "case-bottom",
+   "shape": "box",
+   "size": [
+    5.2,
+    0.08,
+    2.2
+   ],
+   "at": [
+    0.0,
+    -2.8,
+    1.1
+   ],
+   "material": "dark-steel",
+   "parent": "case"
+  },
+  {
+   "name": "case-rear",
+   "shape": "box",
+   "size": [
+    0.08,
+    5.6,
+    2.2
+   ],
+   "at": [
+    -2.6,
+    0.0,
+    1.1
+   ],
+   "material": "dark-steel",
+   "parent": "case"
+  },
+  {
+   "name": "front-panel",
+   "shape": "box",
+   "size": [
+    0.14,
+    5.6,
+    2.3
+   ],
+   "at": [
+    2.63,
+    0.0,
+    1.1
+   ],
+   "material": "plastic-black",
+   "parent": "case"
+  },
+  {
+   "name": "feet",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.14,
+    2.0
+   ],
+   "at": [
+    -2.0,
+    -2.9,
+    1.1
+   ],
+   "material": "rubber",
+   "parent": "case"
+  },
+  {
+   "name": "feet-2",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.14,
+    2.0
+   ],
+   "at": [
+    2.0,
+    -2.9,
+    1.1
+   ],
+   "material": "rubber",
+   "parent": "case"
+  },
+  {
+   "name": "power-button",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.06
+   ],
+   "at": [
+    2.1,
+    2.86,
+    1.6
+   ],
+   "material": "steel",
+   "parent": "case"
+  },
+  {
+   "name": "motherboard",
+   "shape": "box",
+   "size": [
+    3.6,
+    4.0,
+    0.06
+   ],
+   "at": [
+    -0.6,
+    0.6,
+    -1.03
+   ],
+   "material": "plastic-green",
+   "label": "Motherboard",
+   "aliases": [
+    "mainboard",
+    "mobo",
+    "system board",
+    "logic board"
+   ]
+  },
+  {
+   "name": "io-shield",
+   "shape": "box",
+   "size": [
+    0.06,
+    1.3,
+    0.5
+   ],
+   "at": [
+    -2.63,
+    1.75,
+    -0.75
+   ],
+   "material": "steel",
+   "label": "Rear ports",
+   "aliases": [
+    "io shield",
+    "i/o ports",
+    "ports",
+    "usb ports",
+    "back panel"
+   ]
+  },
+  {
+   "name": "cpu",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.6,
+    0.06
+   ],
+   "at": [
+    -0.9,
+    1.6,
+    -0.97
+   ],
+   "material": "brass",
+   "label": "CPU",
+   "aliases": [
+    "processor",
+    "central processing unit",
+    "chip"
+   ]
+  },
+  {
+   "name": "cooler",
+   "shape": "box",
+   "size": [
+    1.2,
+    1.2,
+    0.62
+   ],
+   "at": [
+    -0.9,
+    1.6,
+    -0.62
+   ],
+   "material": "steel",
+   "label": "CPU cooler",
+   "aliases": [
+    "heatsink",
+    "heat sink",
+    "cooler",
+    "cpu fan"
+   ]
+  },
+  {
+   "name": "cooler-fan",
+   "shape": "blades",
+   "size": [
+    0.52,
+    7
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.34
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   },
+   "parent": "cooler"
+  },
+  {
+   "name": "ram",
+   "shape": "box",
+   "size": [
+    0.08,
+    1.8,
+    0.42
+   ],
+   "at": [
+    0.15,
+    1.55,
+    -0.79
+   ],
+   "material": "plastic-blue",
+   "label": "RAM",
+   "aliases": [
+    "memory",
+    "ram sticks",
+    "memory modules",
+    "dimm",
+    "memory sticks"
+   ]
+  },
+  {
+   "name": "ram-1",
+   "shape": "box",
+   "size": [
+    0.08,
+    1.8,
+    0.42
+   ],
+   "at": [
+    0.17,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "ram"
+  },
+  {
+   "name": "ram-2",
+   "shape": "box",
+   "size": [
+    0.08,
+    1.8,
+    0.42
+   ],
+   "at": [
+    0.34,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "ram"
+  },
+  {
+   "name": "ram-3",
+   "shape": "box",
+   "size": [
+    0.08,
+    1.8,
+    0.42
+   ],
+   "at": [
+    0.51,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "ram"
+  },
+  {
+   "name": "gpu",
+   "shape": "box",
+   "size": [
+    3.0,
+    0.55,
+    1.3
+   ],
+   "at": [
+    -0.95,
+    -0.2,
+    -0.33
+   ],
+   "material": "plastic-black",
+   "label": "Graphics card",
+   "aliases": [
+    "gpu",
+    "video card",
+    "graphics processing unit",
+    "graphics"
+   ]
+  },
+  {
+   "name": "gpu-shroud",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.08,
+    1.2
+   ],
+   "at": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "gpu"
+  },
+  {
+   "name": "gpu-bracket",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.9,
+    0.12
+   ],
+   "at": [
+    -1.53,
+    0.0,
+    -0.62
+   ],
+   "material": "steel",
+   "parent": "gpu"
+  },
+  {
+   "name": "gpu-fan-0",
+   "shape": "blades",
+   "size": [
+    0.5,
+    9
+   ],
+   "at": [
+    -0.8,
+    -0.3,
+    0.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.2
+   },
+   "parent": "gpu"
+  },
+  {
+   "name": "gpu-fan-1",
+   "shape": "blades",
+   "size": [
+    0.5,
+    9
+   ],
+   "at": [
+    0.7,
+    -0.3,
+    0.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.2
+   },
+   "parent": "gpu"
+  },
+  {
+   "name": "ssd",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.32,
+    0.06
+   ],
+   "at": [
+    -1.0,
+    0.62,
+    -0.97
+   ],
+   "material": "steel",
+   "label": "SSD",
+   "aliases": [
+    "solid state drive",
+    "m.2 drive",
+    "nvme drive",
+    "storage",
+    "drive"
+   ]
+  },
+  {
+   "name": "psu",
+   "shape": "box",
+   "size": [
+    1.8,
+    1.05,
+    1.8
+   ],
+   "at": [
+    -1.6,
+    -2.22,
+    -0.1
+   ],
+   "material": "dark-steel",
+   "label": "Power supply",
+   "aliases": [
+    "psu",
+    "power supply unit",
+    "power unit"
+   ]
+  },
+  {
+   "name": "psu-label",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.5,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.91
+   ],
+   "material": "plastic-yellow",
+   "parent": "psu"
+  },
+  {
+   "name": "fans",
+   "shape": "blades",
+   "size": [
+    0.55,
+    7
+   ],
+   "at": [
+    2.4,
+    1.55,
+    0.05
+   ],
+   "rotate": [
+    0,
+    0,
+    90
+   ],
+   "material": "plastic-black",
+   "label": "Case fans",
+   "aliases": [
+    "fans",
+    "fan",
+    "intake fans",
+    "cooling fans",
+    "exhaust fan"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.9
+   }
+  },
+  {
+   "name": "fan-1",
+   "shape": "blades",
+   "size": [
+    0.55,
+    7
+   ],
+   "at": [
+    -1.3,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.9
+   },
+   "parent": "fans"
+  },
+  {
+   "name": "fan-2",
+   "shape": "blades",
+   "size": [
+    0.55,
+    7
+   ],
+   "at": [
+    -2.6,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.9
+   },
+   "parent": "fans"
+  },
+  {
+   "name": "fan-rear",
+   "shape": "blades",
+   "size": [
+    0.5,
+    7
+   ],
+   "at": [
+    0.2,
+    4.85,
+    0.15
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.9
+   },
+   "parent": "fans"
+  },
+  {
+   "name": "airflow",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     3.1,
+     0.25,
+     0.75
+    ],
+    [
+     2.0,
+     0.3,
+     0.75
+    ],
+    [
+     0.8,
+     0.55,
+     0.7
+    ],
+    [
+     -0.6,
+     1.2,
+     0.6
+    ],
+    [
+     -2.2,
+     1.75,
+     0.5
+    ],
+    [
+     -3.2,
+     1.8,
+     0.5
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Airflow",
+   "aliases": [
+    "air flow",
+    "cool air",
+    "air",
+    "hot air",
+    "cooling"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "cables",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -0.7,
+     -2.0,
+     0.3
+    ],
+    [
+     0.6,
+     -2.15,
+     0.55
+    ],
+    [
+     1.45,
+     -1.3,
+     0.3
+    ],
+    [
+     1.5,
+     0.3,
+     -0.3
+    ],
+    [
+     1.3,
+     0.9,
+     -0.85
+    ]
+   ],
+   "material": "rubber",
+   "label": "Power cables",
+   "aliases": [
+    "cables",
+    "wires",
+    "power cable",
+    "24-pin cable"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "cable-cpu",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -2.3,
+     -1.7,
+     -0.6
+    ],
+    [
+     -2.45,
+     0.2,
+     -0.9
+    ],
+    [
+     -2.25,
+     2.45,
+     -0.92
+    ],
+    [
+     -1.5,
+     2.5,
+     -0.98
+    ]
+   ],
+   "material": "rubber",
+   "parent": "cables"
+  },
+  {
+   "name": "cable-gpu",
+   "shape": "tube",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     -0.8,
+     -1.7,
+     0.45
+    ],
+    [
+     0.1,
+     -0.9,
+     0.5
+    ],
+    [
+     0.3,
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.12,
+     -0.2
+    ]
+   ],
+   "material": "rubber",
+   "parent": "cables"
+  }
+ ]
+}

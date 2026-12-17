@@ -6,7 +6,8 @@ Request, one per brain turn:
 - max_tokens = the turn's reply budget + thinking headroom (thinking counts toward max_tokens).
 - system: one text block with a cache breakpoint (the same for every conversation, pre-warmed with a max_tokens=0
   request), plus top-level automatic caching, which caches the conversation through the newest user turn so the next
-  turn reads it back (the history is append-only: brain/history.py).
+  turn reads it back (the history is append-only: brain/history.py). In a voice turn, `prefill` writes the cache
+  through the page context while the user is still speaking, so only the question is new when the request is sent.
 - fallbacks "default" (beta server-side-fallback-2026-07-01): a safety-classifier decline is re-run server-side on
   the model Anthropic recommends for its category. If an account rejects the parameter, the adapter retries once
   without it and stops sending it.
@@ -182,6 +183,8 @@ class AnthropicChat:
         }
         if req.system:
             params["system"] = [{"type": "text", "text": req.system, "cache_control": {"type": "ephemeral"}}]
+        if req.json_schema is not None:               # structured output: the answer is JSON of this schema
+            params["output_config"]["format"] = {"type": "json_schema", "schema": req.json_schema}
         if self._fallbacks:
             params["fallbacks"] = "default"
             params["betas"] = [FALLBACK_BETA]
@@ -240,6 +243,29 @@ class AnthropicChat:
         """Push-to-talk: re-write the system-prompt cache if no request has touched it recently."""
         if time.monotonic() - self._touched >= PREWARM_EVERY_S:
             await self._prewarm(system)
+
+    async def prefill(self, req: ChatRequest) -> None:
+        """Write the prompt cache through the end of `req` (max_tokens=0: prefill only, no output).
+
+        `req` is the real request minus the question. The explicit breakpoint sits on its last block, which the real
+        request shares, so the real request's automatic breakpoint (one block later) reads it back instead of writing
+        it. Everything else - model, system, effort, fallbacks - is the real request's, since those settings are part
+        of what is cached.
+        """
+        import anthropic
+
+        params = self.build_params(req)
+        messages = params["messages"]
+        if not messages or messages[-1]["role"] != "user":
+            return
+        params.pop("cache_control")
+        messages[-1]["content"][-1]["cache_control"] = {"type": "ephemeral"}
+        params["max_tokens"] = 0
+        self._touched = time.monotonic()
+        try:
+            await self._client.beta.messages.create(**params)
+        except anthropic.APIError as exc:
+            raise AnthropicError(describe_api_error(exc, self.model)) from exc
 
     async def _prewarm(self, system: str) -> None:
         self._touched = time.monotonic()

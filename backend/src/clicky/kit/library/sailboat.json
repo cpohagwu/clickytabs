@@ -1,0 +1,791 @@
+{
+ "id": "sailboat",
+ "title": "Sailboat",
+ "aliases": [
+  "sailing boat",
+  "sailing yacht",
+  "yacht",
+  "sloop",
+  "sail boat",
+  "sailing dinghy",
+  "keelboat"
+ ],
+ "parts": [
+  {
+   "name": "hull",
+   "shape": "box",
+   "size": [
+    4.6,
+    0.6,
+    1.6
+   ],
+   "at": [
+    -0.45,
+    -1.8,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "Hull",
+   "aliases": [
+    "boat hull",
+    "topsides",
+    "deck"
+   ]
+  },
+  {
+   "name": "bow",
+   "shape": "box",
+   "size": [
+    1.13,
+    0.6,
+    1.13
+   ],
+   "at": [
+    2.3,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    45.0,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "parent": "hull"
+  },
+  {
+   "name": "bottom",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "points": [
+    [
+     0.0,
+     -2.7,
+     0
+    ],
+    [
+     0.5,
+     -2.69,
+     0
+    ],
+    [
+     0.56,
+     -2.0,
+     0
+    ],
+    [
+     0.58,
+     -0.5,
+     0
+    ],
+    [
+     0.56,
+     0.8,
+     0
+    ],
+    [
+     0.47,
+     1.6,
+     0
+    ],
+    [
+     0.3,
+     2.2,
+     0
+    ],
+    [
+     0.04,
+     2.6,
+     0
+    ]
+   ],
+   "at": [
+    0.35,
+    -0.3,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "plastic-red",
+   "parent": "hull"
+  },
+  {
+   "name": "cabin",
+   "shape": "box",
+   "size": [
+    1.7,
+    0.35,
+    1.0
+   ],
+   "at": [
+    -0.25,
+    -1.33,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Cabin",
+   "aliases": [
+    "cabin top",
+    "coachroof",
+    "cockpit"
+   ]
+  },
+  {
+   "name": "keel",
+   "shape": "box",
+   "size": [
+    0.9,
+    1.25,
+    0.1
+   ],
+   "at": [
+    0.1,
+    -3.2,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Keel",
+   "aliases": [
+    "fin keel",
+    "ballast keel",
+    "keel bulb",
+    "ballast"
+   ]
+  },
+  {
+   "name": "keel-bulb",
+   "shape": "capsule",
+   "size": [
+    0.16,
+    0.8
+   ],
+   "at": [
+    -0.1,
+    -0.65,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "dark-steel",
+   "parent": "keel"
+  },
+  {
+   "name": "rudder",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.95,
+    0.07
+   ],
+   "at": [
+    -2.35,
+    -2.75,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Rudder",
+   "aliases": [
+    "rudder blade",
+    "steering"
+   ],
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.25,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "rudder-post",
+   "shape": "cylinder",
+   "size": [
+    0.03,
+    0.9
+   ],
+   "at": [
+    0.0,
+    0.85,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "rudder"
+  },
+  {
+   "name": "tiller",
+   "shape": "box",
+   "size": [
+    0.85,
+    0.05,
+    0.05
+   ],
+   "at": [
+    0.4,
+    1.32,
+    0.0
+   ],
+   "material": "brass",
+   "label": "Tiller",
+   "aliases": [
+    "helm",
+    "steering arm"
+   ],
+   "parent": "rudder"
+  },
+  {
+   "name": "mast",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    5.4
+   ],
+   "at": [
+    0.65,
+    1.2,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Mast",
+   "aliases": [
+    "spar"
+   ]
+  },
+  {
+   "name": "forestay",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     2.6,
+     -1.37,
+     0
+    ],
+    [
+     0.7,
+     3.3,
+     0
+    ]
+   ],
+   "at": [
+    -0.05,
+    -0.1,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Forestay",
+   "aliases": [
+    "stay",
+    "headstay",
+    "rigging",
+    "stays"
+   ]
+  },
+  {
+   "name": "backstay",
+   "shape": "tube",
+   "size": [
+    0.02
+   ],
+   "points": [
+    [
+     0.7,
+     4.0,
+     0
+    ],
+    [
+     -2.65,
+     -1.37,
+     0
+    ]
+   ],
+   "material": "steel",
+   "parent": "forestay"
+  },
+  {
+   "name": "gooseneck",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.16
+   ],
+   "at": [
+    0.65,
+    -0.7,
+    0.0
+   ],
+   "material": "dark-steel",
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.2,
+    "amount": 0.3
+   }
+  },
+  {
+   "name": "boom",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    2.65
+   ],
+   "at": [
+    -1.3,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "steel",
+   "label": "Boom",
+   "aliases": [
+    "spar boom"
+   ],
+   "parent": "gooseneck"
+  },
+  {
+   "name": "mainsail",
+   "shape": "box",
+   "size": [
+    3.49,
+    0.309,
+    0.02
+   ],
+   "at": [
+    -0.877,
+    1.569,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -120.151
+   ],
+   "material": "plastic-yellow",
+   "label": "Mainsail",
+   "aliases": [
+    "main sail",
+    "main",
+    "sail",
+    "sails"
+   ],
+   "parent": "gooseneck"
+  },
+  {
+   "name": "mainsail-0",
+   "shape": "box",
+   "size": [
+    4.76,
+    0.309,
+    0.02
+   ],
+   "at": [
+    -0.314,
+    -0.551,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "mainsail"
+  },
+  {
+   "name": "mainsail-1",
+   "shape": "box",
+   "size": [
+    4.125,
+    0.309,
+    0.02
+   ],
+   "at": [
+    -0.157,
+    -0.276,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "mainsail"
+  },
+  {
+   "name": "mainsail-3",
+   "shape": "box",
+   "size": [
+    2.856,
+    0.309,
+    0.02
+   ],
+   "at": [
+    0.157,
+    0.276,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "mainsail"
+  },
+  {
+   "name": "mainsail-4",
+   "shape": "box",
+   "size": [
+    2.221,
+    0.309,
+    0.02
+   ],
+   "at": [
+    0.314,
+    0.551,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "mainsail"
+  },
+  {
+   "name": "mainsail-5",
+   "shape": "box",
+   "size": [
+    1.587,
+    0.309,
+    0.02
+   ],
+   "at": [
+    0.472,
+    0.827,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "mainsail"
+  },
+  {
+   "name": "mainsail-6",
+   "shape": "box",
+   "size": [
+    0.952,
+    0.309,
+    0.02
+   ],
+   "at": [
+    0.629,
+    1.103,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "mainsail"
+  },
+  {
+   "name": "mainsail-7",
+   "shape": "box",
+   "size": [
+    0.317,
+    0.309,
+    0.02
+   ],
+   "at": [
+    0.786,
+    1.378,
+    0.0
+   ],
+   "material": "plastic-yellow",
+   "parent": "mainsail"
+  },
+  {
+   "name": "jib",
+   "shape": "box",
+   "size": [
+    1.486,
+    0.42,
+    0.02
+   ],
+   "at": [
+    1.175,
+    0.169,
+    0.1
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    174.145
+   ],
+   "material": "plastic-red",
+   "label": "Jib",
+   "aliases": [
+    "headsail",
+    "foresail",
+    "genoa",
+    "front sail"
+   ]
+  },
+  {
+   "name": "jib-0",
+   "shape": "box",
+   "size": [
+    2.172,
+    0.42,
+    0.02
+   ],
+   "at": [
+    -0.255,
+    1.125,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "jib"
+  },
+  {
+   "name": "jib-1",
+   "shape": "box",
+   "size": [
+    1.943,
+    0.42,
+    0.02
+   ],
+   "at": [
+    -0.17,
+    0.75,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "jib"
+  },
+  {
+   "name": "jib-2",
+   "shape": "box",
+   "size": [
+    1.714,
+    0.42,
+    0.02
+   ],
+   "at": [
+    -0.085,
+    0.375,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "jib"
+  },
+  {
+   "name": "jib-4",
+   "shape": "box",
+   "size": [
+    1.257,
+    0.42,
+    0.02
+   ],
+   "at": [
+    0.085,
+    -0.375,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "jib"
+  },
+  {
+   "name": "jib-5",
+   "shape": "box",
+   "size": [
+    1.029,
+    0.42,
+    0.02
+   ],
+   "at": [
+    0.17,
+    -0.75,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "jib"
+  },
+  {
+   "name": "jib-6",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.42,
+    0.02
+   ],
+   "at": [
+    0.255,
+    -1.125,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "jib"
+  },
+  {
+   "name": "jib-7",
+   "shape": "box",
+   "size": [
+    0.571,
+    0.42,
+    0.02
+   ],
+   "at": [
+    0.34,
+    -1.5,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "jib"
+  },
+  {
+   "name": "jib-8",
+   "shape": "box",
+   "size": [
+    0.343,
+    0.42,
+    0.02
+   ],
+   "at": [
+    0.425,
+    -1.875,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "jib"
+  },
+  {
+   "name": "jib-9",
+   "shape": "box",
+   "size": [
+    0.114,
+    0.42,
+    0.02
+   ],
+   "at": [
+    0.51,
+    -2.25,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "jib"
+  },
+  {
+   "name": "luff-tape",
+   "shape": "tube",
+   "size": [
+    0.085
+   ],
+   "points": [
+    [
+     2.524,
+     -1.183,
+     0.1
+    ],
+    [
+     0.924,
+     2.75,
+     0.1
+    ]
+   ],
+   "at": [
+    1.191,
+    0.393,
+    -0.1
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -174.145
+   ],
+   "material": "plastic-red",
+   "parent": "jib"
+  },
+  {
+   "name": "wind",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     3.7,
+     2.2,
+     0.7
+    ],
+    [
+     2.0,
+     1.75,
+     0.55
+    ],
+    [
+     0.4,
+     1.3,
+     0.45
+    ],
+    [
+     -1.2,
+     0.5,
+     0.45
+    ],
+    [
+     -2.9,
+     -0.1,
+     0.6
+    ]
+   ],
+   "at": [
+    -0.05,
+    -0.1,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Wind",
+   "aliases": [
+    "airflow",
+    "air flow",
+    "breeze",
+    "apparent wind"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "wind-2",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     3.7,
+     0.6,
+     0.65
+    ],
+    [
+     2.2,
+     0.35,
+     0.5
+    ],
+    [
+     0.6,
+     0.0,
+     0.42
+    ],
+    [
+     -0.8,
+     -0.35,
+     0.42
+    ],
+    [
+     -2.9,
+     -0.7,
+     0.6
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "wind"
+  }
+ ]
+}

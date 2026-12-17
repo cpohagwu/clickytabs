@@ -1,0 +1,610 @@
+{
+ "id": "heart",
+ "title": "Human heart",
+ "aliases": [
+  "human heart",
+  "the heart",
+  "heart anatomy",
+  "chambers of the heart",
+  "cardiac anatomy"
+ ],
+ "parts": [
+  {
+   "name": "left-ventricle",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "at": [
+    0.55,
+    -0.75,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    25
+   ],
+   "material": "plastic-red",
+   "label": "Left ventricle",
+   "aliases": [
+    "main pumping chamber",
+    "left pumping chamber",
+    "ventricles",
+    "lower chambers",
+    "bottom chambers",
+    "pumping chambers"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.6,
+    "amount": 0.2
+   },
+   "points": [
+    [
+     0.0,
+     -1.6,
+     0
+    ],
+    [
+     0.35,
+     -1.45,
+     0
+    ],
+    [
+     0.7,
+     -1.1,
+     0
+    ],
+    [
+     0.98,
+     -0.6,
+     0
+    ],
+    [
+     1.15,
+     -0.05,
+     0
+    ],
+    [
+     1.18,
+     0.4,
+     0
+    ],
+    [
+     1.05,
+     0.8,
+     0
+    ],
+    [
+     0.7,
+     1.08,
+     0
+    ],
+    [
+     0.0,
+     1.18,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "right-ventricle",
+   "shape": "lathe",
+   "size": [
+    0.05
+   ],
+   "at": [
+    -0.5,
+    -0.55,
+    0.25
+   ],
+   "rotate": [
+    0,
+    0,
+    25
+   ],
+   "material": "plastic-blue",
+   "label": "Right ventricle",
+   "aliases": [
+    "right pumping chamber"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.6,
+    "amount": 0.2
+   },
+   "points": [
+    [
+     0.0,
+     -1.36,
+     0
+    ],
+    [
+     0.297,
+     -1.232,
+     0
+    ],
+    [
+     0.595,
+     -0.935,
+     0
+    ],
+    [
+     0.833,
+     -0.51,
+     0
+    ],
+    [
+     0.977,
+     -0.043,
+     0
+    ],
+    [
+     1.003,
+     0.34,
+     0
+    ],
+    [
+     0.892,
+     0.68,
+     0
+    ],
+    [
+     0.595,
+     0.918,
+     0
+    ],
+    [
+     0.0,
+     1.003,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "left-atrium",
+   "shape": "sphere",
+   "size": [
+    0.75
+   ],
+   "at": [
+    0.95,
+    0.85,
+    -0.2
+   ],
+   "material": "plastic-red",
+   "label": "Left atrium",
+   "aliases": [
+    "left atria",
+    "left upper chamber"
+   ]
+  },
+  {
+   "name": "right-atrium",
+   "shape": "sphere",
+   "size": [
+    0.8
+   ],
+   "at": [
+    -0.95,
+    0.75,
+    0
+   ],
+   "material": "plastic-blue",
+   "label": "Right atrium",
+   "aliases": [
+    "right atria",
+    "right upper chamber",
+    "atria",
+    "upper chambers",
+    "top chambers"
+   ]
+  },
+  {
+   "name": "septum",
+   "shape": "box",
+   "size": [
+    0.14,
+    2.3,
+    1.5
+   ],
+   "at": [
+    0.02,
+    -0.65,
+    0.05
+   ],
+   "rotate": [
+    0,
+    0,
+    25
+   ],
+   "material": "plastic-white",
+   "label": "Septum",
+   "aliases": [
+    "interventricular septum",
+    "dividing wall",
+    "wall between the ventricles"
+   ]
+  },
+  {
+   "name": "tricuspid-valve",
+   "shape": "torus",
+   "size": [
+    0.34,
+    0.08
+   ],
+   "at": [
+    -0.75,
+    0.15,
+    0.2
+   ],
+   "rotate": [
+    0,
+    0,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Tricuspid valve",
+   "aliases": [
+    "right atrioventricular valve"
+   ]
+  },
+  {
+   "name": "mitral-valve",
+   "shape": "torus",
+   "size": [
+    0.34,
+    0.08
+   ],
+   "at": [
+    0.8,
+    0.15,
+    -0.1
+   ],
+   "rotate": [
+    0,
+    0,
+    0
+   ],
+   "material": "plastic-yellow",
+   "label": "Mitral valve",
+   "aliases": [
+    "bicuspid valve",
+    "left atrioventricular valve"
+   ]
+  },
+  {
+   "name": "aorta",
+   "shape": "tube",
+   "size": [
+    0.3
+   ],
+   "points": [
+    [
+     0.3,
+     0.3,
+     0.3
+    ],
+    [
+     0.27,
+     1.6,
+     0.3
+    ],
+    [
+     0.45,
+     2.5,
+     0.1
+    ],
+    [
+     1.0,
+     2.8,
+     -0.2
+    ],
+    [
+     1.45,
+     2.35,
+     -0.5
+    ],
+    [
+     1.55,
+     1.2,
+     -0.7
+    ],
+    [
+     1.55,
+     -0.6,
+     -0.8
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Aorta",
+   "aliases": [
+    "aortic arch",
+    "main artery"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 1.2
+   }
+  },
+  {
+   "name": "aortic-valve",
+   "shape": "torus",
+   "size": [
+    0.35,
+    0.07
+   ],
+   "at": [
+    0.27,
+    1.1,
+    0.3
+   ],
+   "material": "plastic-yellow",
+   "label": "Aortic valve",
+   "aliases": [
+    "aortic semilunar valve"
+   ]
+  },
+  {
+   "name": "pulmonary-artery",
+   "shape": "tube",
+   "size": [
+    0.26
+   ],
+   "points": [
+    [
+     -0.35,
+     0.1,
+     0.75
+    ],
+    [
+     -0.3,
+     1.3,
+     0.75
+    ],
+    [
+     0.05,
+     2.0,
+     0.6
+    ],
+    [
+     0.7,
+     2.15,
+     0.45
+    ],
+    [
+     1.5,
+     2.0,
+     0.3
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Pulmonary artery",
+   "aliases": [
+    "pulmonary arteries",
+    "pulmonary trunk",
+    "artery to the lungs"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 1.2
+   }
+  },
+  {
+   "name": "pulmonary-artery-branch",
+   "shape": "tube",
+   "size": [
+    0.22
+   ],
+   "parent": "pulmonary-artery",
+   "points": [
+    [
+     0.05,
+     2.0,
+     0.6
+    ],
+    [
+     -0.7,
+     2.2,
+     0.35
+    ],
+    [
+     -1.6,
+     2.05,
+     0.2
+    ]
+   ],
+   "material": "plastic-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 1.2
+   }
+  },
+  {
+   "name": "pulmonary-valve",
+   "shape": "torus",
+   "size": [
+    0.31,
+    0.07
+   ],
+   "at": [
+    -0.32,
+    1.1,
+    0.75
+   ],
+   "material": "plastic-yellow",
+   "label": "Pulmonary valve",
+   "aliases": [
+    "pulmonic valve",
+    "pulmonary semilunar valve"
+   ]
+  },
+  {
+   "name": "superior-vena-cava",
+   "shape": "tube",
+   "size": [
+    0.24
+   ],
+   "points": [
+    [
+     -1.12,
+     3.0,
+     -0.1
+    ],
+    [
+     -1.12,
+     2.2,
+     -0.1
+    ],
+    [
+     -1.05,
+     1.3,
+     -0.05
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Superior vena cava",
+   "aliases": [
+    "vena cava",
+    "venae cavae",
+    "upper vena cava"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 1.2
+   }
+  },
+  {
+   "name": "inferior-vena-cava",
+   "shape": "tube",
+   "size": [
+    0.26
+   ],
+   "points": [
+    [
+     -1.0,
+     -2.3,
+     -0.4
+    ],
+    [
+     -1.0,
+     -1.1,
+     -0.3
+    ],
+    [
+     -1.0,
+     0.1,
+     -0.2
+    ]
+   ],
+   "material": "plastic-blue",
+   "label": "Inferior vena cava",
+   "aliases": [
+    "lower vena cava"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 1.2
+   }
+  },
+  {
+   "name": "pulmonary-veins",
+   "shape": "tube",
+   "size": [
+    0.15
+   ],
+   "points": [
+    [
+     2.4,
+     1.25,
+     -0.3
+    ],
+    [
+     1.8,
+     1.05,
+     -0.3
+    ],
+    [
+     1.3,
+     0.95,
+     -0.25
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Pulmonary veins",
+   "aliases": [
+    "pulmonary vein",
+    "veins from the lungs"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 1.2
+   }
+  },
+  {
+   "name": "pulmonary-vein-lower",
+   "shape": "tube",
+   "size": [
+    0.15
+   ],
+   "parent": "pulmonary-veins",
+   "points": [
+    [
+     2.4,
+     0.45,
+     -0.3
+    ],
+    [
+     1.8,
+     0.6,
+     -0.3
+    ],
+    [
+     1.35,
+     0.7,
+     -0.25
+    ]
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "flow",
+    "speed": 1.2
+   }
+  },
+  {
+   "name": "coronary-artery",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     0.32,
+     0.55,
+     0.62
+    ],
+    [
+     0.12,
+     -0.2,
+     1.0
+    ],
+    [
+     0.25,
+     -1.1,
+     0.98
+    ],
+    [
+     0.65,
+     -1.85,
+     0.62
+    ]
+   ],
+   "material": "plastic-red",
+   "label": "Coronary artery",
+   "aliases": [
+    "coronary arteries"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,615 @@
+{
+ "id": "electric-generator",
+ "title": "Electric generator",
+ "aliases": [
+  "electric generator",
+  "generator",
+  "dynamo",
+  "ac generator",
+  "alternator",
+  "electrical generator",
+  "hand crank generator"
+ ],
+ "parts": [
+  {
+   "name": "base",
+   "shape": "box",
+   "size": [
+    5.0,
+    0.25,
+    5.2
+   ],
+   "at": [
+    0,
+    -2.125,
+    0.1
+   ],
+   "material": "steel"
+  },
+  {
+   "name": "stator",
+   "shape": "box",
+   "size": [
+    4.7,
+    0.4,
+    2.6
+   ],
+   "at": [
+    0,
+    -1.8,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Stator",
+   "aliases": [
+    "field magnets",
+    "magnets",
+    "permanent magnets",
+    "magnet",
+    "yoke",
+    "frame"
+   ]
+  },
+  {
+   "name": "north-pole",
+   "shape": "box",
+   "size": [
+    0.8,
+    2.8,
+    2.6
+   ],
+   "at": [
+    -1.95,
+    1.6,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "North pole",
+   "aliases": [
+    "north",
+    "n pole",
+    "north magnet"
+   ],
+   "parent": "stator"
+  },
+  {
+   "name": "south-pole",
+   "shape": "box",
+   "size": [
+    0.8,
+    2.8,
+    2.6
+   ],
+   "at": [
+    1.95,
+    1.6,
+    0.0
+   ],
+   "material": "plastic-blue",
+   "label": "South pole",
+   "aliases": [
+    "south",
+    "s pole",
+    "south magnet"
+   ],
+   "parent": "stator"
+  },
+  {
+   "name": "magnetic-field",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.55,
+     0.75,
+     1.15
+    ],
+    [
+     0,
+     0.75,
+     1.15
+    ],
+    [
+     1.55,
+     0.75,
+     1.15
+    ]
+   ],
+   "material": "glow-blue",
+   "label": "Magnetic field",
+   "aliases": [
+    "field lines",
+    "magnetic field lines",
+    "field",
+    "flux"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   }
+  },
+  {
+   "name": "field-2",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.55,
+     -0.75,
+     1.15
+    ],
+    [
+     0,
+     -0.75,
+     1.15
+    ],
+    [
+     1.55,
+     -0.75,
+     1.15
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "magnetic-field"
+  },
+  {
+   "name": "field-3",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.55,
+     0.75,
+     -1.15
+    ],
+    [
+     0,
+     0.75,
+     -1.15
+    ],
+    [
+     1.55,
+     0.75,
+     -1.15
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "magnetic-field"
+  },
+  {
+   "name": "field-4",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     -1.55,
+     -0.75,
+     -1.15
+    ],
+    [
+     0,
+     -0.75,
+     -1.15
+    ],
+    [
+     1.55,
+     -0.75,
+     -1.15
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.5
+   },
+   "parent": "magnetic-field"
+  },
+  {
+   "name": "shaft",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    4.8
+   ],
+   "at": [
+    0,
+    0,
+    0.1
+   ],
+   "rotate": [
+    90,
+    0,
+    0
+   ],
+   "material": "steel",
+   "label": "Shaft",
+   "aliases": [
+    "axle",
+    "spindle",
+    "rotor shaft"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "coil",
+   "shape": "tube",
+   "size": [
+    0.06
+   ],
+   "points": [
+    [
+     -0.33,
+     1.5,
+     0
+    ],
+    [
+     -0.6,
+     1.25,
+     0
+    ],
+    [
+     -1.0,
+     0.92,
+     0
+    ],
+    [
+     -1.1,
+     0.8,
+     0
+    ],
+    [
+     -1.1,
+     -1.0,
+     0
+    ],
+    [
+     -1.0,
+     -1.1,
+     0
+    ],
+    [
+     1.0,
+     -1.1,
+     0
+    ],
+    [
+     1.1,
+     -1.0,
+     0
+    ],
+    [
+     1.1,
+     0.8,
+     0
+    ],
+    [
+     1.0,
+     0.92,
+     0
+    ],
+    [
+     0.55,
+     1.3,
+     0
+    ],
+    [
+     0.55,
+     1.7,
+     0
+    ],
+    [
+     0.33,
+     1.85,
+     0
+    ]
+   ],
+   "material": "copper",
+   "label": "Coil",
+   "aliases": [
+    "armature",
+    "rotating coil",
+    "wire loop",
+    "loop",
+    "winding",
+    "rotor coil",
+    "rotor"
+   ],
+   "parent": "shaft"
+  },
+  {
+   "name": "slip-rings",
+   "shape": "torus",
+   "size": [
+    0.3,
+    0.06
+   ],
+   "at": [
+    0,
+    1.5,
+    0
+   ],
+   "material": "brass",
+   "label": "Slip rings",
+   "aliases": [
+    "slip ring",
+    "rings",
+    "collector rings"
+   ],
+   "parent": "shaft"
+  },
+  {
+   "name": "slip-ring-2",
+   "shape": "torus",
+   "size": [
+    0.3,
+    0.06
+   ],
+   "at": [
+    0,
+    0.35,
+    0
+   ],
+   "material": "brass",
+   "parent": "slip-rings"
+  },
+  {
+   "name": "crank",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.12,
+    0.16
+   ],
+   "at": [
+    0.42,
+    -2.35,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Crank handle",
+   "aliases": [
+    "crank",
+    "handle",
+    "hand crank"
+   ],
+   "parent": "shaft"
+  },
+  {
+   "name": "crank-grip",
+   "shape": "cylinder",
+   "size": [
+    0.08,
+    0.55
+   ],
+   "at": [
+    0.43,
+    -0.3,
+    0
+   ],
+   "material": "plastic-black",
+   "parent": "crank"
+  },
+  {
+   "name": "bearings",
+   "shape": "box",
+   "size": [
+    0.35,
+    2.1,
+    0.25
+   ],
+   "at": [
+    0,
+    -0.95,
+    -1.75
+   ],
+   "material": "steel",
+   "label": "Bearings",
+   "aliases": [
+    "bearing",
+    "supports",
+    "pedestals"
+   ]
+  },
+  {
+   "name": "bearing-2",
+   "shape": "box",
+   "size": [
+    0.35,
+    2.1,
+    0.25
+   ],
+   "at": [
+    0.0,
+    0.0,
+    4.05
+   ],
+   "material": "steel",
+   "parent": "bearings"
+  },
+  {
+   "name": "brushes",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.38,
+    0.12
+   ],
+   "at": [
+    0,
+    -0.55,
+    1.6
+   ],
+   "material": "plastic-black",
+   "label": "Brushes",
+   "aliases": [
+    "brush",
+    "carbon brushes",
+    "carbon brush",
+    "contacts"
+   ]
+  },
+  {
+   "name": "brush-2",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.38,
+    0.12
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.35
+   ],
+   "material": "plastic-black",
+   "parent": "brushes"
+  },
+  {
+   "name": "output-current",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     0,
+     -0.74,
+     1.6
+    ],
+    [
+     0.3,
+     -1.1,
+     2.0
+    ],
+    [
+     1.2,
+     -1.15,
+     2.55
+    ],
+    [
+     1.85,
+     -1.0,
+     2.6
+    ],
+    [
+     2.0,
+     -0.75,
+     2.6
+    ]
+   ],
+   "material": "glow-orange",
+   "label": "Output current",
+   "aliases": [
+    "current",
+    "electricity",
+    "electric current",
+    "output",
+    "induced current",
+    "wires"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   }
+  },
+  {
+   "name": "output-return",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     2.2,
+     -0.75,
+     2.6
+    ],
+    [
+     2.35,
+     -1.2,
+     2.6
+    ],
+    [
+     1.4,
+     -1.45,
+     2.65
+    ],
+    [
+     0.3,
+     -1.4,
+     2.3
+    ],
+    [
+     0,
+     -0.74,
+     1.95
+    ]
+   ],
+   "material": "glow-orange",
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   },
+   "parent": "output-current"
+  },
+  {
+   "name": "lamp",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "at": [
+    2.1,
+    -0.4,
+    2.6
+   ],
+   "material": "glow-orange",
+   "label": "Lamp",
+   "aliases": [
+    "bulb",
+    "light",
+    "load"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.8,
+    "amount": 0.25
+   }
+  },
+  {
+   "name": "lamp-base",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.25
+   ],
+   "at": [
+    0.0,
+    -0.35,
+    0.0
+   ],
+   "material": "brass",
+   "parent": "lamp"
+  }
+ ]
+}

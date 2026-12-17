@@ -25,6 +25,35 @@ export function isCompanionMode(value: unknown): value is CompanionMode {
   return typeof value === 'string' && (COMPANION_MODES as readonly string[]).includes(value);
 }
 
+/**
+ * How a voice turn is answered. `pipeline`: speech-to-text, the brain, text-to-speech. `realtime` (experimental): one
+ * speech-to-speech model hears the question and speaks the answer.
+ */
+export const VOICE_ENGINES = ['pipeline', 'realtime'] as const;
+export type VoiceEngine = (typeof VOICE_ENGINES)[number];
+export const DEFAULT_VOICE_ENGINE: VoiceEngine = 'pipeline';
+
+export const VOICE_ENGINE_LABELS: Record<VoiceEngine, string> = {
+  pipeline: 'Standard',
+  realtime: 'Realtime (experimental)',
+};
+
+export function isVoiceEngine(value: unknown): value is VoiceEngine {
+  return typeof value === 'string' && (VOICE_ENGINES as readonly string[]).includes(value);
+}
+
+/**
+ * The engine a voice turn uses: realtime only when the user chose it and the backend reports a healthy `realtime`
+ * capability (welcome, config.state, capability.status); anything else is a pipeline turn as before.
+ */
+export function chooseVoiceEngine(
+  setting: VoiceEngine,
+  capabilities: readonly { capability: string; ok: boolean }[] | undefined,
+): VoiceEngine {
+  if (setting !== 'realtime') return 'pipeline';
+  return capabilities?.some((entry) => entry.capability === 'realtime' && entry.ok) ? 'realtime' : 'pipeline';
+}
+
 /** What a content script may learn about preferences (computed by the service worker for the sender's tab). */
 export interface ContentPrefs {
   pttChord: PttChord;

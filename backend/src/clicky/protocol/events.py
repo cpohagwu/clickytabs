@@ -10,6 +10,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
 
+from clicky.protocol.agent import COMMAND_ID_PATTERN, AgentCommandBody, AgentError, Observation
+from clicky.protocol.kit import MAX_PARTS, PartSpec
 from clicky.protocol.page import PageBudget, PageContext
 
 
@@ -60,8 +62,84 @@ class ClearDirective(Event):
     kind: Literal["clear"] = "clear"
 
 
+# Notes and models: drawn by the extension's own renderers from these fields (no markup, no code).
+NOTE_ID_PATTERN = r"^[A-Za-z0-9_-]{1,40}$"
+MAX_NOTE_TEXT_CHARS = 300
+MAX_ROW_CELLS = 8
+MAX_FLOW_BOXES = 8
+
+
+class NoteDirective(Event):
+    """Start a sticky note; it becomes the current note. `near` places it beside a page element."""
+
+    kind: Literal["note"] = "note"
+    note_id: str = Field(pattern=NOTE_ID_PATTERN)
+    title: str | None = Field(default=None, max_length=80)
+    near: str | None = None             # element mark id
+
+
+class WriteDirective(Event):
+    """One line on a note: text, a title, a formula (a small TeX subset), a table row or a flow of boxes."""
+
+    kind: Literal["write"] = "write"
+    note_id: str = Field(pattern=NOTE_ID_PATTERN)
+    style: Literal["text", "title", "math", "row", "flow"] = "text"
+    text: str = Field(default="", max_length=MAX_NOTE_TEXT_CHARS)
+    cells: list[str] | None = None      # row: table cells; flow: box labels
+
+    @field_validator("cells")
+    @classmethod
+    def _few_cells(cls, value: list[str] | None) -> list[str] | None:
+        # A validator, not max_length: a bounded array would generate a union of every tuple length in TypeScript.
+        if value is not None and (len(value) > MAX_ROW_CELLS or any(len(cell) > 80 for cell in value)):
+            raise ValueError(f"at most {MAX_ROW_CELLS} cells of 80 characters")
+        return value
+
+
+class EraseDirective(Event):
+    """Remove every note and model the companion made in this tab."""
+
+    kind: Literal["erase"] = "erase"
+
+
+class ModelDirective(Event):
+    """Show a model from the catalog (`prefab`), floating in front of the page. A ready-made library model comes with
+    its `parts` (kit parts, as in a build), drawn all at once; a prefab has none (the extension draws it)."""
+
+    kind: Literal["model"] = "model"
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    prefab: str = Field(max_length=40)
+    title: str | None = Field(default=None, max_length=80)
+    parts: list[PartSpec] | None = None
+
+    @field_validator("parts")
+    @classmethod
+    def _few_parts(cls, value: list[PartSpec] | None) -> list[PartSpec] | None:
+        if value is not None and not 1 <= len(value) <= MAX_PARTS:
+            raise ValueError(f"1 to {MAX_PARTS} parts")
+        return value
+
+
+class PartDirective(Event):
+    """Light up and label one part of the current model."""
+
+    kind: Literal["part"] = "part"
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    name: str = Field(max_length=40)
+    label: str = Field(max_length=60)
+
+
+class StepDirective(Event):
+    """Switch the current model to one of its named stages (the strokes of an engine)."""
+
+    kind: Literal["step"] = "step"
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    name: str = Field(max_length=40)
+
+
 Directive = Annotated[
-    PointDirective | MarkDirective | ArrowDirective | PathDirective | ScrollDirective | ClearDirective,
+    PointDirective | MarkDirective | ArrowDirective | PathDirective | ScrollDirective | ClearDirective
+    | NoteDirective | WriteDirective | EraseDirective | ModelDirective | PartDirective | StepDirective,
     Field(discriminator="kind"),
 ]
 
@@ -92,13 +170,31 @@ class Ping(Event):
     t: float | None = None
 
 
+MAX_SPOKEN_LINES = 12
+MAX_SPOKEN_LINE_CHARS = 300
+
+
 class TurnStart(Event):
     type: Literal["turn.start"] = "turn.start"
     turn_id: str
-    mode: Literal["text", "voice"]
+    # "speak": say `lines` with the TTS chain (the extension's page tour); no brain, no history.
+    mode: Literal["text", "voice", "speak"]
     text: str | None = None
     tab_id: int | None = None
+    # A voice turn through the speech-to-speech engine (one model hears and speaks) instead of STT -> brain -> TTS;
+    # its audio then arrives as audio/pcm;rate=24000. The backend falls back to the pipeline when it has no
+    # healthy realtime engine.
+    voice_engine: Literal["pipeline", "realtime"] | None = None
     page: PageContext | None = None
+    lines: list[Annotated[str, Field(min_length=1, max_length=MAX_SPOKEN_LINE_CHARS)]] | None = None
+
+    @field_validator("lines")
+    @classmethod
+    def _few_lines(cls, value: list[str] | None) -> list[str] | None:
+        # A validator, not max_length: a bounded array would generate a union of every tuple length in TypeScript.
+        if value is not None and len(value) > MAX_SPOKEN_LINES:
+            raise ValueError(f"at most {MAX_SPOKEN_LINES} lines")
+        return value
 
 
 class TurnCancel(Event):
@@ -156,6 +252,8 @@ class ConsentResponse(Event):
     decision: Literal["allow_once", "always", "deny"]
     sites: list[Annotated[str, Field(pattern=SITE_PATTERN, max_length=253)]] = Field(default_factory=list)
     tab_url: str | None = Field(default=None, max_length=4096)    # where the task starts when it names no URL
+    tab_id: int | None = Field(default=None, ge=0)                 # the task tab (the one asked from, or a new one)
+    reason: Literal["no_site"] | None = None      # refused without asking: no website to act on, and no start URL
 
     @field_validator("sites")
     @classmethod
@@ -163,46 +261,6 @@ class ConsentResponse(Event):
         if len(sites) > 4:                  # the tab's site and the task's (a list keeps the schema simple)
             raise ValueError("at most 4 sites")
         return sites
-
-
-class CookieRecord(Event):
-    name: str
-    value: str
-    domain: str
-    path: str = "/"
-    expires: float | None = None        # unix seconds; None = session cookie
-    http_only: bool = False
-    secure: bool = False
-    same_site: Literal["Strict", "Lax", "None"] | None = None
-    host_only: bool = False
-    partition_key: str | None = None    # top-level site for partitioned (CHIPS) cookies
-
-
-class OriginStorage(Event):
-    origin: str
-    local_storage: dict[str, str] = Field(default_factory=dict)
-
-
-class SessionBundle(Event):
-    """The user's login for the task's site, collected by the extension after consent: cookies of the tab's
-    registrable domain only, plus the tab origin's localStorage."""
-
-    type: Literal["session.bundle"] = "session.bundle"
-    task_id: str = Field(pattern=TASK_ID_PATTERN)
-    site: str = Field(pattern=SITE_PATTERN, max_length=253)
-    cookies: list[CookieRecord] = Field(default_factory=list, max_length=500)
-    origins: list[OriginStorage] = Field(default_factory=list)
-    user_agent: str | None = None
-    locale: str | None = None
-    timezone: str | None = None
-    viewport: tuple[int, int] | None = None
-
-    @field_validator("origins")
-    @classmethod
-    def _few_origins(cls, origins: list[OriginStorage]) -> list[OriginStorage]:
-        if len(origins) > 4:
-            raise ValueError("at most 4 origins")
-        return origins
 
 
 class TaskConfirmResponse(Event):
@@ -216,6 +274,29 @@ class TaskConfirmResponse(Event):
 class TaskCancel(Event):
     type: Literal["task.cancel"] = "task.cancel"
     task_id: str = Field(pattern=TASK_ID_PATTERN)
+
+
+class AgentResult(Event):
+    """What one agent.command did, and the page afterwards (protocol/agent.py). `host` names the site a
+    site_not_allowed / left_approved_sites error is about (the host only, never the URL)."""
+
+    type: Literal["agent.result"] = "agent.result"
+    task_id: str = Field(pattern=TASK_ID_PATTERN)
+    command_id: str = Field(pattern=COMMAND_ID_PATTERN)
+    ok: bool
+    error: AgentError | None = None
+    detail: str | None = Field(default=None, max_length=300)
+    host: str | None = Field(default=None, max_length=253)
+    observation: Observation | None = None
+
+
+class TaskSiteResponse(Event):
+    """The user's answer to task.site.request (one more site for a running task)."""
+
+    type: Literal["task.site.response"] = "task.site.response"
+    task_id: str = Field(pattern=TASK_ID_PATTERN)
+    site: str = Field(pattern=SITE_PATTERN, max_length=253)
+    allowed: bool
 
 
 class ConversationReset(Event):
@@ -264,14 +345,16 @@ class ConfigSet(Event):
     type: Literal["config.set"] = "config.set"
     request_id: str = Field(pattern=REQUEST_ID_PATTERN)
     profile: Literal["local", "cloud", "hybrid"] | None = None
-    capability: Literal["brain", "codegen", "agent_llm", "stt", "tts", "summarizer", "embeddings"] | None = None
+    capability: Literal["brain", "codegen", "agent_llm", "stt", "tts", "summarizer", "embeddings",
+                        "realtime"] | None = None
     choice: ProviderChoiceWire | None = None
     reset: bool = False
 
 
 ClientEvent = Annotated[
     Hello | Ping | TurnStart | TurnCancel | AudioChunkEvent | AudioEnd | PlaybackEvent | SceneResult
-    | ConsentResponse | SessionBundle | TaskConfirmResponse | TaskCancel | ConversationReset | ConfigGet | ConfigSet,
+    | ConsentResponse | TaskConfirmResponse | TaskCancel | AgentResult | TaskSiteResponse
+    | ConversationReset | ConfigGet | ConfigSet,
     Field(discriminator="type"),
 ]
 
@@ -362,6 +445,8 @@ class SpeechSegment(Event):
     mime: str                            # "audio/pcm" (s16le mono, streamed) or a complete file type ("audio/wav", ...)
     sample_rate: int | None = None       # required for audio/pcm
     directives: list[TimedDirective] = Field(default_factory=list)
+    # The text is not known yet: it arrives as speech.text deltas while the audio plays (a speech-to-speech turn).
+    streaming: bool = False
 
 
 class SpeechAudio(Event):
@@ -370,6 +455,15 @@ class SpeechAudio(Event):
     seq: int = Field(ge=0)               # the segment
     index: int = Field(ge=0)             # chunk order within the segment
     data_b64: str
+
+
+class SpeechText(Event):
+    """The next words of a streaming segment, as the speech-to-speech model writes them (captions append them)."""
+
+    type: Literal["speech.text"] = "speech.text"
+    turn_id: str
+    seq: int = Field(ge=0)
+    delta: str = Field(max_length=4000)
 
 
 class SpeechSegmentEnd(Event):
@@ -419,16 +513,49 @@ class SceneFailed(Event):
     error: str
 
 
+class ModelBuilding(Event):
+    """The brain asked for a model the catalog lacks: the codegen model is describing it as kit parts."""
+
+    type: Literal["model.building"] = "model.building"
+    turn_id: str
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    title: str = Field(default="", max_length=80)
+
+
+class ModelPart(Event):
+    """One validated part of a model being built; parts arrive one by one as the codegen model writes them."""
+
+    type: Literal["model.part"] = "model.part"
+    turn_id: str
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    part: PartSpec
+
+
+class ModelDone(Event):
+    type: Literal["model.done"] = "model.done"
+    turn_id: str
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    parts: int = Field(ge=0)
+    skipped: int = Field(default=0, ge=0)                 # lines that were not valid parts
+    ms: float | None = None
+
+
+class ModelFailed(Event):
+    type: Literal["model.failed"] = "model.failed"
+    turn_id: str
+    model_id: str = Field(pattern=NOTE_ID_PATTERN)
+    error: str = Field(max_length=500)
+
+
 class ConsentRequest(Event):
-    """The brain proposed a browser task: ask the user. The extension works out the sites itself (cookie scope =
-    the registrable domain of the turn's real tab; a start URL on another site makes the task cross-site)."""
+    """The brain proposed a browser task: ask the user. The extension works out the sites itself (the registrable
+    domain of the turn's real tab; a start URL on another site makes the task cross-site)."""
 
     type: Literal["consent.request"] = "consent.request"
     turn_id: str
     task_id: str
     goal: str
     start_url: str | None = None        # validated http(s); None = start on the user's tab
-    session: bool = True                # the task wants the user's login on the tab's site
 
 
 class TaskStarted(Event):
@@ -436,7 +563,6 @@ class TaskStarted(Event):
     task_id: str
     goal: str
     sites: list[str] = Field(default_factory=list)
-    cookies: int = 0                    # how many of the user's cookies the agent's browser got
 
 
 class TaskStep(Event):
@@ -453,6 +579,23 @@ class TaskConfirmRequest(Event):
     task_id: str
     request_id: str
     question: str
+
+
+class AgentCommand(Event):
+    """One step of a running task for the extension's executor to perform in the user's tab."""
+
+    type: Literal["agent.command"] = "agent.command"
+    task_id: str = Field(pattern=TASK_ID_PATTERN)
+    command_id: str = Field(pattern=COMMAND_ID_PATTERN)
+    command: AgentCommandBody
+
+
+class TaskSiteRequest(Event):
+    """A running task needs one more site: ask the user (the extension's consent window, "add a site")."""
+
+    type: Literal["task.site.request"] = "task.site.request"
+    task_id: str = Field(pattern=TASK_ID_PATTERN)
+    site: str = Field(pattern=SITE_PATTERN, max_length=253)
 
 
 class TaskDone(Event):
@@ -520,9 +663,12 @@ class ConfigState(Event):
 
 ServerEvent = Annotated[
     Welcome | Pong | ErrorEvent | TurnState | AssistantTextDelta | TurnDone | CapabilityStatusEvent
-    | TranscriptPartial | TranscriptFinal | SpeechSegment | SpeechAudio | SpeechSegmentEnd | VisualDirectiveEvent
-    | SceneBuilding | SceneRender | SceneFailed | ConsentRequest
-    | TaskStarted | TaskStep | TaskConfirmRequest | TaskDone | SetupProgress | ConversationStarted | ConfigState,
+    | TranscriptPartial | TranscriptFinal | SpeechSegment | SpeechAudio | SpeechText | SpeechSegmentEnd
+    | VisualDirectiveEvent
+    | SceneBuilding | SceneRender | SceneFailed | ModelBuilding | ModelPart | ModelDone | ModelFailed
+    | ConsentRequest
+    | TaskStarted | TaskStep | TaskConfirmRequest | TaskDone | AgentCommand | TaskSiteRequest | SetupProgress
+    | ConversationStarted | ConfigState,
     Field(discriminator="type"),
 ]
 

@@ -1,0 +1,922 @@
+{
+ "id": "gas-burner",
+ "title": "Gas stove burner",
+ "aliases": [
+  "gas stove",
+  "gas burner",
+  "gas hob",
+  "gas cooker",
+  "gas cooktop",
+  "stove burner",
+  "gas range"
+ ],
+ "parts": [
+  {
+   "name": "cooktop",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.08,
+    4.4
+   ],
+   "material": "steel",
+   "label": "Cooktop",
+   "aliases": [
+    "stovetop",
+    "top plate",
+    "spill tray",
+    "stove top"
+   ],
+   "at": [
+    0.0,
+    0.17,
+    0.0
+   ]
+  },
+  {
+   "name": "box-bottom",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.06,
+    4.4
+   ],
+   "at": [
+    0.0,
+    -1.3,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "cooktop"
+  },
+  {
+   "name": "box-back",
+   "shape": "box",
+   "size": [
+    5.6,
+    1.3,
+    0.06
+   ],
+   "at": [
+    0.0,
+    -0.65,
+    -2.2
+   ],
+   "material": "dark-steel",
+   "parent": "cooktop"
+  },
+  {
+   "name": "box-left",
+   "shape": "box",
+   "size": [
+    0.06,
+    1.3,
+    4.4
+   ],
+   "at": [
+    -2.8,
+    -0.65,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "cooktop"
+  },
+  {
+   "name": "box-front",
+   "shape": "box",
+   "size": [
+    5.6,
+    1.3,
+    0.04
+   ],
+   "at": [
+    0.0,
+    -0.65,
+    2.2
+   ],
+   "material": "glass",
+   "parent": "cooktop"
+  },
+  {
+   "name": "box-right",
+   "shape": "box",
+   "size": [
+    0.04,
+    1.3,
+    4.4
+   ],
+   "at": [
+    2.8,
+    -0.65,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "cooktop"
+  },
+  {
+   "name": "burner-base",
+   "shape": "cylinder",
+   "size": [
+    0.95,
+    0.3
+   ],
+   "at": [
+    0,
+    0.36,
+    0
+   ],
+   "material": "steel",
+   "label": "Burner head",
+   "aliases": [
+    "burner base",
+    "burner ports",
+    "ports",
+    "flame spreader",
+    "spreader",
+    "burner"
+   ]
+  },
+  {
+   "name": "burner-cap",
+   "shape": "cylinder",
+   "size": [
+    0.8,
+    0.12
+   ],
+   "at": [
+    0,
+    0.57,
+    0
+   ],
+   "material": "plastic-black",
+   "label": "Burner cap",
+   "aliases": [
+    "cap",
+    "flame cap"
+   ]
+  },
+  {
+   "name": "flames",
+   "shape": "lathe",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.95,
+     0.26,
+     0
+    ],
+    [
+     1.1,
+     0.34,
+     0
+    ],
+    [
+     1.24,
+     0.48,
+     0
+    ],
+    [
+     1.3,
+     0.6,
+     0
+    ]
+   ],
+   "at": [
+    0,
+    0.6,
+    0
+   ],
+   "material": "glow-blue",
+   "label": "Flame ring",
+   "aliases": [
+    "flames",
+    "flame",
+    "blue flame",
+    "ring of flames",
+    "burner flames",
+    "fire"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 1.2,
+    "amount": 0.05
+   }
+  },
+  {
+   "name": "flame-tips",
+   "shape": "tube",
+   "size": [
+    0.035
+   ],
+   "points": [
+    [
+     1.22,
+     0.5,
+     0.0
+    ],
+    [
+     1.33,
+     0.74,
+     0.283
+    ],
+    [
+     1.115,
+     0.5,
+     0.496
+    ],
+    [
+     1.1,
+     0.74,
+     0.799
+    ],
+    [
+     0.816,
+     0.5,
+     0.907
+    ],
+    [
+     0.68,
+     0.74,
+     1.178
+    ],
+    [
+     0.377,
+     0.5,
+     1.16
+    ],
+    [
+     0.142,
+     0.74,
+     1.353
+    ],
+    [
+     -0.128,
+     0.5,
+     1.213
+    ],
+    [
+     -0.42,
+     0.74,
+     1.293
+    ],
+    [
+     -0.61,
+     0.5,
+     1.057
+    ],
+    [
+     -0.91,
+     0.74,
+     1.011
+    ],
+    [
+     -0.987,
+     0.5,
+     0.717
+    ],
+    [
+     -1.242,
+     0.74,
+     0.553
+    ],
+    [
+     -1.193,
+     0.5,
+     0.254
+    ],
+    [
+     -1.36,
+     0.74,
+     0.0
+    ],
+    [
+     -1.193,
+     0.5,
+     -0.254
+    ],
+    [
+     -1.242,
+     0.74,
+     -0.553
+    ],
+    [
+     -0.987,
+     0.5,
+     -0.717
+    ],
+    [
+     -0.91,
+     0.74,
+     -1.011
+    ],
+    [
+     -0.61,
+     0.5,
+     -1.057
+    ],
+    [
+     -0.42,
+     0.74,
+     -1.293
+    ],
+    [
+     -0.128,
+     0.5,
+     -1.213
+    ],
+    [
+     0.142,
+     0.74,
+     -1.353
+    ],
+    [
+     0.377,
+     0.5,
+     -1.16
+    ],
+    [
+     0.68,
+     0.74,
+     -1.178
+    ],
+    [
+     0.816,
+     0.5,
+     -0.907
+    ],
+    [
+     1.1,
+     0.74,
+     -0.799
+    ],
+    [
+     1.115,
+     0.5,
+     -0.496
+    ],
+    [
+     1.33,
+     0.74,
+     -0.283
+    ],
+    [
+     1.22,
+     0.5,
+     0.0
+    ]
+   ],
+   "at": [
+    0.0,
+    -0.43,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "flames"
+  },
+  {
+   "name": "venturi",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.7
+   ],
+   "at": [
+    0,
+    -0.21,
+    0
+   ],
+   "material": "steel",
+   "label": "Venturi tube",
+   "aliases": [
+    "mixing tube",
+    "air shutter",
+    "throat",
+    "venturi",
+    "air intake"
+   ]
+  },
+  {
+   "name": "air-in",
+   "shape": "arrow",
+   "size": [
+    0.5
+   ],
+   "at": [
+    0.6,
+    -0.27,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.8,
+    "amount": 0.1
+   },
+   "parent": "venturi"
+  },
+  {
+   "name": "air-in-2",
+   "shape": "arrow",
+   "size": [
+    0.5
+   ],
+   "at": [
+    -0.6,
+    -0.27,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.8,
+    "amount": 0.1
+   },
+   "parent": "venturi"
+  },
+  {
+   "name": "injector",
+   "shape": "cylinder",
+   "size": [
+    0.1,
+    0.22
+   ],
+   "at": [
+    0,
+    -0.67,
+    0
+   ],
+   "material": "brass",
+   "label": "Injector",
+   "aliases": [
+    "orifice",
+    "jet",
+    "gas jet",
+    "spud",
+    "nozzle"
+   ]
+  },
+  {
+   "name": "gas-pipe",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     1.65,
+     -0.5,
+     1.6
+    ],
+    [
+     1.0,
+     -0.6,
+     1.2
+    ],
+    [
+     0.35,
+     -0.85,
+     0.55
+    ],
+    [
+     0.05,
+     -0.95,
+     0.12
+    ],
+    [
+     0,
+     -0.96,
+     0
+    ]
+   ],
+   "material": "copper",
+   "label": "Gas pipe",
+   "aliases": [
+    "pipe",
+    "gas line",
+    "gas tube",
+    "burner pipe"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   },
+   "at": [
+    0.0,
+    0.17,
+    0.0
+   ]
+  },
+  {
+   "name": "gas-supply",
+   "shape": "tube",
+   "size": [
+    0.09
+   ],
+   "points": [
+    [
+     2.8,
+     -0.95,
+     -1.6
+    ],
+    [
+     2.3,
+     -0.95,
+     -1.6
+    ],
+    [
+     1.95,
+     -0.95,
+     -1.2
+    ],
+    [
+     1.9,
+     -0.9,
+     0.9
+    ],
+    [
+     1.9,
+     -0.7,
+     1.45
+    ]
+   ],
+   "material": "brass",
+   "label": "Gas supply",
+   "aliases": [
+    "supply pipe",
+    "manifold",
+    "gas main",
+    "gas inlet"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.7
+   },
+   "at": [
+    0.0,
+    0.17,
+    0.0
+   ]
+  },
+  {
+   "name": "valve",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.42,
+    0.5
+   ],
+   "at": [
+    1.9,
+    -0.28,
+    1.6
+   ],
+   "material": "brass",
+   "label": "Gas valve",
+   "aliases": [
+    "valve",
+    "control valve",
+    "burner valve",
+    "gas tap"
+   ]
+  },
+  {
+   "name": "valve-stem",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    0.5
+   ],
+   "at": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "valve"
+  },
+  {
+   "name": "knob",
+   "shape": "cylinder",
+   "size": [
+    0.34,
+    0.28
+   ],
+   "at": [
+    1.9,
+    0.35,
+    1.6
+   ],
+   "material": "plastic-black",
+   "label": "Knob",
+   "aliases": [
+    "control knob",
+    "dial",
+    "gas knob",
+    "burner knob"
+   ]
+  },
+  {
+   "name": "knob-mark",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.04,
+    0.3
+   ],
+   "at": [
+    0.0,
+    0.15,
+    0.08
+   ],
+   "material": "plastic-white",
+   "parent": "knob"
+  },
+  {
+   "name": "igniter",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.5
+   ],
+   "at": [
+    0.8,
+    0.47,
+    0.8
+   ],
+   "material": "plastic-white",
+   "label": "Igniter",
+   "aliases": [
+    "spark igniter",
+    "electrode",
+    "ignition",
+    "sparker",
+    "spark"
+   ]
+  },
+  {
+   "name": "spark",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "at": [
+    -0.06,
+    0.3,
+    -0.06
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "pulse",
+    "speed": 2.0,
+    "amount": 0.5
+   },
+   "parent": "igniter"
+  },
+  {
+   "name": "igniter-wire",
+   "shape": "tube",
+   "size": [
+    0.03
+   ],
+   "points": [
+    [
+     0.8,
+     0.0,
+     0.8
+    ],
+    [
+     0.6,
+     -0.7,
+     1.0
+    ],
+    [
+     -0.4,
+     -1.0,
+     1.2
+    ],
+    [
+     -1.3,
+     -1.05,
+     1.2
+    ]
+   ],
+   "at": [
+    -0.8,
+    -0.3,
+    -0.8
+   ],
+   "material": "rubber",
+   "parent": "igniter"
+  },
+  {
+   "name": "spark-module",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.4
+   ],
+   "at": [
+    -1.55,
+    -0.95,
+    1.2
+   ],
+   "material": "plastic-black",
+   "label": "Spark module",
+   "aliases": [
+    "ignition module",
+    "spark generator",
+    "igniter switch"
+   ]
+  },
+  {
+   "name": "grate",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.7,
+     0.04,
+     -0.6
+    ],
+    [
+     -1.7,
+     0.8,
+     -0.6
+    ],
+    [
+     -1.6,
+     0.9,
+     -0.6
+    ],
+    [
+     1.6,
+     0.9,
+     -0.6
+    ],
+    [
+     1.7,
+     0.8,
+     -0.6
+    ],
+    [
+     1.7,
+     0.04,
+     -0.6
+    ]
+   ],
+   "material": "dark-steel",
+   "label": "Grate",
+   "aliases": [
+    "pan support",
+    "trivet",
+    "grill",
+    "pot stand"
+   ],
+   "at": [
+    0.0,
+    0.17,
+    0.0
+   ]
+  },
+  {
+   "name": "grate-1",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.7,
+     0.04,
+     0.6
+    ],
+    [
+     -1.7,
+     0.8,
+     0.6
+    ],
+    [
+     -1.6,
+     0.9,
+     0.6
+    ],
+    [
+     1.6,
+     0.9,
+     0.6
+    ],
+    [
+     1.7,
+     0.8,
+     0.6
+    ],
+    [
+     1.7,
+     0.04,
+     0.6
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "grate"
+  },
+  {
+   "name": "grate-z0",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -0.6,
+     0.04,
+     -1.7
+    ],
+    [
+     -0.6,
+     0.88,
+     -1.7
+    ],
+    [
+     -0.6,
+     0.98,
+     -1.6
+    ],
+    [
+     -0.6,
+     0.98,
+     1.6
+    ],
+    [
+     -0.6,
+     0.88,
+     1.7
+    ],
+    [
+     -0.6,
+     0.04,
+     1.7
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "grate"
+  },
+  {
+   "name": "grate-z1",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0.6,
+     0.04,
+     -1.7
+    ],
+    [
+     0.6,
+     0.88,
+     -1.7
+    ],
+    [
+     0.6,
+     0.98,
+     -1.6
+    ],
+    [
+     0.6,
+     0.98,
+     1.6
+    ],
+    [
+     0.6,
+     0.88,
+     1.7
+    ],
+    [
+     0.6,
+     0.04,
+     1.7
+    ]
+   ],
+   "material": "dark-steel",
+   "parent": "grate"
+  }
+ ]
+}

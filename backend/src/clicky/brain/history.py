@@ -140,6 +140,11 @@ class Conversation:
         """Rough size of the epoch as a request replays it under `policy`."""
         return sum(e.tokens if policy == "verbatim" else e.brief_tokens for e in self.exchanges)
 
+    @property
+    def summarizing(self) -> bool:
+        """An epoch summary is being written: the next request may start a new epoch from it."""
+        return self._summarizing is not None
+
     # ------------------------------------------------------------------------------------------------- writing
 
     def touch(self) -> None:

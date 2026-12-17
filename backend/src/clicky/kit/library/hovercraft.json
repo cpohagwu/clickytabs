@@ -1,0 +1,685 @@
+{
+ "id": "hovercraft",
+ "title": "Hovercraft",
+ "aliases": [
+  "hover craft",
+  "air-cushion vehicle",
+  "air cushion vehicle",
+  "acv",
+  "hovercraft boat"
+ ],
+ "parts": [
+  {
+   "name": "hull",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.4,
+    2.7
+   ],
+   "at": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -32.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "label": "Hull",
+   "aliases": [
+    "buoyancy tank",
+    "raft",
+    "platform",
+    "deck"
+   ]
+  },
+  {
+   "name": "bow",
+   "shape": "cylinder",
+   "size": [
+    1.35,
+    0.4
+   ],
+   "at": [
+    -2.4,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "parent": "hull"
+  },
+  {
+   "name": "skirt",
+   "shape": "tube",
+   "size": [
+    0.32
+   ],
+   "points": [
+    [
+     -2.4,
+     -0.42,
+     1.377
+    ],
+    [
+     -2.927,
+     -0.42,
+     1.272
+    ],
+    [
+     -3.374,
+     -0.42,
+     0.974
+    ],
+    [
+     -3.672,
+     -0.42,
+     0.527
+    ],
+    [
+     -3.777,
+     -0.42,
+     0.0
+    ],
+    [
+     -3.672,
+     -0.42,
+     -0.527
+    ],
+    [
+     -3.374,
+     -0.42,
+     -0.974
+    ],
+    [
+     -2.927,
+     -0.42,
+     -1.272
+    ],
+    [
+     -2.4,
+     -0.42,
+     -1.377
+    ],
+    [
+     -0.8,
+     -0.42,
+     -1.377
+    ],
+    [
+     2.2,
+     -0.42,
+     -1.377
+    ],
+    [
+     2.52,
+     -0.42,
+     -0.81
+    ],
+    [
+     2.52,
+     -0.42,
+     0.81
+    ],
+    [
+     2.2,
+     -0.42,
+     1.377
+    ],
+    [
+     -0.8,
+     -0.42,
+     1.377
+    ],
+    [
+     -2.4,
+     -0.42,
+     1.377
+    ]
+   ],
+   "at": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -32.0,
+    0.0
+   ],
+   "material": "rubber",
+   "label": "Skirt",
+   "aliases": [
+    "flexible skirt",
+    "rubber skirt",
+    "bag skirt"
+   ]
+  },
+  {
+   "name": "cushion",
+   "shape": "box",
+   "size": [
+    4.6,
+    0.3,
+    2.2
+   ],
+   "at": [
+    0.085,
+    -0.62,
+    0.053
+   ],
+   "rotate": [
+    0.0,
+    -32.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Air cushion",
+   "aliases": [
+    "cushion of air",
+    "cushion",
+    "air bubble",
+    "plenum",
+    "pressurized air"
+   ],
+   "motion": {
+    "type": "pulse",
+    "speed": 0.6,
+    "amount": 0.08
+   }
+  },
+  {
+   "name": "cushion-bow",
+   "shape": "cylinder",
+   "size": [
+    1.1,
+    0.3
+   ],
+   "at": [
+    -2.5,
+    0.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "parent": "cushion"
+  },
+  {
+   "name": "cabin",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.75,
+    2.0
+   ],
+   "at": [
+    -1.145,
+    0.67,
+    -0.715
+   ],
+   "rotate": [
+    0.0,
+    -32.0,
+    0.0
+   ],
+   "material": "plastic-white",
+   "label": "Cabin",
+   "aliases": [
+    "cockpit",
+    "passenger cabin",
+    "wheelhouse"
+   ]
+  },
+  {
+   "name": "windscreen",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.4,
+    1.8
+   ],
+   "at": [
+    -0.76,
+    0.08,
+    0.0
+   ],
+   "material": "glass",
+   "parent": "cabin"
+  },
+  {
+   "name": "lift-duct",
+   "shape": "torus",
+   "size": [
+    0.62,
+    0.07
+   ],
+   "at": [
+    0.25,
+    0.24,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "hull"
+  },
+  {
+   "name": "lift-fan",
+   "shape": "blades",
+   "size": [
+    0.58,
+    9
+   ],
+   "at": [
+    0.212,
+    0.36,
+    0.132
+   ],
+   "rotate": [
+    0.0,
+    -32.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Lift fan",
+   "aliases": [
+    "fan",
+    "lift",
+    "lift fans",
+    "blower"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.0
+   }
+  },
+  {
+   "name": "lift-air",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.25,
+     1.3,
+     0.25
+    ],
+    [
+     0.25,
+     0.35,
+     0.25
+    ],
+    [
+     0.15,
+     -0.6,
+     0.4
+    ],
+    [
+     -1.3,
+     -0.72,
+     0.6
+    ],
+    [
+     -2.6,
+     -0.72,
+     0.5
+    ]
+   ],
+   "at": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -32.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Airflow",
+   "aliases": [
+    "air flow",
+    "air",
+    "lift air",
+    "air stream"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   }
+  },
+  {
+   "name": "lift-air-2",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     0.25,
+     1.3,
+     -0.25
+    ],
+    [
+     0.25,
+     0.35,
+     -0.25
+    ],
+    [
+     0.4,
+     -0.6,
+     -0.4
+    ],
+    [
+     1.5,
+     -0.72,
+     -0.6
+    ],
+    [
+     2.3,
+     -0.72,
+     -0.5
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.6
+   },
+   "parent": "lift-air"
+  },
+  {
+   "name": "engine",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.45,
+    0.7
+   ],
+   "at": [
+    1.018,
+    0.52,
+    0.636
+   ],
+   "rotate": [
+    0.0,
+    -32.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "label": "Engine",
+   "aliases": [
+    "motor",
+    "diesel engine",
+    "power plant"
+   ]
+  },
+  {
+   "name": "rudder-bar",
+   "shape": "cylinder",
+   "size": [
+    0.04,
+    1.6
+   ],
+   "at": [
+    2.078,
+    1.72,
+    1.298
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    32.0
+   ],
+   "material": "dark-steel",
+   "label": "Rudders",
+   "aliases": [
+    "rudder",
+    "steering vanes",
+    "air rudders"
+   ]
+  },
+  {
+   "name": "propellers",
+   "shape": "torus",
+   "size": [
+    0.62,
+    0.08
+   ],
+   "at": [
+    1.187,
+    1.15,
+    1.591
+   ],
+   "rotate": [
+    0.0,
+    -32.0,
+    90.0
+   ],
+   "material": "plastic-white",
+   "label": "Thrust propellers",
+   "aliases": [
+    "propellers",
+    "propeller",
+    "props",
+    "thrust fans",
+    "thrust propeller",
+    "fans",
+    "ducts",
+    "duct"
+   ]
+  },
+  {
+   "name": "blades-0",
+   "shape": "blades",
+   "size": [
+    0.55,
+    4
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.2
+   },
+   "parent": "propellers"
+  },
+  {
+   "name": "pylon-0",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.6,
+    0.08
+   ],
+   "at": [
+    1.85,
+    0.45,
+    0.72
+   ],
+   "material": "plastic-white",
+   "parent": "hull"
+  },
+  {
+   "name": "rudder-0",
+   "shape": "box",
+   "size": [
+    0.4,
+    1.05,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.72,
+    0.57
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.35
+   },
+   "parent": "rudder-bar"
+  },
+  {
+   "name": "duct-2",
+   "shape": "torus",
+   "size": [
+    0.62,
+    0.08
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.44
+   ],
+   "material": "plastic-white",
+   "parent": "propellers"
+  },
+  {
+   "name": "blades-1",
+   "shape": "blades",
+   "size": [
+    0.55,
+    4
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -1.44
+   ],
+   "material": "plastic-black",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 1.2
+   },
+   "parent": "propellers"
+  },
+  {
+   "name": "pylon-1",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.6,
+    0.08
+   ],
+   "at": [
+    1.85,
+    0.45,
+    -0.72
+   ],
+   "material": "plastic-white",
+   "parent": "hull"
+  },
+  {
+   "name": "rudder-1",
+   "shape": "box",
+   "size": [
+    0.4,
+    1.05,
+    0.05
+   ],
+   "at": [
+    0.0,
+    -0.72,
+    0.57
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "material": "plastic-red",
+   "motion": {
+    "type": "swing",
+    "axis": "y",
+    "speed": 0.3,
+    "amount": 0.35
+   },
+   "parent": "rudder-bar"
+  },
+  {
+   "name": "thrust",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     2.3,
+     1.05,
+     0.72
+    ],
+    [
+     3.0,
+     1.05,
+     0.72
+    ],
+    [
+     3.6,
+     1.05,
+     0.72
+    ]
+   ],
+   "at": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -32.0,
+    0.0
+   ],
+   "material": "glow-blue",
+   "label": "Thrust",
+   "aliases": [
+    "propeller wash",
+    "thrust air",
+    "slipstream"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   }
+  },
+  {
+   "name": "thrust-2",
+   "shape": "tube",
+   "size": [
+    0.04
+   ],
+   "points": [
+    [
+     2.3,
+     1.05,
+     -0.72
+    ],
+    [
+     3.0,
+     1.05,
+     -0.72
+    ],
+    [
+     3.6,
+     1.05,
+     -0.72
+    ]
+   ],
+   "material": "glow-blue",
+   "motion": {
+    "type": "flow",
+    "speed": 0.8
+   },
+   "parent": "thrust"
+  }
+ ]
+}

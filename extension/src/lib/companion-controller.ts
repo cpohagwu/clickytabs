@@ -1,6 +1,7 @@
 /**
- * The page-side half of the companion: runs HUD text turns through the service worker, plays the scripted overlay
- * demo, applies visual directives, and keeps the store (orb activity, captions, synthetic voice level) in sync.
+ * The page-side half of the companion: runs HUD text turns through the service worker, plays the page tour (said by
+ * the backend's voice when it has one, silently otherwise), applies visual directives, and keeps the store (orb
+ * activity, captions, synthetic voice level) in sync.
  *
  * Pure enough to unit-test: extension APIs come in through `request`, the view (canvas renderer + orb position)
  * attaches once the Svelte app has mounted.
@@ -21,14 +22,21 @@ import type {
 } from './messages';
 import { imageToPage, randomSentinel, type Rgb } from './page-context/capture';
 import { type PageSnapshot, type SnapshotBudget, snapshotPage } from './page-context/snapshot';
-import type { CompanionMode } from './prefs';
+import type { CompanionMode, VoiceEngine } from './prefs';
 import type { TimedDirective, Viewport } from './protocol.gen';
 import { type DemoStep, planDemo } from './overlay/demo';
 import { applyDirective, type Directive, type DirectiveHost } from './overlay/directives';
 import type { Point } from './overlay/geometry';
 import type { OverlayRenderer } from './overlay/renderer';
-import { offsetForChar, scheduleSegment, Timeline, type TimelineTimers } from './overlay/scheduler';
-import { ElementRegistry } from './overlay/targets';
+import {
+  offsetForChar,
+  type PlayerLead,
+  scheduleSegment,
+  streamingDelayMs,
+  Timeline,
+  type TimelineTimers,
+} from './overlay/scheduler';
+import { elementTarget, ElementRegistry } from './overlay/targets';
 import { buildTimeline, type ClientMarks, type TurnTimeline } from './timeline';
 
 export interface CompanionView {
@@ -53,6 +61,8 @@ export interface ControllerDeps {
   reducedMotion?(): boolean;
   timers?: TimelineTimers;
   log?(message: string, error?: unknown): void;
+  /** Note and model directives (lib/visuals/apply.ts); true when it handled the directive. */
+  visuals?(directive: Directive): boolean;
 }
 
 const MAX_CAPTION_CHARS = 4000;
@@ -79,6 +89,11 @@ interface VoiceSegment {
   directives: TimedDirective[];
   durationMs?: number;
   charTimes?: number[];
+  /** A speech-to-speech segment: its text arrives as `speech.text` deltas while it plays. */
+  streaming?: boolean;
+  /** Streaming: the caption before it, and how much of its text is shown. */
+  prefix?: string;
+  shown?: number;
 }
 
 /** The page side of a push-to-talk turn: captions and pointers follow what is audible, not what was generated. */
@@ -94,6 +109,15 @@ interface VoiceTurn {
   done: boolean;
   timeline: Timeline;
   drain: ReturnType<typeof setTimeout> | null;
+  /** From the worker, before any event of the turn: `realtime` means words and directives come ahead of the audio. */
+  engine: VoiceEngine;
+  /** A streaming segment was announced. */
+  streaming: boolean;
+  /** The player's latest lead (streaming), and directives that arrived before the voice started. */
+  lead: PlayerLead | null;
+  held: Directive[];
+  /** The page tour: the backend says these steps' lines (segment seq = step index); their directives stay here. */
+  tour: DemoStep[] | null;
 }
 
 /**
@@ -168,15 +192,29 @@ export class CompanionController {
    * refer to this snapshot. With `hideUi` the companion disappears until `restoreAfterCapture` (or a timeout).
    */
   snapshotForTurn(budget: SnapshotBudget, hideUi: boolean): PageSnapshot {
-    const sentinel = hideUi && this.view?.setCapturing ? randomSentinel() : undefined;
+    const sentinel = hideUi ? this.hideForCapture() : undefined;
+    const snapshot = snapshotPage(this.deps.document ?? document, this.registry, budget);
+    this.capture = { viewport: snapshot.viewport, image: null };
+    return sentinel ? { ...snapshot, sentinel } : snapshot;
+  }
+
+  /** Hides the companion for a screenshot until `restoreAfterCapture` (or a timeout); the sentinel's colour. */
+  hideForCapture(): Rgb | undefined {
+    const sentinel = this.view?.setCapturing ? randomSentinel() : undefined;
     if (sentinel) {
       this.view?.setCapturing?.(true, sentinel);
       if (this.restoreTimer !== null) clearTimeout(this.restoreTimer);
       this.restoreTimer = setTimeout(() => this.restoreAfterCapture(null), CAPTURE_RESTORE_MS);
     }
-    const snapshot = snapshotPage(this.deps.document ?? document, this.registry, budget);
-    this.capture = { viewport: snapshot.viewport, image: null };
-    return sentinel ? { ...snapshot, sentinel } : snapshot;
+    return sentinel;
+  }
+
+  /** The tab agent's next target: the pointer flies there first, so the user sees what it is about to do. */
+  async pointAt(element: Element): Promise<void> {
+    const view = this.view;
+    if (!view) return;
+    view.raise();
+    await view.renderer.pointTo(elementTarget(element), view.origin());
   }
 
   restoreAfterCapture(image: ImageSize | null): void {
@@ -203,17 +241,40 @@ export class CompanionController {
 
   // ------------------------------------------------------------------------------------------------ demo
 
-  /** Scripted tour of the current page through the real directive path; needs no backend. */
+  /**
+   * Tour of the current page through the real directive path. The backend's voice says each step while its pointers
+   * land on the audio clock, like a spoken answer; with no backend or no voice the tour plays silently on a timer.
+   */
   async runDemo(): Promise<void> {
     if (this.halt()) void this.deps.request<Ack>({ type: 'turn.stop' });
     const view = this.view;
     if (!view) return;
-    const host = this.host(view);
     const steps = planDemo(this.deps.document ?? document, this.registry, this.viewport());
+    view.raise();
+    this.patch({ busy: true, error: null, userText: DEMO_PROMPT, caption: '', activity: 'thinking', turnId: null });
+    const voice = this.newVoice('', steps);       // its turn id comes with the reply (or its first event)
+    this.timing = null;
+    this.awaitingTurn = true;
+    const reply = await this.deps.request<TurnTextResponse>({ type: 'turn.speak', lines: steps.map((s) => s.text) });
+    if (this.voice !== voice) return;            // stopped or replaced meanwhile
+    this.awaitingTurn = false;
+    if (reply?.ok) {
+      if (!voice.turnId) voice.turnId = reply.turn_id;
+      this.patch({ turnId: voice.turnId });
+      return;
+    }
+    this.endVoice();
+    await this.playSilently(steps);
+  }
+
+  /** The tour without a voice: captions and pointers on a timer. */
+  private async playSilently(steps: DemoStep[]): Promise<void> {
+    const view = this.view;
+    if (!view) return;
+    const host = this.host(view);
     const timeline = new Timeline(this.deps.timers);
     this.demo = timeline;
-    view.raise();
-    this.patch({ busy: true, error: null, userText: DEMO_PROMPT, caption: '', activity: 'speaking', turnId: null });
+    this.patch({ busy: true, error: null, caption: '', activity: 'speaking', turnId: null });
     this.startLevel();
     for (const step of steps) {
       this.playStep(step, host, timeline);
@@ -269,11 +330,27 @@ export class CompanionController {
   /** The worker started a push-to-talk turn in this tab. */
   beginVoiceTurn(turnId: string): void {
     this.halt();
-    this.voice = { turnId, segments: new Map(), text: '', revealed: '', played: false, started: new Set(), idle: false,
-      done: false, timeline: new Timeline(this.deps.timers), drain: null };
+    this.newVoice(turnId, null);
     this.timing = { kind: 'voice', start: null, marks: {} };
     this.view?.raise();
     this.patch({ turnId, userText: '', caption: '', error: null, busy: true, activity: 'listening' });
+  }
+
+  private newVoice(turnId: string, tour: DemoStep[] | null): VoiceTurn {
+    this.voice = { turnId, segments: new Map(), text: '', revealed: '', played: false, started: new Set(), idle: false,
+      done: false, timeline: new Timeline(this.deps.timers), drain: null, engine: 'pipeline', streaming: false,
+      lead: null, held: [], tour };
+    return this.voice;
+  }
+
+  /** Which engine answers the current voice turn (the worker sends it just before `turn.start`). */
+  setVoiceEngine(turnId: string, engine: VoiceEngine): void {
+    if (this.voice?.turnId === turnId) this.voice.engine = engine;
+  }
+
+  /** The player is `leadMs` ahead of what is audible (streaming segments). */
+  onSpeechLead(turnId: string, leadMs: number): void {
+    if (this.voice?.turnId === turnId) this.voice.lead = { leadMs, at: Date.now() };
   }
 
   /** The key was released: from now on the orb shows the backend's progress. */
@@ -336,6 +413,10 @@ export class CompanionController {
   }
 
   private speakSegment(voice: VoiceTurn, segment: VoiceSegment, inMs: number): void {
+    if (segment.streaming) {
+      this.startStreaming(voice, segment, inMs);
+      return;
+    }
     const duration = segment.durationMs || estimateSpeechMs(segment.text);
     const prefix = voice.revealed ? `${voice.revealed} ` : '';
     for (const word of segment.text.matchAll(/\S+\s*/g)) {
@@ -354,6 +435,38 @@ export class CompanionController {
     }
   }
 
+  /**
+   * A streaming segment became audible: show the words received so far when it starts, then each delta after the
+   * player's lead (`speech.text`); directives that came before the voice land as it starts.
+   */
+  private startStreaming(voice: VoiceTurn, segment: VoiceSegment, inMs: number): void {
+    segment.prefix = voice.revealed ? `${voice.revealed} ` : '';
+    segment.shown = 0;
+    voice.lead = { leadMs: inMs, at: Date.now() };          // until the player's next report
+    voice.timeline.at(inMs, () => this.reveal(voice, segment, segment.text.length));
+    const held = voice.held.splice(0);
+    if (this.view && held.length) {
+      const host = this.host(this.view);
+      for (const directive of held) voice.timeline.at(inMs, () => this.apply(directive, host));
+    }
+  }
+
+  /** Shows a streaming segment's text up to `upto` (never less than already shown: timers may fire out of order). */
+  private reveal(voice: VoiceTurn, segment: VoiceSegment, upto: number): void {
+    if (upto <= (segment.shown ?? 0)) return;
+    segment.shown = upto;
+    voice.revealed = ((segment.prefix ?? '') + segment.text.slice(0, upto).trim()).slice(-MAX_CAPTION_CHARS);
+    this.patch({ caption: voice.revealed });
+  }
+
+  /** Directives the realtime engine sent before any voice, applied at once (it ended without audio, or fell back). */
+  private flushHeld(voice: VoiceTurn): void {
+    const held = voice.held.splice(0);
+    if (!this.view) return;
+    const host = this.host(this.view);
+    for (const directive of held) this.apply(directive, host);
+  }
+
   private onVoiceEvent(voice: VoiceTurn, event: TabTurnEvent): boolean {
     switch (event.type) {
       case 'transcript.partial':
@@ -361,8 +474,37 @@ export class CompanionController {
         this.patch({ userText: event.text });
         return true;
       case 'speech.segment':
-        voice.segments.set(event.seq, { text: event.text, directives: event.directives ?? [] });
+        voice.segments.set(event.seq, { text: event.text,
+          directives: voice.tour ? voice.tour[event.seq]?.directives ?? [] : event.directives ?? [],
+          ...(event.streaming ? { streaming: true } : {}) });
+        if (event.streaming) {
+          voice.streaming = true;
+        } else if (voice.engine === 'realtime') {   // the backend answered with the pipeline after all
+          voice.engine = 'pipeline';
+          this.flushHeld(voice);
+        }
         return true;
+      case 'speech.text': {
+        const segment = voice.segments.get(event.seq);
+        if (!segment?.streaming) return true;
+        segment.text += event.delta;
+        if (voice.started.has(event.seq)) {
+          const upto = segment.text.length;
+          voice.timeline.at(streamingDelayMs(voice.lead, Date.now()), () => this.reveal(voice, segment, upto));
+        }
+        return true;
+      }
+      case 'visual.directive': {
+        // Pipeline: a directive comes this way only when its sentence has no voice, so it applies at once.
+        if (!voice.streaming && voice.engine !== 'realtime') return false;
+        if (!voice.played) {
+          voice.held.push(event.directive);
+        } else if (this.view) {
+          const host = this.host(this.view);
+          voice.timeline.at(streamingDelayMs(voice.lead, Date.now()), () => this.apply(event.directive, host));
+        }
+        return true;
+      }
       case 'speech.segment.end': {
         const segment = voice.segments.get(event.seq);
         if (segment) {
@@ -379,8 +521,16 @@ export class CompanionController {
           this.patch({ activity: TURN_ACTIVITY[event.state] ?? 'thinking' });
         }
         return true;
+      case 'error':
+        return voice.tour !== null;                  // the tour falls back to playing silently instead
       case 'turn.done':
         voice.done = true;
+        if (voice.tour && !voice.played && event.reason !== 'cancelled') {   // no voice (none configured, or failed)
+          const steps = voice.tour;
+          this.endVoice();
+          void this.playSilently(steps);
+          return true;
+        }
         if (event.reason === 'end') this.mark('done', Date.now(), event.metrics);
         if (event.reason !== 'end') {
           this.endVoice();
@@ -389,8 +539,10 @@ export class CompanionController {
             : get(this.deps.store).error ?? DONE_MESSAGES[event.reason] ?? 'The turn failed.');
           return true;
         }
-        if (!voice.played) {
-          this.patch({ caption: voice.text.trim().slice(-MAX_CAPTION_CHARS) });   // no audio: show the answer
+        if (!voice.played) {                           // no audio: show the answer
+          const streamed = [...voice.segments.values()].filter((s) => s.streaming).map((s) => s.text.trim()).join(' ');
+          this.patch({ caption: (voice.text.trim() || streamed.trim()).slice(-MAX_CAPTION_CHARS) });
+          this.flushHeld(voice);
           this.completeVoice();
         } else if (voice.idle && allStarted(voice)) {
           this.completeVoice();
@@ -429,6 +581,7 @@ export class CompanionController {
       // Events can overtake the turn.text reply: adopt the first turn id while waiting for it.
       if (!(this.awaitingTurn && state.turnId === null && turnId !== null)) return;
       this.patch({ turnId });
+      if (this.voice?.turnId === '') this.voice.turnId = turnId;      // the tour's events overtook its reply
     }
     if (this.voice && this.voice.turnId === turnId && this.onVoiceEvent(this.voice, event)) return;
     switch (event.type) {
@@ -447,6 +600,7 @@ export class CompanionController {
       case 'transcript.partial':
       case 'transcript.final':
       case 'speech.segment':
+      case 'speech.text':
       case 'speech.segment.end':
         return;
       case 'visual.directive':
@@ -514,6 +668,12 @@ export class CompanionController {
 
   private apply(directive: Directive, host: DirectiveHost): void {
     this.lastDirective = { kind: directive.kind, target: this.describeTarget(directive) };
+    try {
+      if (this.deps.visuals?.(directive)) return;
+    } catch (error) {
+      this.deps.log?.('directive failed', error);
+      return;
+    }
     applyDirective(directive, host).catch((error: unknown) => this.deps.log?.('directive failed', error));
   }
 

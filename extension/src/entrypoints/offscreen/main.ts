@@ -25,7 +25,7 @@ function toWorker(event: RecorderEvent | PlayerEvent): void {
   }, () => undefined); // the worker may be restarting
 }
 
-const recorder = new Recorder(toWorker);
+const recorder = new Recorder(toWorker, browser.runtime.getURL('/pcm-worklet.js'));
 const player = new Player(toWorker);
 let recordingCap: ReturnType<typeof setTimeout> | null = null;
 
@@ -72,7 +72,7 @@ browser.runtime.onMessage.addListener((raw: unknown, _sender, sendResponse) => {
       return true;
     case 'rec.start':
       player.stop();                                       // talking over the answer silences it at once
-      void recorder.start(request.turnId).then((reply: RecStartReply) => {
+      void recorder.start(request.turnId, request.format ?? 'opus').then((reply: RecStartReply) => {
         if (reply.ok) {
           if (recordingCap !== null) clearTimeout(recordingCap);
           recordingCap = setTimeout(() => recorder.stop(request.turnId), MAX_RECORDING_MS);
@@ -89,7 +89,8 @@ browser.runtime.onMessage.addListener((raw: unknown, _sender, sendResponse) => {
       ack();
       return undefined;
     case 'play.segment':
-      player.segment(request.turnId, request.seq, request.mime, request.sampleRate, request.text);
+      player.segment(request.turnId, request.seq, request.mime, request.sampleRate, request.text,
+        request.streaming === true);
       ack();
       return undefined;
     case 'play.audio':

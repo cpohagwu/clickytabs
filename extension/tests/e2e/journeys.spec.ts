@@ -99,13 +99,14 @@ test('a spoken request for a picture: the stage shows the scene codegen wrote', 
   expect((await debugState(ui, tabId)).scene).toMatchObject({ kind: 'svg', title: 'Water cycle', attempt: 1 });
 });
 
-test('a spoken request to act on the site: consent, the agent steps, asks first, and reports back',
+test('a spoken request to act on the site: consent, the agent acts in the tab, asks first, and reports back',
   async ({ context, sw }) => {
     await pair(context, sw);
-    const { page: tab, tabId } = await openFixture(context, {
-      path: 'journey-task', html: page('[task]'),
-      headers: { 'Set-Cookie': 'session=alice-token; Path=/; HttpOnly; SameSite=Lax' },
-    });
+    const shop = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Mug shop</title></head>
+<body style="margin:0;font:16px sans-serif"><main style="padding:40px"><p style="color:#999">Fake brain cue: [task]</p>
+<input type="search" aria-label="Search"> <p>Blue Mug - $12 <button>Add to cart</button></p>
+<p><button>Place order</button></p></main></body></html>`;
+    const { page: tab, tabId } = await openFixture(context, { path: 'journey-task', html: shop });
     const ui = await popup(context);
     await expect.poll(async () => (await debugState(ui, tabId)).conn).toBe('connected');
 
@@ -116,15 +117,16 @@ test('a spoken request to act on the site: consent, the agent steps, asks first,
     const consent = await consentOpened;
     await expect(consent.getByTestId('consent-goal')).toHaveText('hello from the fake microphone');
     await expect(consent.getByTestId('consent-tab-site')).toContainText('e2e.test');
-    await expect(consent.getByTestId('consent-session')).toContainText('cookies (1)');
     await expect(consent.getByTestId('consent-allow')).toBeEnabled();         // armed after 1.5 s
     await consent.getByTestId('consent-allow').click();
 
-    await expect.poll(async () => (await debugState(ui, tabId)).task?.status, { timeout: 20_000 }).toBe('confirm');
+    await expect.poll(async () => (await debugState(ui, tabId)).task?.status, { timeout: 30_000 }).toBe('confirm');
     const running = (await debugState(ui, tabId)).task!;
-    expect(running.steps.map((s) => s.text)).toEqual(expect.arrayContaining(['Finding the item', 'Adding it to the cart']));
-    expect(running.confirm?.question).toBe('Place the order for $12.00?');
+    expect(running.steps.map((s) => s.text)).toEqual(['Searching the shop for the blue mug',
+      'Adding the Blue Mug to the cart']);
+    expect(running.confirm?.question).toBe('Place the order for the Blue Mug, $12.00?');
     await ui.evaluate((id) => chrome.runtime.sendMessage({ type: 'debug.taskAnswer', tabId: id, approved: true }), tabId);
-    await expect.poll(async () => (await debugState(ui, tabId)).task?.status, { timeout: 15_000 }).toBe('done');
-    expect((await debugState(ui, tabId)).task?.summary).toBe('Added the item to your cart and placed the order.');
+    await expect.poll(async () => (await debugState(ui, tabId)).task?.status, { timeout: 30_000 }).toBe('done');
+    expect((await debugState(ui, tabId)).task?.summary)
+      .toBe('I added the Blue Mug to your cart and placed the order for $12.00.');
   });

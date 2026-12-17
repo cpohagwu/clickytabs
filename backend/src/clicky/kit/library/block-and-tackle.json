@@ -1,0 +1,672 @@
+{
+ "id": "block-and-tackle",
+ "title": "Block and tackle",
+ "aliases": [
+  "pulley",
+  "pulley system",
+  "compound pulley",
+  "rope and pulley",
+  "pulleys"
+ ],
+ "parts": [
+  {
+   "name": "beam",
+   "shape": "box",
+   "size": [
+    5.0,
+    0.4,
+    1.2
+   ],
+   "at": [
+    0,
+    3.5,
+    0
+   ],
+   "material": "dark-steel",
+   "label": "Support beam",
+   "aliases": [
+    "beam",
+    "ceiling",
+    "support",
+    "overhead beam",
+    "rafter"
+   ]
+  },
+  {
+   "name": "strap",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     0,
+     3.3,
+     0
+    ],
+    [
+     0,
+     2.9,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    -3.5,
+    0.0
+   ],
+   "material": "steel",
+   "parent": "beam"
+  },
+  {
+   "name": "fixed-block",
+   "shape": "box",
+   "size": [
+    3.2,
+    1.5,
+    0.1
+   ],
+   "at": [
+    0,
+    2.0,
+    0.33
+   ],
+   "material": "glass",
+   "label": "Fixed block",
+   "aliases": [
+    "upper block",
+    "top block",
+    "stationary block",
+    "fixed pulley block"
+   ]
+  },
+  {
+   "name": "fixed-plate-back",
+   "shape": "box",
+   "size": [
+    3.2,
+    1.5,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.66
+   ],
+   "material": "plastic-blue",
+   "parent": "fixed-block"
+  },
+  {
+   "name": "fixed-axle",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.8
+   ],
+   "at": [
+    -0.7,
+    0.0,
+    -0.33
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "fixed-block"
+  },
+  {
+   "name": "fixed-axle-2",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.8
+   ],
+   "at": [
+    0.7,
+    0.0,
+    -0.33
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "fixed-block"
+  },
+  {
+   "name": "moving-block",
+   "shape": "box",
+   "size": [
+    3.2,
+    1.5,
+    0.1
+   ],
+   "at": [
+    0,
+    -0.8,
+    0.33
+   ],
+   "material": "glass",
+   "label": "Moving block",
+   "aliases": [
+    "lower block",
+    "bottom block",
+    "movable block",
+    "travelling block"
+   ]
+  },
+  {
+   "name": "moving-plate-back",
+   "shape": "box",
+   "size": [
+    3.2,
+    1.5,
+    0.1
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.66
+   ],
+   "material": "plastic-blue",
+   "parent": "moving-block"
+  },
+  {
+   "name": "moving-axle",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.8
+   ],
+   "at": [
+    -0.7,
+    0.0,
+    -0.33
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "moving-block"
+  },
+  {
+   "name": "moving-axle-2",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.8
+   ],
+   "at": [
+    0.7,
+    0.0,
+    -0.33
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "dark-steel",
+   "parent": "moving-block"
+  },
+  {
+   "name": "f-sheave-0",
+   "shape": "cylinder",
+   "size": [
+    0.52,
+    0.22
+   ],
+   "at": [
+    -0.7,
+    0.0,
+    -0.33
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "label": "Pulleys",
+   "aliases": [
+    "pulley wheels",
+    "sheaves",
+    "sheave",
+    "pulley wheel",
+    "wheels",
+    "pulley"
+   ],
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "fixed-block"
+  },
+  {
+   "name": "f-sheave-0-rim",
+   "shape": "torus",
+   "size": [
+    0.52,
+    0.1
+   ],
+   "material": "dark-steel",
+   "parent": "f-sheave-0"
+  },
+  {
+   "name": "f-sheave-0-hub",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.3
+   ],
+   "material": "brass",
+   "parent": "f-sheave-0"
+  },
+  {
+   "name": "f-sheave-1",
+   "shape": "cylinder",
+   "size": [
+    0.52,
+    0.22
+   ],
+   "at": [
+    0.7,
+    0.0,
+    -0.33
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": -0.3
+   },
+   "parent": "fixed-block"
+  },
+  {
+   "name": "f-sheave-1-rim",
+   "shape": "torus",
+   "size": [
+    0.52,
+    0.1
+   ],
+   "material": "dark-steel",
+   "parent": "f-sheave-1"
+  },
+  {
+   "name": "f-sheave-1-hub",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.3
+   ],
+   "material": "brass",
+   "parent": "f-sheave-1"
+  },
+  {
+   "name": "m-sheave-0",
+   "shape": "cylinder",
+   "size": [
+    0.52,
+    0.22
+   ],
+   "at": [
+    -0.7,
+    0.0,
+    -0.33
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": -0.3
+   },
+   "parent": "moving-block"
+  },
+  {
+   "name": "m-sheave-0-rim",
+   "shape": "torus",
+   "size": [
+    0.52,
+    0.1
+   ],
+   "material": "dark-steel",
+   "parent": "m-sheave-0"
+  },
+  {
+   "name": "m-sheave-0-hub",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.3
+   ],
+   "material": "brass",
+   "parent": "m-sheave-0"
+  },
+  {
+   "name": "m-sheave-1",
+   "shape": "cylinder",
+   "size": [
+    0.52,
+    0.22
+   ],
+   "at": [
+    0.7,
+    0.0,
+    -0.33
+   ],
+   "rotate": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "material": "steel",
+   "motion": {
+    "type": "spin",
+    "axis": "y",
+    "speed": 0.3
+   },
+   "parent": "moving-block"
+  },
+  {
+   "name": "m-sheave-1-rim",
+   "shape": "torus",
+   "size": [
+    0.52,
+    0.1
+   ],
+   "material": "dark-steel",
+   "parent": "m-sheave-1"
+  },
+  {
+   "name": "m-sheave-1-hub",
+   "shape": "cylinder",
+   "size": [
+    0.16,
+    0.3
+   ],
+   "material": "brass",
+   "parent": "m-sheave-1"
+  },
+  {
+   "name": "rope",
+   "shape": "tube",
+   "size": [
+    0.07
+   ],
+   "points": [
+    [
+     -1.2,
+     1.45,
+     0.1
+    ],
+    [
+     -1.2,
+     0.4,
+     0.1
+    ],
+    [
+     -1.2,
+     -0.8,
+     0.1
+    ],
+    [
+     -0.7,
+     -1.2,
+     0.1
+    ],
+    [
+     -0.7,
+     -1.32,
+     0.08
+    ],
+    [
+     -0.38,
+     -1.2,
+     0.04
+    ],
+    [
+     -0.2,
+     -0.8,
+     0.0
+    ],
+    [
+     -0.2,
+     0.7,
+     0.0
+    ],
+    [
+     0.2,
+     2.0,
+     0.0
+    ],
+    [
+     0.45,
+     2.45,
+     0.0
+    ],
+    [
+     0.7,
+     2.54,
+     0.0
+    ],
+    [
+     1.05,
+     2.4,
+     0.0
+    ],
+    [
+     1.2,
+     2.0,
+     0.0
+    ],
+    [
+     1.2,
+     0.6,
+     0.0
+    ],
+    [
+     1.2,
+     -0.8,
+     0.0
+    ],
+    [
+     1.15,
+     -1.2,
+     0.0
+    ],
+    [
+     0.7,
+     -1.32,
+     0.0
+    ],
+    [
+     0.38,
+     -1.2,
+     0.0
+    ],
+    [
+     0.2,
+     -0.8,
+     -0.04
+    ],
+    [
+     0.2,
+     0.7,
+     -0.05
+    ],
+    [
+     -0.2,
+     2.0,
+     -0.08
+    ],
+    [
+     -0.35,
+     2.42,
+     -0.1
+    ],
+    [
+     -0.7,
+     2.54,
+     -0.1
+    ],
+    [
+     -1.05,
+     2.42,
+     -0.1
+    ],
+    [
+     -1.2,
+     2.0,
+     -0.1
+    ],
+    [
+     -1.8,
+     1.4,
+     -0.1
+    ],
+    [
+     -2.15,
+     0.2,
+     -0.1
+    ],
+    [
+     -2.2,
+     -1.2,
+     -0.1
+    ]
+   ],
+   "material": "brass",
+   "label": "Rope",
+   "aliases": [
+    "cord",
+    "line",
+    "string",
+    "rope strands",
+    "cable",
+    "supporting strands"
+   ],
+   "motion": {
+    "type": "flow",
+    "speed": 0.4
+   }
+  },
+  {
+   "name": "pull-arrow",
+   "shape": "arrow",
+   "size": [
+    1.0
+   ],
+   "at": [
+    -2.2,
+    -1.9,
+    0
+   ],
+   "rotate": [
+    180,
+    0,
+    0
+   ],
+   "material": "glow-orange",
+   "label": "Pull",
+   "aliases": [
+    "effort",
+    "pulling force",
+    "input force",
+    "pull on the rope",
+    "force"
+   ],
+   "motion": {
+    "type": "oscillate",
+    "axis": "y",
+    "speed": 0.6,
+    "amount": 0.12
+   }
+  },
+  {
+   "name": "hook",
+   "shape": "tube",
+   "size": [
+    0.08
+   ],
+   "points": [
+    [
+     0,
+     -1.55,
+     0
+    ],
+    [
+     0,
+     -2.0,
+     0
+    ],
+    [
+     0.28,
+     -2.35,
+     0
+    ],
+    [
+     0.1,
+     -2.7,
+     0
+    ],
+    [
+     -0.22,
+     -2.5,
+     0
+    ]
+   ],
+   "at": [
+    0.0,
+    0.8,
+    -0.33
+   ],
+   "material": "steel",
+   "label": "Hook",
+   "aliases": [
+    "load hook",
+    "lifting hook"
+   ],
+   "parent": "moving-block"
+  },
+  {
+   "name": "load",
+   "shape": "box",
+   "size": [
+    1.7,
+    1.2,
+    1.1
+   ],
+   "at": [
+    0.0,
+    -2.9,
+    -0.33
+   ],
+   "material": "plastic-yellow",
+   "label": "Load",
+   "aliases": [
+    "weight",
+    "box",
+    "crate",
+    "heavy load",
+    "mass"
+   ],
+   "parent": "moving-block"
+  }
+ ]
+}
